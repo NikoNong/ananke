@@ -1,0 +1,594 @@
+[
+  {
+    "path": "assets/audio/1.mp3",
+    "bytes": 2666094
+  },
+  {
+    "path": "assets/audio/1/1.mp3",
+    "bytes": 62983573
+  },
+  {
+    "path": "assets/audio/1/2.mp3",
+    "bytes": 2666094
+  },
+  {
+    "path": "assets/audio/2.mp3",
+    "bytes": 2218475
+  },
+  {
+    "path": "assets/audio/2/1.mp3",
+    "bytes": 14194549
+  },
+  {
+    "path": "assets/audio/2/2.mp3",
+    "bytes": 817934
+  },
+  {
+    "path": "assets/audio/3/1.mp3",
+    "bytes": 4116637
+  },
+  {
+    "path": "assets/audio/3/2.mp3",
+    "bytes": 458719
+  },
+  {
+    "path": "assets/audio/4/1.mp3",
+    "bytes": 12109772
+  },
+  {
+    "path": "assets/audio/4/2.mp3",
+    "bytes": 5708962
+  },
+  {
+    "path": "assets/audio/4/3.mp3",
+    "bytes": 3242560
+  },
+  {
+    "path": "assets/audio/4/4.mp3",
+    "bytes": 2731083
+  },
+  {
+    "path": "assets/audio/4/5.mp3",
+    "bytes": 5167680
+  },
+  {
+    "path": "assets/audio/5/1.mp3",
+    "bytes": 7212288
+  },
+  {
+    "path": "assets/audio/5/2.mp3",
+    "bytes": 15142661
+  },
+  {
+    "path": "assets/audio/5/3.mp3",
+    "bytes": 617107
+  },
+  {
+    "path": "assets/audio/6/1.mp3",
+    "bytes": 2848809
+  },
+  {
+    "path": "assets/audio/6/2.mp3",
+    "bytes": 2422491
+  },
+  {
+    "path": "assets/audio/6/3.mp3",
+    "bytes": 2368992
+  },
+  {
+    "path": "assets/audio/6/4.mp3",
+    "bytes": 2269100
+  },
+  {
+    "path": "assets/audio/Ceddin.mp3",
+    "bytes": 2218475
+  },
+  {
+    "path": "assets/audio/active06_seal_strike.wav",
+    "bytes": 32368
+  },
+  {
+    "path": "assets/audio/active08_ws_gunfire.wav",
+    "bytes": 104520
+  },
+  {
+    "path": "assets/audio/active08_ws_horn.wav",
+    "bytes": 51872
+  },
+  {
+    "path": "assets/audio/active08_ws_rankup.wav",
+    "bytes": 68400
+  },
+  {
+    "path": "assets/audio/active08_ws_recover.wav",
+    "bytes": 101948
+  },
+  {
+    "path": "assets/audio/begin.mp3",
+    "bytes": 2666094
+  },
+  {
+    "path": "assets/audio/bgm.mp3",
+    "bytes": 62983573
+  },
+  {
+    "path": "assets/audio/defeat.wav",
+    "bytes": 131816
+  },
+  {
+    "path": "assets/audio/gallery_bgm/1.mp3",
+    "bytes": 617107
+  },
+  {
+    "path": "assets/audio/machine_gun.wav",
+    "bytes": 242102
+  },
+  {
+    "path": "assets/audio/move.wav",
+    "bytes": 264464
+  },
+  {
+    "path": "assets/audio/navy_move.wav",
+    "bytes": 381370
+  },
+  {
+    "path": "assets/audio/qianggong.wav",
+    "bytes": 414458
+  },
+  {
+    "path": "assets/audio/rnm.wav",
+    "bytes": 24034
+  },
+  {
+    "path": "assets/audio/rnm2.wav",
+    "bytes": 73772
+  },
+  {
+    "path": "assets/audio/select.wav",
+    "bytes": 30188
+  },
+  {
+    "path": "assets/audio/sfx_airgun.wav",
+    "bytes": 19244
+  },
+  {
+    "path": "assets/audio/sfx_airship.wav",
+    "bytes": 27376
+  },
+  {
+    "path": "assets/audio/sfx_anubis_atk.wav",
+    "bytes": 26886
+  },
+  {
+    "path": "assets/audio/sfx_anubis_move.wav",
+    "bytes": 24960
+  },
+  {
+    "path": "assets/audio/sfx_archery.wav",
+    "bytes": 29064
+  },
+  {
+    "path": "assets/audio/sfx_archery2.wav",
+    "bytes": 24040
+  },
+  {
+    "path": "assets/audio/sfx_archery3.wav",
+    "bytes": 67316
+  },
+  {
+    "path": "assets/audio/sfx_archery4.wav",
+    "bytes": 78828
+  },
+  {
+    "path": "assets/audio/sfx_archery5.wav",
+    "bytes": 136836
+  },
+  {
+    "path": "assets/audio/sfx_armour.wav",
+    "bytes": 11024
+  },
+  {
+    "path": "assets/audio/sfx_block1.wav",
+    "bytes": 22670
+  },
+  {
+    "path": "assets/audio/sfx_blunt.wav",
+    "bytes": 11610
+  },
+  {
+    "path": "assets/audio/sfx_bomber.wav",
+    "bytes": 39330
+  },
+  {
+    "path": "assets/audio/sfx_book1.wav",
+    "bytes": 12038
+  },
+  {
+    "path": "assets/audio/sfx_build.wav",
+    "bytes": 14874
+  },
+  {
+    "path": "assets/audio/sfx_burn.wav",
+    "bytes": 44044
+  },
+  {
+    "path": "assets/audio/sfx_cancel.wav",
+    "bytes": 1790
+  },
+  {
+    "path": "assets/audio/sfx_cannon.wav",
+    "bytes": 24544
+  },
+  {
+    "path": "assets/audio/sfx_cavalrymove.wav",
+    "bytes": 23452
+  },
+  {
+    "path": "assets/audio/sfx_chaos.wav",
+    "bytes": 89002
+  },
+  {
+    "path": "assets/audio/sfx_click.wav",
+    "bytes": 2046
+  },
+  {
+    "path": "assets/audio/sfx_click2.wav",
+    "bytes": 6624
+  },
+  {
+    "path": "assets/audio/sfx_conquest.wav",
+    "bytes": 211712
+  },
+  {
+    "path": "assets/audio/sfx_conquest2.wav",
+    "bytes": 10344
+  },
+  {
+    "path": "assets/audio/sfx_crusade.wav",
+    "bytes": 705644
+  },
+  {
+    "path": "assets/audio/sfx_cursor.wav",
+    "bytes": 946
+  },
+  {
+    "path": "assets/audio/sfx_destroy.wav",
+    "bytes": 34900
+  },
+  {
+    "path": "assets/audio/sfx_dfire.wav",
+    "bytes": 16008
+  },
+  {
+    "path": "assets/audio/sfx_down.wav",
+    "bytes": 34498
+  },
+  {
+    "path": "assets/audio/sfx_draft.wav",
+    "bytes": 10602
+  },
+  {
+    "path": "assets/audio/sfx_dragon.wav",
+    "bytes": 54678
+  },
+  {
+    "path": "assets/audio/sfx_elephant_move.wav",
+    "bytes": 37518
+  },
+  {
+    "path": "assets/audio/sfx_exp.wav",
+    "bytes": 41780
+  },
+  {
+    "path": "assets/audio/sfx_explode.wav",
+    "bytes": 55974
+  },
+  {
+    "path": "assets/audio/sfx_fire.wav",
+    "bytes": 13804
+  },
+  {
+    "path": "assets/audio/sfx_fire1.wav",
+    "bytes": 6672
+  },
+  {
+    "path": "assets/audio/sfx_flame.wav",
+    "bytes": 26384
+  },
+  {
+    "path": "assets/audio/sfx_flip.wav",
+    "bytes": 10264
+  },
+  {
+    "path": "assets/audio/sfx_fly.wav",
+    "bytes": 21746
+  },
+  {
+    "path": "assets/audio/sfx_general.wav",
+    "bytes": 149756
+  },
+  {
+    "path": "assets/audio/sfx_general2.wav",
+    "bytes": 16032
+  },
+  {
+    "path": "assets/audio/sfx_gflip.wav",
+    "bytes": 3888
+  },
+  {
+    "path": "assets/audio/sfx_golddrop.wav",
+    "bytes": 176444
+  },
+  {
+    "path": "assets/audio/sfx_guided.wav",
+    "bytes": 59172
+  },
+  {
+    "path": "assets/audio/sfx_gunfire.wav",
+    "bytes": 16172
+  },
+  {
+    "path": "assets/audio/sfx_gunfire1.wav",
+    "bytes": 8812
+  },
+  {
+    "path": "assets/audio/sfx_gunfire2.wav",
+    "bytes": 4468
+  },
+  {
+    "path": "assets/audio/sfx_gunfire3.wav",
+    "bytes": 25720
+  },
+  {
+    "path": "assets/audio/sfx_gunfire4.wav",
+    "bytes": 32300
+  },
+  {
+    "path": "assets/audio/sfx_horn.wav",
+    "bytes": 51868
+  },
+  {
+    "path": "assets/audio/sfx_horse.wav",
+    "bytes": 31418
+  },
+  {
+    "path": "assets/audio/sfx_hsq.wav",
+    "bytes": 99596
+  },
+  {
+    "path": "assets/audio/sfx_kill3.wav",
+    "bytes": 156938
+  },
+  {
+    "path": "assets/audio/sfx_knife.wav",
+    "bytes": 45740
+  },
+  {
+    "path": "assets/audio/sfx_knife1.wav",
+    "bytes": 31892
+  },
+  {
+    "path": "assets/audio/sfx_knife2.wav",
+    "bytes": 13584
+  },
+  {
+    "path": "assets/audio/sfx_knife3.wav",
+    "bytes": 25676
+  },
+  {
+    "path": "assets/audio/sfx_knifestrike1.wav",
+    "bytes": 44372
+  },
+  {
+    "path": "assets/audio/sfx_knifestrike2.wav",
+    "bytes": 28896
+  },
+  {
+    "path": "assets/audio/sfx_knifestrike3.wav",
+    "bytes": 143114
+  },
+  {
+    "path": "assets/audio/sfx_knifestrike4.wav",
+    "bytes": 156938
+  },
+  {
+    "path": "assets/audio/sfx_lancer1.wav",
+    "bytes": 44636
+  },
+  {
+    "path": "assets/audio/sfx_lancer2.wav",
+    "bytes": 24040
+  },
+  {
+    "path": "assets/audio/sfx_lancer3.wav",
+    "bytes": 22008
+  },
+  {
+    "path": "assets/audio/sfx_lancer4.wav",
+    "bytes": 14432
+  },
+  {
+    "path": "assets/audio/sfx_lancer5.wav",
+    "bytes": 17932
+  },
+  {
+    "path": "assets/audio/sfx_leg.wav",
+    "bytes": 28856
+  },
+  {
+    "path": "assets/audio/sfx_leg_heavy.wav",
+    "bytes": 255878
+  },
+  {
+    "path": "assets/audio/sfx_lvup.wav",
+    "bytes": 29070
+  },
+  {
+    "path": "assets/audio/sfx_lvup2.wav",
+    "bytes": 114564
+  },
+  {
+    "path": "assets/audio/sfx_lvup3.wav",
+    "bytes": 29694
+  },
+  {
+    "path": "assets/audio/sfx_machine_gun.wav",
+    "bytes": 8544
+  },
+  {
+    "path": "assets/audio/sfx_miss.wav",
+    "bytes": 30140
+  },
+  {
+    "path": "assets/audio/sfx_monster.wav",
+    "bytes": 11342
+  },
+  {
+    "path": "assets/audio/sfx_mortar.wav",
+    "bytes": 40078
+  },
+  {
+    "path": "assets/audio/sfx_naval.wav",
+    "bytes": 24000
+  },
+  {
+    "path": "assets/audio/sfx_naval_gun.wav",
+    "bytes": 73560
+  },
+  {
+    "path": "assets/audio/sfx_naval_gun3.wav",
+    "bytes": 15660
+  },
+  {
+    "path": "assets/audio/sfx_occupy.wav",
+    "bytes": 17322
+  },
+  {
+    "path": "assets/audio/sfx_percussion.wav",
+    "bytes": 21810
+  },
+  {
+    "path": "assets/audio/sfx_pierce.wav",
+    "bytes": 18184
+  },
+  {
+    "path": "assets/audio/sfx_pop.wav",
+    "bytes": 8750
+  },
+  {
+    "path": "assets/audio/sfx_pop2.wav",
+    "bytes": 5896
+  },
+  {
+    "path": "assets/audio/sfx_qianggong.wav",
+    "bytes": 414458
+  },
+  {
+    "path": "assets/audio/sfx_rain_loop.wav",
+    "bytes": 220544
+  },
+  {
+    "path": "assets/audio/sfx_rankup.wav",
+    "bytes": 34224
+  },
+  {
+    "path": "assets/audio/sfx_rock.wav",
+    "bytes": 15394
+  },
+  {
+    "path": "assets/audio/sfx_rocket.wav",
+    "bytes": 13616
+  },
+  {
+    "path": "assets/audio/sfx_rockhit.wav",
+    "bytes": 18136
+  },
+  {
+    "path": "assets/audio/sfx_rockmachine.wav",
+    "bytes": 28644
+  },
+  {
+    "path": "assets/audio/sfx_rockmachine2.wav",
+    "bytes": 57492
+  },
+  {
+    "path": "assets/audio/sfx_select.wav",
+    "bytes": 6144
+  },
+  {
+    "path": "assets/audio/sfx_shiphit.wav",
+    "bytes": 16010
+  },
+  {
+    "path": "assets/audio/sfx_shop.wav",
+    "bytes": 19254
+  },
+  {
+    "path": "assets/audio/sfx_slide.wav",
+    "bytes": 34074
+  },
+  {
+    "path": "assets/audio/sfx_snow.wav",
+    "bytes": 308744
+  },
+  {
+    "path": "assets/audio/sfx_strike.wav",
+    "bytes": 42526
+  },
+  {
+    "path": "assets/audio/sfx_switch1.wav",
+    "bytes": 2938
+  },
+  {
+    "path": "assets/audio/sfx_switch2.wav",
+    "bytes": 6756
+  },
+  {
+    "path": "assets/audio/sfx_tank.wav",
+    "bytes": 8224
+  },
+  {
+    "path": "assets/audio/sfx_thunder.wav",
+    "bytes": 16792
+  },
+  {
+    "path": "assets/audio/sfx_thunder_1.wav",
+    "bytes": 292390
+  },
+  {
+    "path": "assets/audio/sfx_thunder_2.wav",
+    "bytes": 60620
+  },
+  {
+    "path": "assets/audio/sfx_trebuchet.wav",
+    "bytes": 43584
+  },
+  {
+    "path": "assets/audio/sfx_up.wav",
+    "bytes": 34498
+  },
+  {
+    "path": "assets/audio/sgl.mp3",
+    "bytes": 76046
+  },
+  {
+    "path": "assets/audio/sgl.wav",
+    "bytes": 76046
+  },
+  {
+    "path": "assets/audio/ship.wav",
+    "bytes": 78920
+  },
+  {
+    "path": "assets/audio/tuiqian.wav",
+    "bytes": 36574
+  },
+  {
+    "path": "assets/audio/victory.wav",
+    "bytes": 154707
+  },
+  {
+    "path": "assets/audio/wolf.wav",
+    "bytes": 87824
+  }
+]

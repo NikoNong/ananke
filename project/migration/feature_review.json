@@ -1,0 +1,757 @@
+{
+  "schema": 1,
+  "state": "decisions-complete-for-reviewed-catalog",
+  "exhaustiveAuditComplete": false,
+  "decisionsFile": "migration/retention_decisions.json",
+  "nextQuestionIds": [],
+  "baselineAlreadyApproved": [
+    "全图鉴集",
+    "军情",
+    "难度梯度",
+    "拟人AI开关",
+    "补给",
+    "迷雾",
+    "王国会战两类读档",
+    "安装器数字进度、安装状态恢复、存档管理与诊断",
+    "各时代动态主菜单及对应BGM",
+    "视频统一视觉风格"
+  ],
+  "alreadyRejected": [
+    "手动UI缩放",
+    "国策",
+    "重复的悬浮皮肤图鉴入口",
+    "重复战场功能入口"
+  ],
+  "reviewNotes": [
+    "候选仍需去重、细分和补查；不宣称已穷尽全部历史修改。",
+    "保留机制不等于照搬旧人物、时代内容或数值。",
+    "修复必须针对原版12.4重新判断，不能盲目复用旧二进制偏移。",
+    "过回合优化的实际收益需要同存档、同设备对照，旧记录不能证明提速。"
+  ],
+  "items": [
+    {
+      "id": "F001",
+      "title": "界面大小手动调整",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui_scale2930.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "questionStatus": "answered"
+    },
+    {
+      "id": "F002",
+      "title": "查将与筛选／常用将领",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "previousReleaseStatus": "source-present-entry-missing",
+      "userReportedEntryNeverSeen": true,
+      "reviewEvidence": "evidence/general-search-entry-review.json",
+      "migrationRequirement": "保留功能，补齐可见入口及真实筛选；不能当作旧版已经可用。",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/search48.c"
+      ],
+      "previousStatus": "entry-missing-in-published-layout",
+      "questionStatus": "answered"
+    },
+    {
+      "id": "F003",
+      "title": "移动撤回",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/undo178.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "questionStatus": "answered"
+    },
+    {
+      "id": "F004",
+      "title": "配将建议",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend92.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "questionStatus": "answered"
+    },
+    {
+      "id": "F005",
+      "title": "装备推荐与一键配装",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment107.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "questionStatus": "answered"
+    },
+    {
+      "id": "F006",
+      "title": "开局国家推荐",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend_countries2925.h",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "questionStatus": "answered",
+      "verifiedMechanism": "推荐国家优先排列并在国家详情显示推荐说明；不应把旧 Java 推荐弹窗当成当前入口。"
+    },
+    {
+      "id": "F007",
+      "title": "战场快捷功能栏与常用按钮固定",
+      "category": "界面与操作",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle_drawer2925.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "第7项不保留",
+      "answeredOn": "2026-12-04",
+      "verifiedMechanism": "两个可保存的快捷位；并非自由拖拽排序所有按钮。"
+    },
+    {
+      "id": "F008",
+      "title": "旧版战法（将领主动技能机制）",
+      "category": "将领与装备",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/active92.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "第8项指的是战法吗，是的话也不保留",
+      "answeredOn": "2026-12-04",
+      "conditionVerified": true,
+      "evidence": "r92/native/drawer_actions2925.def:5 maps btn_intrinsic_open92 to 战法; active92.c binds that button.",
+      "scope": "仅排除 Crownless 新增战法及其 AI 自动施放，不删除原版自带技能或战术。",
+      "verifiedMechanism": "界面名称就是“战法”；旧 AI 会调用同一施放链。"
+    },
+    {
+      "id": "F009",
+      "title": "原版装备升级及新增装备接入",
+      "category": "将领与装备",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_growth2937.S",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_growth2937.c",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_growth2937_data.h"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "第九项保留，但是我记得这个最新原版就有做的功能吧",
+      "answeredOn": "2026-12-04",
+      "origin": "stock-game-capability-with-mod-item-extension",
+      "migrationRequirement": "保留原版升级和存档规则；新装备接原有机制，不整体导入旧装备表和旧成长钩子。",
+      "verifiedMechanism": "沿用原版升级事务，旧扩展名单共 237 项，其中 29 项为新增装备。新工程按原版基底重建，不直接复制旧名单。"
+    },
+    {
+      "id": "F010",
+      "title": "将领动态立绘",
+      "category": "界面与操作",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/portraits52.c",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/texture149.c",
+        "/workspace/Crownless-Drive-20261202/integration/portrait_runtime/README.md"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F011",
+      "title": "图鉴内皮肤大图预览",
+      "category": "界面与操作",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin_catalog2926.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "入口并入全图鉴集，不恢复独立悬浮皮肤图鉴按钮。"
+    },
+    {
+      "id": "F012",
+      "title": "补齐将领称号和人物介绍",
+      "category": "界面与操作",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/officer_epithets2927.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只补齐称号和人物介绍，不改变原版人物品质和战斗数值。"
+    },
+    {
+      "id": "F013",
+      "title": "将领列表纵向滚动",
+      "category": "界面与操作",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/general_roster_ui2937.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F014",
+      "title": "额外将领技能槽位",
+      "category": "将领与装备",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skills59.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "保留额外容量和正确存档，不因此免费补技能、提升等级或恢复旧版技能重做。"
+    },
+    {
+      "id": "F015",
+      "title": "旧版将领被动技能重做",
+      "category": "将领与装备",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/passive_replacements104.h"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F016",
+      "title": "新增人物专武与本人技能联动",
+      "category": "将领与装备",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/workspace/Crownless-Drive-20261202/handoff.md"
+      ],
+      "previousStatus": "historical-shipped-record-implementation-link-review-pending",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "sourceCorrection": "scenario_skills2923.h 是剧情人物与总部人物映射，不是专武效果的实现证据。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "仅保留联动机制；未装备有基础技能、本人专武增加效果；不恢复旧将领被动重做或主动战法。"
+    },
+    {
+      "id": "F017",
+      "title": "配装时手动锁定装备",
+      "category": "将领与装备",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_instances2937.c",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_instances2937.h",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_scene107.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "独立实例与等级保持属于原版物品完整性要求，不作为可关闭功能；此处只决定手动锁定位。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F018",
+      "title": "爵位及成长上限扩展",
+      "category": "将领与装备",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/progression104.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "沿用原版12.4军衔、爵位、费用与上限；不得执行旧档爵位转换。"
+    },
+    {
+      "id": "F019",
+      "title": "王国会战出战将领名额扩展",
+      "category": "战局规则",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/roster61.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F020",
+      "title": "国家军制差异",
+      "category": "王国会战",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_ops291305.h"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F021",
+      "title": "额外分支科技路线与重选",
+      "category": "王国会战",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/technology2928.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F022",
+      "title": "额外国家成立与继承路线",
+      "category": "王国会战",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims176.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F023",
+      "title": "各国专属胜利目标与继续游戏",
+      "category": "王国会战",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/victories2928.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F024",
+      "title": "国家成就奖励",
+      "category": "王国会战",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards2918.c",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards2918.h",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards2918_data.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F025",
+      "title": "阶段军议与战局任务",
+      "category": "战局规则",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F026",
+      "title": "外交信誉与违约后果",
+      "category": "外交",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_ui.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F027",
+      "title": "外交条约、通商与联姻",
+      "category": "外交",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_contract_ui.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F028",
+      "title": "电脑国家结盟协作",
+      "category": "外交",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_coalition2925.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F029",
+      "title": "外交来信与事件",
+      "category": "外交",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_unified2934.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F030",
+      "title": "旧版对原有年代的地图扩展内容",
+      "category": "历史内容",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_players2928.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "原有年代回到原版地图、国家、城镇及驻军数据；不取消新的古代剧本制作。"
+    },
+    {
+      "id": "F031",
+      "title": "地图国家标识去重与点击定位优化",
+      "category": "界面与操作",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_overview2936.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F032",
+      "title": "集中式城市招兵面板",
+      "category": "战局规则",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment2930.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F033",
+      "title": "剧情关卡任务、事件与分支解锁机制",
+      "category": "历史内容",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_mission2922.c",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_mission2922.h"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "保留剧情任务事件及分支框架，不恢复第25项军议加成；旧故事内容另由第34项决定。"
+    },
+    {
+      "id": "F034",
+      "title": "旧版新增薪火史故事与关卡内容",
+      "category": "历史内容",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_tables105.h",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_story137.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F035",
+      "title": "过回合队列与重复计算优化",
+      "category": "性能与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_queue167.S"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F036",
+      "title": "实际过回合耗时诊断",
+      "category": "性能与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turn_timing_runtime2930.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F037",
+      "title": "额外游戏倍速档位",
+      "category": "性能与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/speed_bridge17.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F038",
+      "title": "贴图加载与内存优化",
+      "category": "性能与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/render_texture_lease124.h"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F039",
+      "title": "额外存档保护",
+      "category": "存档与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/saveguard2915.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F040",
+      "title": "奖励与消耗防重复结算",
+      "category": "存档与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F041",
+      "title": "城市招兵窗口关闭与触控修复",
+      "category": "界面与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_geometry2932.h"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F042",
+      "title": "装备详情与出售按钮排版修复",
+      "category": "界面与修复",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_scene107.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified-in-this-review",
+      "scopeNote": "此条是候选审查项目；源码或旧记录存在不等于正式版可用，也不代表获准迁移。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F043",
+      "title": "王国会战额外人口容量",
+      "category": "战局规则",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "previousStatus": "source-bound-to-release-runtime-not-verified",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.c"
+      ],
+      "verifiedMechanism": "conquest_population_capacity2925 为有效单人征服国家追加 ceil(当前上限/6)，追加值最多32。与 F019 出战将领名额不同。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "fixedRule": "有效单人王国会战国家：bonus=min(ceil(baseCapacity/6),32)，最终上限=baseCapacity+bonus；不重复叠加，不等同上将名额。"
+    },
+    {
+      "id": "F044",
+      "title": "移动范围分色提示",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/move_presentation2926.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified",
+      "scopeNote": "仅绘制提示，不改移动指令或真实视野。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只绘制可达性提示，不改变行动可达性，也不能借提示泄露迷雾中的敌军。"
+    },
+    {
+      "id": "F045",
+      "title": "电脑回合地图概览范围修正",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.c"
+      ],
+      "previousStatus": "source-found-runtime-not-verified",
+      "scopeNote": "仅原作者AI回合概览分支；手动缩放与战役镜头不走此分支。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只修正原有AI概览分支的显示范围，保持玩家手动缩放与镜头控制。"
+    },
+    {
+      "id": "F046",
+      "title": "城内与辖区建筑容量说明",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/facility_capacity2926.inc"
+      ],
+      "previousStatus": "source-found-runtime-not-verified",
+      "scopeNote": "读取原版两类容量与下一等级基础容量；这是说明，不提高建造上限。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只显示原版两类建筑容量，不改上限。"
+    },
+    {
+      "id": "F047",
+      "title": "人物专属技能独立图标",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/workspace/Crownless/r71/README.md",
+        "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui50.c"
+      ],
+      "previousStatus": "historical-source-and-art-record",
+      "scopeNote": "旧工程有独立图标与加载器；保留时须按新技能ID和史料核对，不等于所有旧图直接迁入。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "专属图标按新项目技能ID和人物资料逐个绑定；普通通用图标和实际效果不因美术而改变。"
+    },
+    {
+      "id": "F048",
+      "title": "配将建议中的编队轮换",
+      "decision": "keep",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/workspace/Crownless/FW/安卓工坊工程/planner20_core.js",
+        "/workspace/Crownless/FW/安卓工坊工程/tests/rotation47.cjs"
+      ],
+      "previousStatus": "historical-source-latest-entry-not-verified",
+      "scopeNote": "旧建议工具中避免重复使用上一队及同名版本，可锁定例外；不是改变战局AI。",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "基于实际已拥有将领，允许锁定例外，避开上一队和同名版本；不自动招募、改进度或强制换阵。"
+    },
+    {
+      "id": "F049",
+      "title": "旧私人整备和预设人物存档",
+      "decision": "remove",
+      "questionStatus": "answered",
+      "sourceEvidence": [
+        "/workspace/Crownless/r50/build_saves50.py",
+        "/workspace/Crownless/r55/README.md"
+      ],
+      "previousStatus": "historical-private-source-not-current-public-entry",
+      "scopeNote": "旧私人流程包含预设名单和养成整备；不视为当前正式游戏入口，未经选择不得并入新项目。",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "不迁入私人整备、免费满养成或预设全将档；正常存档管理和已批准配装不受影响。"
+    }
+  ],
+  "auditNotes": [
+    "源码与正式构建记录的摘要已核对；这不能代替实际入口或手机行为验证。",
+    "F043 是补查发现的人口容量修改，不应随补给或迷雾模块自动迁入。"
+  ],
+  "pendingQuestions": [],
+  "reviewedItemCount": 49,
+  "reviewedCatalogAllAnswered": true,
+  "auditScope": [
+    "旧工程r47–r91的功能与发布记录",
+    "2.9.30交接记录与集成说明",
+    "2.9.37最终原生源码和发布输入摘要",
+    "2.9.37已发布布局、旧查将Java源码及独立旧建议工具"
+  ],
+  "coverageLimit": "49项为本轮可定位的独立功能与优化项目；不把所有历史草稿、实验文件、源码存在或构建检查当作实际游戏功能。后续若发现未列独立玩法，需要补充决定，不默认启用。"
+}

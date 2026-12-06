@@ -1,0 +1,100 @@
+{
+  "sourceSHA256": "2d4156d20195a04d35eddd0f9cd9cdc5669f8e50ab3b4698692c00de7c11f257",
+  "schema": 9217,
+  "sites": [
+    {
+      "name": "place92",
+      "va": "0x1f10e0",
+      "resume": "0x1f10e4",
+      "before": "136900f9",
+      "instruction": "str x19, [x8, #0xd0]",
+      "armyRegister": "x8",
+      "areaRegister": "x19",
+      "originalContextSHA256": "9375226430a316bd69905c54a0b34289dfa1ce83a285221c13b99e92cb06262c"
+    },
+    {
+      "name": "recruit_place92",
+      "va": "0x1f1268",
+      "resume": "0x1f126c",
+      "before": "136900f9",
+      "instruction": "str x19, [x8, #0xd0]",
+      "armyRegister": "x8",
+      "areaRegister": "x19",
+      "originalContextSHA256": "c6bc4d570fa5c1c17381e600e963f72e44ebd58ad11e2f042962db2f90d1e6c6"
+    },
+    {
+      "name": "move92",
+      "va": "0x1f15d8",
+      "resume": "0x1f15dc",
+      "before": "136900f9",
+      "instruction": "str x19, [x8, #0xd0]",
+      "armyRegister": "x8",
+      "areaRegister": "x19",
+      "originalContextSHA256": "510f3aa7068c7f3d078e5dfb29c618626663ff14d49386fee57384f15427e9b4"
+    },
+    {
+      "name": "batch_relocate92",
+      "va": "0x18493b0",
+      "resume": "0x18493b4",
+      "before": "e86a00f9",
+      "instruction": "str x8, [x23, #0xd0]",
+      "armyRegister": "x23",
+      "areaRegister": "x8",
+      "originalContextSHA256": "5b6d13928781130f93b5afb230a429e8d5f8dc2c9b74e37ff1d4a9ca1fca9d37"
+    },
+    {
+      "name": "relocate92",
+      "va": "0x184f118",
+      "resume": "0x184f11c",
+      "before": "b66a00f9",
+      "instruction": "str x22, [x21, #0xd0]",
+      "armyRegister": "x21",
+      "areaRegister": "x22",
+      "originalContextSHA256": "ce6966552feed20398df79f66c663d02e601b6ceb9c4e91c7deefd814222bc0d"
+    },
+    {
+      "name": "swap_first92",
+      "va": "0x1ddf254",
+      "resume": "0x1ddf258",
+      "before": "956a00f9",
+      "instruction": "str x21, [x20, #0xd0]",
+      "armyRegister": "x20",
+      "areaRegister": "x21",
+      "originalContextSHA256": "f44f587346cd6f6859bdefbef12f02437acdc5d2dfd18a4fc49b9bd22256fb9b"
+    },
+    {
+      "name": "swap_second92",
+      "va": "0x1ddf258",
+      "resume": "0x1ddf25c",
+      "before": "766a00f9",
+      "instruction": "str x22, [x19, #0xd0]",
+      "armyRegister": "x19",
+      "areaRegister": "x22",
+      "originalContextSHA256": "8c5d7848e1484bc9182723653c93dd26a24ffac0016468eeae9cb2a0b00594ef"
+    }
+  ],
+  "normalAttackStart": {
+    "va": "0x24e974",
+    "originalCallee": "0x17d0600",
+    "adapter": "battle_begin72",
+    "scope": "Accepted original normal direct battle; special/scripted branches are not stamped here."
+  },
+  "discovery": {
+    "directImmediateStoresScanned": 294,
+    "families": [
+      "STR 64-bit unsigned offset",
+      "STUR 64-bit unscaled",
+      "STP 64-bit pair containing +0xd0"
+    ],
+    "armyPositionSites": 7,
+    "excludedExamples": {
+      "0x1f4ad8": "General backlink in Army destruction, not Army.area",
+      "0x184bd94": "General backlink on appointment",
+      "0x1b412e8": "Full-object copy into 0x130-byte scratch allocation, not Army placement"
+    },
+    "scope": "Known placement, normal movement, batch relocation, single relocation and two-unit swap. No claim that static immediate-offset scanning proves every indirect write."
+  },
+  "compatibilityEvidence": "11.15.2 and 11.15.4: 96 context bytes around each history site equal",
+  "auditedPredecessorSHA256": "5c949a68b4fc34a4e28067053bc01f06ffd23bd9270daf9fef28eeccef13f864",
+  "runtimeStructureCompatibilityVerified": false
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>ANANKE 前传数据与占位调试中心</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; background: #141210; color: #ece4d4; }
+  h1, h2 { color: #e2b866; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 28px; font-size: 13px; }
+  th, td { border: 1px solid #3c342b; padding: 6px 10px; text-align: left; }
+  th { background: #26201a; color: #e2b866; }
+  code { background: #221d18; padding: 2px 5px; border-radius: 3px; color: #9ad1b4; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; background: #1f4d36; color: #9be7bd; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>ANANKE — 前传 12 章 48 关、10 大王国会战与 14 套主菜单调试入口</h1>
+<p><span class="badge">占位图核验: PASS (191 项，缺失 0)</span>
+ · 原版衔接：<code>CH12_M04 (28048)</code> → 原版首章 <code>10101 (AD 451 沙隆之战)</code>；王国会战 <code>110 (AD 395)</code> → 原版 <code>Id=1 (AD 452)</code></p>
+
+<h2>一、前传战役 12 章（ID 201–212，共 48 关 28001–28048）</h2>
+<table><thead><tr><th>章ID</th><th>Slug</th><th>时代键</th><th>章节名</th><th>关卡ID段</th><th>占位封面路径</th></tr></thead><tbody><tr><td>201</td><td>ch_01_troy</td><td>epic</td><td>特洛伊</td><td>28001–28004</td><td><code>assets/image/ananke/chapters/ch_201.webp</code></td></tr>
+<tr><td>202</td><td>ch_02_bronze_archaic</td><td>epic</td><td>归途</td><td>28005–28008</td><td><code>assets/image/ananke/chapters/ch_202.webp</code></td></tr>
+<tr><td>203</td><td>ch_03_persian_wars</td><td>archaic</td><td>城邦与海路</td><td>28009–28012</td><td><code>assets/image/ananke/chapters/ch_203.webp</code></td></tr>
+<tr><td>204</td><td>ch_04_peloponnesian</td><td>classical</td><td>希波战争</td><td>28013–28016</td><td><code>assets/image/ananke/chapters/ch_204.webp</code></td></tr>
+<tr><td>205</td><td>ch_05_alexander</td><td>classical</td><td>城邦争霸</td><td>28017–28020</td><td><code>assets/image/ananke/chapters/ch_205.webp</code></td></tr>
+<tr><td>206</td><td>ch_06_hellenistic_diadochi</td><td>hellenistic</td><td>马其顿东征</td><td>28021–28024</td><td><code>assets/image/ananke/chapters/ch_206.webp</code></td></tr>
+<tr><td>207</td><td>ch_07_roman_punic</td><td>hellenistic</td><td>继业者与意大利</td><td>28025–28028</td><td><code>assets/image/ananke/chapters/ch_207.webp</code></td></tr>
+<tr><td>208</td><td>ch_08_caesar_civil_war</td><td>republic</td><td>地中海争雄</td><td>28029–28032</td><td><code>assets/image/ananke/chapters/ch_208.webp</code></td></tr>
+<tr><td>209</td><td>ch_09_pax_romana</td><td>republic</td><td>共和国末世</td><td>28033–28036</td><td><code>assets/image/ananke/chapters/ch_209.webp</code></td></tr>
+<tr><td>210</td><td>ch_10_third_century_crisis</td><td>empire</td><td>帝国边疆</td><td>28037–28040</td><td><code>assets/image/ananke/chapters/ch_210.webp</code></td></tr>
+<tr><td>211</td><td>ch_11_tetrarchy_constantine</td><td>crisis</td><td>帝国危机</td><td>28041–28044</td><td><code>assets/image/ananke/chapters/ch_211.webp</code></td></tr>
+<tr><td>212</td><td>ch_12_late_antiquity</td><td>late_roman</td><td>古代世界的转折</td><td>28045–28048</td><td><code>assets/image/ananke/chapters/ch_212.webp</code></td></tr></tbody></table>
+
+<h2>二、前传王国会战 10 大剧本（ID 101–110）与双轨独立读档槽</h2>
+<table><thead><tr><th>剧本ID</th><th>Slug</th><th>基准年</th><th>剧本名称</th><th>双轨独立读档文件</th><th>参战势力数</th></tr></thead><tbody><tr><td>101</td><td>C_ANC_01</td><td>BC 1185</td><td>青铜落日：爱琴与安纳托利亚</td><td><code>conquest101.sav</code> / <code>mcs1–6.sav</code></td><td>8 政权</td></tr>
+<tr><td>102</td><td>C_ANC_02</td><td>BC 550</td><td>城邦扬帆与四强并立</td><td><code>conquest102.sav</code> / <code>mcs1–6.sav</code></td><td>11 政权</td></tr>
+<tr><td>103</td><td>C_ANC_03</td><td>BC 480</td><td>希波大战：赫勒斯滂之桥</td><td><code>conquest103.sav</code> / <code>mcs1–6.sav</code></td><td>9 政权</td></tr>
+<tr><td>104</td><td>C_ANC_04</td><td>BC 334</td><td>马其顿东征：亚细亚之门</td><td><code>conquest104.sav</code> / <code>mcs1–6.sav</code></td><td>7 政权</td></tr>
+<tr><td>105</td><td>C_ANC_05</td><td>BC 301</td><td>继业者列国：枪尖取地</td><td><code>conquest105.sav</code> / <code>mcs1–6.sav</code></td><td>10 政权</td></tr>
+<tr><td>106</td><td>C_ANC_06</td><td>BC 218</td><td>汉尼拔战争：地中海争雄</td><td><code>conquest106.sav</code> / <code>mcs1–6.sav</code></td><td>11 政权</td></tr>
+<tr><td>107</td><td>C_ANC_07</td><td>BC 49</td><td>卢比孔河：共和国末世</td><td><code>conquest107.sav</code> / <code>mcs1–6.sav</code></td><td>7 政权</td></tr>
+<tr><td>108</td><td>C_ANC_08</td><td>AD 117</td><td>五贤帝极盛：四海边疆</td><td><code>conquest108.sav</code> / <code>mcs1–6.sav</code></td><td>9 政权</td></tr>
+<tr><td>109</td><td>C_ANC_09</td><td>AD 270</td><td>三世纪裂变：三分天下</td><td><code>conquest109.sav</code> / <code>mcs1–6.sav</code></td><td>10 政权</td></tr>
+<tr><td>110</td><td>C_ANC_10</td><td>AD 395</td><td>东西分治：帝国黄昏前夜</td><td><code>conquest110.sav</code> / <code>mcs1–6.sav</code></td><td>11 政权</td></tr></tbody></table>
+
+<h2>三、14 套时代动态主菜单与 BGM 绑定池（无未完成时代入池）</h2>
+<table><thead><tr><th>池索引</th><th>时代键</th><th>配对BGM键</th><th>时代标题</th><th>年份跨度</th></tr></thead><tbody><tr><td>1</td><td><code>epic</code></td><td><code>menu.epic</code></td><td>青铜晚期·特洛伊与归途</td><td>BC 1194–BC 1180</td></tr>
+<tr><td>2</td><td><code>archaic</code></td><td><code>menu.archaic</code></td><td>古风时代·亚述与波斯兴起</td><td>BC 750–BC 500</td></tr>
+<tr><td>3</td><td><code>classical</code></td><td><code>menu.classical</code></td><td>古典希腊·希波与伯罗奔尼撒</td><td>BC 499–BC 362</td></tr>
+<tr><td>4</td><td><code>hellenistic</code></td><td><code>menu.hellenistic</code></td><td>马其顿与希腊化列国</td><td>BC 336–BC 168</td></tr>
+<tr><td>5</td><td><code>republic</code></td><td><code>menu.republic</code></td><td>罗马共和国·布匿至内战</td><td>BC 264–BC 27</td></tr>
+<tr><td>6</td><td><code>empire</code></td><td><code>menu.empire</code></td><td>罗马帝国盛期</td><td>BC 27–AD 235</td></tr>
+<tr><td>7</td><td><code>crisis</code></td><td><code>menu.crisis</code></td><td>三世纪危机与帝国分裂</td><td>AD 235–AD 284</td></tr>
+<tr><td>8</td><td><code>late_roman</code></td><td><code>menu.late_roman</code></td><td>帝国晚期与分治转折</td><td>AD 284–AD 450</td></tr>
+<tr><td>9</td><td><code>migration_justinian</code></td><td><code>menu.migration_justinian</code></td><td>民族大迁徙与查士丁尼</td><td>AD 452–AD 630</td></tr>
+<tr><td>10</td><td><code>carolingian_viking</code></td><td><code>menu.carolingian_viking</code></td><td>加洛林与维京时代</td><td>AD 715–AD 1026</td></tr>
+<tr><td>11</td><td><code>norman_crusade</code></td><td><code>menu.norman_crusade</code></td><td>诺曼与十字军盛期</td><td>AD 1066–AD 1194</td></tr>
+<tr><td>12</td><td><code>mongol_13c</code></td><td><code>menu.mongol_13c</code></td><td>蒙古西征与十三世纪</td><td>AD 1204–AD 1312</td></tr>
+<tr><td>13</td><td><code>hundred_years</code></td><td><code>menu.hundred_years</code></td><td>百年战争与东欧兴起</td><td>AD 1326–AD 1425</td></tr>
+<tr><td>14</td><td><code>renaissance_1453</code></td><td><code>menu.renaissance_1453</code></td><td>1453金角湾与火药黎明</td><td>AD 1453–AD 1553</td></tr></tbody></table>
+
+<h2>四、前传古代将领、专武与专属技能（59001–59042）</h2>
+<table><thead><tr><th>将领ID</th><th>姓名</th><th>称号</th><th>势力</th><th>专武ID (26101+)</th><th>专属技能ID (880001+)</th></tr></thead><tbody><tr><td>59001</td><td>阿喀琉斯</td><td>捷足的破城者</td><td>迈锡尼／弗提亚</td><td>26101 (佩利昂梣木长矛)</td><td>880001</td></tr>
+<tr><td>59002</td><td>赫克托尔</td><td>特洛伊的擎天柱</td><td>特洛伊</td><td>26102 (伊利昂青铜重盾)</td><td>880002</td></tr>
+<tr><td>59003</td><td>奥德修斯</td><td>多谋的航海家</td><td>伊萨卡／阿开亚</td><td>26103 (伊萨卡双曲硬弓)</td><td>880003</td></tr>
+<tr><td>59004</td><td>阿伽门农</td><td>万民的牧者</td><td>迈锡尼</td><td>26104 (珀罗普斯王权杖)</td><td>880004</td></tr>
+<tr><td>59005</td><td>埃尼亚斯</td><td>敬神的远航先祖</td><td>特洛伊／流亡军</td><td>26105 (达尔达尼亚圣火盾)</td><td>880005</td></tr>
+<tr><td>59006</td><td>居鲁士二世</td><td>四方之王</td><td>阿契美尼德波斯</td><td>26106 (安善金翼军旗)</td><td>880006</td></tr>
+<tr><td>59007</td><td>米太亚得</td><td>马拉松决胜官</td><td>雅典</td><td>26107 (阿提卡青铜重盔)</td><td>880007</td></tr>
+<tr><td>59008</td><td>列奥尼达一世</td><td>温泉关守门狮</td><td>斯巴达</td><td>26108 (拉科尼亚红袍圆盾)</td><td>880008</td></tr>
+<tr><td>59009</td><td>地米斯托克利</td><td>木墙海权缔造者</td><td>雅典</td><td>26109 (比雷埃夫斯青铜舰首像)</td><td>880009</td></tr>
+<tr><td>59010</td><td>保萨尼亚斯</td><td>普拉提亚盟军统帅</td><td>斯巴达</td><td>26110 (多利安统帅短杖)</td><td>880010</td></tr>
+<tr><td>59011</td><td>阿尔特米西亚一世</td><td>卡里亚女海督</td><td>哈利卡纳苏斯／波斯</td><td>26111 (卡里亚双刃战斧徽)</td><td>880011</td></tr>
+<tr><td>59012</td><td>布拉西达斯</td><td>色雷斯疾风</td><td>斯巴达</td><td>26112 (安菲波利斯镀银圆盾)</td><td>880012</td></tr>
+<tr><td>59013</td><td>亚西比德</td><td>爱琴海变局操盘手</td><td>雅典</td><td>26113 (金饰厄洛斯纹盾)</td><td>880013</td></tr>
+<tr><td>59014</td><td>吕山德</td><td>羊河终结者</td><td>斯巴达</td><td>26114 (拉刻代蒙铁锚印)</td><td>880014</td></tr>
+<tr><td>59015</td><td>伊巴密浓达</td><td>斜线阵宗师</td><td>底比斯</td><td>26115 (彼奥提亚长枪重盾)</td><td>880015</td></tr>
+<tr><td>59016</td><td>腓力二世</td><td>萨里莎改革君王</td><td>马其顿</td><td>26116 (维尔吉纳金橡叶冠)</td><td>880016</td></tr>
+<tr><td>59017</td><td>亚历山大三世</td><td>亚细亚征服者</td><td>马其顿</td><td>26117 (布凯法罗斯银狮盔)</td><td>880017</td></tr>
+<tr><td>59018</td><td>帕曼纽</td><td>左翼铁砧老帅</td><td>马其顿</td><td>26118 (马其顿老卫队青铜胸甲)</td><td>880018</td></tr>
+<tr><td>59019</td><td>大流士三世</td><td>万王之王的末裔</td><td>阿契美尼德波斯</td><td>26119 (阿契美尼德黄金战车弓)</td><td>880019</td></tr>
+<tr><td>59020</td><td>波鲁斯</td><td>五河战象之王</td><td>波鲁斯王国</td><td>26120 (杰赫勒姆铁钩象鞍)</td><td>880020</td></tr>
+<tr><td>59021</td><td>安提柯一世</td><td>独眼霸主</td><td>安提柯王国</td><td>26121 (弗里吉亚紫金披风)</td><td>880021</td></tr>
+<tr><td>59022</td><td>塞琉古一世</td><td>胜利者与百城之主</td><td>塞琉古帝国</td><td>26122 (塞琉古铁锚纹印)</td><td>880022</td></tr>
+<tr><td>59023</td><td>皮洛士</td><td>摩罗西亚雄鹰</td><td>伊庇鲁斯</td><td>26123 (摩罗西亚双羽战盔)</td><td>880023</td></tr>
+<tr><td>59024</td><td>汉尼拔·巴卡</td><td>阿尔卑斯雷霆</td><td>迦太基</td><td>26124 (巴卡青铜狮首护胸)</td><td>880024</td></tr>
+<tr><td>59025</td><td>大西庇阿</td><td>阿非利加征服者</td><td>罗马共和国</td><td>26125 (科尔内利乌斯紫边战袍)</td><td>880025</td></tr>
+<tr><td>59026</td><td>费边·马克西姆斯</td><td>罗马之盾（迁延者）</td><td>罗马共和国</td><td>26126 (独裁官束棒节杖)</td><td>880026</td></tr>
+<tr><td>59027</td><td>马西尼萨</td><td>努米底亚雄主</td><td>努米底亚</td><td>26127 (阿特拉斯猎豹骑枪)</td><td>880027</td></tr>
+<tr><td>59028</td><td>小西庇阿</td><td>双城倾覆者</td><td>罗马共和国</td><td>26128 (埃米利乌斯攻城冠)</td><td>880028</td></tr>
+<tr><td>59029</td><td>尤利乌斯·凯撒</td><td>神速统帅</td><td>罗马共和国</td><td>26129 (第十军团金牛鹰旗)</td><td>880029</td></tr>
+<tr><td>59030</td><td>格奈乌斯·庞培</td><td>东方组织者（大庞培）</td><td>罗马共和国</td><td>26130 (地中海海督三叉戟章)</td><td>880030</td></tr>
+<tr><td>59031</td><td>维钦托利</td><td>全高卢抗罗盟主</td><td>高卢联盟（阿维尔尼）</td><td>26131 (阿维尔尼野猪战号（Carnyx）)</td><td>880031</td></tr>
+<tr><td>59032</td><td>马库斯·阿格里帕</td><td>海冠元勋</td><td>罗马共和国／罗马帝国</td><td>26132 (海战金船首冠（Corona Navalis）)</td><td>880032</td></tr>
+<tr><td>59033</td><td>阿米尼乌斯</td><td>日耳曼解放者</td><td>切鲁西／日耳曼联盟</td><td>26133 (切鲁西林地投矛)</td><td>880033</td></tr>
+<tr><td>59034</td><td>图拉真</td><td>至善元首</td><td>罗马帝国</td><td>26134 (达契亚征服者桂冠)</td><td>880034</td></tr>
+<tr><td>59035</td><td>马可·奥勒留</td><td>戎幕哲人帝王</td><td>罗马帝国</td><td>26135 (多瑙河边疆鹰印)</td><td>880035</td></tr>
+<tr><td>59036</td><td>沙普尔一世</td><td>伊朗与非伊朗万王之王</td><td>萨珊波斯</td><td>26136 (萨瓦兰重装具装马铠)</td><td>880036</td></tr>
+<tr><td>59037</td><td>奥登纳图斯</td><td>全东方统制官</td><td>帕尔米拉／罗马东方</td><td>26137 (叙利亚绿洲复合弓)</td><td>880037</td></tr>
+<tr><td>59038</td><td>芝诺比娅</td><td>帕尔米拉奥古斯塔</td><td>帕尔米拉帝国</td><td>26138 (巴尔米拉金镶重骑甲)</td><td>880038</td></tr>
+<tr><td>59039</td><td>奥勒良</td><td>世界重建者</td><td>罗马帝国</td><td>26139 (伊利里亚日神金甲)</td><td>880039</td></tr>
+<tr><td>59040</td><td>君士坦丁一世</td><td>新罗马缔造者</td><td>罗马帝国</td><td>26140 (凯乐（Chi-Rho）野战军旗)</td><td>880040</td></tr>
+<tr><td>59041</td><td>斯提里科</td><td>半蛮族的帝国护盾</td><td>西罗马帝国</td><td>26141 (蒙扎象牙双联画剑盾)</td><td>880041</td></tr>
+<tr><td>59042</td><td>亚拉里克一世</td><td>巴尔提破城王</td><td>西哥特人</td><td>26142 (西哥特斯帕塔宽刃剑)</td><td>880042</td></tr>
+<tr><td>59043</td><td>帕特洛克罗斯</td><td>阿喀琉斯挚友</td><td>弗提亚／阿开亚联军</td><td>26143 (密尔米冬青铜双矛)</td><td>880043</td></tr>
+<tr><td>59044</td><td>大埃阿斯</td><td>阿开亚壁垒</td><td>萨拉米斯／阿开亚联军</td><td>26144 (七重牛皮青铜塔盾)</td><td>880044</td></tr>
+<tr><td>59045</td><td>墨涅拉奥斯</td><td>善啸战阵王</td><td>斯巴达（归属迈锡尼联军）</td><td>26145 (拉凯戴蒙王室青铜剑)</td><td>880045</td></tr>
+<tr><td>59046</td><td>狄奥墨得斯</td><td>破阵猛士</td><td>阿尔戈斯／阿开亚联军</td><td>26146 (雅典娜庇佑战矛)</td><td>880046</td></tr>
+<tr><td>59047</td><td>涅斯托尔</td><td>格雷尼亚骑士长老</td><td>皮洛斯／阿开亚联军</td><td>26147 (皮洛斯黄金双耳杯／指挥杖)</td><td>880047</td></tr>
+<tr><td>59048</td><td>普罗忒西拉奥斯</td><td>踏岸第一人</td><td>弗拉凯／阿开亚联军</td><td>26148 (破浪抢滩首矛)</td><td>880048</td></tr>
+<tr><td>59049</td><td>普里阿摩斯</td><td>伊利昂老王</td><td>特洛伊城</td><td>26149 (达达尼亚王权金杖)</td><td>880049</td></tr>
+<tr><td>59050</td><td>萨尔珀冬</td><td>吕基亚柱石</td><td>吕基亚（特洛伊盟军）</td><td>26150 (吕基亚镶金青铜矛)</td><td>880050</td></tr>
+<tr><td>59051</td><td>格劳科斯</td><td>金甲重义者</td><td>吕基亚（特洛伊盟军）</td><td>26151 (吕基亚金饰胸甲)</td><td>880051</td></tr>
+<tr><td>59052</td><td>涅奥普托勒摩斯</td><td>红发破城嗣子</td><td>弗提亚／伊庇鲁斯</td><td>26152 (佩利翁祖传梣木矛)</td><td>880052</td></tr>
+<tr><td>59053</td><td>忒勒玛科斯</td><td>守家少主</td><td>伊萨卡</td><td>26153 (伊萨卡青铜短矛)</td><td>880053</td></tr>
+<tr><td>59054</td><td>大流士一世</td><td>万王之王</td><td>阿契美尼德波斯帝国</td><td>26154 (贝希斯敦王室金弓)</td><td>880054</td></tr>
+<tr><td>59055</td><td>薛西斯一世</td><td>跨海征西王</td><td>阿契美尼德波斯帝国</td><td>26155 (波斯波利斯王权节杖)</td><td>880055</td></tr>
+<tr><td>59056</td><td>马多尼乌斯</td><td>留守远征统帅</td><td>阿契美尼德波斯帝国</td><td>26156 (尼斯亚精骑鎏金马刀)</td><td>880056</td></tr>
+<tr><td>59057</td><td>阿里斯提德</td><td>公正者</td><td>雅典</td><td>26157 (提洛盟约青铜牌)</td><td>880057</td></tr>
+<tr><td>59058</td><td>德摩斯梯尼（将军）</td><td>皮洛斯奇谋将</td><td>雅典</td><td>26158 (皮洛斯海防圆盾)</td><td>880058</td></tr>
+<tr><td>59059</td><td>克里昂</td><td>主战鹰派</td><td>雅典</td><td>26159 (公民大会青铜令箭)</td><td>880059</td></tr>
+<tr><td>59060</td><td>尼基阿斯</td><td>审慎缔和者</td><td>雅典</td><td>26160 (围城双环石工锤)</td><td>880060</td></tr>
+<tr><td>59061</td><td>古利普斯</td><td>叙拉古救星</td><td>斯巴达／叙拉古联军</td><td>26161 (拉科尼亚督军短杖)</td><td>880061</td></tr>
+<tr><td>59062</td><td>佩洛皮达斯</td><td>圣队之锋</td><td>底比斯</td><td>26162 (卡德摩斯圣队战矛)</td><td>880062</td></tr>
+<tr><td>59063</td><td>克拉特鲁斯</td><td>爱王者</td><td>马其顿帝国</td><td>26163 (马其顿传统宽檐战盔)</td><td>880063</td></tr>
+<tr><td>59064</td><td>科伊诺斯</td><td>希达斯皮斯侧击名将</td><td>马其顿帝国</td><td>26164 (塔克西拉渡河骑矛)</td><td>880064</td></tr>
+<tr><td>59065</td><td>欧迈尼斯</td><td>书生智帅</td><td>王室正统派／东方同盟</td><td>26165 (王家黄金文书筒与马刀)</td><td>880065</td></tr>
+<tr><td>59066</td><td>德米特里一世</td><td>攻城者</td><td>安提柯王朝（马其顿）</td><td>26166 (夺城巨塔（Helepolis）工程图卷)</td><td>880066</td></tr>
+<tr><td>59067</td><td>利西马科斯</td><td>色雷斯铁盾王</td><td>色雷斯—马其顿王国</td><td>26167 (公羊角银迪亚德姆王冠币)</td><td>880067</td></tr>
+<tr><td>59068</td><td>杜伊利乌斯</td><td>米莱海战凯旋者</td><td>罗马共和国</td><td>26168 (乌鸦接舷吊桥（Corvus）铁钩)</td><td>880068</td></tr>
+<tr><td>59069</td><td>雷古鲁斯</td><td>赴死守信执政官</td><td>罗马共和国</td><td>26169 (埃克诺姆斯船首铜撞角)</td><td>880069</td></tr>
+<tr><td>59070</td><td>哈斯德鲁巴（坎尼骑兵统帅）</td><td>坎尼左翼铁锤</td><td>迦太基</td><td>26170 (伊比利亚弯柄重骑剑（Falcata）)</td><td>880070</td></tr>
+<tr><td>59071</td><td>马哈巴尔</td><td>疾风前锋</td><td>迦太基</td><td>26171 (努米底亚成束投枪)</td><td>880071</td></tr>
+<tr><td>59072</td><td>埃米利乌斯·保卢斯</td><td>血染坎尼的执政官</td><td>罗马共和国</td><td>26172 (执政官紫边托加与短剑)</td><td>880072</td></tr>
+<tr><td>59073</td><td>泰伦提乌斯·瓦罗</td><td>收拢残军者</td><td>罗马共和国</td><td>26173 (罗马公民军团号角)</td><td>880073</td></tr>
+<tr><td>59074</td><td>盖乌斯·莱利乌斯</td><td>西庇阿左膀右臂</td><td>罗马共和国</td><td>26174 (新迦太基水师战锚徽)</td><td>880074</td></tr>
+<tr><td>59075</td><td>提图斯·拉比努斯</td><td>高卢副帅宿敌</td><td>罗马共和国（凯撒派→元老院派）</td><td>26175 (高卢军团银饰骑枪)</td><td>880075</td></tr>
+<tr><td>59076</td><td>马克·安东尼</td><td>腓立比破阵统帅</td><td>后三头同盟（东方辖区）</td><td>26176 (赫拉克勒斯狮纹罗马剑)</td><td>880076</td></tr>
+<tr><td>59077</td><td>屋大维（奥古斯都）</td><td>第一公民</td><td>后三头同盟／罗马帝国</td><td>26177 (第一门奥古斯都胸甲权杖)</td><td>880077</td></tr>
+<tr><td>59078</td><td>克利奥帕特拉七世</td><td>尼罗河末代女王</td><td>托勒密埃及王国</td><td>26178 (伊西斯圣蛇王冠权杖)</td><td>880078</td></tr>
+<tr><td>59079</td><td>马库斯·布鲁图斯</td><td>最后共和护法</td><td>罗马共和派（解放者）</td><td>26179 (三月十五日（EID MAR）银币短剑)</td><td>880079</td></tr>
+<tr><td>59080</td><td>盖乌斯·卡西乌斯</td><td>老练宿将</td><td>罗马共和派（解放者）</td><td>26180 (叙利亚边防军团鹰徽)</td><td>880080</td></tr>
+<tr><td>59081</td><td>日耳曼尼库斯</td><td>收复鹰旗者</td><td>罗马帝国</td><td>26181 (重铸第十九军团金鹰旗)</td><td>880081</td></tr>
+<tr><td>59082</td><td>瓦鲁斯</td><td>迷林折戟总督</td><td>罗马帝国</td><td>26182 (断折总督象牙权杖)</td><td>880082</td></tr>
+<tr><td>59083</td><td>苏埃托尼乌斯·保利努斯</td><td>不列颠镇边名帅</td><td>罗马帝国</td><td>26183 (第14双子军团投枪（Pilum）)</td><td>880083</td></tr>
+<tr><td>59084</td><td>布狄卡</td><td>复仇战车女王</td><td>伊凯尼与不列颠部落同盟</td><td>26184 (凯尔特纯金王室颈环（Torc）)</td><td>880084</td></tr>
+<tr><td>59085</td><td>德凯巴鲁斯</td><td>喀尔巴阡雄狼</td><td>达契亚王国</td><td>26185 (达契亚龙首军旗（Draco）与镰刀剑)</td><td>880085</td></tr>
+<tr><td>59086</td><td>克劳狄二世</td><td>哥特征服者</td><td>罗马帝国</td><td>26186 (奈苏斯骑兵长剑（Spatha）)</td><td>880086</td></tr>
+<tr><td>59087</td><td>泰特里库斯一世</td><td>高卢末主</td><td>高卢帝国</td><td>26187 (高卢双军团安东尼银币节杖)</td><td>880087</td></tr>
+<tr><td>59088</td><td>扎布达斯</td><td>东方铁骑总帅</td><td>帕尔米拉帝国</td><td>26188 (帕尔米拉具装全身鳞甲骑矛)</td><td>880088</td></tr>
+<tr><td>59089</td><td>马克森提乌斯</td><td>永恒之城守御者</td><td>罗马帝国（意大利与阿非利加）</td><td>26189 (马克森提乌斯禁卫军鹰纹盾)</td><td>880089</td></tr>
+<tr><td>59090</td><td>瓦伦斯</td><td>阿德里安堡殉国帝</td><td>东罗马帝国</td><td>26190 (东部奥古斯都紫袍胸针（Fibula）)</td><td>880090</td></tr>
+<tr><td>59091</td><td>弗里提根</td><td>破帝车阵王</td><td>瑟文吉哥特人（西哥特前身）</td><td>26191 (哥特车阵双刃长剑)</td><td>880091</td></tr>
+<tr><td>59092</td><td>维克托尔</td><td>老成骑兵元帅</td><td>东罗马帝国</td><td>26192 (东部骑兵元帅镀银脊盔)</td><td>880092</td></tr>
+<tr><td>59093</td><td>里科梅雷斯</td><td>忠勇家卫伯爵</td><td>西／东罗马帝国</td><td>26193 (法兰克镶金双刃战斧（Francisca）)</td><td>880093</td></tr>
+<tr><td>59094</td><td>弗拉维乌斯·埃提乌斯</td><td>最后的罗马人</td><td>西罗马帝国</td><td>26194 (西罗马大元帅（Patricius）金饰信符匣)</td><td>880094</td></tr>
+<tr><td>59095</td><td>盖萨里克</td><td>西海霸王</td><td>汪达尔—阿兰王国</td><td>26195 (迦太基科顿海王弯刀)</td><td>880095</td></tr>
+<tr><td>59096</td><td>马约里安</td><td>中兴烈帝</td><td>西罗马帝国</td><td>26196 (图尔冰河长盾与金矛)</td><td>880096</td></tr>
+<tr><td>59097</td><td>库里乌斯·邓塔图斯</td><td>贝内文托胜者</td><td>罗马共和国</td><td>26197 (贝内文托火箭投枪)</td><td>880097</td></tr></tbody></table>
+</body>
+</html>

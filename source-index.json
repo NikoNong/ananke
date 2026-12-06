@@ -1,0 +1,3044 @@
+[
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r111/upstream.json",
+    "archivePath": "reference-source/native-project/r111/upstream.json",
+    "bytes": 924,
+    "sha256": "80c0b4706c298e5df7ef0a3e5e039115eda11300f457eb10666a341f82c00914"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/.cache/native92.ld",
+    "archivePath": "reference-source/native-project/r92/.cache/native92.ld",
+    "bytes": 8464,
+    "sha256": "f77a62f9aef48756d40b2f1155e9840fc241eedde1709dc96bdf6502e126c408"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/abi_actions92.json",
+    "archivePath": "reference-source/native-project/r92/abi_actions92.json",
+    "bytes": 4101,
+    "sha256": "82d9d0a4a0976f084dc51cd899fdd55b38533c255b333bed06eb3b09af7d5405"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/abi_area104.json",
+    "archivePath": "reference-source/native-project/r92/abi_area104.json",
+    "bytes": 3760,
+    "sha256": "f5ab19e9cb6ecb80ab58599f92bf409091e9aba470ea4eb139e86efdf76acd8d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/abi_history92.json",
+    "archivePath": "reference-source/native-project/r92/abi_history92.json",
+    "bytes": 3520,
+    "sha256": "5e9104fee295a7ca226389204fe76af400bc3919f1f197f6e42a681b8fd66b84"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/abi_life92.json",
+    "archivePath": "reference-source/native-project/r92/abi_life92.json",
+    "bytes": 13241,
+    "sha256": "a8ff170895cb586d3bdb3ffc7b41de185af6f0291e6d8aaf05c7710a12c6c9b6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/build_native92.py",
+    "archivePath": "reference-source/native-project/r92/build_native92.py",
+    "bytes": 73457,
+    "sha256": "a33caf428787e2a4fe1b3497600f678a70adf60e9d91c20c9e43d32e275d177c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/growth_manifest2937.json",
+    "archivePath": "reference-source/native-project/r92/growth_manifest2937.json",
+    "bytes": 78655,
+    "sha256": "c1fd243fa65709ee19fd4a44dc1cdcfbb012235cd8f0238019dbeb04fc85d3eb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/growth_patch2937.py",
+    "archivePath": "reference-source/native-project/r92/growth_patch2937.py",
+    "bytes": 1963,
+    "sha256": "93dc9e528e6fb45ba10dd00d35350cde67466f74a5873bf62edebe537d420f01"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/growth_patchplan2937.json",
+    "archivePath": "reference-source/native-project/r92/growth_patchplan2937.json",
+    "bytes": 18038,
+    "sha256": "cae8cea343aa5c801282ca63f5d131dc47e7546bbd7247bb9aa69339e8ff0a7b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/abort171.S",
+    "archivePath": "reference-source/native-project/r92/native/abort171.S",
+    "bytes": 1368,
+    "sha256": "ab6e4daa8dbb3041a237886d52816bbadb5671f0918a1a71e28adecac0d85fef"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/abort171.c",
+    "archivePath": "reference-source/native-project/r92/native/abort171.c",
+    "bytes": 3578,
+    "sha256": "9fe6c6d83cc054bc26fc42e8a539b5c47a913832ce3abd6760473804f14a6734"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/acquisition2928.inc",
+    "archivePath": "reference-source/native-project/r92/native/acquisition2928.inc",
+    "bytes": 23873,
+    "sha256": "dab9e398c911349b70f4d57ca8c751d62e6f13c82f29ca3c2079564a532de902"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/actions92.S",
+    "archivePath": "reference-source/native-project/r92/native/actions92.S",
+    "bytes": 2762,
+    "sha256": "46a00d86dfdb4712afea0d013a00fc5586751749681c2c1429abad6162ac25de"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/actions92.c",
+    "archivePath": "reference-source/native-project/r92/native/actions92.c",
+    "bytes": 14718,
+    "sha256": "9f6a0c8f0458ee8246bd133ab8b9255aab9068fe0ea273c6e5a23df7ddb43909"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/actions92.h",
+    "archivePath": "reference-source/native-project/r92/native/actions92.h",
+    "bytes": 779,
+    "sha256": "c08854da32ab649e5c1de2d88a632afda6ef539ff1b4c87b752780ae71937691"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/active92.S",
+    "archivePath": "reference-source/native-project/r92/native/active92.S",
+    "bytes": 494,
+    "sha256": "95af87dbd6ba4cd9db63210f32d305bc13682c58f0f16b99244bf85783755170"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/active92.c",
+    "archivePath": "reference-source/native-project/r92/native/active92.c",
+    "bytes": 91338,
+    "sha256": "ce7577e78967b0198f8ff7adaf5cb24eef1ad500b29a3a41460412cc1481b4c9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/active92.h",
+    "archivePath": "reference-source/native-project/r92/native/active92.h",
+    "bytes": 1620,
+    "sha256": "336627af5f19d831ea2e1c610125d43082b69b005f8a944bc8f8b9e50fe5633a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/active_data92.h",
+    "archivePath": "reference-source/native-project/r92/native/active_data92.h",
+    "bytes": 51366,
+    "sha256": "9f19657a37cf9e4ab5487f845cf9612d423b7e2451853e078e6c36a1664a958a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ad_country_sheet_geometry.h",
+    "archivePath": "reference-source/native-project/r92/native/ad_country_sheet_geometry.h",
+    "bytes": 738,
+    "sha256": "6d82bd2d1f02deef2ddeec7856b6f56f4dd0bd40c1f6276738e8f0b698b6b813"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.S",
+    "archivePath": "reference-source/native-project/r92/native/ai2918.S",
+    "bytes": 5901,
+    "sha256": "76099d3b18ccd03fa82874d7e454cab16343186f6022412f7c02fb47e16cf772"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.c",
+    "archivePath": "reference-source/native-project/r92/native/ai2918.c",
+    "bytes": 16671,
+    "sha256": "35da237eaf98df2bbd26030cee7f56a424e29bae372071fbdf1ace2e9131b03c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.h",
+    "archivePath": "reference-source/native-project/r92/native/ai2918.h",
+    "bytes": 921,
+    "sha256": "a9c5a7f3b58715de831fd8e98b1255eda51e64095fbd83f3eb8016307f62d7c9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.ld",
+    "archivePath": "reference-source/native-project/r92/native/ai2918.ld",
+    "bytes": 175,
+    "sha256": "366bf4259cc38402a07cb1dcee12f4e8269d09313dd4ddbd6059333abb533f2f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_cards2922.inc",
+    "archivePath": "reference-source/native-project/r92/native/ai_cards2922.inc",
+    "bytes": 17007,
+    "sha256": "65bd32b20f79f1020fffcc0689024dba22f6040e294580c356018d623e163f6e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_coalition2925.c",
+    "archivePath": "reference-source/native-project/r92/native/ai_coalition2925.c",
+    "bytes": 3009,
+    "sha256": "c79e1eefa7946d454d8c1e6414c56b2eb2872b05b68035e39d5bce3c82411b2d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_development2934.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_development2934.h",
+    "bytes": 3077,
+    "sha256": "61757139f0ec19ed759d07087933208d5a9a7059228ec0921b158b8b24a5f502"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_development2934.inc",
+    "archivePath": "reference-source/native-project/r92/native/ai_development2934.inc",
+    "bytes": 7250,
+    "sha256": "3d1addc2a52468fa760d3344e0b8170bbd36b6f9a5be4103af70ddbc9e130a3b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_historical2925.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_historical2925.h",
+    "bytes": 9824,
+    "sha256": "60a19be6ddd5b2aa0ead8472d40e42eab1678441c50bf68a28e1cc8238e63562"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_historical2925.inc",
+    "archivePath": "reference-source/native-project/r92/native/ai_historical2925.inc",
+    "bytes": 1676,
+    "sha256": "1f96fb61f07495fc5908866fc23965101b01dbdd4c05f9e50933951b0fbd2ddc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_player2922.c",
+    "archivePath": "reference-source/native-project/r92/native/ai_player2922.c",
+    "bytes": 24159,
+    "sha256": "e0c27deca6c8b67bafd4b4832b1d6398a3dcc793dc5a49af6bd6b50f5a56424e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_player2922.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_player2922.h",
+    "bytes": 1397,
+    "sha256": "a8030a1bb5d6e951da6d1b88519be0d4827128abc6946185a4a341516fcea764"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_policy2922.c",
+    "archivePath": "reference-source/native-project/r92/native/ai_policy2922.c",
+    "bytes": 5873,
+    "sha256": "52a9e52e7247fa5dd9eb537b16598f2d54ce7209df5497581c702728bd6776ee"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_policy2922.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_policy2922.h",
+    "bytes": 371,
+    "sha256": "2b348e737fabf565046c4c3a2fa53d883cb28358484ad083187fde4397d7df39"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_queue167.S",
+    "archivePath": "reference-source/native-project/r92/native/ai_queue167.S",
+    "bytes": 908,
+    "sha256": "b7c357c29e81889130b123f24df94d0837489ea9065e45528cb416a724a44853"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_tactics2922.c",
+    "archivePath": "reference-source/native-project/r92/native/ai_tactics2922.c",
+    "bytes": 7200,
+    "sha256": "5fc38bd2e84b29139f532aa81ccda68278b535bd38f9a0603701086a811b634e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_tactics2922.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_tactics2922.h",
+    "bytes": 469,
+    "sha256": "d4fa6b0ab4f944d3fcec66f64ec962518ebf0b0eb4b535ff6c06f6a623b2e72a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_technology2922.S",
+    "archivePath": "reference-source/native-project/r92/native/ai_technology2922.S",
+    "bytes": 274,
+    "sha256": "e4260e05909fa885144e4eea527f926c3843ad5ae97e9034b891faa4ada6016e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_technology2922.c",
+    "archivePath": "reference-source/native-project/r92/native/ai_technology2922.c",
+    "bytes": 6860,
+    "sha256": "3176460d82def40b9c4f86adf4e2bd319651a9e4e2c994376625cbdb3c0942e0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_technology2922.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_technology2922.h",
+    "bytes": 475,
+    "sha256": "ca084a441d9cc87f463ed5de40e455a06b409f8480195bdba773bd2a7d360b82"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_trade2922.c",
+    "archivePath": "reference-source/native-project/r92/native/ai_trade2922.c",
+    "bytes": 6182,
+    "sha256": "8f15d5f5382e64742ff49e87a4f4181db53be449a68c9628c0460901c1c0995d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_trade2922.h",
+    "archivePath": "reference-source/native-project/r92/native/ai_trade2922.h",
+    "bytes": 394,
+    "sha256": "dfc1442653de8e50a08e2f96fef9159fbf8197eb4dfa6435023f2f73521e3325"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_treaty_letter2925.inc",
+    "archivePath": "reference-source/native-project/r92/native/ai_treaty_letter2925.inc",
+    "bytes": 13243,
+    "sha256": "67dd2ba13754add49a9a1774d66f0aabc0cfe15c3f43acb3c7b4a7a301a3f6f0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/area104.S",
+    "archivePath": "reference-source/native-project/r92/native/area104.S",
+    "bytes": 3681,
+    "sha256": "2fe4c44c047100ff400403e15bb99e9c2c3783603768e3cefba858de37eed122"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/area104.ld",
+    "archivePath": "reference-source/native-project/r92/native/area104.ld",
+    "bytes": 390,
+    "sha256": "e9732528b7d75fe42038cd0b617c383e154a15a448cd748d0347e3b5b54f3455"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/army_identity2918.S",
+    "archivePath": "reference-source/native-project/r92/native/army_identity2918.S",
+    "bytes": 822,
+    "sha256": "10e6480a796ffa4ddecb34cd6c9422c9e4807ffecd4cd3b9bb3fed28d7fe6559"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/army_identity2918.c",
+    "archivePath": "reference-source/native-project/r92/native/army_identity2918.c",
+    "bytes": 5684,
+    "sha256": "65deb94198142134ea1c6215dc67b879ba2d7706dea3bcb1f23a37f893d42c38"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/army_identity2918.h",
+    "archivePath": "reference-source/native-project/r92/native/army_identity2918.h",
+    "bytes": 626,
+    "sha256": "95985e8179bc1fa3c35ffeb57b3251e0c165b02aa663c4d6b2af06b2ebad01a1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/atlas147.S",
+    "archivePath": "reference-source/native-project/r92/native/atlas147.S",
+    "bytes": 3868,
+    "sha256": "f6e73d87910bc0b3df75af33558a552783d957a4bdb0600393e0c5590871eee9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/atlas147.c",
+    "archivePath": "reference-source/native-project/r92/native/atlas147.c",
+    "bytes": 16728,
+    "sha256": "1f2846adad337b19cdc187fac402866aba10205a7711f5bb8ce032d761b3ad60"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/atlas_dimensions2930.h",
+    "archivePath": "reference-source/native-project/r92/native/atlas_dimensions2930.h",
+    "bytes": 868,
+    "sha256": "51884bc223b292bf80226676584cb45b348e1bac238941097cd2ea90d3189518"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/atlas_limit2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/atlas_limit2930.inc",
+    "bytes": 2482,
+    "sha256": "c31b0f28da87c39336d72d1399125967eaa4a70ee9d63a2c577da0a5ed326b91"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/back95.S",
+    "archivePath": "reference-source/native-project/r92/native/back95.S",
+    "bytes": 571,
+    "sha256": "73b6f2fbe0b24988d72e468b4717177cf8630bc4d34379596abf026ea24a58c3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/back95.c",
+    "archivePath": "reference-source/native-project/r92/native/back95.c",
+    "bytes": 1812,
+    "sha256": "ee0645b1fb238de1390797939fc5b816cf00c15a11921263f19275d3a021dd54"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/backpack2928.S",
+    "archivePath": "reference-source/native-project/r92/native/backpack2928.S",
+    "bytes": 1994,
+    "sha256": "bb6f3cf6817262ab0675d3c610c81257a68c0dea5927ad9c77f577e743997a69"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/backpack2928.c",
+    "archivePath": "reference-source/native-project/r92/native/backpack2928.c",
+    "bytes": 8605,
+    "sha256": "4b468bf43fcaa666ce58270430b2f010bb0dd7d928b21e60468801376fd31b3c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/balance2918.h",
+    "archivePath": "reference-source/native-project/r92/native/balance2918.h",
+    "bytes": 736,
+    "sha256": "7c3d49f5d2c9d4c14247f607030118f1958c53633069c6cac98be38d1c130960"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle72.S",
+    "archivePath": "reference-source/native-project/r92/native/battle72.S",
+    "bytes": 2451,
+    "sha256": "421b0f3e0ec3b39e7012b6ed35307458be269ceab66b250fc7f22f798345797d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle72.c",
+    "archivePath": "reference-source/native-project/r92/native/battle72.c",
+    "bytes": 8967,
+    "sha256": "2ffe2423afc14b3811ef9eb7d08f03eb77c0578a1a38b0a360c655ff2053d6fb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle72.h",
+    "archivePath": "reference-source/native-project/r92/native/battle72.h",
+    "bytes": 1614,
+    "sha256": "ce6c5ec19921fa308957d2ed4c5bc40d063018447471641f412e4b2ef7f830b0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle_drawer2925.inc",
+    "archivePath": "reference-source/native-project/r92/native/battle_drawer2925.inc",
+    "bytes": 16683,
+    "sha256": "dc4974e93d2743b351f06ec0cf96daae7ed3e205b0758b2b2806fcbef2921ba4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle_hud176.c",
+    "archivePath": "reference-source/native-project/r92/native/battle_hud176.c",
+    "bytes": 21688,
+    "sha256": "1d6d8d4a3d2471594fb46bbd3dece512676340dd1c1d03da184107be740b8b48"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle_storage72.c",
+    "archivePath": "reference-source/native-project/r92/native/battle_storage72.c",
+    "bytes": 2901,
+    "sha256": "76f2dabcd3377b4c331bbe0e6deacf30f4bde39e3e61f30c9f81c18a9ea8de99"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/bonds35.h",
+    "archivePath": "reference-source/native-project/r92/native/bonds35.h",
+    "bytes": 13593,
+    "sha256": "d819b7826e2e2490e9f9971c69144749398d5a9853e8f86eeb1d817215ac4cd2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63.S",
+    "archivePath": "reference-source/native-project/r92/native/campaign63.S",
+    "bytes": 903,
+    "sha256": "e887d09c3ba846e6b12fd3b4a3004edeb8b7a8a0f611280c8a0c61bd670a08bc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63.c",
+    "archivePath": "reference-source/native-project/r92/native/campaign63.c",
+    "bytes": 17461,
+    "sha256": "3db4a707cae68b5dc116ebb83cfd67a21a4a2e45916770544268d815316ba8e3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63.h",
+    "archivePath": "reference-source/native-project/r92/native/campaign63.h",
+    "bytes": 1474,
+    "sha256": "959357dbc81d9a3da8b68d604d2f3c518439b59bbaa9a0e3971661be6fe37d74"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63_defs.h",
+    "archivePath": "reference-source/native-project/r92/native/campaign63_defs.h",
+    "bytes": 408,
+    "sha256": "b1df39889c83ff5e1f49e6a8a1b39ecf99a1f7b9a258379b644a84012cf89bd2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_density2926.h",
+    "archivePath": "reference-source/native-project/r92/native/campaign_density2926.h",
+    "bytes": 461,
+    "sha256": "40b1f9741db66c1f48f88feca99cacd12d899204a01e4404c29c5d994bfa9525"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_mission2922.c",
+    "archivePath": "reference-source/native-project/r92/native/campaign_mission2922.c",
+    "bytes": 13230,
+    "sha256": "1aed23592970c0f347b8bfbb981bde1cbb5414fa8162de108eff286bfab0a4fb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_mission2922.h",
+    "archivePath": "reference-source/native-project/r92/native/campaign_mission2922.h",
+    "bytes": 397,
+    "sha256": "5ec221363f41b2ad733d8c9fb0e27e7855e2eaac0d11cd16f280fa1f15082150"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_mission_data2922.h",
+    "archivePath": "reference-source/native-project/r92/native/campaign_mission_data2922.h",
+    "bytes": 36799,
+    "sha256": "f7e0c35b1a61ec09d2f3057d509a6440075554910ed75f7b07175d787a6b8bb5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_modal2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/campaign_modal2926.inc",
+    "bytes": 12247,
+    "sha256": "61d33a9bf5c96cad708d7bd16e1dc33a475fd7ee0dd625f05d39a8143316c985"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_view144.S",
+    "archivePath": "reference-source/native-project/r92/native/campaign_view144.S",
+    "bytes": 837,
+    "sha256": "3630448d1eb247bc70d727fa0e4efc966f37a4cc6b378629f41fe65f54a2c08a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign_view144.c",
+    "archivePath": "reference-source/native-project/r92/native/campaign_view144.c",
+    "bytes": 10357,
+    "sha256": "305cb6077dea9d95f6aa9e3c15541121124a6d511ef1826a6052823320cf9c77"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/chapter_cover_data2925.h",
+    "archivePath": "reference-source/native-project/r92/native/chapter_cover_data2925.h",
+    "bytes": 6629,
+    "sha256": "4b8c3540f3706d5777c05c7b79c0948659c954b43c6e08ba436a4ba8d735174a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_data2937.inc",
+    "archivePath": "reference-source/native-project/r92/native/city_data2937.inc",
+    "bytes": 4765,
+    "sha256": "fdb73ab3fea6f19a6a1887ad600d35dc2d0877b9419e0e2356e5d332de14a11c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_geometry2932.h",
+    "archivePath": "reference-source/native-project/r92/native/city_geometry2932.h",
+    "bytes": 4789,
+    "sha256": "acf8033efad7157313d6b00fdfde78845e804992e489e1be14e86eac0ee405ff"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruit_map2930.h",
+    "archivePath": "reference-source/native-project/r92/native/city_recruit_map2930.h",
+    "bytes": 1324,
+    "sha256": "25e2a8a60a637b0a62bce1196db4798bf78cf051954473dedac7bb2aba75f2a5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment2930.h",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment2930.h",
+    "bytes": 2526,
+    "sha256": "f100bcb5d798af71b9141711265578f89ea683835d0efd0b3bf5034fc6211b42"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment2930.inc",
+    "bytes": 4514,
+    "sha256": "bc361916db9348696027b437d58ae5ebee7eccf2992af801909741566ee7dbfb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment_map2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment_map2930.inc",
+    "bytes": 7224,
+    "sha256": "563c138ab32e0e2e6879f7d09c8dc1e8bbc71676e37971fbcd66ffb094e695cd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment_roster2930.h",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment_roster2930.h",
+    "bytes": 853,
+    "sha256": "8f612f3f4db1b83df5510cb285646c2c4b61469b0a1789e9386f661030e74e31"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment_roster2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment_roster2930.inc",
+    "bytes": 2268,
+    "sha256": "560bd0a7b498c3b3826c9b44148c1e0b3841fc6f952b9dd052067d50257900f3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment_tags2930.h",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment_tags2930.h",
+    "bytes": 319,
+    "sha256": "38b45e66faac3712b07daafe294be499f9ec24046df38ea2c8876fbcd996021e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment_text2930.h",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment_text2930.h",
+    "bytes": 2892,
+    "sha256": "b596d213dd117857ce98de01f7b6975289e8ef2035378e800a84ca53d1c6dcea"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruitment_ui2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/city_recruitment_ui2930.inc",
+    "bytes": 44946,
+    "sha256": "d7b1e6567c673669935d5ca885ce8d296e02d13a90bc6632c8f62765ddd0de30"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_sprite2932.h",
+    "archivePath": "reference-source/native-project/r92/native/city_sprite2932.h",
+    "bytes": 536,
+    "sha256": "452457292ae244c83940024e19b8a46d28c38c6485e2bfdc81e10641ce88ff4e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims176.S",
+    "archivePath": "reference-source/native-project/r92/native/claims176.S",
+    "bytes": 881,
+    "sha256": "9c7d0d0d8c0c0bddf997faa399ed14a54a3b2618e711f93ba70e8bc34b52c45d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims176.c",
+    "archivePath": "reference-source/native-project/r92/native/claims176.c",
+    "bytes": 35762,
+    "sha256": "8ef0e824e5e54be543939823919bfe544f6746753eca18cd3e8418f1388c9023"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims176_load.c",
+    "archivePath": "reference-source/native-project/r92/native/claims176_load.c",
+    "bytes": 3342,
+    "sha256": "dad0d9a5dc58ad007d99bb5b0d68f1b0694ebf2f9b4f7ae17d0280b905d3250c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims176_tree976.S",
+    "archivePath": "reference-source/native-project/r92/native/claims176_tree976.S",
+    "bytes": 3095,
+    "sha256": "3a54805b97f2f21e62fcf287c9bb6867de055c139ea1b35c45b76bedb7c99f70"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims176_tree976.c",
+    "archivePath": "reference-source/native-project/r92/native/claims176_tree976.c",
+    "bytes": 8209,
+    "sha256": "b1e0ab4e6401020e1b57d1df7a2cca78d50e0006843df1db1ca9954d1a88e53c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/claims_routes2913.h",
+    "archivePath": "reference-source/native-project/r92/native/claims_routes2913.h",
+    "bytes": 1076,
+    "sha256": "641e71c69493ad75dbb6b17e82edb9d47a1e3da60eca94ddc9e424d62091a865"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/clamp101.S",
+    "archivePath": "reference-source/native-project/r92/native/clamp101.S",
+    "bytes": 557,
+    "sha256": "a2334beab2a497515df76cd1830713f7505e21feb537dc6a8f3c3826d950cfe7"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/clamp101.c",
+    "archivePath": "reference-source/native-project/r92/native/clamp101.c",
+    "bytes": 1311,
+    "sha256": "17c60b288704e6fb8f8227112bb1edd22d8d5a0d3b30f8c79791484bf0d59e40"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/collection176.S",
+    "archivePath": "reference-source/native-project/r92/native/collection176.S",
+    "bytes": 645,
+    "sha256": "038a3511a528e36772ac77ef96911350d9962ff9563c5bfd3a42084bbdf597c1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/collection176.c",
+    "archivePath": "reference-source/native-project/r92/native/collection176.c",
+    "bytes": 9465,
+    "sha256": "7e76a9de2188fe0045fddf863b0976154f5faa620ea2ea49d7c30ef3251c70b4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/common_theme2932.inc",
+    "archivePath": "reference-source/native-project/r92/native/common_theme2932.inc",
+    "bytes": 11958,
+    "sha256": "bafc60668a3aa91e550b1846ba5b334d3cb4f7040d6fc3bdc2b6c4e0e4083e21"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/common_toolbar2925.inc",
+    "archivePath": "reference-source/native-project/r92/native/common_toolbar2925.inc",
+    "bytes": 4405,
+    "sha256": "3ab6b0fb1048a50fc837d6134d3554320699ca34d7ab8f26c61ea7b51be8aa97"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/counter92.c",
+    "archivePath": "reference-source/native-project/r92/native/counter92.c",
+    "bytes": 10249,
+    "sha256": "ad3d6c3cf1575c6391c9276376954952adbe28c0e7bf20a9d6ee338db54158d4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/counter92.h",
+    "archivePath": "reference-source/native-project/r92/native/counter92.h",
+    "bytes": 691,
+    "sha256": "a30d2ff721ad60c8eb9f5d9965f8e99a532263eb35666254d766428471ba5163"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country52.c",
+    "archivePath": "reference-source/native-project/r92/native/country52.c",
+    "bytes": 5779,
+    "sha256": "d7e338df5b9aa1cc8926c9445d1b8250fba87713e5fb4822a847c49c85026a5f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_compat2937.h",
+    "archivePath": "reference-source/native-project/r92/native/country_compat2937.h",
+    "bytes": 831,
+    "sha256": "d56de94242e02b836ecad2c05b015b0e61c64d87b497765b7853675c1f555d3e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_data147.h",
+    "archivePath": "reference-source/native-project/r92/native/country_data147.h",
+    "bytes": 246088,
+    "sha256": "f791f0e2c5fccbb1fd5d2fc877d2ebcab5c95ec050ff5cc63a8799de30a8661f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_dossiers2925.h",
+    "archivePath": "reference-source/native-project/r92/native/country_dossiers2925.h",
+    "bytes": 4996,
+    "sha256": "7b95fac2e76263cf1e47befbb6eb9241e0c3ef0ec74b9d39f4ccb88f99873dac"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_fit106.c",
+    "archivePath": "reference-source/native-project/r92/native/country_fit106.c",
+    "bytes": 6067,
+    "sha256": "f26ce22c9bf071727e7e4556a4f04a4f0d8b2e150da39de99fb1adc80092406b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_fit106.h",
+    "archivePath": "reference-source/native-project/r92/native/country_fit106.h",
+    "bytes": 1374,
+    "sha256": "8c8f7464ded43193f25fe91258700dcd5d724be0acf4fd7a285668b2e9249fcd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_input2915.S",
+    "archivePath": "reference-source/native-project/r92/native/country_input2915.S",
+    "bytes": 880,
+    "sha256": "ae251db5ac546cef98092e3e943c828b2afbe9b51449e2526b0b9c4de472065c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_lookup2937.inc",
+    "archivePath": "reference-source/native-project/r92/native/country_lookup2937.inc",
+    "bytes": 586,
+    "sha256": "dce12286e12d3342cce6ab368cd0559265c78c1359848af5fc2b437a09ab5f98"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_picker2913.inc",
+    "archivePath": "reference-source/native-project/r92/native/country_picker2913.inc",
+    "bytes": 18285,
+    "sha256": "8e1c1c11522d87a5b62027915b5815793ebef62cd433ede7e13006600c3655f7"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_picker2913_state.h",
+    "archivePath": "reference-source/native-project/r92/native/country_picker2913_state.h",
+    "bytes": 923,
+    "sha256": "028fc28ccd073b55f7a9712c041633d217082de7965c592f5e0a2dcfc71c19a8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_scenarios106.h",
+    "archivePath": "reference-source/native-project/r92/native/country_scenarios106.h",
+    "bytes": 618,
+    "sha256": "b28d99d40691e5a733a94a76278f72a8273061f46cd671fa953df285740db2e8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_scene106.S",
+    "archivePath": "reference-source/native-project/r92/native/country_scene106.S",
+    "bytes": 503,
+    "sha256": "d67be8e81a17abaea382ceeba01db8455eb8728e9434d9b7c5b724037999bbbc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/country_scene106.c",
+    "archivePath": "reference-source/native-project/r92/native/country_scene106.c",
+    "bytes": 12506,
+    "sha256": "eebd92e033f48bc58c00a3e0f21a929e981166c2df65823a988b87ee3f89b28f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/cw_menu_catalog.h",
+    "archivePath": "reference-source/native-project/r92/native/cw_menu_catalog.h",
+    "bytes": 1238,
+    "sha256": "9b89cf8efe0a6d37c8ac1b2f4aef213249ea9ee37437d6d4b5d9d107a2ff80c5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/daily_ui2922.c",
+    "archivePath": "reference-source/native-project/r92/native/daily_ui2922.c",
+    "bytes": 2050,
+    "sha256": "056e95283375f0054a9a097f6099ca30a0f678951ed168249cfc495025730751"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/daily_ui2922.h",
+    "archivePath": "reference-source/native-project/r92/native/daily_ui2922.h",
+    "bytes": 139,
+    "sha256": "68c7a3b9e4e9ecf89f01355fbe3b24ff3b40739582f5b647f223a7f1197d5ee8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/detail_ui166.c",
+    "archivePath": "reference-source/native-project/r92/native/detail_ui166.c",
+    "bytes": 2357,
+    "sha256": "00aae3a3d52705dab9ed5b3e61767154b9fe91491da694cbc917e42a93ff82d2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2917.c",
+    "archivePath": "reference-source/native-project/r92/native/difficulty2917.c",
+    "bytes": 1614,
+    "sha256": "23ab5016964412b09af01e1e4df1ae1052dc007404da9bf39c451598fa092387"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2917.h",
+    "archivePath": "reference-source/native-project/r92/native/difficulty2917.h",
+    "bytes": 544,
+    "sha256": "5e55a43cd04cde371e010c9e49ce7eeae37bb2883251b0525ef12a46b4a2571a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918.c",
+    "archivePath": "reference-source/native-project/r92/native/difficulty2918.c",
+    "bytes": 7157,
+    "sha256": "ae808e503eafa291b21ff3a7da149b4d51e7dd0c05b8e05d7908ad906e758adf"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918.h",
+    "archivePath": "reference-source/native-project/r92/native/difficulty2918.h",
+    "bytes": 1882,
+    "sha256": "782fe68bcbfe65a63a109e3de0c1e6209f8ad1a6744720ad28247a1437018944"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918_internal.h",
+    "archivePath": "reference-source/native-project/r92/native/difficulty2918_internal.h",
+    "bytes": 1410,
+    "sha256": "f73b665e6ea0f17c8df96bf10ce560c6bdb50396392e06c60839f6544a8e13f7"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_config2918.c",
+    "archivePath": "reference-source/native-project/r92/native/difficulty_config2918.c",
+    "bytes": 2218,
+    "sha256": "128bd7e1000a0a2999bd1571d568eaa39b958fc9adce50ab40649edea04179b2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918.c",
+    "archivePath": "reference-source/native-project/r92/native/difficulty_ui2918.c",
+    "bytes": 6717,
+    "sha256": "6e3262c170aa05d009c02a5581fa5981e7d19fdf1673d0c1e428f374cedfacca"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918.h",
+    "archivePath": "reference-source/native-project/r92/native/difficulty_ui2918.h",
+    "bytes": 418,
+    "sha256": "836da1e7b30213b11d7344fa2474b0546a54311a671976a5bbdf4e3f42c2f60d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918_layout.h",
+    "archivePath": "reference-source/native-project/r92/native/difficulty_ui2918_layout.h",
+    "bytes": 9209,
+    "sha256": "0a2a412d922f05879c0fd1270596fcc3157c07aa6dca5f357fa8e136bec0483d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_cards124.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_cards124.inc",
+    "bytes": 26723,
+    "sha256": "1d0814a15a2f749f8825eb8ec5b36db6b45382e444ee0ac71a4123a52f053f00"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_events124.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_events124.inc",
+    "bytes": 1995,
+    "sha256": "561985188003affff1ba379afd7be191d7a9f39d5dc13c1824987f3dc4aff6b9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_facilities2925.c",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_facilities2925.c",
+    "bytes": 3285,
+    "sha256": "d44adea6f23ed8389965ec6aa5aa8841abe95e3cfbf08fd259356b02c09d3ba3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_history2934.h",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_history2934.h",
+    "bytes": 11993,
+    "sha256": "0e057149529ce8ad4a91a6c96c5817c6e3c03938dfd782087311030c9f624a37"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_layout2932.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_layout2932.inc",
+    "bytes": 9523,
+    "sha256": "8a9a51b978d99674210ec0fe55427d034d3f1036d5205be7ba5b9e0cd4036dc2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_muster2925.c",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_muster2925.c",
+    "bytes": 1316,
+    "sha256": "c94b2a8b838664bfffa1181f1aead10531a5de20d107ef66e56da9fce18895c5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_notice_ui124.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_notice_ui124.inc",
+    "bytes": 4619,
+    "sha256": "0b94999d48713c0758f1bc1287b7461ed744610c2a295b763f8db45a7a5bf721"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_policy2934.h",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_policy2934.h",
+    "bytes": 2996,
+    "sha256": "d3fe56ad2e32b95a4d0574767b9baac518e9f3d97531151828fb9cd45752e906"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_relations2925.h",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_relations2925.h",
+    "bytes": 5898,
+    "sha256": "236ceeb9ded6f9d1594c45d672edd1044a68f0593bdf69c1e5a0b05e5567ed46"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_routes124.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_routes124.inc",
+    "bytes": 5348,
+    "sha256": "c5a01b7110bed7b0532bbb3706cc0d95cbe35942115244319fbfeb117fcfcb59"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_table2932.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_table2932.inc",
+    "bytes": 19778,
+    "sha256": "4ed721642fe305b5deb30975e819b4b9057c6c5a5fe8bdc77e7e860ed9579f27"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_unified2934.inc",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_unified2934.inc",
+    "bytes": 34864,
+    "sha256": "91b1cb4d4bbb6b19336126c947de1b6e43ea30517cf881b265923e1ba97f1d30"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/diplomacy_view124.h",
+    "archivePath": "reference-source/native-project/r92/native/diplomacy_view124.h",
+    "bytes": 1485,
+    "sha256": "4a083da9d0f24b8baeb11a1bd62ec2c535eeb51dc74708068894529cd86af554"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/dispatch162.c",
+    "archivePath": "reference-source/native-project/r92/native/dispatch162.c",
+    "bytes": 11518,
+    "sha256": "8390aca2f56d96a8bd1a257c06b86231437904960ada10f41f0bb69e33fd0399"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/display92.S",
+    "archivePath": "reference-source/native-project/r92/native/display92.S",
+    "bytes": 1913,
+    "sha256": "f6255d623a3178e20ebcc93b80359a04a160c6c50f919acd72afce0b6ba5c0d1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/display92.c",
+    "archivePath": "reference-source/native-project/r92/native/display92.c",
+    "bytes": 1965,
+    "sha256": "4ec334145833155c0625cbe81c46edc11e8ce31c5a75c5f845b3395dca592a17"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/display_data92.h",
+    "archivePath": "reference-source/native-project/r92/native/display_data92.h",
+    "bytes": 778389,
+    "sha256": "f1df601ee2762f26b597e76757c773c704f2ca369981766427372cef23aee92d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/display_identity2927.inc",
+    "archivePath": "reference-source/native-project/r92/native/display_identity2927.inc",
+    "bytes": 5803,
+    "sha256": "918ade10f6ea0059c13fa09ccce3b56f634b7dfc31e65d4d41abb3b17187de0e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/drawer_actions2925.def",
+    "archivePath": "reference-source/native-project/r92/native/drawer_actions2925.def",
+    "bytes": 3553,
+    "sha256": "3688334f2a3b9d9414169d2f113ba439170309454550680735c8555662dabcb5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/dynamic_dip_theme2932.inc",
+    "archivePath": "reference-source/native-project/r92/native/dynamic_dip_theme2932.inc",
+    "bytes": 4708,
+    "sha256": "a8c87ab897ec2e612bd22fc29c3d3ec764efb8a5131f7ad794861ad64af77f80"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/east95_route_select.inc",
+    "archivePath": "reference-source/native-project/r92/native/east95_route_select.inc",
+    "bytes": 2906,
+    "sha256": "21e1412a4d1a7a81c45a4b6dd390720ac5a3194bae8d5a0bdcbc25fc08fd28fb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/east95_route_tiles.h",
+    "archivePath": "reference-source/native-project/r92/native/east95_route_tiles.h",
+    "bytes": 631,
+    "sha256": "1c001246767bd7cba171ffe232682f2cfbcdbce4e5ed822915dc1ada1341ec10"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/elf_loader76.py",
+    "archivePath": "reference-source/native-project/r92/native/elf_loader76.py",
+    "bytes": 3938,
+    "sha256": "35769d6f52f083914c8cb48b1d7b7785d95cdddbccc48d2731a5520a6257306b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ember_native_adapter.inc",
+    "archivePath": "reference-source/native-project/r92/native/ember_native_adapter.inc",
+    "bytes": 6247,
+    "sha256": "c1caf898f933ad15e3ca46f1c88d7ae70d71f8c1a115fcbe7634ea9bca75f4e8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ember_reward.h",
+    "archivePath": "reference-source/native-project/r92/native/ember_reward.h",
+    "bytes": 1673,
+    "sha256": "de97a6a6788ac23d4e62734a2b62ba5212a3ccfdef21686421e7402878e9ed0c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ember_reward.inc",
+    "archivePath": "reference-source/native-project/r92/native/ember_reward.inc",
+    "bytes": 2398,
+    "sha256": "58cfbf16177522d2bce0eccc9d021f3b5b4b2d342cbb6c38cd2ee345bbdf8557"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/enemy_strength2918.c",
+    "archivePath": "reference-source/native-project/r92/native/enemy_strength2918.c",
+    "bytes": 11597,
+    "sha256": "cfbf273ddaabba801a2584be79e1d2da32f08243079afd4676cd0dc4a0c41f1e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/enemy_strength2918.h",
+    "archivePath": "reference-source/native-project/r92/native/enemy_strength2918.h",
+    "bytes": 723,
+    "sha256": "d580f49b1694ca82068e620e56855eed48125b49a21010d62f9e638cd9282d9c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/engine161.S",
+    "archivePath": "reference-source/native-project/r92/native/engine161.S",
+    "bytes": 829,
+    "sha256": "408540405972026fdd1088017cf447b53b6bd15e8cccea4b50ab9f847a80a6fd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/engine161.c",
+    "archivePath": "reference-source/native-project/r92/native/engine161.c",
+    "bytes": 11226,
+    "sha256": "48c31b32b47d72ad74da8c1dd9eeb26ceee68bb65a438e68c645e03a2573e481"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/enterwar177.c",
+    "archivePath": "reference-source/native-project/r92/native/enterwar177.c",
+    "bytes": 850,
+    "sha256": "4cf12dc61e41eff584241a2c5590a926c9a83a094eb4cccc7f774ec2c9c1d1cb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.S",
+    "archivePath": "reference-source/native-project/r92/native/entities92.S",
+    "bytes": 1447,
+    "sha256": "94061256a61e5615bbc7d534c0b4fc5a52e600c36c3af4685e4271f9c4ad24ab"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.c",
+    "archivePath": "reference-source/native-project/r92/native/entities92.c",
+    "bytes": 18453,
+    "sha256": "05649850fdb0a4c7a46d9b557afd5dff7b581d38fb60286fda7038c3e7069092"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.h",
+    "archivePath": "reference-source/native-project/r92/native/entities92.h",
+    "bytes": 1086,
+    "sha256": "ded712aeeeaa4eef137a47711ff7e0b3ad9d37d5f141cd5b35ca96bac133d943"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment107.c",
+    "archivePath": "reference-source/native-project/r92/native/equipment107.c",
+    "bytes": 4527,
+    "sha256": "3c6013499a7a4601b50d4ccd0f433a7a1f755c352eee004e442a398a555827a4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment107.h",
+    "archivePath": "reference-source/native-project/r92/native/equipment107.h",
+    "bytes": 1488,
+    "sha256": "90f7a86ada64922f14692f447c6e830d3cb4edcf2b3f34c6934ff65668dcfbb8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_art153.h",
+    "archivePath": "reference-source/native-project/r92/native/equipment_art153.h",
+    "bytes": 1443,
+    "sha256": "83395077b8155130a85b96bcc50883c55c397eb2c2ec6c00679bcede8b4acd22"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_backup107.c",
+    "archivePath": "reference-source/native-project/r92/native/equipment_backup107.c",
+    "bytes": 3019,
+    "sha256": "8885f4ce81453d8105eec803a49c76bb3391ae9777ab1a3e1df116cf49bd32d2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_growth2937.S",
+    "archivePath": "reference-source/native-project/r92/native/equipment_growth2937.S",
+    "bytes": 666,
+    "sha256": "a8f78aaadad58d852fa71d631bd764d7132fe161ecf82c89ef9aa973d524edc6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_growth2937.c",
+    "archivePath": "reference-source/native-project/r92/native/equipment_growth2937.c",
+    "bytes": 1832,
+    "sha256": "c9c459b04b2d290e384b716b0a1559c8df710663ff12f053a829d1f270455777"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_growth2937_data.h",
+    "archivePath": "reference-source/native-project/r92/native/equipment_growth2937_data.h",
+    "bytes": 1956,
+    "sha256": "d2092f5c1a1797274d913eda3e2b699a45573533c20bb16d71b311f153e15e7f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_instances2937.c",
+    "archivePath": "reference-source/native-project/r92/native/equipment_instances2937.c",
+    "bytes": 6773,
+    "sha256": "8569c52eeb22919b4d1c7b1c5755b1e05fa457a07b466e731853e5f2c3436788"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_instances2937.h",
+    "archivePath": "reference-source/native-project/r92/native/equipment_instances2937.h",
+    "bytes": 968,
+    "sha256": "602c76b9ce32c54f86464c35c75dc8a8c78fcf6a3cb3045c0c5d4c0ff3976ead"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/equipment_scene107.c",
+    "archivePath": "reference-source/native-project/r92/native/equipment_scene107.c",
+    "bytes": 15195,
+    "sha256": "78ca6da761dd6651bd6e7e1d7053a1a2e8643951dbb6ab3f91c265b0ceaf8e2a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/era_touch147.inc",
+    "archivePath": "reference-source/native-project/r92/native/era_touch147.inc",
+    "bytes": 4790,
+    "sha256": "7222ed8d013d3684d5e5ca2207811d5e854a9f4633d618a5c4dccfacbe572848"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/facility_capacity2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/facility_capacity2926.inc",
+    "bytes": 3842,
+    "sha256": "d3de9e2c97da25aa03f8e82d9c8b17852927112722a34c4559dd1bf7d3e7fb67"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/facility_layout2924.inc",
+    "archivePath": "reference-source/native-project/r92/native/facility_layout2924.inc",
+    "bytes": 21538,
+    "sha256": "5615cf4d7e78dddd77edb071fcb6db3da6ff04ae3d2bc8fea626f3b53eb231f3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_data2913.c",
+    "archivePath": "reference-source/native-project/r92/native/faction_data2913.c",
+    "bytes": 176670,
+    "sha256": "7974634d3f7fd634d6a77b05638924070244214f7a6ded666335643e8bd13543"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_data2913.h",
+    "archivePath": "reference-source/native-project/r92/native/faction_data2913.h",
+    "bytes": 688,
+    "sha256": "e28ab59f3fdd9ae199866fec07cde7733f4c21fc82b5d348f57001d7a8dac5df"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_details2913.c",
+    "archivePath": "reference-source/native-project/r92/native/faction_details2913.c",
+    "bytes": 14683,
+    "sha256": "96eba6ad13e011c605a569d44f361df9746277020c7df6187d176d5c19238473"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_details2913.h",
+    "archivePath": "reference-source/native-project/r92/native/faction_details2913.h",
+    "bytes": 1296,
+    "sha256": "a18d9890f5d4c92e9612fa62a0e9dc913f26357c7ec222ec126dbb23919acede"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_details2913_ui.inc",
+    "archivePath": "reference-source/native-project/r92/native/faction_details2913_ui.inc",
+    "bytes": 13573,
+    "sha256": "b21bede4ccff7488b55e4efc452358c81e97ffcf00e6734d2f366a3c6248eba6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_ops291305.S",
+    "archivePath": "reference-source/native-project/r92/native/faction_ops291305.S",
+    "bytes": 1517,
+    "sha256": "314e0ab990e2baebce0a17fa842a20d44b309a8e753bbd9e597e6544d2307fe4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_ops291305.c",
+    "archivePath": "reference-source/native-project/r92/native/faction_ops291305.c",
+    "bytes": 30127,
+    "sha256": "60a6caa53f7ac570682af300525379b33cb69641b46fb1cfc63e89ac7c7baf4a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_ops291305.h",
+    "archivePath": "reference-source/native-project/r92/native/faction_ops291305.h",
+    "bytes": 1964,
+    "sha256": "d64aa32463c5bae896a50e83b30516db77f57052fd42c75f1f593165967a3aaf"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_profile2913.h",
+    "archivePath": "reference-source/native-project/r92/native/faction_profile2913.h",
+    "bytes": 1357,
+    "sha256": "bde63162659314c55ff5a61260439c2b36a905d1e373b022b9f800b3bd401aef"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_quote2913.S",
+    "archivePath": "reference-source/native-project/r92/native/faction_quote2913.S",
+    "bytes": 2091,
+    "sha256": "b8cec246fe6a27ebf0ea6f5efe49e7bad9b1ccce952d01c95af0dda813cce62d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_quote2913.c",
+    "archivePath": "reference-source/native-project/r92/native/faction_quote2913.c",
+    "bytes": 18349,
+    "sha256": "b073ae150d85fce84579b3f7fc0781b2f92948569326c204dc7b1ddcb20f4855"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_quote2913.h",
+    "archivePath": "reference-source/native-project/r92/native/faction_quote2913.h",
+    "bytes": 1804,
+    "sha256": "77c4cba6eff5fd6eb27301dabb29248eb10b98a7e9d5100feb05d9c7b3ad8e90"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_runtime2913.c",
+    "archivePath": "reference-source/native-project/r92/native/faction_runtime2913.c",
+    "bytes": 37577,
+    "sha256": "42d123c40c8e09cb12c947708d4bac239b54e87ce478e24842263de2ea39cbc9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_runtime2913.h",
+    "archivePath": "reference-source/native-project/r92/native/faction_runtime2913.h",
+    "bytes": 2316,
+    "sha256": "c5c45ec9e727944c9d148feddc7eef54d9b3d5067879bd888f8dad6a8757fe2f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/forms165.S",
+    "archivePath": "reference-source/native-project/r92/native/forms165.S",
+    "bytes": 937,
+    "sha256": "5557a9cb2162307ad74eb559a9ee6db0578259efaf3f5be17ba66784b7209ac8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/forms165.c",
+    "archivePath": "reference-source/native-project/r92/native/forms165.c",
+    "bytes": 18190,
+    "sha256": "7f37443254a357210762a96a422ae40dd343126cc7bcdf9cb33ca098f72e8b28"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_build_place95.inc",
+    "archivePath": "reference-source/native-project/r92/native/frontier_build_place95.inc",
+    "bytes": 444,
+    "sha256": "843f7eaa95163fd9456dd845299d2a025f675ee9f40b3979c15fad0430415c32"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_country_words2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/frontier_country_words2926.inc",
+    "bytes": 4304,
+    "sha256": "2b501580c71cc2579f0b6b4add7adef9c9ad069531ffbed330f9fd04aeb03ef4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_fog2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/frontier_fog2926.inc",
+    "bytes": 18318,
+    "sha256": "8dc614b56d24a937e9bf517ceebf3d5af1cc0f39d657487e279156ae2da234de"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_load2928.c",
+    "archivePath": "reference-source/native-project/r92/native/frontier_load2928.c",
+    "bytes": 2713,
+    "sha256": "e4262fe50b210868bbcb14b84601e410bab74f5bea0b950cbeae5c7337a617a4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_name_rows2926.h",
+    "archivePath": "reference-source/native-project/r92/native/frontier_name_rows2926.h",
+    "bytes": 3263,
+    "sha256": "b81154b8b31da88fb18c875ed0f17e29e93421991f7db8f8c7ce9a9b4733023b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_player2928.S",
+    "archivePath": "reference-source/native-project/r92/native/frontier_player2928.S",
+    "bytes": 4163,
+    "sha256": "6262e11f25ecb157e2d11051735ea5ac8e6df116364581fbc34c9af07a8e88fc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_players2928.inc",
+    "archivePath": "reference-source/native-project/r92/native/frontier_players2928.inc",
+    "bytes": 3930,
+    "sha256": "957044e167d821ba6389682178343f5000f41cc9510cfb7d4adfa63be1a28847"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/gear50.h",
+    "archivePath": "reference-source/native-project/r92/native/gear50.h",
+    "bytes": 422,
+    "sha256": "5b7e7c411741ac4428054c268f1792bf938a5dad54096b2834a56f2723ada8fa"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/general_roster_ui2937.inc",
+    "archivePath": "reference-source/native-project/r92/native/general_roster_ui2937.inc",
+    "bytes": 1074,
+    "sha256": "6a5d1b40f96a678afd930486876e1ce7d17827147cc411401094a22bee38870d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/general_tip2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/general_tip2930.inc",
+    "bytes": 7027,
+    "sha256": "c750d66fa13860c5ec4bf41e253b162c0775549d700af985baa7c4dd5fa0a641"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/general_tip_geometry2930.h",
+    "archivePath": "reference-source/native-project/r92/native/general_tip_geometry2930.h",
+    "bytes": 1777,
+    "sha256": "15946f441c11563746f2d81825b35d183f0613cbc66854e9fb69db92bc9848c8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/goldskin2928.c",
+    "archivePath": "reference-source/native-project/r92/native/goldskin2928.c",
+    "bytes": 9175,
+    "sha256": "d1f13aadd313223ee26499499843980082c9a0eeb07437e6c8bb3ed8cc35d130"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/goldskin2928.h",
+    "archivePath": "reference-source/native-project/r92/native/goldskin2928.h",
+    "bytes": 917,
+    "sha256": "b5a16d63860f98a313bed6027dc7bacd080ed28f5220df433c932a345d81a501"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/growth144.h",
+    "archivePath": "reference-source/native-project/r92/native/growth144.h",
+    "bytes": 5846,
+    "sha256": "89e62677277b23b87c5f575cb337f276a90d916ed44132a61be50e4301cbafd1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/guard10.S",
+    "archivePath": "reference-source/native-project/r92/native/guard10.S",
+    "bytes": 451,
+    "sha256": "b6a11e0c5a15b43980ab9bd07c3c4273de28cf088da594436136cc7cb9d524ff"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/guard10.ld",
+    "archivePath": "reference-source/native-project/r92/native/guard10.ld",
+    "bytes": 126,
+    "sha256": "b74e0b5be7ad32fb8fff8db1cd5f055919a4b774295dfc2898df9897d6e95347"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_clock136.S",
+    "archivePath": "reference-source/native-project/r92/native/harbor_clock136.S",
+    "bytes": 665,
+    "sha256": "f0cd74177a8cb61458cdfda8e11011aed065c6dc4215d7c92fbc9de232eded79"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_clock136.c",
+    "archivePath": "reference-source/native-project/r92/native/harbor_clock136.c",
+    "bytes": 1741,
+    "sha256": "7163a13f228062b93b94bf43bed81304f92a331df4369d621e1e804aea6a0243"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_clock136.h",
+    "archivePath": "reference-source/native-project/r92/native/harbor_clock136.h",
+    "bytes": 309,
+    "sha256": "d9234fc1e44df5c617db148a676b4595120cb9570915203cbddd62df51e9e3d2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_diplomacy136.S",
+    "archivePath": "reference-source/native-project/r92/native/harbor_diplomacy136.S",
+    "bytes": 6512,
+    "sha256": "b9d09fc1c64bbabc5001f7b26c56fc52bd1db4d9fb6730709cc38c47232c3b9a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_events136.c",
+    "archivePath": "reference-source/native-project/r92/native/harbor_events136.c",
+    "bytes": 18676,
+    "sha256": "2405cce10731ba0c87186a541deb40cb5d33d687c93915ee4c9d287ae5a0f45b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_events136.h",
+    "archivePath": "reference-source/native-project/r92/native/harbor_events136.h",
+    "bytes": 1167,
+    "sha256": "a1054c354ea0434a0abbb488316800fedbc56665e5348bbbd0567279a5c686c5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/harbor_origin136.S",
+    "archivePath": "reference-source/native-project/r92/native/harbor_origin136.S",
+    "bytes": 1245,
+    "sha256": "193b25005216d08e4b1be196e6737e7bf423c8ea31784795c4b0cf44b89e0c01"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/headquarters157.c",
+    "archivePath": "reference-source/native-project/r92/native/headquarters157.c",
+    "bytes": 1431,
+    "sha256": "dd4af50fd694a3a18067d5a43ff96fa09ad4469e9e6faad3f3d9763d7728d0e1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/history92.S",
+    "archivePath": "reference-source/native-project/r92/native/history92.S",
+    "bytes": 1480,
+    "sha256": "77a8b6d7acd1d6b7a674dcf0e900171dd3ad486a908455a2430c865cfe6f59c3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/history92.c",
+    "archivePath": "reference-source/native-project/r92/native/history92.c",
+    "bytes": 7379,
+    "sha256": "c78a5ac7925474b78d24982e040a49e3c3b45890cdec113fb7eb921d3d2fdaf9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/history92.h",
+    "archivePath": "reference-source/native-project/r92/native/history92.h",
+    "bytes": 635,
+    "sha256": "f1b6dc7051ac8eaddc28dfa83f85bd972a3ab9f4980fd7cdadbfee0f9f7513ec"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/hq_schedule159.c",
+    "archivePath": "reference-source/native-project/r92/native/hq_schedule159.c",
+    "bytes": 4809,
+    "sha256": "830d6e8980e0bea5fca48b886cd474f5f21aadca175f5107eae3e8c90656bf16"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/hud_diplomacy_geometry2932.h",
+    "archivePath": "reference-source/native-project/r92/native/hud_diplomacy_geometry2932.h",
+    "bytes": 2026,
+    "sha256": "9c30b4bc8ecb95a089d4eeabf2c8bcd1eb058e28d7e8be5e291ca91af38476a7"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/identity92.S",
+    "archivePath": "reference-source/native-project/r92/native/identity92.S",
+    "bytes": 2286,
+    "sha256": "dab0e0d0a1a8c2a211a915d04510651eea7d1526fb8b1335778492b146f06d56"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/identity92.c",
+    "archivePath": "reference-source/native-project/r92/native/identity92.c",
+    "bytes": 19560,
+    "sha256": "18784cf4d7894554664fc7920169df3b6c6461ea40ddc53d6fa6d4c05fee14c9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/identity92.h",
+    "archivePath": "reference-source/native-project/r92/native/identity92.h",
+    "bytes": 2295,
+    "sha256": "65773adaa9cbeecc7a892922c5634f0e5cd6f4dee6f00ecf5b4a694b541c773b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/intrinsic_identity2927.h",
+    "archivePath": "reference-source/native-project/r92/native/intrinsic_identity2927.h",
+    "bytes": 4715,
+    "sha256": "cc517b8c77cc3d892c7fda71a6409aec29190bebc1ac9bbf400a1b8ea17800e9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912.c",
+    "archivePath": "reference-source/native-project/r92/native/kb2912.c",
+    "bytes": 76510,
+    "sha256": "bb7f599e387c8fc1b017ee2495a6b4f80e25d4bbe42f7cce5ec3fe0471c05e2f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912.h",
+    "archivePath": "reference-source/native-project/r92/native/kb2912.h",
+    "bytes": 2476,
+    "sha256": "1d2d1726e0f1b600bd63e79129e2620c8fc593ffa605f50be246443d18440cb1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912_capital_names.h",
+    "archivePath": "reference-source/native-project/r92/native/kb2912_capital_names.h",
+    "bytes": 65892,
+    "sha256": "d1fd188232ed0ee243e1e33a4504afa1966642bba8be496f03058e02a1473897"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912_contain.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2912_contain.inc",
+    "bytes": 125493,
+    "sha256": "9dc197a7bafc4c3cef1f17dc32ce3e1a9aee64c3ffe621ee9234ae70052873d6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912_country_anim.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2912_country_anim.inc",
+    "bytes": 14243,
+    "sha256": "dad27f93245cda1ecba01bcd997b68e347b0566e642f03ceb008a51280eb5e47"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912_era_anim.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2912_era_anim.inc",
+    "bytes": 13347,
+    "sha256": "944f33c3987e210bb14958dc5a767e07690732061f279ecdd004ed2e4bc7e870"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2912_traits_fit.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2912_traits_fit.inc",
+    "bytes": 2958,
+    "sha256": "2e3a35e1364f82cde7e89590851535320050bf53fa83f68c7f257c9b29d91460"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2915_save_browser.h",
+    "archivePath": "reference-source/native-project/r92/native/kb2915_save_browser.h",
+    "bytes": 512,
+    "sha256": "677b16fc21b597360573334d9e4b774d3617e42f10424e1ed62a572f69975a22"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2915_save_browser.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2915_save_browser.inc",
+    "bytes": 17290,
+    "sha256": "c17872ac93e8ebb913f90fa288a7125665e3bd6499e14568f0ef8e9f110e4983"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2916_diplomacy.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2916_diplomacy.inc",
+    "bytes": 3200,
+    "sha256": "95e3dce4a2c4a585edd2ba7dc2a58f1068c2d4d34482a578f961cdf7ad2355b6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb2917_challenge.inc",
+    "archivePath": "reference-source/native-project/r92/native/kb2917_challenge.inc",
+    "bytes": 4322,
+    "sha256": "9c6670a39eb406065218110f95cd1cbdcd0c3f9eeb98aa3c814691107fc2682c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/kb4_text.c",
+    "archivePath": "reference-source/native-project/r92/native/kb4_text.c",
+    "bytes": 896,
+    "sha256": "5dde88c9bf467aa4343c423f025e53de8de098f2adc70d2a5ea4a3c2e7f186ed"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/labels90.S",
+    "archivePath": "reference-source/native-project/r92/native/labels90.S",
+    "bytes": 593,
+    "sha256": "ee25f487574ccf112e152813080b5c2d2aaaf5a67854acc8936c02e09a2bf09a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/labels90.c",
+    "archivePath": "reference-source/native-project/r92/native/labels90.c",
+    "bytes": 644,
+    "sha256": "7507c7458291304c8c619e5e78db94050dfe4814f2c7518b5d0eb35ea1de3f08"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/layout146.S",
+    "archivePath": "reference-source/native-project/r92/native/layout146.S",
+    "bytes": 826,
+    "sha256": "13a3458bda488f9de3409d0e322223ef1d66f3fdf75570152d6caca701b1a9ea"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/layout146.c",
+    "archivePath": "reference-source/native-project/r92/native/layout146.c",
+    "bytes": 6294,
+    "sha256": "9c0bd9597c8c816d6b7d7c468136abd192ca8915d83cb3fad8e8b28b73289477"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/layout171.S",
+    "archivePath": "reference-source/native-project/r92/native/layout171.S",
+    "bytes": 957,
+    "sha256": "107e396a805d8084c77b506992ea969fea90d2808b42d3e7f01a8b486658c4a0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/layout171.c",
+    "archivePath": "reference-source/native-project/r92/native/layout171.c",
+    "bytes": 5671,
+    "sha256": "46259b309545b940358947bcc7d50c96d791885431f4a7049a1980ba2013c2e0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/life92.S",
+    "archivePath": "reference-source/native-project/r92/native/life92.S",
+    "bytes": 13228,
+    "sha256": "a395385fee3ac9613be86978b7fa0ab12d898dc637fe65ad95db5a7e38edcc50"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/life92.ld",
+    "archivePath": "reference-source/native-project/r92/native/life92.ld",
+    "bytes": 1459,
+    "sha256": "78cbaa4fa779c953b756784994172fc0ee82a1a6785ca55ddd54d0d4c5d61820"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/manual_slots2925.inc",
+    "archivePath": "reference-source/native-project/r92/native/manual_slots2925.inc",
+    "bytes": 10755,
+    "sha256": "aab7ad7f0395f332e90bb77778d2a02c29a5ca85edafe6c025c37f242deb014e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_art2922.S",
+    "archivePath": "reference-source/native-project/r92/native/map_art2922.S",
+    "bytes": 1264,
+    "sha256": "6f3cb80245b6d61f0775f590088cc6609dcb6376d040fc834181d4e9a52c6001"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_art2922.c",
+    "archivePath": "reference-source/native-project/r92/native/map_art2922.c",
+    "bytes": 9443,
+    "sha256": "49659a87175ceee3c67a02084e5b5fd0c0aadc98d86e1781af0ee56d6f6b43a1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_art2922.h",
+    "archivePath": "reference-source/native-project/r92/native/map_art2922.h",
+    "bytes": 863,
+    "sha256": "895b4202740e62c1b6c67380372152d3387cb7798291ea5e37800eb14919ff40"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_art_render2922.S",
+    "archivePath": "reference-source/native-project/r92/native/map_art_render2922.S",
+    "bytes": 1105,
+    "sha256": "be2170f494e37c702f104b1fb234908040b9da64cca8d69774755af174d794be"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_art_render2922.c",
+    "archivePath": "reference-source/native-project/r92/native/map_art_render2922.c",
+    "bytes": 14396,
+    "sha256": "370c525590198cf3ec9a2763a695723de1b4f36919b7c5b0500470f8f767e75b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_art_render2922.h",
+    "archivePath": "reference-source/native-project/r92/native/map_art_render2922.h",
+    "bytes": 759,
+    "sha256": "3e5cf4850efcfb607f47a4f66a6b4d7130041b1051d0e0332dfc934705e75045"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_heads157.S",
+    "archivePath": "reference-source/native-project/r92/native/map_heads157.S",
+    "bytes": 541,
+    "sha256": "fdc6389d08c522fc9ca1672911f10712ccce4c3ec2812685959cf91277e4dd14"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_heads157.c",
+    "archivePath": "reference-source/native-project/r92/native/map_heads157.c",
+    "bytes": 4555,
+    "sha256": "5aeedc8e02f819e38dfb28621295662c589cf7a64ebb569f8ee3ccb277ece12f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_overview2936.c",
+    "archivePath": "reference-source/native-project/r92/native/map_overview2936.c",
+    "bytes": 15068,
+    "sha256": "0e56f6c1ff790a83a8a534db46ace670830dd6ac165b70e54976e54092511649"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_polity2936.h",
+    "archivePath": "reference-source/native-project/r92/native/map_polity2936.h",
+    "bytes": 4447,
+    "sha256": "c3c84343874bd20045f75a234cc698314177c2670ab2bbe2478519f5a80b0bac"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_victory_bindings2937.h",
+    "archivePath": "reference-source/native-project/r92/native/map_victory_bindings2937.h",
+    "bytes": 2629,
+    "sha256": "2249c38bedeaa53e1b2752b99462557219b711cd97fcef5473b3c387ce250152"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/map_victory_runtime2937.inc",
+    "archivePath": "reference-source/native-project/r92/native/map_victory_runtime2937.inc",
+    "bytes": 2833,
+    "sha256": "d971762c9aa58af7f1843703d7bf5d46740af5f37fbc4f1f8c5b64f0e4f6950a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/menu104.S",
+    "archivePath": "reference-source/native-project/r92/native/menu104.S",
+    "bytes": 2128,
+    "sha256": "6afb1f5208531b0072b9bc2b61cdc0080d29a8859e503211b64231bdef400099"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/menu104.c",
+    "archivePath": "reference-source/native-project/r92/native/menu104.c",
+    "bytes": 20006,
+    "sha256": "5166abd346eb39f0178e587d58058d93cd605fa85906384026b43b3572e33355"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/menu_theme2922.c",
+    "archivePath": "reference-source/native-project/r92/native/menu_theme2922.c",
+    "bytes": 9055,
+    "sha256": "28777db0c3c968025f35a0b0a07218a6c033cc30d577845814da7473025fd1b7"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/menu_theme2922.h",
+    "archivePath": "reference-source/native-project/r92/native/menu_theme2922.h",
+    "bytes": 559,
+    "sha256": "98fd81fde27ff56bdefa1346fb645ddfb1f86252fd363f710baa78926adfb092"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/morale92.c",
+    "archivePath": "reference-source/native-project/r92/native/morale92.c",
+    "bytes": 2326,
+    "sha256": "e60c8602b69cdc7eecfa583f3325e6d76006d827c6a4cc4a2f7e8c77cf6d1197"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/morale92.h",
+    "archivePath": "reference-source/native-project/r92/native/morale92.h",
+    "bytes": 522,
+    "sha256": "abbd33d8363fe46a8bfe69e46a98abc53a49db9768324fe430c119cca8f4d099"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/move_presentation2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/move_presentation2926.inc",
+    "bytes": 5327,
+    "sha256": "62bcae05f031b9ad51cb0eb5ab125bb51dfaf8a99ce35ce93d3ed8f54e0e10e9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music155.S",
+    "archivePath": "reference-source/native-project/r92/native/music155.S",
+    "bytes": 2602,
+    "sha256": "4e0bf74bf3c03b77af23deb5307fbebf3313747daabfd0bb66f87c9bf9a93b90"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music155.c",
+    "archivePath": "reference-source/native-project/r92/native/music155.c",
+    "bytes": 21879,
+    "sha256": "85d4527fd28fea804b34b03f4cdf8cdf644f126b4ae92f1629652171f7f0eaa5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music_battle2925.h",
+    "archivePath": "reference-source/native-project/r92/native/music_battle2925.h",
+    "bytes": 4108,
+    "sha256": "d1e0a1f2de0c9b4a4a6f0cabd5adde96409619d98b1df7cfc62a43601bd17e5b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music_pools2922.h",
+    "archivePath": "reference-source/native-project/r92/native/music_pools2922.h",
+    "bytes": 301,
+    "sha256": "f705c2914eba49864de0dc7229068e60f7e76cd5ad63f8d99f9f7a0afa00f06f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music_shuffle2922.c",
+    "archivePath": "reference-source/native-project/r92/native/music_shuffle2922.c",
+    "bytes": 2580,
+    "sha256": "c459a5fb8235d5834ce1e344571a575ce459ae00872c5caa447a76e3a08957e5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music_shuffle2922.h",
+    "archivePath": "reference-source/native-project/r92/native/music_shuffle2922.h",
+    "bytes": 319,
+    "sha256": "e0906b4e79d77203a818238a7551e054cdcfd379a31187f924d08228ab9b42ff"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/music_titles2922.h",
+    "archivePath": "reference-source/native-project/r92/native/music_titles2922.h",
+    "bytes": 1647,
+    "sha256": "e4b6b1a5e01c293642fd5ab9b936f6eadc510fc1e91751cfda5c83acbb24619a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/nameplate110.c",
+    "archivePath": "reference-source/native-project/r92/native/nameplate110.c",
+    "bytes": 12128,
+    "sha256": "260422ad92878438e83ae6f19ecc1dcc7d4c78960c1284c6f83ae1b13a5deb5d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/nameplate_data110.h",
+    "archivePath": "reference-source/native-project/r92/native/nameplate_data110.h",
+    "bytes": 870477,
+    "sha256": "e4ac6d85d8297528e4fb4de8357676f576786754431faed18f4aa096568a64fc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards2918.c",
+    "archivePath": "reference-source/native-project/r92/native/national_rewards2918.c",
+    "bytes": 6489,
+    "sha256": "232a2026a76623766c73102f12c2e6516268cb97c3bef0ef7895a996155d1d2a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards2918.h",
+    "archivePath": "reference-source/native-project/r92/native/national_rewards2918.h",
+    "bytes": 1069,
+    "sha256": "3f9c3445a7152b9b4cf5b242c297ce3a0e388dc992803d47ee933b02a74a242c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards2918_data.inc",
+    "archivePath": "reference-source/native-project/r92/native/national_rewards2918_data.inc",
+    "bytes": 68481,
+    "sha256": "278c0564c43277b18096dec6e0ff47e00daf27378584c72b7f92f6c5403fcf55"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards_ui2918.c",
+    "archivePath": "reference-source/native-project/r92/native/national_rewards_ui2918.c",
+    "bytes": 7242,
+    "sha256": "51f909c831960cd6fb7056a449cbebf9d079a8412160654d2a69491a8f1fd884"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards_ui2918.h",
+    "archivePath": "reference-source/native-project/r92/native/national_rewards_ui2918.h",
+    "bytes": 752,
+    "sha256": "36c28f8dfa34149d941745fb59c1bd33507ab84d79ef2584bc4384f51c6a2974"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/national_rewards_ui2918_layout.h",
+    "archivePath": "reference-source/native-project/r92/native/national_rewards_ui2918_layout.h",
+    "bytes": 7224,
+    "sha256": "c5f1c229167fe60f09abf93960adc04d82a00ea97625ef468110f5242b496fcf"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/native10.S",
+    "archivePath": "reference-source/native-project/r92/native/native10.S",
+    "bytes": 5113,
+    "sha256": "b55599a5935be11ffc4cc4431e1e69713807e6117b2d37bc4ed32828bbe8ed25"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/native10.c",
+    "archivePath": "reference-source/native-project/r92/native/native10.c",
+    "bytes": 36790,
+    "sha256": "6271659b3470c94bc196d166bbb011808f4d2494e0ec5404dbc2e034d4f31f6d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/native10.ld",
+    "archivePath": "reference-source/native-project/r92/native/native10.ld",
+    "bytes": 5356,
+    "sha256": "b213d3eb89a3d123d19d7650138a10e308feb66ad9f89350d60459f02a3aa0d8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/native_layout72.h",
+    "archivePath": "reference-source/native-project/r92/native/native_layout72.h",
+    "bytes": 5068,
+    "sha256": "3055104a977f9910e38ab6d5488e7d11f436b87f8d2c3f7728ebac68e40b64ea"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/native_relocations66.py",
+    "archivePath": "reference-source/native-project/r92/native/native_relocations66.py",
+    "bytes": 933,
+    "sha256": "cbe6a89a6f9fe78c61751d5778f97e12dbfcd8a2720a951829ac3ea159d0e43e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/officer_colours2927.inc",
+    "archivePath": "reference-source/native-project/r92/native/officer_colours2927.inc",
+    "bytes": 11280,
+    "sha256": "c3aff2c6fda758afcfbc9ba57ef1661a72618b715c191357da2b074cf7824635"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/officer_context2927.c",
+    "archivePath": "reference-source/native-project/r92/native/officer_context2927.c",
+    "bytes": 2157,
+    "sha256": "27e169e6a034aa3b1b9262feea197777d503b5d9f3d9846116bfec268b2d0e23"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/officer_epithets2927.inc",
+    "archivePath": "reference-source/native-project/r92/native/officer_epithets2927.inc",
+    "bytes": 2962,
+    "sha256": "3fefe05a295fefdebaa0d769d19192d29830f001cccfff698b42e89e5ffc7b99"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/officer_looks2927.h",
+    "archivePath": "reference-source/native-project/r92/native/officer_looks2927.h",
+    "bytes": 22394,
+    "sha256": "ab5c460c01d0aa833ba5f66bdfe59fe78aaedf64218d29494b6cec351010f2b3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/opponent2922.c",
+    "archivePath": "reference-source/native-project/r92/native/opponent2922.c",
+    "bytes": 4819,
+    "sha256": "565dc2b51d33daac68515af0f03d7ed503804ed18f8f6d5eea805d4fb24f94a8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/opponent2922.h",
+    "archivePath": "reference-source/native-project/r92/native/opponent2922.h",
+    "bytes": 669,
+    "sha256": "6d34f6be497335389b4851e7f5ef18b4f927344e05ee5d75b8ad287d8fbe9227"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/passive_replacements104.h",
+    "archivePath": "reference-source/native-project/r92/native/passive_replacements104.h",
+    "bytes": 296,
+    "sha256": "794a290b712f7836ac3afb753437c14a766cd6b3b8ca120895b1d4bfa7ce39d6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/perf_q.h",
+    "archivePath": "reference-source/native-project/r92/native/perf_q.h",
+    "bytes": 2370,
+    "sha256": "7f591c7be8eb2d0c43157e1bccf74808d719a5f050ec7a7818d814eb3c367055"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/person_art74.h",
+    "archivePath": "reference-source/native-project/r92/native/person_art74.h",
+    "bytes": 212,
+    "sha256": "96ac9483f7f8b9fcfaa946dcb9c1fd33ee55dd119bdc8be94169bded6933041a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/phone_book106.S",
+    "archivePath": "reference-source/native-project/r92/native/phone_book106.S",
+    "bytes": 376,
+    "sha256": "765d770c4c733c2dbafe9b503d937f3804436178d18594c20c2eee60f2bd3301"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/phone_book106.c",
+    "archivePath": "reference-source/native-project/r92/native/phone_book106.c",
+    "bytes": 3358,
+    "sha256": "d7457ba12b994694ed195dd5a3ac63758278a0a7bb69d6aac307a09e05e664d8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/picker-actors.h",
+    "archivePath": "reference-source/native-project/r92/native/picker-actors.h",
+    "bytes": 6406,
+    "sha256": "bab9af344409ed42cfad71f6c7380120fe6da816e93a52d36ecabbeca0309c6b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/picker_footer2928.inc",
+    "archivePath": "reference-source/native-project/r92/native/picker_footer2928.inc",
+    "bytes": 1649,
+    "sha256": "2c4b442be020c1c99ed154c0eda783e075196047c91981eaf6d49645d9d0d6b2"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/picker_label2928.inc",
+    "archivePath": "reference-source/native-project/r92/native/picker_label2928.inc",
+    "bytes": 2312,
+    "sha256": "b7b376a5a10fcef91f4bae50aacf3452b67893a842820661c218360235742eab"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/picker_victory2928.inc",
+    "archivePath": "reference-source/native-project/r92/native/picker_victory2928.inc",
+    "bytes": 5307,
+    "sha256": "bd297dd0e4b67a40d446a03f4211d02d3e2d4f52232bc82200cdaac91651e095"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy195.S",
+    "archivePath": "reference-source/native-project/r92/native/policy195.S",
+    "bytes": 691,
+    "sha256": "3a0faf0f2014358899f8a82d4f4f56f343152d15d8f87943a1bbcb78dbf49f0f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy195.c",
+    "archivePath": "reference-source/native-project/r92/native/policy195.c",
+    "bytes": 10834,
+    "sha256": "fd0c32a5317b7e514ffa588e20b43df72e14ea4f663ed0e09ec2492902b4d8e9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy195.h",
+    "archivePath": "reference-source/native-project/r92/native/policy195.h",
+    "bytes": 3079,
+    "sha256": "c53b6077c5d4e440546602bb7eafe5376b671a63d15da6484487d7f36091b6b5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy195.ld",
+    "archivePath": "reference-source/native-project/r92/native/policy195.ld",
+    "bytes": 163,
+    "sha256": "1aac76eeb3f8f979afe2ac1f58a8c432767990b7967d9e2b9de703831ae3827d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy_core195.c",
+    "archivePath": "reference-source/native-project/r92/native/policy_core195.c",
+    "bytes": 3341,
+    "sha256": "97cb720d951e4d3d78d4ec06c0974ebd6a98247c047b937173f659420b748502"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy_data195.h",
+    "archivePath": "reference-source/native-project/r92/native/policy_data195.h",
+    "bytes": 8472,
+    "sha256": "3c3df5da6f27c11d9b5216e8f7bf991513abe4c17e050fc5d730a5fa64c67792"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/portrait147.c",
+    "archivePath": "reference-source/native-project/r92/native/portrait147.c",
+    "bytes": 1872,
+    "sha256": "a8f44f9a7e065927bc6442c7024b15112fc906e1e4bd1cefeeda3f857c06ba59"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/portraits52.c",
+    "archivePath": "reference-source/native-project/r92/native/portraits52.c",
+    "bytes": 5766,
+    "sha256": "a7a37ec166f3760c0aff0e4e8f0e97e6dfd81d9d9ac7119c591f595ae7efce2c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/presets10.h",
+    "archivePath": "reference-source/native-project/r92/native/presets10.h",
+    "bytes": 473110,
+    "sha256": "f796e6665d3c77bca5addd61d44ef9359fc82b25c7a1d6097c791cdd588827fd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/profile_config_retry2918.S",
+    "archivePath": "reference-source/native-project/r92/native/profile_config_retry2918.S",
+    "bytes": 372,
+    "sha256": "4c0644a0cb913d5854ad01111359cb68f94ccdfc8526945661cd1ee066d923ab"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/profile_config_retry2918.c",
+    "archivePath": "reference-source/native-project/r92/native/profile_config_retry2918.c",
+    "bytes": 1348,
+    "sha256": "3cf414ad368f092358b7f879fe8050303edeb1bedcb53f8169bd54d97603ed01"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/profile_ui2922.c",
+    "archivePath": "reference-source/native-project/r92/native/profile_ui2922.c",
+    "bytes": 3189,
+    "sha256": "d8b2c2ca70455aa2ece3d67db8411f556ae4ab22be16fdf6e5000eeefba6f35b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/profile_ui2922.h",
+    "archivePath": "reference-source/native-project/r92/native/profile_ui2922.h",
+    "bytes": 215,
+    "sha256": "214d92435c15b2c576f4531fc948f568a841efcec12555326e15abee651035c4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/progression104.c",
+    "archivePath": "reference-source/native-project/r92/native/progression104.c",
+    "bytes": 4733,
+    "sha256": "4465b62040648239f25025e679e30975098add856958bd5443c35c53dbfa245e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/progression104.h",
+    "archivePath": "reference-source/native-project/r92/native/progression104.h",
+    "bytes": 537,
+    "sha256": "909ac550490917092d59317889192fbf525c3019b0298fee9be962041b15eed6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/progression92.S",
+    "archivePath": "reference-source/native-project/r92/native/progression92.S",
+    "bytes": 227,
+    "sha256": "85b8080dcdb944d66bb3309edebe19fcae15faf4541a2663d6a36dc9e52551a6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/progression92.c",
+    "archivePath": "reference-source/native-project/r92/native/progression92.c",
+    "bytes": 6002,
+    "sha256": "d6f6eeac413996277f746c3a5738b05525cc7d1eea24e1cb93426b7875738d2a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/progression_data104.h",
+    "archivePath": "reference-source/native-project/r92/native/progression_data104.h",
+    "bytes": 256,
+    "sha256": "e77308fbf5dbef8247fccec5918e3c100d1942365547727c0ba7ceac01f5e4cc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/public55.h",
+    "archivePath": "reference-source/native-project/r92/native/public55.h",
+    "bytes": 4283,
+    "sha256": "d559cdd64d37be1ae8d4849c532b0f897e0c67f9758466c1b7c8aad1cfbf553d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/public_roots55.h",
+    "archivePath": "reference-source/native-project/r92/native/public_roots55.h",
+    "bytes": 8895,
+    "sha256": "d228babd792b657d3871605049a3527aefafef3c74a9ba099f86f0d1d2e526ab"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven105.S",
+    "archivePath": "reference-source/native-project/r92/native/raven105.S",
+    "bytes": 5847,
+    "sha256": "b032487fd45a2eef43d48443ef06621195c6b1320e53db831b6bfdab3a731a6f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven105.ld",
+    "archivePath": "reference-source/native-project/r92/native/raven105.ld",
+    "bytes": 273,
+    "sha256": "50c06264f73db641d033d37ca2c1b0fbe2c17440ae79d3927d145bd4fada7b90"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_asset108.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_asset108.h",
+    "bytes": 345,
+    "sha256": "ccb20250068e18ee7803e0bbc3a879295b85b229422bfc22e9531916c5f11e3c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_atlas109.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_atlas109.c",
+    "bytes": 2446,
+    "sha256": "d4fe9663ad37088b8501fa232498c5839d44f542dd99eb1e53ca728897b5d9f9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_extract140.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_extract140.c",
+    "bytes": 20960,
+    "sha256": "c4135da573b31f3b0b4a936c2cdfceaf98ef277f35e338ac2a017c3a9ab4dcbb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_extract140.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_extract140.h",
+    "bytes": 811,
+    "sha256": "fd5f9881cf8fc8a98018f956f52f5dc1fe7e80731041922744abc09c29221f32"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_flow141.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_flow141.c",
+    "bytes": 10573,
+    "sha256": "af9278cb1d11794af6b3b8aa78d70918fd97c831928f19f8053ac8bb397a6ec6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_flow141.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_flow141.h",
+    "bytes": 641,
+    "sha256": "ab0b2a8acf4a479f45af19decd530572a96e4656f622330b6876d07b286713f6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_language109.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_language109.c",
+    "bytes": 7226,
+    "sha256": "8d3256a21a8fd853123a82b735d8dbb19cd6eaa9f7daad88f04c6694b293bb40"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_loader108.S",
+    "archivePath": "reference-source/native-project/r92/native/raven_loader108.S",
+    "bytes": 960,
+    "sha256": "64bfc36ef76f33ab1ce1922fe4fe13f3ac31ea9d1ad9261c3ee7af397e01b3c4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_loader108.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_loader108.c",
+    "bytes": 9828,
+    "sha256": "64cb88d1f30b49da203829ab5ccea50a48949a4e16bcda6b34d69a22dc7e63ca"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_merge108.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_merge108.c",
+    "bytes": 32275,
+    "sha256": "b343f657f2574ecb58672bd298fa07d0a4a31e7f7ffb1a8e860bf3fe2ad9551c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_merge108.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_merge108.h",
+    "bytes": 1099,
+    "sha256": "685b7d76c6971fc8002cab00d3be352b06884d5e25f64db01ee57311f982961d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_orders138.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_orders138.c",
+    "bytes": 22473,
+    "sha256": "ed781152a91f3ac25a0147dfdba64c269addbd38746be384fb5836e6eefc59ba"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_orders138.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_orders138.h",
+    "bytes": 726,
+    "sha256": "9eefc6e96bb038c5e167f0b44ac4089403c4d0e3489f732e4c8684cc036b5091"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_reward142.S",
+    "archivePath": "reference-source/native-project/r92/native/raven_reward142.S",
+    "bytes": 2831,
+    "sha256": "05f170cf5b60f79c03b6acd11f9fe617129dcf5a2d8c0a5276b3b52cec8f2f43"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_reward142.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_reward142.c",
+    "bytes": 4814,
+    "sha256": "284dac9fc4478f4f520f8440166defe4b0495cf9a4cbd0d7251555985b170929"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_routes139.S",
+    "archivePath": "reference-source/native-project/r92/native/raven_routes139.S",
+    "bytes": 431,
+    "sha256": "2c15343c5f8c57112af362473c8cafd3140bf601d3dce14020a05d7c32783fdd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_routes139.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_routes139.c",
+    "bytes": 15464,
+    "sha256": "e8172028adad208c944574513500924230bc465d1506e7e3a052f52824756d5f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_routes139.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_routes139.h",
+    "bytes": 692,
+    "sha256": "646cc6c0eaf846e60c013f7d1de26eddd0729b293bfeaee2ca2963a66869f0ac"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_story137.S",
+    "archivePath": "reference-source/native-project/r92/native/raven_story137.S",
+    "bytes": 741,
+    "sha256": "7565286ee80c6e9007f7993d13bbd7495a1302870cd9fa2341130394bd120092"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_story137.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_story137.c",
+    "bytes": 17044,
+    "sha256": "5bdfa2eb77ed8ac5829dc6e29fe349215b5e8ea1a88729be10c16e3e33f1aa84"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_story137.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_story137.h",
+    "bytes": 562,
+    "sha256": "efa239d58c37c5ad04bf3463fea7a7fde9bdb6ea0cc1a95e2f314673e91df61f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_tables105.h",
+    "archivePath": "reference-source/native-project/r92/native/raven_tables105.h",
+    "bytes": 1131,
+    "sha256": "56607c10737451ff531284f7b91b2548adb61e1a3dc28901ca1f0d872114eccb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/raven_unlock143.c",
+    "archivePath": "reference-source/native-project/r92/native/raven_unlock143.c",
+    "bytes": 1404,
+    "sha256": "04526ae0f69b501b86e224345ab33b0dbdb97976e433d3082c4618f1d1d85f8a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism2918.c",
+    "archivePath": "reference-source/native-project/r92/native/realism2918.c",
+    "bytes": 18071,
+    "sha256": "45f862f4c547329fd4295f3d636622f585eda79fc16e1f3c8a21dd5012c261cd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism2918.h",
+    "archivePath": "reference-source/native-project/r92/native/realism2918.h",
+    "bytes": 1565,
+    "sha256": "886c994f72e9441bc71d469cab3e21ae75681f625cd7abeeab5bee6997abf41c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.S",
+    "archivePath": "reference-source/native-project/r92/native/realism_orders2918.S",
+    "bytes": 2509,
+    "sha256": "a290ee79cb72355debb1fe64f07354617d9749f192a39892aa6064a836f37626"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.c",
+    "archivePath": "reference-source/native-project/r92/native/realism_orders2918.c",
+    "bytes": 4029,
+    "sha256": "7360df3c8daf3368eff47726610ce3e85f176c3d54b5395d06b3f0a08e4f8dae"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.h",
+    "archivePath": "reference-source/native-project/r92/native/realism_orders2918.h",
+    "bytes": 179,
+    "sha256": "f166ac259776cf64fe4213aaeca63aafba358df37da473552514236c1c6f8b4e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.ld",
+    "archivePath": "reference-source/native-project/r92/native/realism_orders2918.ld",
+    "bytes": 276,
+    "sha256": "3aaee3deb59ba73b52170ca9154d6a33e58117d3bf02904bd9bcc5573379011d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_supply_ui2918.c",
+    "archivePath": "reference-source/native-project/r92/native/realism_supply_ui2918.c",
+    "bytes": 6523,
+    "sha256": "32442ed0fa55752f2d3f6d174f9413734ec5f2678387ed14ff9ddaa99f270767"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_supply_ui2918.h",
+    "archivePath": "reference-source/native-project/r92/native/realism_supply_ui2918.h",
+    "bytes": 170,
+    "sha256": "5430a3cded13c577ca3970d98b02178ee574e4d37e3ec2e6751e175bbcdd3aa6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.S",
+    "archivePath": "reference-source/native-project/r92/native/realism_visibility_ui2918.S",
+    "bytes": 5015,
+    "sha256": "ac0e988d77e90ffdb2dc60147c2bf68cd36b0a271d75d733a8760bfd838d6877"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.c",
+    "archivePath": "reference-source/native-project/r92/native/realism_visibility_ui2918.c",
+    "bytes": 8614,
+    "sha256": "d2b853dbe9d88d28e11d04bb25c936b956ed999b928f184c13a6f7c5ba30fccf"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.h",
+    "archivePath": "reference-source/native-project/r92/native/realism_visibility_ui2918.h",
+    "bytes": 739,
+    "sha256": "cf844163632c089c4d21d4cf6214c4555ea5c1a617618c9e81dc0dab8c7d8f4e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.ld",
+    "archivePath": "reference-source/native-project/r92/native/realism_visibility_ui2918.ld",
+    "bytes": 365,
+    "sha256": "4359adf496174686f28d10a385ffd90ccbfdda6e696079e78cefd91eadb91bee"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.c",
+    "archivePath": "reference-source/native-project/r92/native/receipts92.c",
+    "bytes": 17765,
+    "sha256": "5170b358866ec7e4c302a87727f7cb3e0da0cf6d7ac3a4d3ac91059daa5e7182"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.h",
+    "archivePath": "reference-source/native-project/r92/native/receipts92.h",
+    "bytes": 2710,
+    "sha256": "7a971fe06da4952ff8ba5dc2a2f69cf3a320c22cb2d0e3c4a34e7f077112d329"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend92.S",
+    "archivePath": "reference-source/native-project/r92/native/recommend92.S",
+    "bytes": 1143,
+    "sha256": "00dc92640eb70fae49171171b107fd8c29f5086e0d9b5b1eebfa06c0dad98517"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend92.c",
+    "archivePath": "reference-source/native-project/r92/native/recommend92.c",
+    "bytes": 20398,
+    "sha256": "a9171cec72607c4108b66bce56eeff5868f6ff08bfe6e92880b8d1741f157b03"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend_countries2925.h",
+    "archivePath": "reference-source/native-project/r92/native/recommend_countries2925.h",
+    "bytes": 34542,
+    "sha256": "6d0a5cc5198770073ff49e1cdf4ec4d459fed675412bf2fb299f01558e3abf98"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend_widgets106.h",
+    "archivePath": "reference-source/native-project/r92/native/recommend_widgets106.h",
+    "bytes": 611,
+    "sha256": "23d7dcbdfb21898b51e0f1d315d9a173f9b3ccd0c7004bfbb6af0ca923e0455c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/registers92.inc",
+    "archivePath": "reference-source/native-project/r92/native/registers92.inc",
+    "bytes": 1571,
+    "sha256": "4d4766aace32416a098c60effd9da7598cd1e1ca67aa524d94372253ac49420f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/release_profile73.h",
+    "archivePath": "reference-source/native-project/r92/native/release_profile73.h",
+    "bytes": 151,
+    "sha256": "3ef0d70a9302b44487bbf1870b98e0daada726e3b6734ab1d6294c6d5f472a2e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/render_texture_lease124.h",
+    "archivePath": "reference-source/native-project/r92/native/render_texture_lease124.h",
+    "bytes": 378,
+    "sha256": "0daf630fa166c601d5529c2cbd05521aa6dcefe9685af261ac2574347a9b3ab4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_apply.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_apply.inc",
+    "bytes": 1097,
+    "sha256": "efd6f4d0669b668a9f2858c3b5bc9d457a08331763738556aee2a3d3b359af7d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_bundle2934.h",
+    "archivePath": "reference-source/native-project/r92/native/rep_bundle2934.h",
+    "bytes": 1228,
+    "sha256": "a7ac18a8b954a754a4d1027c1568ab065423c3b1d81867cc023f6af62470e1d6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_contract_ui.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_contract_ui.inc",
+    "bytes": 51671,
+    "sha256": "00b3516539308f6ed7a3d1d5eae71ded9e78a4305ea4c20de7c46148221f63d0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_contracts.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_contracts.inc",
+    "bytes": 5345,
+    "sha256": "b0d1184dfd2f4e2b31b99a61c86a41a38fb14ec6150d192993f832526dddb63d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_journal.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_journal.inc",
+    "bytes": 3262,
+    "sha256": "43f4c1e64f3cb5456cd2ec836b99e8d2156c6cf6fc72e0f378a40dd7343adb5b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_rules.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_rules.inc",
+    "bytes": 6409,
+    "sha256": "66167189ea6245886433d8129af24780bbc25c2ea16de8a6734272a65ff476dd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_runtime.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_runtime.inc",
+    "bytes": 6943,
+    "sha256": "c2708b4b474407060e1a2c140355fd9dc3ce3ca3e3ffa15281890a6aaa6fa672"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_ui.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_ui.inc",
+    "bytes": 5794,
+    "sha256": "763c4c57d2f8a7abc96c3a8c91cbd0c6d0a96a71d260e176b59ce4a727e7695b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rep_world_routes.inc",
+    "archivePath": "reference-source/native-project/r92/native/rep_world_routes.inc",
+    "bytes": 5192,
+    "sha256": "994aa451909760999809a2e41a6a6c3d3d163353212b90957316d31f237852e1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/reward_readability2935.inc",
+    "archivePath": "reference-source/native-project/r92/native/reward_readability2935.inc",
+    "bytes": 8404,
+    "sha256": "eb08a57f762849a93e705c41d55e9d35524e7b360d7fe3071175f1f731ec182e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/reward_slots157.S",
+    "archivePath": "reference-source/native-project/r92/native/reward_slots157.S",
+    "bytes": 618,
+    "sha256": "dff1740fd7f34c2d45474c357cf902f8a4a6e1b76be96f1199fc100a755ec8c1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/reward_slots157.c",
+    "archivePath": "reference-source/native-project/r92/native/reward_slots157.c",
+    "bytes": 2473,
+    "sha256": "d8af470673f966f604a0eed6ee3b536f9fca512e1959f0d3d571e03cc0b8a09b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/reward_stars157.h",
+    "archivePath": "reference-source/native-project/r92/native/reward_stars157.h",
+    "bytes": 445,
+    "sha256": "15455013b1658080188a88313364b34d1da8d13069e34726f6822112cde7f317"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rewards148.S",
+    "archivePath": "reference-source/native-project/r92/native/rewards148.S",
+    "bytes": 845,
+    "sha256": "0b5ae3405c56f3a0c8269463236e39c787bc1132c15222aff5757cc6fede7561"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/rewards148.c",
+    "archivePath": "reference-source/native-project/r92/native/rewards148.c",
+    "bytes": 11297,
+    "sha256": "33fee2f558ae96bf7bb3013850ce6f26a5760966fd5567a3b66b4847092aafe7"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/roster61.S",
+    "archivePath": "reference-source/native-project/r92/native/roster61.S",
+    "bytes": 1892,
+    "sha256": "531121f08795043bb53d5a2db4425236aadd20894c6eae3643ae6a1f9ecb4016"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/roster61.c",
+    "archivePath": "reference-source/native-project/r92/native/roster61.c",
+    "bytes": 8411,
+    "sha256": "46ce7f020ee73dae03e49f0bcfdd9d1eb5a820d63321cd789dfc4e19c9b628a6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/save150.S",
+    "archivePath": "reference-source/native-project/r92/native/save150.S",
+    "bytes": 1269,
+    "sha256": "1964d403a7b1ae6edea9c4954f32a7bac6fa2d823bd1563ec7c94d411c50782d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/save_sync.h",
+    "archivePath": "reference-source/native-project/r92/native/save_sync.h",
+    "bytes": 432,
+    "sha256": "2700148603a1b338c1a77338f7cc6765c36afda9b7c09bb2a1895d436e3d483d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/saveguard2915.S",
+    "archivePath": "reference-source/native-project/r92/native/saveguard2915.S",
+    "bytes": 2358,
+    "sha256": "b4232f6c12b24d1d41c7e3f613dd81e5262287540cead0154c0f0e6bac88d16c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/saveguard2915.c",
+    "archivePath": "reference-source/native-project/r92/native/saveguard2915.c",
+    "bytes": 8503,
+    "sha256": "cdd74d1370a460fdb21696fb8b05e4f8ae4e3bb4168c8d9920da0376981c38d1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/scenario_skills2923.h",
+    "archivePath": "reference-source/native-project/r92/native/scenario_skills2923.h",
+    "bytes": 6743,
+    "sha256": "ef79bf60d0c5fc723bc9712fce94f54ea50c4079fe098810ec6c3eb8e4fdb0ba"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/sea_art2926.h",
+    "archivePath": "reference-source/native-project/r92/native/sea_art2926.h",
+    "bytes": 2496,
+    "sha256": "fa155901108dff91653515a281afdb3fc14b45efb9364cfd16b9c71d1a46a8f5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/sea_chart2926.S.inc",
+    "archivePath": "reference-source/native-project/r92/native/sea_chart2926.S.inc",
+    "bytes": 902,
+    "sha256": "d16feca2c8155021bcf021fa5f6e7e2909fbf3797c517253686965175de612af"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/sea_chart2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/sea_chart2926.inc",
+    "bytes": 4756,
+    "sha256": "08eaf00206fbfbab18ae08b6d9281922d1170385c35419822d7ff13c34335443"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/search48.S",
+    "archivePath": "reference-source/native-project/r92/native/search48.S",
+    "bytes": 1750,
+    "sha256": "8fb1a0124fe4e503eb628e58a4bf82754206fdfd8b5f3896f52e3b475152f8d6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/search48.c",
+    "archivePath": "reference-source/native-project/r92/native/search48.c",
+    "bytes": 5275,
+    "sha256": "8801f71422e071ccf9942e6bb62881ebcdbf8d1e14009af183f5f516730b0e13"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/search48.h",
+    "archivePath": "reference-source/native-project/r92/native/search48.h",
+    "bytes": 650,
+    "sha256": "a0af97090c8583b2893f96479f1f5359bfa9b12853b208c818eb4079020e3b32"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/search_bridge48.c",
+    "archivePath": "reference-source/native-project/r92/native/search_bridge48.c",
+    "bytes": 3311,
+    "sha256": "58c04586e541dd29a001e4322077fc0eff0433b594d270d5f1c967be4fa206cf"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/settings144.h",
+    "archivePath": "reference-source/native-project/r92/native/settings144.h",
+    "bytes": 4139,
+    "sha256": "e96276bda6fd52711c90bd3aae43f2796bad956be170a77f3d9ea617973f24bf"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/settings_controls2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/settings_controls2926.inc",
+    "bytes": 1646,
+    "sha256": "df6af298fe0bdada4cc1ebec7892d1c65ff36465d129c6d5036758c6762b4460"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skill_art157.h",
+    "archivePath": "reference-source/native-project/r92/native/skill_art157.h",
+    "bytes": 27080,
+    "sha256": "b37437a0cf5cfd73391f8c119eb3629ce252e9d76c3db97ea5eb4b863dce1e13"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skill_level_badge2930.h",
+    "archivePath": "reference-source/native-project/r92/native/skill_level_badge2930.h",
+    "bytes": 513,
+    "sha256": "14204787f3d8474227b767841e043aaf3236660172ade048d55aebd0ab2dbc46"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skill_lookup151.c",
+    "archivePath": "reference-source/native-project/r92/native/skill_lookup151.c",
+    "bytes": 1787,
+    "sha256": "3cfd208dd3427381a014ed4a8d629b6faf4591d226bfaf9a70d7f759ea3be311"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skill_merges158.h",
+    "archivePath": "reference-source/native-project/r92/native/skill_merges158.h",
+    "bytes": 597,
+    "sha256": "bfe047e0e61965e1d1b5fdafccab7426ee976b8dfc2e598d678d06eb8ff9aa82"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skill_value144.S",
+    "archivePath": "reference-source/native-project/r92/native/skill_value144.S",
+    "bytes": 811,
+    "sha256": "eaa16fdeb89e0f9196fb1b6c300b857c81d0be83b17476b6fb35a4e360ab34e9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skills59.S",
+    "archivePath": "reference-source/native-project/r92/native/skills59.S",
+    "bytes": 2699,
+    "sha256": "51098cfafd69842646b220896739406dd19469ceb4ebb55e4f7768a4858d3821"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skills59.c",
+    "archivePath": "reference-source/native-project/r92/native/skills59.c",
+    "bytes": 7625,
+    "sha256": "dcc8a8079abf4b3659ed1edcb95778a7c9f7ad0f2cd9ca920e12c90cde98dfeb"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skills98.S",
+    "archivePath": "reference-source/native-project/r92/native/skills98.S",
+    "bytes": 5694,
+    "sha256": "329c5ac8750f0d56bd2ba2ea09a7a0d7c66160b5534cd824b8d70da71fe6d54f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skills98.c",
+    "archivePath": "reference-source/native-project/r92/native/skills98.c",
+    "bytes": 25917,
+    "sha256": "796163b8be1b5aa23c63255d8d3592b61756edd71f63cc3d863cde1449701958"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skills98_tables.h",
+    "archivePath": "reference-source/native-project/r92/native/skills98_tables.h",
+    "bytes": 26699,
+    "sha256": "b0801073604371bdca42ad7d42e7c36db3550b9744be081b9e47c4fc93b0b024"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin48.c",
+    "archivePath": "reference-source/native-project/r92/native/skin48.c",
+    "bytes": 2881,
+    "sha256": "3b6ed5513b7a51ecb8ebf9d3e2b22f4760d3b87b2519e8fff13c2409c89e9fd5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin_catalog2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/skin_catalog2926.inc",
+    "bytes": 28638,
+    "sha256": "d45e49aa2707ade5be2d5e24fee2ece99d91e7e66142cbb0ac826e124230f40a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin_catalog_art2926.h",
+    "archivePath": "reference-source/native-project/r92/native/skin_catalog_art2926.h",
+    "bytes": 13018,
+    "sha256": "21dd2ada0332c2a2fa6d7887e75965447a698f4c390f940daa61fdd361717d2c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin_catalog_entry2926.inc",
+    "archivePath": "reference-source/native-project/r92/native/skin_catalog_entry2926.inc",
+    "bytes": 1348,
+    "sha256": "b2f96542fd1fc2d60f30f6099a35a64bb86718fb269be3bb3b6691ca67d69636"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/speed_bridge17.c",
+    "archivePath": "reference-source/native-project/r92/native/speed_bridge17.c",
+    "bytes": 5447,
+    "sha256": "5f2fb79136064f587ada13ef2767d8f9ff21405b4c8bf1c19b090908c2ed6509"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/speed_protocol17.h",
+    "archivePath": "reference-source/native-project/r92/native/speed_protocol17.h",
+    "bytes": 1411,
+    "sha256": "d4042b5bb14c507e28a4ed7f76ff3e8608031ce8e2af8ee2b92533f6a73b4bc1"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_cover_data2922.h",
+    "archivePath": "reference-source/native-project/r92/native/stage_cover_data2922.h",
+    "bytes": 19266,
+    "sha256": "eeae5352523202e1991c8efb56a90b1ca9117842ddcb8881f27e8b364d61158d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_preview148.h",
+    "archivePath": "reference-source/native-project/r92/native/stage_preview148.h",
+    "bytes": 4157,
+    "sha256": "138abdb2bb965145a070f3b02575d7adbdc993f4f6e75a1ad8861c151714c6b4"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_reward2918.S",
+    "archivePath": "reference-source/native-project/r92/native/stage_reward2918.S",
+    "bytes": 3103,
+    "sha256": "ac0fcd4fcf0376ecc4ca834471265c16e9f65d50f56fa2ba6b427605e6cc98d5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_reward2918.c",
+    "archivePath": "reference-source/native-project/r92/native/stage_reward2918.c",
+    "bytes": 14035,
+    "sha256": "0e8e2b2130fb0b884513cb271d2a58b261d7ebe95c3d12721f6e5b14b2043060"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_reward2918.h",
+    "archivePath": "reference-source/native-project/r92/native/stage_reward2918.h",
+    "bytes": 411,
+    "sha256": "5b487399257a6dcf14d6ebcf559a491fe01cfbe71ec27568ddb361a8374d8e34"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_reward_ui2918.c",
+    "archivePath": "reference-source/native-project/r92/native/stage_reward_ui2918.c",
+    "bytes": 5446,
+    "sha256": "c4b33f5eb68b7345540cb5b6d5552870ae7f03c530f4f2e74aa01d4357b4f8d6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_reward_ui2918.h",
+    "archivePath": "reference-source/native-project/r92/native/stage_reward_ui2918.h",
+    "bytes": 243,
+    "sha256": "42c8fad95791e8ef58760f97c10cb60582b82f8701faa334ddea3ea2ab7fa165"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_thumbnail2918.S",
+    "archivePath": "reference-source/native-project/r92/native/stage_thumbnail2918.S",
+    "bytes": 332,
+    "sha256": "44681496ea7d5d09cb0dba017e871d460476059879674ac02af19a93d3630d18"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_thumbnail2918.c",
+    "archivePath": "reference-source/native-project/r92/native/stage_thumbnail2918.c",
+    "bytes": 3302,
+    "sha256": "04f547ac8a8aee671bb9cb3883bdeb84ff9666e787b7f5b722ba94ceccc5499c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/stage_tree165.h",
+    "archivePath": "reference-source/native-project/r92/native/stage_tree165.h",
+    "bytes": 1194,
+    "sha256": "831f2decff36e8e1db277233a9464543249ed8316ede2b20270e3806795725f8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/starter2922.S",
+    "archivePath": "reference-source/native-project/r92/native/starter2922.S",
+    "bytes": 237,
+    "sha256": "14105ded1c94e37879a63031fcb9fd3d14feeb621c189306332757033987cf96"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/starter2922.c",
+    "archivePath": "reference-source/native-project/r92/native/starter2922.c",
+    "bytes": 1141,
+    "sha256": "a050cce6888d8bcc45cfce459917d3d63aff23f14d4bca2d73630af6660331cd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/starter2922.h",
+    "archivePath": "reference-source/native-project/r92/native/starter2922.h",
+    "bytes": 320,
+    "sha256": "898a2f63c2ba1fae4ea85f0788f20810826db604c57786ebf3293d1d43147e6c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/startup_termination79.c",
+    "archivePath": "reference-source/native-project/r92/native/startup_termination79.c",
+    "bytes": 3828,
+    "sha256": "880f53834f1f34d824d919bb0e9f6cd0a8e50bdaba9621b3d6b68ae4fe8505c0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/startup_trace78.c",
+    "archivePath": "reference-source/native-project/r92/native/startup_trace78.c",
+    "bytes": 4269,
+    "sha256": "e1a15807332f76da28544b0b5bab7984ad59fc236b261878ae265aaaa9d7fa84"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/static_reloc_gate211.py",
+    "archivePath": "reference-source/native-project/r92/native/static_reloc_gate211.py",
+    "bytes": 5452,
+    "sha256": "b1d98696886830b3ab6761ffb85233acb6f1d63a51b90ff18be8fb683832d398"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/sync26.c",
+    "archivePath": "reference-source/native-project/r92/native/sync26.c",
+    "bytes": 5136,
+    "sha256": "08ae923cc6265762f9979b15c433d4a73e370d2d2b250f51cc3f97fb76b7e261"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/tactics26.h",
+    "archivePath": "reference-source/native-project/r92/native/tactics26.h",
+    "bytes": 2923,
+    "sha256": "af35d5fd20b8cd4509fcc75c4a84cf87fdfbce2cc8f81ec45caba94437d3124e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/technology2928.c",
+    "archivePath": "reference-source/native-project/r92/native/technology2928.c",
+    "bytes": 25869,
+    "sha256": "4d0d683d78076bb3289ac279577a4d83d18e72603951c198fc02bb80b8969367"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/technology2928.h",
+    "archivePath": "reference-source/native-project/r92/native/technology2928.h",
+    "bytes": 1017,
+    "sha256": "955cd6ed36cce262982979d980535218a6a7bc324df2f215475fd2d13dcde37d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/technology_icons2932.h",
+    "archivePath": "reference-source/native-project/r92/native/technology_icons2932.h",
+    "bytes": 16747,
+    "sha256": "7678bc8aac943e285e477f29ad966280b8d8c3777a91c27731730c34dc2044fa"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/texture149.c",
+    "archivePath": "reference-source/native-project/r92/native/texture149.c",
+    "bytes": 5490,
+    "sha256": "e8d9659bd4733a23ede4869d3d13f0580a76baa7b1824c0e450cf2be3808b237"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/tooltips176.c",
+    "archivePath": "reference-source/native-project/r92/native/tooltips176.c",
+    "bytes": 11266,
+    "sha256": "343b218386704e3bb12f6e9030c76c1b0d5a109ed34d75319ae868e8707c1f18"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/transitions149.S",
+    "archivePath": "reference-source/native-project/r92/native/transitions149.S",
+    "bytes": 834,
+    "sha256": "c21acecbcd246e08019eca14b2900bbb0f81231fc9e4f2b9bf94c236f46eccbc"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/transitions149.c",
+    "archivePath": "reference-source/native-project/r92/native/transitions149.c",
+    "bytes": 4118,
+    "sha256": "8a4e23c1c0f62bfca0acc4af6a031e028dc0fcf1406f118b5f6bf709c5348631"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turn_timing_core2930.h",
+    "archivePath": "reference-source/native-project/r92/native/turn_timing_core2930.h",
+    "bytes": 3053,
+    "sha256": "504837a8546d1fd2e1ffeb2621e3d441b5927d1640deca13505df4b1232c682f"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turn_timing_runtime2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/turn_timing_runtime2930.inc",
+    "bytes": 5810,
+    "sha256": "61d3b2dbd0ff70a0d59cf780cb9c0213a3064a9804c1606bcde620a9af903550"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turns92.S",
+    "archivePath": "reference-source/native-project/r92/native/turns92.S",
+    "bytes": 1743,
+    "sha256": "1f65f5ad2f9f372920c70efc48689fd093b3932339a311f370024de8971f7aae"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turns92.c",
+    "archivePath": "reference-source/native-project/r92/native/turns92.c",
+    "bytes": 9549,
+    "sha256": "f6143a5271080db471c3763c5dba9a93239f09b706c69428cf7006f632ec4d5e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turns92.h",
+    "archivePath": "reference-source/native-project/r92/native/turns92.h",
+    "bytes": 901,
+    "sha256": "45fcfa8e0992f75ea6e222f64589e7c77c222b145d730b2302cd6e16c2f6281a"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui50.S",
+    "archivePath": "reference-source/native-project/r92/native/ui50.S",
+    "bytes": 8014,
+    "sha256": "45b2d846c304b5b48cf3180215002ac1eef7c53187923c22f1b9add26045f331"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui50.c",
+    "archivePath": "reference-source/native-project/r92/native/ui50.c",
+    "bytes": 16054,
+    "sha256": "f63f7bfe46b67ab6466fe71e0581948a11b9d1656f28eb75d1281ff35327b237"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui50.h",
+    "archivePath": "reference-source/native-project/r92/native/ui50.h",
+    "bytes": 3654,
+    "sha256": "f085d32a5cbd974e5f411d66817e7b3b5ca92185143d34d0a003212554b2b9ef"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui52.c",
+    "archivePath": "reference-source/native-project/r92/native/ui52.c",
+    "bytes": 13866,
+    "sha256": "cb2c90f2ac41d59a0e8bda5998de9a910bb664eaa5e94c069952465d9aef684d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui53.c",
+    "archivePath": "reference-source/native-project/r92/native/ui53.c",
+    "bytes": 2327,
+    "sha256": "a42ff406b2158cd690785c2ce9c47e448cd6e4d157cf61ad1876b83acdfaa588"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui54.c",
+    "archivePath": "reference-source/native-project/r92/native/ui54.c",
+    "bytes": 2250,
+    "sha256": "bf10f0b9bac4cfb41c496c02413645d1636afbfe275e3063a5d95e893f61f993"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui55.c",
+    "archivePath": "reference-source/native-project/r92/native/ui55.c",
+    "bytes": 1851,
+    "sha256": "48493abfc6f114212068167994b08e3c9892fc54d466755750a131295dc0cc4c"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui58.S",
+    "archivePath": "reference-source/native-project/r92/native/ui58.S",
+    "bytes": 2601,
+    "sha256": "16a3ae9898efb97255c9788805070b72f879c12445ec8967b49f3f54a28cbac0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui59.S",
+    "archivePath": "reference-source/native-project/r92/native/ui59.S",
+    "bytes": 1207,
+    "sha256": "63adf23194e7d5182e8a264099c8e5e599861ff071bb36d7421ac9547db12ab3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui59.c",
+    "archivePath": "reference-source/native-project/r92/native/ui59.c",
+    "bytes": 4596,
+    "sha256": "4bada090f8e19b92cff5637835e07a92bc0c522f14935aeed1d80d0cadf63958"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui_bridge50.c",
+    "archivePath": "reference-source/native-project/r92/native/ui_bridge50.c",
+    "bytes": 4235,
+    "sha256": "0d57ab4b9c3f054c33d1eca4594893208672960030a68fe0a80a1315b0f753a9"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui_scale2930.inc",
+    "archivePath": "reference-source/native-project/r92/native/ui_scale2930.inc",
+    "bytes": 3717,
+    "sha256": "c07201be26d9ccc9795bb239962d17cb01835f3afe5675ea258cc4e8f84bf7d6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/undo178.S",
+    "archivePath": "reference-source/native-project/r92/native/undo178.S",
+    "bytes": 1443,
+    "sha256": "fea64be48e2792e26bf945a482108178fd72b2aefec4e0cdf799d306c4055174"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/undo178.c",
+    "archivePath": "reference-source/native-project/r92/native/undo178.c",
+    "bytes": 17815,
+    "sha256": "dba6826f5ca16bd90d6aac7179aa0f4d3ae0e98ba0842c130af91905aee6ebcd"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/undo178.h",
+    "archivePath": "reference-source/native-project/r92/native/undo178.h",
+    "bytes": 1259,
+    "sha256": "ae2075f85d2f1d8e5339911e1bb39ff2da80f3132ed70fb8bc23c33394e5362e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/upgrade67.S",
+    "archivePath": "reference-source/native-project/r92/native/upgrade67.S",
+    "bytes": 1528,
+    "sha256": "a21e0567e2c70ceb97709cb5e61f159303b574b879bcdcef995c4293d7564d1d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/upgrade67.c",
+    "archivePath": "reference-source/native-project/r92/native/upgrade67.c",
+    "bytes": 1325,
+    "sha256": "aa9cb55ce08f93319ddba43dd8152944791cab0ce2ff201ea5bae91f4fc631c5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/upgrade_caps67.h",
+    "archivePath": "reference-source/native-project/r92/native/upgrade_caps67.h",
+    "bytes": 46913,
+    "sha256": "ad9d9f7251b89571b7bffba2099a1e7fa5c22a268b8aca0c5eb1ea54d0e1c19b"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/upgrade_projection2922.S",
+    "archivePath": "reference-source/native-project/r92/native/upgrade_projection2922.S",
+    "bytes": 2409,
+    "sha256": "2d97b3c8741fe13f91621585fc0c07df4e39816d580f3e83bf8d1db44a3c1170"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/upstream_conflicts2917.c",
+    "archivePath": "reference-source/native-project/r92/native/upstream_conflicts2917.c",
+    "bytes": 2208,
+    "sha256": "26b298a4d992685a47eac5a8bd7e0ed56b2dd6e03c2d39c0a3c5f9b8b5530a38"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/victories2928.S",
+    "archivePath": "reference-source/native-project/r92/native/victories2928.S",
+    "bytes": 329,
+    "sha256": "65c4226f0c736421d1df9bc21313394aa4d7cb07a5bc6be8ec22eb26dd06997e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/victories2928.c",
+    "archivePath": "reference-source/native-project/r92/native/victories2928.c",
+    "bytes": 31487,
+    "sha256": "077c852683c8dcb3690b7cbe37ddb9d132fd2947e5663937871899c70ac02d1e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/victories2928.h",
+    "archivePath": "reference-source/native-project/r92/native/victories2928.h",
+    "bytes": 2714,
+    "sha256": "e41bdb060d639a3177ac5bd8f8a61913905fbfe1dbdc7d3e46cf1d5dc93bb538"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/victory_panel2928.c",
+    "archivePath": "reference-source/native-project/r92/native/victory_panel2928.c",
+    "bytes": 15303,
+    "sha256": "4c9ca9a32153b5eb9067568ed2a0337cf546b312268e85c15186da6930945462"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/victory_strategy2936.h",
+    "archivePath": "reference-source/native-project/r92/native/victory_strategy2936.h",
+    "bytes": 2974,
+    "sha256": "80d14850477d064d6790a0f7b65efb84ce3b727e86b938abc18c823c7a9af98d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/viewport165.c",
+    "archivePath": "reference-source/native-project/r92/native/viewport165.c",
+    "bytes": 2135,
+    "sha256": "9eeb3d7bc624b8cc6554bce66adefa5a65d30167c3a5721e0866579b080837b8"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/vision2918.c",
+    "archivePath": "reference-source/native-project/r92/native/vision2918.c",
+    "bytes": 12371,
+    "sha256": "2d4e528675832ec8b8d8b6e78c313f9230e9d2bfbc010b04b96eb1739f897603"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/vision2918.h",
+    "archivePath": "reference-source/native-project/r92/native/vision2918.h",
+    "bytes": 1706,
+    "sha256": "14e5de00534b828d2035a154951b5743f3674fe52e1c7efce8551dea4bb67238"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ward_acquire2925.h",
+    "archivePath": "reference-source/native-project/r92/native/ward_acquire2925.h",
+    "bytes": 4791,
+    "sha256": "f0cde54c3a01c41960c8a4bf23c176c1019cb9f66ea8a76a215368e237433802"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ward_prices2925.h",
+    "archivePath": "reference-source/native-project/r92/native/ward_prices2925.h",
+    "bytes": 1933,
+    "sha256": "39952192855ef22d4399f1d01e97a86688d0d6654026ffe405a344823a1a4a6e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ward_sources2925.h",
+    "archivePath": "reference-source/native-project/r92/native/ward_sources2925.h",
+    "bytes": 7405,
+    "sha256": "7a8ad7d935dcfca3bcdf5ead40ff129ba8167d761c6e7cd43d806299739ccbca"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/wardrobe_traits2925.h",
+    "archivePath": "reference-source/native-project/r92/native/wardrobe_traits2925.h",
+    "bytes": 2477,
+    "sha256": "3588426ed8c0709318f5103b921812efe69430c223ef126fb2fa1cae55a5ac5d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/world105.c",
+    "archivePath": "reference-source/native-project/r92/native/world105.c",
+    "bytes": 5983,
+    "sha256": "81fa4c7586c0f7d025e08af8060f8aace61b9c670a8b2e1ccfec745d69aaf1f0"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/world105.h",
+    "archivePath": "reference-source/native-project/r92/native/world105.h",
+    "bytes": 429,
+    "sha256": "6ba16153c5f913f50ec71ba1cfa86c45eb94dfce93f9e84afbc2e6df34fa0f2e"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/new_stock_124_profile.json",
+    "archivePath": "reference-source/native-project/r92/new_stock_124_profile.json",
+    "bytes": 65978,
+    "sha256": "1e2ebaaeb57605d6eb376dc09fbcdfc43c407edb749cbf9de9595c1709255db5"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/profile92.json",
+    "archivePath": "reference-source/native-project/r92/profile92.json",
+    "bytes": 15759,
+    "sha256": "d16ead35f005ea52613ec513f5aad5d18d1781ff11f162e5b8b22795fce539fe"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/upstream111.py",
+    "archivePath": "reference-source/native-project/r92/upstream111.py",
+    "bytes": 2512,
+    "sha256": "50a5c2fd1f1b2ef83604d8a20563d02b7150a9165984155169efa0914aebb974"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/ContentInstallResult107.java",
+    "archivePath": "reference-source/installer-overlay/ContentInstallResult107.java",
+    "bytes": 714,
+    "sha256": "4a3e0b129c3bb3cce44255ec995d874f3e8da5f76bb6864f32a87b44aa9c7a74"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/DiagnosticInstallResult131.java",
+    "archivePath": "reference-source/installer-overlay/DiagnosticInstallResult131.java",
+    "bytes": 612,
+    "sha256": "106cbb93c6ba3ed99a4155d5a99b930fb23a2363a647ce37b805148c0e91c626"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/GameInstallSet.java",
+    "archivePath": "reference-source/installer-overlay/GameInstallSet.java",
+    "bytes": 10451,
+    "sha256": "e343f472156ec1f31a1f8e66fd44c0149d2df81b5f007f28ffa50c707f7f963d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/GenerationProgress2937.java",
+    "archivePath": "reference-source/installer-overlay/GenerationProgress2937.java",
+    "bytes": 5442,
+    "sha256": "19916ebb636dbcad5345c5cb00817656529b59bdbf8b7c9632c229f8ab30ac7d"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/IndependentBuild114.java",
+    "archivePath": "reference-source/installer-overlay/IndependentBuild114.java",
+    "bytes": 27905,
+    "sha256": "826703e0d825ff4bbc6d81ddf2aef42283b362513e7d6b0f159526db6e7ada87"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/InstallSessions.java",
+    "archivePath": "reference-source/installer-overlay/InstallSessions.java",
+    "bytes": 19320,
+    "sha256": "32d595345cd3a6f3d611c2071207ed06a87dba2dc1139a81bd23eed7eff58422"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/MainActivity.java",
+    "archivePath": "reference-source/installer-overlay/MainActivity.java",
+    "bytes": 33217,
+    "sha256": "3a01dae41bdb6535d97628c44e95cc144b58640cd87849cbdd56752fce35dc17"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/OriginalCatalog150.java",
+    "archivePath": "reference-source/installer-overlay/OriginalCatalog150.java",
+    "bytes": 14187,
+    "sha256": "cf645e4b38d8aae6263ad2c4bc45097eff3e8a2acb727106f986b2dda5c37ed6"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/OriginalProgress150.java",
+    "archivePath": "reference-source/installer-overlay/OriginalProgress150.java",
+    "bytes": 11034,
+    "sha256": "2342d87ce87cf4cb692ea1125d80bdafa2f599a77385aa58d9f52c32e8cda8a3"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/successor-java2937-1204-final/java/overlay/Visual116.java",
+    "archivePath": "reference-source/installer-overlay/Visual116.java",
+    "bytes": 4907,
+    "sha256": "6b7b565d388015df445ac48696cda1ff39e9d40768c73b84ebdc6feca5a3ef9f"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/game_src/cn/lucian/ttzl/patch/GeneralSearchUi.java",
+    "archivePath": "reference-source/legacy-search/game_src/cn/lucian/ttzl/patch/GeneralSearchUi.java",
+    "bytes": 10989,
+    "sha256": "d57e838c33902743eaed3354375f999397424b2c47a92871d164eeb9abaad63e"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/game_src/cn/lucian/ttzl/patch/GeneralSearchBridge.java",
+    "archivePath": "reference-source/legacy-search/game_src/cn/lucian/ttzl/patch/GeneralSearchBridge.java",
+    "bytes": 757,
+    "sha256": "cf9bac8818c2b4f2312c5ae3fb793fb324f0274c73f1a57abb207990fc3399c5"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/game_src/cn/lucian/ttzl/patch/GameControls50.java",
+    "archivePath": "reference-source/legacy-search/game_src/cn/lucian/ttzl/patch/GameControls50.java",
+    "bytes": 2077,
+    "sha256": "6bb8e7263a255e719586bb98f69929e28424cf060a867fa03bb6eee37a6b991c"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/game_src/cn/lucian/ttzl/patch/SpeedGear.java",
+    "archivePath": "reference-source/legacy-search/game_src/cn/lucian/ttzl/patch/SpeedGear.java",
+    "bytes": 4461,
+    "sha256": "421b6b4197abc135e1f60d0ca4cf849feaafa3a85f7ce2e68b6b9fa73fbc691c"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/common_src/cn/lucian/ttzl/shared/GeneralSearchIndex.java",
+    "archivePath": "reference-source/legacy-search/common_src/cn/lucian/ttzl/shared/GeneralSearchIndex.java",
+    "bytes": 2975,
+    "sha256": "6fbfef81a8a7eea0c1f0c9be357cac8cf8b14220f45bcba7c0c5ee2e75571902"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/planner20_core.js",
+    "archivePath": "reference-source/legacy-recommendations/planner20_core.js",
+    "bytes": 17943,
+    "sha256": "b10dd5e4e5cc21f39e796817b5d65ae89ffba875baee32d627759c810d552d62"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/tests/rotation47.cjs",
+    "archivePath": "reference-source/legacy-recommendations/tests/rotation47.cjs",
+    "bytes": 2960,
+    "sha256": "03c1422160139fb28ecada53c944b7e60eda3a47956773008d73d4b4ce35543b"
+  },
+  {
+    "source": "/workspace/Crownless/FW/安卓工坊工程/tests/rotation47.py",
+    "archivePath": "reference-source/legacy-recommendations/tests/rotation47.py",
+    "bytes": 1666,
+    "sha256": "87ea654c7e3d311abaa912ea56b8b57d96afbf8f7492388189b7b700087efeb8"
+  },
+  {
+    "source": "/workspace/Crownless/r48/README.md",
+    "archivePath": "reference-source/historical-notes/01_r48_README.md",
+    "bytes": 6811,
+    "sha256": "840de30e6d297f570ae00c4e117ca55fcd9ae6323fe0df877d5b47082567835f"
+  },
+  {
+    "source": "/workspace/Crownless/r63/README.md",
+    "archivePath": "reference-source/historical-notes/02_r63_README.md",
+    "bytes": 3474,
+    "sha256": "3e44c6d4101788ca281b70905a61fa86e6974341509c0a3e7a22e35710501719"
+  },
+  {
+    "source": "/workspace/Crownless/r71/README.md",
+    "archivePath": "reference-source/historical-notes/03_r71_README.md",
+    "bytes": 4352,
+    "sha256": "314b533482e1a51a7f0a4f0e95088116bbe532ba2f3f3ee3d92d21312cf00b85"
+  },
+  {
+    "source": "/workspace/Crownless/r80/README.md",
+    "archivePath": "reference-source/historical-notes/04_r80_README.md",
+    "bytes": 6893,
+    "sha256": "3ddf2d5811fa69d3d63b560add6deba60d050280cbbd22323a18cef1a1a4a191"
+  },
+  {
+    "source": "/workspace/Crownless-Drive-20261202/handoff.md",
+    "archivePath": "reference-source/historical-notes/05_Crownless-Drive-20261202_handoff.md",
+    "bytes": 29540,
+    "sha256": "2971bdcbd20af7eec99f28d9d1a4119dce2b4f4e4d5bb64f002e2e060d9a0212"
+  },
+  {
+    "source": "/workspace/Crownless-Drive-20261202/integration/portrait_runtime/README.md",
+    "archivePath": "reference-source/historical-notes/06_portrait_runtime_README.md",
+    "bytes": 3654,
+    "sha256": "b699ef67ab3496662ceed10e6659f50737f8f42c2eb534a726293c4f4d159569"
+  },
+  {
+    "source": "/workspace/Crownless-Followup-20261204/changes/android-ui/candidate/payload/assets/layout.xml",
+    "archivePath": "reference-source/audit/layout.xml",
+    "bytes": 7086702,
+    "sha256": "db266fa1bbebf3b58b4578193d55899ff5ccf3eb81ea310260bcbec9b29119a6"
+  },
+  {
+    "source": "/workspace/Crownless-Followup-20261204/reference-review/integration-audit/payload-catalog.json",
+    "archivePath": "reference-source/audit/payload-catalog.json",
+    "bytes": 1857953,
+    "sha256": "fae47a9be45c72e1c27990dbc647e183bdf859d8254d5cdab5016b3a95be4d80"
+  },
+  {
+    "source": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/product/native_build92.json",
+    "archivePath": "reference-source/audit/native_build92.json",
+    "bytes": 215238,
+    "sha256": "79ae226a9fb5574616b91ceec577b170b7b0035c776687896476cadb0cf35976"
+  }
+]

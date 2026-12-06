@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "reviewState": "decisions-complete-for-reviewed-catalog",
+  "decisions": [
+    {
+      "id": "F001",
+      "title": "界面大小手动调整",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F002",
+      "title": "查将与筛选／常用将领",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "previousReleaseStatus": "source-present-entry-missing",
+      "userReportedEntryNeverSeen": true,
+      "reviewEvidence": "evidence/general-search-entry-review.json",
+      "migrationRequirement": "保留功能，补齐可见入口及真实筛选；不能当作旧版已经可用。"
+    },
+    {
+      "id": "F003",
+      "title": "移动撤回",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F004",
+      "title": "配将建议",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F005",
+      "title": "装备推荐与一键配装",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F006",
+      "title": "开局国家推荐",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F007",
+      "title": "战场快捷功能栏与常用按钮固定",
+      "decision": "remove",
+      "userAnswer": "第7项不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F008",
+      "title": "旧版战法（将领主动技能机制）",
+      "decision": "remove",
+      "userAnswer": "第8项指的是战法吗，是的话也不保留",
+      "answeredOn": "2026-12-04",
+      "conditionVerified": true,
+      "evidence": "r92/native/drawer_actions2925.def:5 maps btn_intrinsic_open92 to 战法; active92.c binds that button.",
+      "scope": "仅排除 Crownless 新增战法及其 AI 自动施放，不删除原版自带技能或战术。"
+    },
+    {
+      "id": "F009",
+      "title": "原版装备升级及新增装备接入",
+      "decision": "keep",
+      "userAnswer": "第九项保留，但是我记得这个最新原版就有做的功能吧",
+      "answeredOn": "2026-12-04",
+      "origin": "stock-game-capability-with-mod-item-extension",
+      "migrationRequirement": "保留原版升级和存档规则；新装备接原有机制，不整体导入旧装备表和旧成长钩子。"
+    },
+    {
+      "id": "F010",
+      "title": "将领动态立绘",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F011",
+      "title": "图鉴内皮肤大图预览",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "入口并入全图鉴集，不恢复独立悬浮皮肤图鉴按钮。"
+    },
+    {
+      "id": "F012",
+      "title": "补齐将领称号和人物介绍",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只补齐称号和人物介绍，不改变原版人物品质和战斗数值。"
+    },
+    {
+      "id": "F013",
+      "title": "将领列表纵向滚动",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F014",
+      "title": "额外将领技能槽位",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "保留额外容量和正确存档，不因此免费补技能、提升等级或恢复旧版技能重做。"
+    },
+    {
+      "id": "F015",
+      "title": "旧版将领被动技能重做",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F016",
+      "title": "新增人物专武与本人技能联动",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "仅保留联动机制；未装备有基础技能、本人专武增加效果；不恢复旧将领被动重做或主动战法。"
+    },
+    {
+      "id": "F017",
+      "title": "配装时手动锁定装备",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F018",
+      "title": "爵位及成长上限扩展",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "沿用原版12.4军衔、爵位、费用与上限；不得执行旧档爵位转换。"
+    },
+    {
+      "id": "F019",
+      "title": "王国会战出战将领名额扩展",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F020",
+      "title": "国家军制差异",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F021",
+      "title": "额外分支科技路线与重选",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F022",
+      "title": "额外国家成立与继承路线",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F023",
+      "title": "各国专属胜利目标与继续游戏",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F024",
+      "title": "国家成就奖励",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F025",
+      "title": "阶段军议与战局任务",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F026",
+      "title": "外交信誉与违约后果",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F027",
+      "title": "外交条约、通商与联姻",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F028",
+      "title": "电脑国家结盟协作",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F029",
+      "title": "外交来信与事件",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F030",
+      "title": "旧版对原有年代的地图扩展内容",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "原有年代回到原版地图、国家、城镇及驻军数据；不取消新的古代剧本制作。"
+    },
+    {
+      "id": "F031",
+      "title": "地图国家标识去重与点击定位优化",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F032",
+      "title": "集中式城市招兵面板",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F033",
+      "title": "剧情关卡任务、事件与分支解锁机制",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "保留剧情任务事件及分支框架，不恢复第25项军议加成；旧故事内容另由第34项决定。"
+    },
+    {
+      "id": "F034",
+      "title": "旧版新增薪火史故事与关卡内容",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F035",
+      "title": "过回合队列与重复计算优化",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F036",
+      "title": "实际过回合耗时诊断",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F037",
+      "title": "额外游戏倍速档位",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F038",
+      "title": "贴图加载与内存优化",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F039",
+      "title": "额外存档保护",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F040",
+      "title": "奖励与消耗防重复结算",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F041",
+      "title": "城市招兵窗口关闭与触控修复",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F042",
+      "title": "装备详情与出售按钮排版修复",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04"
+    },
+    {
+      "id": "F043",
+      "title": "王国会战额外人口容量",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "fixedRule": "有效单人王国会战国家：bonus=min(ceil(baseCapacity/6),32)，最终上限=baseCapacity+bonus；不重复叠加，不等同上将名额。"
+    },
+    {
+      "id": "F044",
+      "title": "移动范围分色提示",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只绘制可达性提示，不改变行动可达性，也不能借提示泄露迷雾中的敌军。"
+    },
+    {
+      "id": "F045",
+      "title": "电脑回合地图概览范围修正",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只修正原有AI概览分支的显示范围，保持玩家手动缩放与镜头控制。"
+    },
+    {
+      "id": "F046",
+      "title": "城内与辖区建筑容量说明",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "只显示原版两类建筑容量，不改上限。"
+    },
+    {
+      "id": "F047",
+      "title": "人物专属技能独立图标",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "专属图标按新项目技能ID和人物资料逐个绑定；普通通用图标和实际效果不因美术而改变。"
+    },
+    {
+      "id": "F048",
+      "title": "配将建议中的编队轮换",
+      "decision": "keep",
+      "userAnswer": "保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "基于实际已拥有将领，允许锁定例外，避开上一队和同名版本；不自动招募、改进度或强制换阵。"
+    },
+    {
+      "id": "F049",
+      "title": "旧私人整备和预设人物存档",
+      "decision": "remove",
+      "userAnswer": "不保留",
+      "answeredOn": "2026-12-04",
+      "migrationRequirement": "不迁入私人整备、免费满养成或预设全将档；正常存档管理和已批准配装不受影响。"
+    }
+  ],
+  "reviewedItemCount": 49,
+  "pendingQuestions": []
+}

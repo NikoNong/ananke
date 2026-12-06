@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "cardsVerification": {
+    "status": "PASS",
+    "totalCards": 54,
+    "badTitles": [],
+    "missingMenuBgms": []
+  },
+  "testedModes": [
+    "--verify-cards",
+    "--keep-m4a",
+    "ffmpeg-320k-mp3-loudnorm"
+  ],
+  "mappedSamples": [
+    "menu_epic_A",
+    "menu_epic_B",
+    "menu_empire_A"
+  ]
+}

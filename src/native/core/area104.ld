@@ -1,0 +1,10 @@
+area_continue_owner_1f0b60 = 0x1f0b64;
+area_continue_owner_1f1468 = 0x1f146c;
+area_continue_owner_1f14e4 = 0x1f14e8;
+area_continue_owner_1f1d68 = 0x1f1d6c;
+area_continue_owner_1f1db8 = 0x1f1dbc;
+area_continue_owner_1f1e48 = 0x1f1e4c;
+area_continue_owner_1f1ed0 = 0x1f1ed4;
+area_continue_owner_1f22c8 = 0x1f22cc;
+area_continue_owner_1f2424 = 0x1f2428;
+area_continue_owner_1f4580 = 0x1f4584;

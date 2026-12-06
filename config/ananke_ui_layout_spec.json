@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "visualReferenceVideo": "vendor/reference/HnVideoEditor_2026_11_25_191802698.mp4",
+  "stylePalette": {
+    "backdropRgba": [34, 28, 23, 255],
+    "panelBgRgba": [46, 37, 29, 238],
+    "goldBorderRgba": [214, 172, 92, 255],
+    "crimsonBannerRgba": [122, 38, 32, 245],
+    "royalBlueRgba": [52, 66, 112, 245],
+    "parchmentCardRgba": [214, 186, 132, 245],
+    "inkTextRgba": [58, 36, 22, 255],
+    "textPrimaryRgba": [244, 232, 206, 255],
+    "textMutedRgba": [196, 184, 162, 255]
+  },
+  "protectedNativeNonNullNodes": [
+    { "id": "btn_showAd", "keepInXml": true, "visible": "false", "reason": "libeuropean-war-6w.so 未判空直接查找" },
+    { "id": "img_ad_switch", "keepInXml": true, "visible": "false", "reason": "libeuropean-war-6w.so 未判空直接查找" },
+    { "id": "btn_load", "keepInXml": true, "visible": "true", "reason": "王国会战时代读档/继续存档绑定节点" },
+    { "id": "rpt_stages", "keepInXml": true, "visible": "true", "reason": "战役关卡列表挂载容器" },
+    { "id": "gbox_stageInfo", "keepInXml": true, "visible": "true", "reason": "战役章节简介与聚焦适配目标" },
+    { "id": "img_stage_photo", "keepInXml": true, "visible": "false", "reason": "章节封面降级回退纹理节点" }
+  ],
+  "forbiddenExposedControls": [
+    "btn_intrinsic_open92",
+    "drawer2925_panel",
+    "drawer2925_open",
+    "drawer2925_pins",
+    "btn_policy_open2917",
+    "btn_ui_scale_minus",
+    "btn_ui_scale_plus"
+  ],
+  "requiredActiveControls": [
+    { "id": "btn_option", "scene": "main_menu", "label": "主菜单设置（纯图标）" },
+    { "id": "btn_save_local", "scene": "main_menu", "label": "本地存档入口（纯图标）" },
+    { "id": "ananke_save_panel", "scene": "save_local_modal", "label": "本地存档弹窗（提取/导入）" },
+    { "id": "ananke_save_backup_panel", "scene": "save_backup_prompt", "label": "导入前路径备份确认弹窗" },
+    { "id": "btn_conquest_manual_load", "scene": "conquest_era_and_country", "label": "手动存档槽 (mcs1-6.sav)" },
+    { "id": "conquest_manual_load_overlay", "scene": "conquest_era_and_country", "label": "手动槽位独立弹窗" },
+    { "id": "kb2915_save_overlay", "scene": "conquest_era_and_country", "label": "时代战局存档浏览弹窗" },
+    { "id": "kb2912_cty_load", "scene": "conquest_country", "label": "继续存档 (conquest<ID>.sav)" },
+    { "id": "btn_ananke_military_intel", "scene": "battle_hud", "label": "军情（独立入口）" },
+    { "id": "btn_ananke_move_undo", "scene": "battle_hud", "label": "移动撤回" },
+    { "id": "btn_ananke_search_appoint", "scene": "general_appoint", "label": "任命界面查将" },
+    { "id": "btn_ananke_search_roster", "scene": "general_roster", "label": "将领列表查将" },
+    { "id": "btn_ananke_search_tavern", "scene": "tavern", "label": "酒馆查将与筛选" }
+  ],
+  "targetAspectRatios": [
+    { "name": "16:9", "width": 1920, "height": 1080 },
+    { "name": "20:9", "width": 2400, "height": 1080 },
+    { "name": "4:3", "width": 1440, "height": 1080 },
+    { "name": "3:2", "width": 1620, "height": 1080 },
+    { "name": "16:10", "width": 1728, "height": 1080 }
+  ]
+}

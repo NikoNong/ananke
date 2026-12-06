@@ -1,0 +1,63 @@
+/* Generated only from the attested new selectable frontier actors.
+ * Frontier registry SHA256: d2c8f83c58bf4c97d977dedda2850e704dcc23e553d8152c44a26bd36b9fa218
+ * Earlier additions SHA256: 94975841edf51de23d35f6365244bac21ffef06c8ef743159ddf9566b9606a4a */
+.equ FRONTIER_PLAYER_COUNT2928, 57
+.p2align 3
+frontier_player_keys2928:
+ .quad 0x0000000100e80027 /* era 1, corps 39, template 232 */
+ .quad 0x000000010238002a /* era 1, corps 42, template 568 */
+ .quad 0x0000000202ff0050 /* era 2, corps 80, template 767 */
+ .quad 0x0000000202380051 /* era 2, corps 81, template 568 */
+ .quad 0x0000000302ff005c /* era 3, corps 92, template 767 */
+ .quad 0x000000030238005d /* era 3, corps 93, template 568 */
+ .quad 0x0000000402ff005d /* era 4, corps 93, template 767 */
+ .quad 0x0000000502960014 /* era 5, corps 20, template 662 */
+ .quad 0x0000000502970039 /* era 5, corps 57, template 663 */
+ .quad 0x000000050237006c /* era 5, corps 108, template 567 */
+ .quad 0x0000000502ff006e /* era 5, corps 110, template 767 */
+ .quad 0x00000006019b002f /* era 6, corps 47, template 411 */
+ .quad 0x00000006029e0078 /* era 6, corps 120, template 670 */
+ .quad 0x0000000602ff0079 /* era 6, corps 121, template 767 */
+ .quad 0x0000000701a60025 /* era 7, corps 37, template 422 */
+ .quad 0x00000007029f006b /* era 7, corps 107, template 671 */
+ .quad 0x0000000800a60027 /* era 8, corps 39, template 166 */
+ .quad 0x000000080186005e /* era 8, corps 94, template 390 */
+ .quad 0x0000000802ff007c /* era 8, corps 124, template 767 */
+ .quad 0x00000008029e007d /* era 8, corps 125, template 670 */
+ .quad 0x00000009028e0028 /* era 9, corps 40, template 654 */
+ .quad 0x0000000902ff007d /* era 9, corps 125, template 767 */
+ .quad 0x00000009029e007e /* era 9, corps 126, template 670 */
+ .quad 0x0000000b00e30068 /* era 11, corps 104, template 227 */
+ .quad 0x0000000c00e30068 /* era 12, corps 104, template 227 */
+ .quad 0x0000000d020d0042 /* era 13, corps 66, template 525 */
+ .quad 0x0000000d02ff0078 /* era 13, corps 120, template 767 */
+ .quad 0x0000000d03010079 /* era 13, corps 121, template 769 */
+ .quad 0x0000000f02ff007a /* era 15, corps 122, template 767 */
+ .quad 0x0000000f0301007b /* era 15, corps 123, template 769 */
+ .quad 0x0000001002ff007e /* era 16, corps 126, template 767 */
+ .quad 0x000000100301007f /* era 16, corps 127, template 769 */
+ .quad 0x0000001002380080 /* era 16, corps 128, template 568 */
+ .quad 0x000000110301007b /* era 17, corps 123, template 769 */
+ .quad 0x0000001102ff007c /* era 17, corps 124, template 767 */
+ .quad 0x000000110238007d /* era 17, corps 125, template 568 */
+ .quad 0x0000001302ff0072 /* era 19, corps 114, template 767 */
+ .quad 0x0000001303010073 /* era 19, corps 115, template 769 */
+ .quad 0x0000001302380074 /* era 19, corps 116, template 568 */
+ .quad 0x000000140168003a /* era 20, corps 58, template 360 */
+ .quad 0x0000001402ff007e /* era 20, corps 126, template 767 */
+ .quad 0x000000140301007f /* era 20, corps 127, template 769 */
+ .quad 0x0000001402380080 /* era 20, corps 128, template 568 */
+ .quad 0x0000001502ff0080 /* era 21, corps 128, template 767 */
+ .quad 0x0000001702ff0077 /* era 23, corps 119, template 767 */
+ .quad 0x0000001703010078 /* era 23, corps 120, template 769 */
+ .quad 0x0000001702380079 /* era 23, corps 121, template 568 */
+ .quad 0x0000001802ff007f /* era 24, corps 127, template 767 */
+ .quad 0x0000001802380080 /* era 24, corps 128, template 568 */
+ .quad 0x0000001902380076 /* era 25, corps 118, template 568 */
+ .quad 0x0000001903010077 /* era 25, corps 119, template 769 */
+ .quad 0x0000001a01170006 /* era 26, corps 6, template 279 */
+ .quad 0x0000000103dd002b /* era 1, corps 43, template 989 */
+ .quad 0x0000000103de002c /* era 1, corps 44, template 990 */
+ .quad 0x0000001903df0078 /* era 25, corps 120, template 991 */
+ .quad 0x0000000103e0002d /* era 1, corps 45, template 992 */
+ .quad 0x0000000203e00052 /* era 2, corps 82, template 992 */

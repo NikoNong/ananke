@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "ratiosChecked": [
+    "16:9",
+    "20:9",
+    "4:3",
+    "3:2",
+    "16:10"
+  ],
+  "scenesChecked": [
+    "main_menu_14_eras",
+    "save_local_modal",
+    "save_backup_prompt",
+    "conquest_dual_saves",
+    "campaign_stages",
+    "general_roster_search",
+    "settings_protected",
+    "battle_hud_decoupled"
+  ],
+  "totalChecks": 40,
+  "failedChecks": [],
+  "comparisonSheets": [
+    "reports/layout_gate_5ratios/main_menu_14_eras_5ratios.png",
+    "reports/layout_gate_5ratios/save_local_modal_5ratios.png",
+    "reports/layout_gate_5ratios/save_backup_prompt_5ratios.png",
+    "reports/layout_gate_5ratios/conquest_dual_saves_5ratios.png",
+    "reports/layout_gate_5ratios/campaign_stages_5ratios.png",
+    "reports/layout_gate_5ratios/general_roster_search_5ratios.png",
+    "reports/layout_gate_5ratios/settings_protected_5ratios.png",
+    "reports/layout_gate_5ratios/battle_hud_decoupled_5ratios.png"
+  ]
+}

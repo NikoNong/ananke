@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "sourceTtc": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+  "requestedUnicodes": 8603,
+  "critical23Verified": [
+    "叩",
+    "啸",
+    "堤",
+    "审",
+    "屋",
+    "忒",
+    "拢",
+    "挚",
+    "擎",
+    "斜",
+    "梯",
+    "殖",
+    "浓",
+    "滩",
+    "烽",
+    "甫",
+    "甬",
+    "盐",
+    "砧",
+    "膀",
+    "芝",
+    "雾",
+    "霆"
+  ],
+  "outputs": {
+    "noto_black_cn.otf": {
+      "path": "build/fonts_125/assets/font/noto_black_cn.otf",
+      "sizeBytes": 4333036,
+      "sha256": "f940ca775d4603a96c5120bbc49ad8c15f56a62e18d02f10a4c9bf9032d35fea",
+      "sfntVersion": "'OTTO'",
+      "outlineTable": "CFF ",
+      "glyphCount": 16140,
+      "cmapCount": 8548
+    },
+    "noto_black_tw.otf": {
+      "path": "build/fonts_125/assets/font/noto_black_tw.otf",
+      "sizeBytes": 4331052,
+      "sha256": "a77787517e4eb608b66904208203059fb25b5f8a4da1f666b0d0f9a13e8c5e7f",
+      "sfntVersion": "'OTTO'",
+      "outlineTable": "CFF ",
+      "glyphCount": 16141,
+      "cmapCount": 8548
+    }
+  }
+}

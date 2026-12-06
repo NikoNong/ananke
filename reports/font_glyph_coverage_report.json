@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "boldMappingVerified": {
+    "font_heading135_1": [
+      "font/noto_black"
+    ],
+    "font_heading135_2": [
+      "font/noto_black"
+    ],
+    "font_heading135_3": [
+      "font/noto_black"
+    ],
+    "font_text_4": [
+      "font/noto_black"
+    ],
+    "font_text_4o": [
+      "font/noto_black"
+    ],
+    "font_text_5": [
+      "font/noto_black"
+    ],
+    "font_text_6": [
+      "font/noto_black"
+    ]
+  },
+  "referencedVectorFonts": [
+    "assets/font/font_currency.otf",
+    "assets/font/noto_black_cn.otf",
+    "assets/font/noto_black_de.otf",
+    "assets/font/noto_black_en.otf",
+    "assets/font/noto_black_ja.otf",
+    "assets/font/noto_black_ko.otf",
+    "assets/font/noto_black_tw.otf",
+    "assets/font/noto_cn.otf",
+    "assets/font/noto_de.otf",
+    "assets/font/noto_en.otf",
+    "assets/font/noto_ja.otf",
+    "assets/font/noto_ko.otf",
+    "assets/font/noto_tw.otf"
+  ],
+  "zhUniqueCharsChecked": 3442,
+  "enUniqueCharsChecked": 104,
+  "fontChecks": {
+    "assets/font/noto_cn.otf": {
+      "role": "zh_regular",
+      "source": "stock:assets/font/noto_cn.otf",
+      "glyphCount": 30995,
+      "cmapCount": 30847,
+      "checkedChars": 3442,
+      "missingCount": 0,
+      "missingChars": "",
+      "grok23Missing": [],
+      "passed": true
+    },
+    "assets/font/noto_tw.otf": {
+      "role": "zh_tw_regular",
+      "source": "stock:assets/font/noto_tw.otf",
+      "glyphCount": 30995,
+      "cmapCount": 30847,
+      "checkedChars": 3442,
+      "missingCount": 0,
+      "missingChars": "",
+      "grok23Missing": [],
+      "passed": true
+    },
+    "assets/font/noto_black_cn.otf": {
+      "role": "zh_bold",
+      "source": "override:build/fonts_125/assets/font/noto_black_cn.otf",
+      "glyphCount": 16140,
+      "cmapCount": 8548,
+      "checkedChars": 3442,
+      "missingCount": 0,
+      "missingChars": "",
+      "grok23Missing": [],
+      "passed": true
+    },
+    "assets/font/noto_black_tw.otf": {
+      "role": "zh_tw_bold",
+      "source": "override:build/fonts_125/assets/font/noto_black_tw.otf",
+      "glyphCount": 16141,
+      "cmapCount": 8548,
+      "checkedChars": 3442,
+      "missingCount": 0,
+      "missingChars": "",
+      "grok23Missing": [],
+      "passed": true
+    },
+    "assets/font/noto_en.otf": {
+      "role": "en_regular",
+      "source": "stock:assets/font/noto_en.otf",
+      "glyphCount": 3244,
+      "cmapCount": 2792,
+      "checkedChars": 104,
+      "missingCount": 0,
+      "missingChars": "",
+      "grok23Missing": [],
+      "passed": true
+    },
+    "assets/font/noto_black_en.otf": {
+      "role": "en_bold",
+      "source": "stock:assets/font/noto_black_en.otf",
+      "glyphCount": 3243,
+      "cmapCount": 2793,
+      "checkedChars": 104,
+      "missingCount": 0,
+      "missingChars": "",
+      "grok23Missing": [],
+      "passed": true
+    }
+  }
+}

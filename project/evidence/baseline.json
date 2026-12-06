@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "originalApk": "/dev/shm/cw-followup-1204/original-12.4.regular.apk",
+  "originalSHA256": "67beb3fc0783d908da71051b16fa2df8821e60ba28c3e9079add8cd9f9e7c947",
+  "source": "original-stock-only",
+  "previousModImported": false,
+  "snapshots": [
+    {
+      "path": "AndroidManifest.xml",
+      "bytes": 32856,
+      "sha256": "0756074dde384ed9ffae7a0a89213df3805896fa6c91929471a0598d40238805",
+      "sealedResource": false
+    },
+    {
+      "path": "lib/arm64-v8a/libeuropean-war-6w.so",
+      "bytes": 33610865,
+      "sha256": "2d4156d20195a04d35eddd0f9cd9cdc5669f8e50ab3b4698692c00de7c11f257",
+      "sealedResource": false
+    },
+    {
+      "path": "assets/layout.xml",
+      "bytes": 5670956,
+      "sha256": "c181ae7482fbe21c34c87d82566660803c793f4a7d7758cb366bc098ae47a37e",
+      "sealedResource": true
+    },
+    {
+      "path": "assets/config/def_motion.xml",
+      "bytes": 1085513,
+      "sha256": "c816a3322bf3008a6c66d010ff64e97d7050d0f4e57b8ea4ee38f240d60b29e7",
+      "sealedResource": true
+    },
+    {
+      "path": "assets/json/CampaignSettings.json",
+      "bytes": 23162,
+      "sha256": "135c7548c480a7134b10c95b6c2035381e182c58c0a22c863a3934baf0eacecb",
+      "sealedResource": true
+    },
+    {
+      "path": "assets/json/CampaignMajorChapters.json",
+      "bytes": 1142,
+      "sha256": "1bbb02ed01f83467e1478bcc00951bfda574217319fe3c377af52ac96e27985b",
+      "sealedResource": true
+    },
+    {
+      "path": "assets/json/CampaignChapterPresentation.json",
+      "bytes": 4280,
+      "sha256": "4c5cd9e04e952013a797f1c7571749d2baf39b8e17079ec76a6f2fe06c3694a1",
+      "sealedResource": true
+    }
+  ],
+  "archiveEntries": 19876,
+  "audioEntries": 148,
+  "retainedFeaturesApplied": [],
+  "modifiedApkBuilt": false
+}

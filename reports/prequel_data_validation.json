@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "counts": {
+    "chaptersCount": 12,
+    "missionsCount": 48,
+    "conquestScenariosCount": 10,
+    "politiesCount": 91,
+    "generalsCount": 97,
+    "weaponsCount": 97,
+    "signatureSkillsCount": 97,
+    "unitsCount": 20,
+    "menuEraPoolCount": 14,
+    "ravenKeysCount": 644
+  },
+  "idRanges": {
+    "chapters": [
+      201,
+      212
+    ],
+    "missions": [
+      28001,
+      28048
+    ],
+    "conquestScenarios": [
+      101,
+      110
+    ],
+    "polities": [
+      2001,
+      2091
+    ],
+    "generals": [
+      59001,
+      59097
+    ],
+    "weapons": [
+      26101,
+      26197
+    ],
+    "signatureSkills": [
+      880001,
+      880097
+    ],
+    "units": [
+      400001,
+      400020
+    ]
+  },
+  "ch12JoinTargetMissionId": 10101,
+  "ch12JoinTargetEra": "AD 451/452",
+  "ravenStrictUtf8Sorted": true,
+  "forbiddenBrandingCount": 0,
+  "hangulCharCount": 0
+}

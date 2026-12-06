@@ -1,0 +1,93 @@
+{
+  "schema": 2,
+  "activeProductionBaseline": "purgatory-12.5",
+  "fallbackAuditBaseline": "purgatory-12.4",
+  "registeredBaselines": {
+    "purgatory-12.5": {
+      "name": "Purgatory 12.5 (ttzl12.5_sign.apk.1)",
+      "driveFileId": "12GiwM75fXkYOetm_n8XlQflN0H6w8Y-j",
+      "driveUrl": "https://drive.google.com/file/d/12GiwM75fXkYOetm_n8XlQflN0H6w8Y-j/view?usp=drivesdk",
+      "bytes": 2994926102,
+      "sha256": "6332a3c5a1ace0f17f4db477297b54a5c6e9cc219264aaf3638d76b53fd91cb8",
+      "role": "primary-build-target",
+      "note": "当前最新主产线目标基底；首次在本地运行 prepare_baseline_v2.py --stock ttzl12.5_sign.apk.1 --register-candidate --promote-primary 自动回填 SHA-256 与组件指纹清单，并与 12.4 快照生成差异报告",
+      "archiveEntries": 25217,
+      "audioEntries": 148,
+      "criticalSnapshots": [
+        {
+          "path": "AndroidManifest.xml",
+          "bytes": 32856,
+          "sha256": "952681d36aba6b37569590285657b7a6cb2b7597d6ebcbd3e971d548100a0699",
+          "sealedEW6GRD1": false
+        },
+        {
+          "path": "lib/arm64-v8a/libeuropean-war-6w.so",
+          "bytes": 33618993,
+          "sha256": "6ca51cec0d6c15d48120d7edebe2f0e982e9975ad743c508d0d935454c4d4e02",
+          "sealedEW6GRD1": false
+        },
+        {
+          "path": "assets/layout.xml",
+          "bytes": 5670956,
+          "sha256": "0ffc8697ae34fb1ac0c05aacd8567972ae7b6e2da3d270159828f15649b3722a",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/config/def_motion.xml",
+          "bytes": 1085513,
+          "sha256": "bd85f6e4b7d2443c455157e5bca591c818feb3d63e08601360704f2ecd80ca8e",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/CampaignSettings.json",
+          "bytes": 23162,
+          "sha256": "27cb41496fe3528a9f67918c85dda7bbd2472e81424bd277e1298b77f032b755",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/CampaignMajorChapters.json",
+          "bytes": 1142,
+          "sha256": "fe4dac2f29be276bc38245821126db76fc8944613af9ce27114c6ab4a891694a",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/CampaignChapterPresentation.json",
+          "bytes": 4280,
+          "sha256": "d9f9cc023657c42657cc1f2f93dab765f6495d883eb216b0da719bb1d5f06a28",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/ConquerSettings.json",
+          "bytes": 6092,
+          "sha256": "3d23d7a9c4d7abd1baad3f9a3efad275d29b4f07a560c5ca248b8e20db0b70fe",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/GeneralSettings.json",
+          "bytes": 3485388,
+          "sha256": "0eab19d722f4cb552a1ef16536c50e71617c7fa876705730dcae07c9ef745ebd",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/ArmySettings.json",
+          "bytes": 848535,
+          "sha256": "4fae79b02444acdb6f022743208a05efe1071601c69c865842d1b43ea5d3af80",
+          "sealedEW6GRD1": true
+        },
+        {
+          "path": "assets/json/SkillSettings.json",
+          "bytes": 675460,
+          "sha256": "076ee58d93a446d39a0d8aae73905d120398dd7e57bb9cee99fe41402bb49e48",
+          "sealedEW6GRD1": true
+        }
+      ]
+    },
+    "purgatory-12.4": {
+      "name": "Purgatory 12.4",
+      "bytes": 2721091488,
+      "sha256": "67beb3fc0783d908da71051b16fa2df8821e60ba28c3e9079add8cd9f9e7c947",
+      "role": "verified-historical-snapshot-for-three-way-merge",
+      "note": "保留已核验历史基底快照，供 12.5+ 升级三方合并与旧适配层回归比对使用"
+    }
+  }
+}

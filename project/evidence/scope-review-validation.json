@@ -1,0 +1,9 @@
+{
+  "scopeValid": true,
+  "rejected": [
+    "removed-list-mismatch",
+    "unapproved-active-tactics",
+    "unfinished-migration-release"
+  ],
+  "runtimeVerified": false
+}

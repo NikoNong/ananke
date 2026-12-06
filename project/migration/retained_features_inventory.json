@@ -1,0 +1,1176 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-12-04",
+  "purpose": "原版 Purgatory 12.4 清洁重建：三个保留功能的真实源码迁移盘点",
+  "scope": {
+    "readOnlyAudit": true,
+    "compiled": false,
+    "oldProjectModified": false,
+    "implemented": false,
+    "storyWorkPerformed": false,
+    "humanLikeAiAssignedSeparately": true,
+    "requestedFeatures": [
+      "全图鉴集",
+      "军情",
+      "难度梯度"
+    ]
+  },
+  "authorities": {
+    "sourceRoot": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native",
+    "nativeReport": {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/product/native_build92.json",
+      "sha256": "79ae226a9fb5574616b91ceec577b170b7b0035c776687896476cadb0cf35976",
+      "bytes": 215238
+    },
+    "original12_4APK": {
+      "sha256": "67beb3fc0783d908da71051b16fa2df8821e60ba28c3e9079add8cd9f9e7c947",
+      "bytes": 2721091488,
+      "provenance": "父任务已验证的 12.4 基底记录；本审计未重读大 APK。"
+    },
+    "layout": {
+      "path": "/workspace/Crownless-Followup-20261204/changes/android-ui/candidate/payload/assets/layout.xml",
+      "sha256": "db266fa1bbebf3b58b4578193d55899ff5ccf3eb81ea310260bcbec9b29119a6",
+      "bytes": 7086702
+    },
+    "publishedPayloadMemberCatalog": {
+      "path": "/workspace/Crownless-Followup-20261204/reference-review/integration-audit/payload-catalog.json",
+      "sha256": "fae47a9be45c72e1c27990dbc647e183bdf859d8254d5cdab5016b3a95be4d80",
+      "bytes": 1857953
+    }
+  },
+  "features": [
+    {
+      "id": "encyclopedia",
+      "name": "全图鉴集",
+      "status": "source_identified_not_ported",
+      "actualBehavior": "将领、装备、皮肤三类图鉴；已得/未得与来源筛选、分类/首字/分组、八行分页、关联跳转与详情滚动。acquisition 浏览分支只读，不发奖、招募、装备或写存档；共享 wardrobe 另有购买/换装操作，不能混为纯浏览依赖。",
+      "rootSources": [
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/acquisition2928.inc",
+          "sha256": "dab9e398c911349b70f4d57ca8c751d62e6f13c82f29ca3c2079564a532de902",
+          "bytes": 23873
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin_catalog2926.inc",
+          "sha256": "d45e49aa2707ade5be2d5e24fee2ece99d91e7e66142cbb0ac826e124230f40a",
+          "bytes": 28638
+        }
+      ],
+      "mainFunctions": [
+        {
+          "name": "acq_load",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 37
+        },
+        {
+          "name": "acq_screen",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 60
+        },
+        {
+          "name": "acq_refresh",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 148
+        },
+        {
+          "name": "acquisition_layout2928",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 208
+        },
+        {
+          "name": "acquisition_finish2928",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 219
+        },
+        {
+          "name": "acquisition_input2928",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 296
+        },
+        {
+          "name": "acq_person_name",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 108
+        },
+        {
+          "name": "acq_go",
+          "source": "acquisition2928.inc",
+          "firstOccurrenceLine": 265
+        }
+      ],
+      "entryPoints": [
+        {
+          "source": "forms165.c",
+          "lines": [
+            57,
+            58,
+            319,
+            320,
+            321,
+            327,
+            367
+          ],
+          "role": "include 两模块；布局时先 wardrobe 再 acquisition；Arrange 后修滚动；输入先交 acquisition。"
+        },
+        {
+          "form": "form_generalbank",
+          "control": "tmp_body/btn_skin_shop",
+          "caption": "全图鉴集",
+          "role": "既有图鉴入口；不是 sk13_open 额外悬浮入口。"
+        },
+        {
+          "form": "form_itembank",
+          "control": "wardrobe_open",
+          "role": "物品页共用图鉴入口。"
+        }
+      ],
+      "dependencies": [
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/forms165.c",
+          "sha256": "7f37443254a357210762a96a422ae40dd343126cc7bcdf9cb33ca098f72e8b28",
+          "bytes": 18190
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/common_toolbar2925.inc",
+          "sha256": "3ab6b0fb1048a50fc837d6134d3554320699ca34d7ab8f26c61ea7b51be8aa97",
+          "bytes": 4405
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/native_layout72.h",
+          "sha256": "3055104a977f9910e38ab6d5488e7d11f436b87f8d2c3f7728ebac68e40b64ea",
+          "bytes": 5068
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/goldskin2928.h",
+          "sha256": "b5a16d63860f98a313bed6027dc7bacd080ed28f5220df433c932a345d81a501",
+          "bytes": 917
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/skin_catalog_art2926.h",
+          "sha256": "21dd2ada0332c2a2fa6d7887e75965447a698f4c390f940daa61fdd361717d2c",
+          "bytes": 13018
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/save_sync.h",
+          "sha256": "2700148603a1b338c1a77338f7cc6765c36afda9b7c09bb2a1895d436e3d483d",
+          "bytes": 432
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/wardrobe_traits2925.h",
+          "sha256": "3588426ed8c0709318f5103b921812efe69430c223ef126fb2fa1cae55a5ac5d",
+          "bytes": 2477
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ward_sources2925.h",
+          "sha256": "7a8ad7d935dcfca3bcdf5ead40ff129ba8167d761c6e7cd43d806299739ccbca",
+          "bytes": 7405
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/officer_colours2927.inc",
+          "sha256": "c3aff2c6fda758afcfbc9ba57ef1661a72618b715c191357da2b074cf7824635",
+          "bytes": 11280
+        }
+      ],
+      "dependencyNotes": [
+        "acq_screen 需要 WardScreen、ward_screen 与 wardrobe_panel，acquisition_panel 单独搬 XML 不会工作。需提取其必要浏览状态/helpers 或同时移植纯浏览子集。",
+        "wardrobe 的购买、装备与存档路径依赖 ward_buy2925、wardrobe_equip2926、save_sync；只保留全图鉴集不构成保留这些旧交易及新皮肤内容的授权。",
+        "当前语言、图鉴状态、wardrobe 状态使用 native_layout72.h 固定保留内存；清洁原版没有这套布局，须重新分配并审核。",
+        "函数地址、vtable、General/Equipment/skin registry 地址与调用 ABI 须对原版 12.4 逐项校验；不能照搬旧完整 native hook 集。"
+      ],
+      "resources": [
+        {
+          "apkPath": "assets/crownless/acquisition/catalogue2928.bin",
+          "runtimePath": "crownless/acquisition/catalogue2928.bin",
+          "owner": "add",
+          "publishedZipMetadata": {
+            "path": "assets/crownless/acquisition/catalogue2928.bin",
+            "bytes": 3728558,
+            "packed": 3728558,
+            "crc": "715a7f21",
+            "method": 0
+          },
+          "evidence": {
+            "path": "/workspace/Crownless-Followup-20261204/reference-review/integration-audit/payload-catalog.json",
+            "sha256": "fae47a9be45c72e1c27990dbc647e183bdf859d8254d5cdab5016b3a95be4d80",
+            "bytes": 1857953
+          },
+          "contentSHA256": null,
+          "contentFetchedInThisAudit": false,
+          "format": "ACQ8；header 64 B、row 96 B、relation 16 B、group 12 B，版本 1；原 loader 保留边界和字符串校验。",
+          "migrationAction": "按原版 12.4 真表和实际获取途径重新生成；不可原样带入旧自定义将领、专武、成就与皮肤目录。",
+          "generatorStatus": "本次 PROJECT 路径名检查未找到 catalogue2928.bin 独立源或其专用生成器；此处仅证实发行 add 成员存在，不声称已恢复生成器。"
+        },
+        {
+          "role": "UI 节点",
+          "layoutSHA256": "db266fa1bbebf3b58b4578193d55899ff5ccf3eb81ea310260bcbec9b29119a6",
+          "subtrees": [
+            {
+              "form": "form_generalbank",
+              "rootId": "acquisition_panel",
+              "rootType": "GroupBox",
+              "nodeCount": 102,
+              "ids": [
+                "acquisition_panel",
+                "acquisition_paper",
+                "acquisition_title",
+                "acquisition_close",
+                "acquisition_close_caption",
+                "acquisition_tab0",
+                "acquisition_tab0_caption",
+                "acquisition_tab1",
+                "acquisition_tab1_caption",
+                "acquisition_tab2",
+                "acquisition_tab2_caption",
+                "acquisition_status",
+                "acquisition_status_caption",
+                "acquisition_source",
+                "acquisition_source_caption",
+                "acquisition_type",
+                "acquisition_type_caption",
+                "acquisition_initial",
+                "acquisition_initial_caption",
+                "acquisition_row0",
+                "acquisition_row0_caption",
+                "acquisition_row0_name",
+                "acquisition_row1",
+                "acquisition_row1_caption",
+                "acquisition_row1_name",
+                "acquisition_row2",
+                "acquisition_row2_caption",
+                "acquisition_row2_name",
+                "acquisition_row3",
+                "acquisition_row3_caption",
+                "acquisition_row3_name",
+                "acquisition_row4",
+                "acquisition_row4_caption",
+                "acquisition_row4_name",
+                "acquisition_row5",
+                "acquisition_row5_caption",
+                "acquisition_row5_name",
+                "acquisition_row6",
+                "acquisition_row6_caption",
+                "acquisition_row6_name",
+                "acquisition_row7",
+                "acquisition_row7_caption",
+                "acquisition_row7_name",
+                "acquisition_empty",
+                "acquisition_prev",
+                "acquisition_prev_caption",
+                "acquisition_next",
+                "acquisition_next_caption",
+                "acquisition_pages",
+                "acquisition_mat",
+                "acquisition_icon",
+                "acquisition_name",
+                "acquisition_weapon",
+                "acquisition_scroll",
+                "acquisition_detail",
+                "acquisition_hint",
+                "acquisition_related0",
+                "acquisition_related0_caption",
+                "acquisition_related1",
+                "acquisition_related1_caption",
+                "acquisition_relprev",
+                "acquisition_relprev_caption",
+                "acquisition_relnext",
+                "acquisition_relnext_caption",
+                "acquisition_back",
+                "acquisition_back_caption",
+                "acquisition_groups",
+                "acquisition_gpaper",
+                "acquisition_gtitle",
+                "acquisition_group0",
+                "acquisition_group0_caption",
+                "acquisition_group1",
+                "acquisition_group1_caption",
+                "acquisition_group2",
+                "acquisition_group2_caption",
+                "acquisition_group3",
+                "acquisition_group3_caption",
+                "acquisition_group4",
+                "acquisition_group4_caption",
+                "acquisition_group5",
+                "acquisition_group5_caption",
+                "acquisition_group6",
+                "acquisition_group6_caption",
+                "acquisition_group7",
+                "acquisition_group7_caption",
+                "acquisition_group8",
+                "acquisition_group8_caption",
+                "acquisition_group9",
+                "acquisition_group9_caption",
+                "acquisition_group10",
+                "acquisition_group10_caption",
+                "acquisition_group11",
+                "acquisition_group11_caption",
+                "acquisition_gprev",
+                "acquisition_gprev_caption",
+                "acquisition_gnext",
+                "acquisition_gnext_caption",
+                "acquisition_gall",
+                "acquisition_gall_caption",
+                "acquisition_gclose",
+                "acquisition_gclose_caption",
+                "acquisition_gpages"
+              ]
+            },
+            {
+              "form": "form_generalbank",
+              "rootId": "wardrobe_panel",
+              "rootType": "GroupBox",
+              "nodeCount": 78,
+              "ids": [
+                "wardrobe_panel",
+                "wardrobe_paper",
+                "wardrobe_title",
+                "wardrobe_close",
+                "wardrobe_close_caption",
+                "wardrobe_all",
+                "wardrobe_all_caption",
+                "wardrobe_owned",
+                "wardrobe_owned_caption",
+                "wardrobe_locked",
+                "wardrobe_locked_caption",
+                "wardrobe_card0",
+                "wardrobe_card0_photo",
+                "wardrobe_card0_name",
+                "wardrobe_card0_state",
+                "wardrobe_card0_selected",
+                "wardrobe_card1",
+                "wardrobe_card1_photo",
+                "wardrobe_card1_name",
+                "wardrobe_card1_state",
+                "wardrobe_card1_selected",
+                "wardrobe_card2",
+                "wardrobe_card2_photo",
+                "wardrobe_card2_name",
+                "wardrobe_card2_state",
+                "wardrobe_card2_selected",
+                "wardrobe_card3",
+                "wardrobe_card3_photo",
+                "wardrobe_card3_name",
+                "wardrobe_card3_state",
+                "wardrobe_card3_selected",
+                "wardrobe_card4",
+                "wardrobe_card4_photo",
+                "wardrobe_card4_name",
+                "wardrobe_card4_state",
+                "wardrobe_card4_selected",
+                "wardrobe_card5",
+                "wardrobe_card5_photo",
+                "wardrobe_card5_name",
+                "wardrobe_card5_state",
+                "wardrobe_card5_selected",
+                "wardrobe_empty",
+                "wardrobe_prev",
+                "wardrobe_prev_caption",
+                "wardrobe_pages",
+                "wardrobe_next",
+                "wardrobe_next_caption",
+                "wardrobe_mat",
+                "wardrobe_preview",
+                "wardrobe_hero_plate",
+                "wardrobe_hero",
+                "wardrobe_epithet",
+                "wardrobe_variant",
+                "wardrobe_status",
+                "wardrobe_older",
+                "wardrobe_older_caption",
+                "wardrobe_newer",
+                "wardrobe_newer_caption",
+                "wardrobe_wear",
+                "wardrobe_wear_caption",
+                "wardrobe_source",
+                "wardrobe_source_cap",
+                "wardrobe_trait",
+                "wardrobe_trait_cap",
+                "wardrobe_traitcard",
+                "wardrobe_traitpaper",
+                "wardrobe_traitname",
+                "wardrobe_traitinfo",
+                "wardrobe_traitback",
+                "wardrobe_traitback_cap",
+                "wardrobe_pay",
+                "wardrobe_pay_cap",
+                "acquisition_tab0",
+                "acquisition_tab0_caption",
+                "acquisition_tab1",
+                "acquisition_tab1_caption",
+                "acquisition_tab2",
+                "acquisition_tab2_caption"
+              ]
+            },
+            {
+              "form": "form_itembank",
+              "rootId": "acquisition_panel",
+              "rootType": "GroupBox",
+              "nodeCount": 102,
+              "ids": [
+                "acquisition_panel",
+                "acquisition_paper",
+                "acquisition_title",
+                "acquisition_close",
+                "acquisition_close_caption",
+                "acquisition_tab0",
+                "acquisition_tab0_caption",
+                "acquisition_tab1",
+                "acquisition_tab1_caption",
+                "acquisition_tab2",
+                "acquisition_tab2_caption",
+                "acquisition_status",
+                "acquisition_status_caption",
+                "acquisition_source",
+                "acquisition_source_caption",
+                "acquisition_type",
+                "acquisition_type_caption",
+                "acquisition_initial",
+                "acquisition_initial_caption",
+                "acquisition_row0",
+                "acquisition_row0_caption",
+                "acquisition_row0_name",
+                "acquisition_row1",
+                "acquisition_row1_caption",
+                "acquisition_row1_name",
+                "acquisition_row2",
+                "acquisition_row2_caption",
+                "acquisition_row2_name",
+                "acquisition_row3",
+                "acquisition_row3_caption",
+                "acquisition_row3_name",
+                "acquisition_row4",
+                "acquisition_row4_caption",
+                "acquisition_row4_name",
+                "acquisition_row5",
+                "acquisition_row5_caption",
+                "acquisition_row5_name",
+                "acquisition_row6",
+                "acquisition_row6_caption",
+                "acquisition_row6_name",
+                "acquisition_row7",
+                "acquisition_row7_caption",
+                "acquisition_row7_name",
+                "acquisition_empty",
+                "acquisition_prev",
+                "acquisition_prev_caption",
+                "acquisition_next",
+                "acquisition_next_caption",
+                "acquisition_pages",
+                "acquisition_mat",
+                "acquisition_icon",
+                "acquisition_name",
+                "acquisition_weapon",
+                "acquisition_scroll",
+                "acquisition_detail",
+                "acquisition_hint",
+                "acquisition_related0",
+                "acquisition_related0_caption",
+                "acquisition_related1",
+                "acquisition_related1_caption",
+                "acquisition_relprev",
+                "acquisition_relprev_caption",
+                "acquisition_relnext",
+                "acquisition_relnext_caption",
+                "acquisition_back",
+                "acquisition_back_caption",
+                "acquisition_groups",
+                "acquisition_gpaper",
+                "acquisition_gtitle",
+                "acquisition_group0",
+                "acquisition_group0_caption",
+                "acquisition_group1",
+                "acquisition_group1_caption",
+                "acquisition_group2",
+                "acquisition_group2_caption",
+                "acquisition_group3",
+                "acquisition_group3_caption",
+                "acquisition_group4",
+                "acquisition_group4_caption",
+                "acquisition_group5",
+                "acquisition_group5_caption",
+                "acquisition_group6",
+                "acquisition_group6_caption",
+                "acquisition_group7",
+                "acquisition_group7_caption",
+                "acquisition_group8",
+                "acquisition_group8_caption",
+                "acquisition_group9",
+                "acquisition_group9_caption",
+                "acquisition_group10",
+                "acquisition_group10_caption",
+                "acquisition_group11",
+                "acquisition_group11_caption",
+                "acquisition_gprev",
+                "acquisition_gprev_caption",
+                "acquisition_gnext",
+                "acquisition_gnext_caption",
+                "acquisition_gall",
+                "acquisition_gall_caption",
+                "acquisition_gclose",
+                "acquisition_gclose_caption",
+                "acquisition_gpages"
+              ]
+            }
+          ],
+          "migrationAction": "只提取必要控件 ID 和父子结构；使用原版窗体、字体与按钮材质。"
+        },
+        {
+          "role": "当前面板纹理引用",
+          "paths": [
+            "frame_item_info.png",
+            "ui/ad2932/button_blue.png",
+            "ui/ad2932/button_red.png",
+            "ui/ad2932/paper_panel.png"
+          ],
+          "fonts": [
+            "font_text_2"
+          ],
+          "stockPresenceVerified": false,
+          "migrationAction": "AD2932 自定义材质不迁移；匹配原版可用样式。"
+        }
+      ],
+      "minimumStockUIIntegration": [
+        "在原版将领页加一个全图鉴集入口；物品页共享入口可沿同一控制器接入，避免另添悬浮皮肤按钮。",
+        "挂接局部面板创建、布局后滚动测量、输入及关闭生命周期；保留原版将领列表排版、分页和品质显示。",
+        "仅图鉴控制器与必要只读 wardrobe helpers；将购买/换装留给原版原有功能。"
+      ],
+      "portBlockers": [
+        "目录数据的生成入口未在此次只读查找中恢复；旧目录内容必须按原版过滤或重建。",
+        "依赖 WardScreen 与原版数据 ABI，不能只贴一个入口按钮。",
+        "固定内存与父级 GUI 输入需要新基底验证。"
+      ],
+      "excludeLegacyFeatures": [
+        "新金皮 65009..65025 固定追加",
+        "旧专武绑定/获取链及新将领数据",
+        "wardrobe 自定义购买/装备写存档逻辑",
+        "将领页 sk13_open 悬浮条",
+        "general_roster_ui2937 的强制隐藏分页逻辑",
+        "forms165 全文件包含的城市、科技、奖励、美化及 HUD 改动"
+      ]
+    },
+    {
+      "id": "military_intel",
+      "name": "军情",
+      "status": "source_identified_not_ported",
+      "actualBehavior": "当前玩家本国部队名单。显示真实将领/兵种名、现兵力/上限、行动力；筛选全部、可行动、低兵力、无将领，六行分页。点击重新校验部队身份后走原版选择和镜头定位。不是新增谍报系统，也不是敌军透视。",
+      "rootSources": [
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/dispatch162.c",
+          "sha256": "8390aca2f56d96a8bd1a257c06b86231437904960ada10f41f0bb69e33fd0399",
+          "bytes": 11518
+        }
+      ],
+      "mainFunctions": [
+        {
+          "name": "dispatch_bind162",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 155
+        },
+        {
+          "name": "dispatch_back162",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 167
+        },
+        {
+          "name": "scan",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 39
+        },
+        {
+          "name": "render",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 101
+        },
+        {
+          "name": "current",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 126
+        },
+        {
+          "name": "choose",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 140
+        },
+        {
+          "name": "dispatch_population2926",
+          "source": "dispatch162.c",
+          "firstOccurrenceLine": 78
+        }
+      ],
+      "entryPoints": [
+        {
+          "source": "drawer_actions2925.def",
+          "control": "dispatch162_open",
+          "caption": "军情",
+          "role": "确认产品按钮与 dispatch162 对应。"
+        },
+        {
+          "source": "active92.c",
+          "function": "active_bind92",
+          "line": 1586,
+          "callLine": 1589,
+          "role": "只提取 dispatch 的场景事件登记点，不复制整套 active 功能。"
+        },
+        {
+          "source": "back95.c",
+          "function": "dispatch_back162",
+          "role": "返回先关闭当前军情面板。"
+        },
+        {
+          "form": "form_battle",
+          "control": "dispatch162_open",
+          "role": "原版战场增加一个直接入口即可，不需要 49 动作 drawer。"
+        }
+      ],
+      "dependencies": [
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui50.h",
+          "sha256": "f085d32a5cbd974e5f411d66817e7b3b5ca92185143d34d0a003212554b2b9ef",
+          "bytes": 3654
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/city_recruit_map2930.h",
+          "sha256": "25e2a8a60a637b0a62bce1196db4798bf78cf051954473dedac7bb2aba75f2a5",
+          "bytes": 1324
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/recommend_widgets106.h",
+          "sha256": "23d7dcbdfb21898b51e0f1d315d9a173f9b3ccd0c7004bfbb6af0ca923e0455c",
+          "bytes": 611
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/active92.c",
+          "sha256": "ce7577e78967b0198f8ff7adaf5cb24eef1ad500b29a3a41460412cc1481b4c9",
+          "bytes": 91338
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/back95.c",
+          "sha256": "ee0645b1fb238de1390797939fc5b816cf00c15a11921263f19275d3a021dd54",
+          "bytes": 1812
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/drawer_actions2925.def",
+          "sha256": "3688334f2a3b9d9414169d2f113ba439170309454550680735c8555662dabcb5",
+          "bytes": 3553
+        }
+      ],
+      "dependencyNotes": [
+        "从 Ui50 仅提取 DispatchRow162/Dispatch162 与生命周期；不迁移整块 UI50_OFFSET 所有旧功能状态。",
+        "按真实地图格扫描 Area+0x128 的部队并核实 Army+0x28 所属；不能用领地列表代替，否则己军在境外会遗漏。",
+        "cr_army_type2930 使用当前基底函数偏移 0x6f006a4；需确认原版 12.4 确有同入口，不能当旧 patch 地址直接移植。",
+        "crownless_text92 改接原版真实语言接口；保留原 General/Army 的名称键，不能硬编码数字名字。",
+        "choose 保留身份/回合/地图/缩放检查，然后调用实际原版 Scene 选择与 Map 镜头函数；不直接改坐标、单位或存档。"
+      ],
+      "resources": [
+        {
+          "role": "战场名单 UI",
+          "layoutSHA256": "db266fa1bbebf3b58b4578193d55899ff5ccf3eb81ea310260bcbec9b29119a6",
+          "subtree": {
+            "form": "form_battle",
+            "rootId": "dispatch162_overlay",
+            "rootType": "GroupBox",
+            "nodeCount": 51,
+            "ids": [
+              "dispatch162_overlay",
+              "dispatch162_shade",
+              "dispatch162_mask",
+              "dispatch162_panel",
+              "dispatch162_body",
+              "dispatch162_title",
+              "dispatch162_refresh",
+              "dispatch162_close",
+              "dispatch162_summary",
+              "dispatch162_filter_0",
+              "dispatch162_selected_0",
+              "dispatch162_filter_1",
+              "dispatch162_selected_1",
+              "dispatch162_filter_2",
+              "dispatch162_selected_2",
+              "dispatch162_filter_3",
+              "dispatch162_selected_3",
+              "dispatch162_row_0",
+              "dispatch162_rule_0",
+              "dispatch162_name_0",
+              "dispatch162_stats_0",
+              "dispatch162_go_0",
+              "dispatch162_row_1",
+              "dispatch162_rule_1",
+              "dispatch162_name_1",
+              "dispatch162_stats_1",
+              "dispatch162_go_1",
+              "dispatch162_row_2",
+              "dispatch162_rule_2",
+              "dispatch162_name_2",
+              "dispatch162_stats_2",
+              "dispatch162_go_2",
+              "dispatch162_row_3",
+              "dispatch162_rule_3",
+              "dispatch162_name_3",
+              "dispatch162_stats_3",
+              "dispatch162_go_3",
+              "dispatch162_row_4",
+              "dispatch162_rule_4",
+              "dispatch162_name_4",
+              "dispatch162_stats_4",
+              "dispatch162_go_4",
+              "dispatch162_row_5",
+              "dispatch162_rule_5",
+              "dispatch162_name_5",
+              "dispatch162_stats_5",
+              "dispatch162_go_5",
+              "dispatch162_hint",
+              "dispatch162_prev",
+              "dispatch162_page",
+              "dispatch162_next"
+            ]
+          },
+          "migrationAction": "保留这些局部控件 ID；另建原版风格入口，不复制 drawer2925_src 包装。"
+        },
+        {
+          "role": "当前资源引用",
+          "paths": [
+            "block.png",
+            "win_background.png",
+            "image/crownless/menu_normal104.png",
+            "image/crownless/menu_pressed104.png",
+            "ui/grok2926/intel.png"
+          ],
+          "fonts": [
+            "font_text_2",
+            "font_text_4"
+          ],
+          "stockPresenceVerified": false,
+          "migrationAction": "名单数据不需外置新数据表；自定义按钮/图标换为原版已有风格。"
+        }
+      ],
+      "minimumStockUIIntegration": [
+        "原版 BattleScene 创建/绑定时登记军情按钮和局部 overlay 的 callback。",
+        "只加一个入口和名单遮罩；关闭、返回、翻页与切换战场时清理状态。",
+        "原版 map/country/army 名称与状态实时读取；所有筛选、失效重查和镜头缩放保持。"
+      ],
+      "portBlockers": [
+        "专用状态目前寄居大型 Ui50；须隔离。",
+        "原生指针 tag、结构字段和场景 hook 需原版 12.4 核验。",
+        "dispatch_population2926 混入旧人口加成说明，需要删除其额外加成文案；仅可保留原 HUD 的真实人口读数。"
+      ],
+      "excludeLegacyFeatures": [
+        "单机征服每 6 点再加 1、最多 32 点人口加成及对应宣传文字",
+        "整套战场 drawer/重复功能入口",
+        "新外交/宣称/建设/城市改版",
+        "enemy intel/迷雾作为军情菜单额外功能",
+        "新 HUD、美化图集和重排",
+        "任何单位、资源、RNG、存档修改"
+      ]
+    },
+    {
+      "id": "difficulty_tiers",
+      "name": "难度梯度",
+      "status": "source_identified_not_ported",
+      "actualBehavior": "普通、困难、炼狱、写实四档；另有旧挑战兼容值 4。设置只影响下一次新开局，当前战局档位由持久化记录固定。困难档行为包含 AI 决策评分与合法敌军成长；写实另接补给/视野。仅迁移设置按钮不等于保留此功能。",
+      "rootSources": [
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918.c",
+          "sha256": "ae808e503eafa291b21ff3a7da149b4d51e7dd0c05b8e05d7908ad906e758adf",
+          "bytes": 7157
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918.h",
+          "sha256": "782fe68bcbfe65a63a109e3de0c1e6209f8ad1a6744720ad28247a1437018944",
+          "bytes": 1882
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918_internal.h",
+          "sha256": "f73b665e6ea0f17c8df96bf10ce560c6bdb50396392e06c60839f6544a8e13f7",
+          "bytes": 1410
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_config2918.c",
+          "sha256": "128bd7e1000a0a2999bd1571d568eaa39b958fc9adce50ab40649edea04179b2",
+          "bytes": 2218
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918.c",
+          "sha256": "6e3262c170aa05d009c02a5581fa5981e7d19fdf1673d0c1e428f374cedfacca",
+          "bytes": 6717
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918.h",
+          "sha256": "836da1e7b30213b11d7344fa2474b0546a54311a671976a5bbdf4e3f42c2f60d",
+          "bytes": 418
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918_layout.h",
+          "sha256": "0a2a412d922f05879c0fd1270596fcc3157c07aa6dca5f357fa8e136bec0483d",
+          "bytes": 9209
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.c",
+          "sha256": "35da237eaf98df2bbd26030cee7f56a424e29bae372071fbdf1ace2e9131b03c",
+          "bytes": 16671
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/enemy_strength2918.c",
+          "sha256": "cfbf273ddaabba801a2584be79e1d2da32f08243079afd4676cd0dc4a0c41f1e",
+          "bytes": 11597
+        }
+      ],
+      "mainFunctions": [
+        {
+          "name": "difficulty2918_supported",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 23
+        },
+        {
+          "name": "difficulty2918_stage",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 52
+        },
+        {
+          "name": "difficulty2918_load_begin",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 76
+        },
+        {
+          "name": "difficulty2918_load_finish",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 80
+        },
+        {
+          "name": "difficulty2918_current",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 101
+        },
+        {
+          "name": "difficulty2918_ai_profile",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 114
+        },
+        {
+          "name": "difficulty2918_strength_ruleset",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 120
+        },
+        {
+          "name": "difficulty2918_clear_world",
+          "source": "difficulty2918.c",
+          "firstOccurrenceLine": 74
+        },
+        {
+          "name": "difficulty2918_setting",
+          "source": "difficulty_config2918.c",
+          "firstOccurrenceLine": 31
+        },
+        {
+          "name": "difficulty2918_set_setting",
+          "source": "difficulty_config2918.c",
+          "firstOccurrenceLine": 32
+        },
+        {
+          "name": "difficulty_ui2918_bind",
+          "source": "difficulty_ui2918.c",
+          "firstOccurrenceLine": 93
+        },
+        {
+          "name": "difficulty_ui2918_open",
+          "source": "difficulty_ui2918.c",
+          "firstOccurrenceLine": 102
+        },
+        {
+          "name": "difficulty_ui2918_back",
+          "source": "difficulty_ui2918.c",
+          "firstOccurrenceLine": 114
+        },
+        {
+          "name": "ai2918_plan_begin",
+          "source": "ai2918.c",
+          "firstOccurrenceLine": 67
+        },
+        {
+          "name": "ai2918_plan_end",
+          "source": "ai2918.c",
+          "firstOccurrenceLine": 94
+        },
+        {
+          "name": "ai2918_attack_score",
+          "source": "ai2918.c",
+          "firstOccurrenceLine": 242
+        },
+        {
+          "name": "ai2918_move_score",
+          "source": "ai2918.c",
+          "firstOccurrenceLine": 276
+        },
+        {
+          "name": "enemy_strength2918_unit",
+          "source": "enemy_strength2918.c",
+          "firstOccurrenceLine": 138
+        },
+        {
+          "name": "enemy_strength2918_world",
+          "source": "enemy_strength2918.c",
+          "firstOccurrenceLine": 172
+        },
+        {
+          "name": "enemy_strength2918_country",
+          "source": "enemy_strength2918.c",
+          "firstOccurrenceLine": 176
+        }
+      ],
+      "entryPoints": [
+        {
+          "source": "ui52.c",
+          "function": "settings_bind52",
+          "line": 148,
+          "callLine": 155,
+          "role": "设置 Scene 事件登记。"
+        },
+        {
+          "source": "ui52.c",
+          "function": "settings_open52",
+          "line": 219,
+          "callLine": 238,
+          "role": "动态创建 difficulty2918_open/panel。"
+        },
+        {
+          "source": "campaign63.c",
+          "role": "World load 前后调用 difficulty2918_load_begin/finish；不能复制旧剧本加载全流程。"
+        },
+        {
+          "source": "turns92.c",
+          "role": "敌军成长与写实回合前后接入；保留必要生命周期，排除其他回合自定义系统。"
+        },
+        {
+          "source": "receipts92.c",
+          "role": "战局规则、单位成长与写实状态序列化/恢复；须隔离最低可用状态持久化。"
+        }
+      ],
+      "dependencies": [
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.c",
+          "sha256": "5170b358866ec7e4c302a87727f7cb3e0da0cf6d7ac3a4d3ac91059daa5e7182",
+          "bytes": 17765
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.h",
+          "sha256": "7a971fe06da4952ff8ba5dc2a2f69cf3a320c22cb2d0e3c4a34e7f077112d329",
+          "bytes": 2710
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.c",
+          "sha256": "05649850fdb0a4c7a46d9b557afd5dff7b581d38fb60286fda7038c3e7069092",
+          "bytes": 18453
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.h",
+          "sha256": "ded712aeeeaa4eef137a47711ff7e0b3ad9d37d5f141cd5b35ca96bac133d943",
+          "bytes": 1086
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle72.h",
+          "sha256": "ce6c5ec19921fa308957d2ed4c5bc40d063018447471641f412e4b2ef7f830b0",
+          "bytes": 1614
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63.c",
+          "sha256": "3db4a707cae68b5dc116ebb83cfd67a21a4a2e45916770544268d815316ba8e3",
+          "bytes": 17461
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turns92.c",
+          "sha256": "f6143a5271080db471c3763c5dba9a93239f09b706c69428cf7006f632ec4d5e",
+          "bytes": 9549
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/engine161.c",
+          "sha256": "48c31b32b47d72ad74da8c1dd9eeb26ceee68bb65a438e68c645e03a2573e481",
+          "bytes": 11226
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui52.c",
+          "sha256": "cb2c90f2ac41d59a0e8bda5998de9a910bb664eaa5e94c069952465d9aef684d",
+          "bytes": 13866
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2917.c",
+          "sha256": "23ab5016964412b09af01e1e4df1ae1052dc007404da9bf39c451598fa092387",
+          "bytes": 1614
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2917.h",
+          "sha256": "5e55a43cd04cde371e010c9e49ce7eeae37bb2883251b0525ef12a46b4a2571a",
+          "bytes": 544
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.h",
+          "sha256": "a9c5a7f3b58715de831fd8e98b1255eda51e64095fbd83f3eb8016307f62d7c9",
+          "bytes": 921
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.S",
+          "sha256": "76099d3b18ccd03fa82874d7e454cab16343186f6022412f7c02fb47e16cf772",
+          "bytes": 5901
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.ld",
+          "sha256": "366bf4259cc38402a07cb1dcee12f4e8269d09313dd4ddbd6059333abb533f2f",
+          "bytes": 175
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/enemy_strength2918.h",
+          "sha256": "d580f49b1694ca82068e620e56855eed48125b49a21010d62f9e638cd9282d9c",
+          "bytes": 723
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism2918.c",
+          "sha256": "45f862f4c547329fd4295f3d636622f585eda79fc16e1f3c8a21dd5012c261cd",
+          "bytes": 18071
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism2918.h",
+          "sha256": "886c994f72e9441bc71d469cab3e21ae75681f625cd7abeeab5bee6997abf41c",
+          "bytes": 1565
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/vision2918.c",
+          "sha256": "2d4e528675832ec8b8d8b6e78c313f9230e9d2bfbc010b04b96eb1739f897603",
+          "bytes": 12371
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/vision2918.h",
+          "sha256": "14e5de00534b828d2035a154951b5743f3674fe52e1c7efce8551dea4bb67238",
+          "bytes": 1706
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.c",
+          "sha256": "d2b853dbe9d88d28e11d04bb25c936b956ed999b928f184c13a6f7c5ba30fccf",
+          "bytes": 8614
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_supply_ui2918.c",
+          "sha256": "32442ed0fa55752f2d3f6d174f9413734ec5f2678387ed14ff9ddaa99f270767",
+          "bytes": 6523
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/opponent2922.h",
+          "sha256": "6d34f6be497335389b4851e7f5ef18b4f927344e05ee5d75b8ad287d8fbe9227",
+          "bytes": 669
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_player2922.h",
+          "sha256": "a8030a1bb5d6e951da6d1b88519be0d4827128abc6946185a4a341516fcea764",
+          "bytes": 1397
+        },
+        {
+          "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_tactics2922.h",
+          "sha256": "d4fa6b0ab4f944d3fcec66f64ec962518ebf0b0eb4b535ff6c06f6a623b2e72a",
+          "bytes": 469
+        }
+      ],
+      "persistedContract": {
+        "preference": {
+          "path": "cw-difficulty2918.dat",
+          "bytes": 20,
+          "temporaryPath": "cw-difficulty2918.tmp",
+          "format": "5 个 U32，含 magic/schema/mode/reserved/CRC；无效读档默认普通；flush/fsync/close/rename 成功才替换已存偏好。"
+        },
+        "worldDomain": 92041,
+        "worldSchema": 1,
+        "enemyStrengthDomain": 92043,
+        "enemyStrengthSchema": 1,
+        "supportedLocalModes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "networkModeExcluded": 4,
+        "rules": [
+          "只有成功新开局可写入选定档位。",
+          "现有战局读取其已有记录，不能跟随全局设置变更。",
+          "无记录的旧档仍为普通；旧挑战兼容值不能当新增档位启用。",
+          "敌军成长按 UnitUID 保存，读档/回合重复不能叠加。"
+        ]
+      },
+      "dependencyNotes": [
+        "difficulty2918_load_finish 同时调用 opponent2922_stage 与 technology_stage2928/activate2928；拟人 AI 开关由并行任务负责，旧自定义科技不在保留范围，须拆开事务。",
+        "enemy_strength2918 调用 EW6_CrownlessRelation136 读取外交关系；应改接等价原版真实关系，不导入旧新外交系统。",
+        "ai2918 原合法候选、命令及原伤害/RNG 路径仍有效；只评分。现文件还引用 ai_player2922/ai_tactics2922 和 turn timing，需要与拟人 AI 清点合并后隔离。",
+        "写实 profile 3 引用 realism2918/vision2918 的补给、可见性与原目标资格检查。该语义若保留，需独立移植，不能仅显示写实名字。",
+        "realism 当前依赖 history/undo/turns/receipts 等旧聚合接口；这些依赖并非授权保留整个撤销、历史日志、地图扩展或额外玩法。",
+        "全部原生调用、hook/寄存器现场、固定状态地址须在原版 12.4 新基底重新绑定；旧全量 native 地址表不能直接混入。"
+      ],
+      "resources": [
+        {
+          "role": "内嵌设置 XML",
+          "source": {
+            "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918_layout.h",
+            "sha256": "0a2a412d922f05879c0fd1270596fcc3157c07aa6dca5f357fa8e136bec0483d",
+            "bytes": 9209
+          },
+          "controlIds": [
+            "difficulty2918_open",
+            "difficulty2918_panel",
+            "difficulty2918_close",
+            "difficulty2918_blocker",
+            "difficulty2918_choice_0",
+            "difficulty2918_choice_1",
+            "difficulty2918_choice_2",
+            "difficulty2918_choice_3",
+            "difficulty2918_current",
+            "difficulty2918_preference",
+            "opponent2922_toggle"
+          ],
+          "paths": [
+            "ui/images/ui44_paper.webp",
+            "ui/images/ui_v12_button.png"
+          ],
+          "stockPresenceVerified": false,
+          "migrationAction": "保留事件 ID/四档真实设置语义；样式与布局使用原版设置页。"
+        },
+        {
+          "role": "规则数据",
+          "externalTableRequired": false,
+          "note": "档位枚举与规则在 C 源；战局持久化不是美术资源。"
+        }
+      ],
+      "minimumStockUIIntegration": [
+        "原版设置页加难度入口和四档弹层；拟人 AI 开关可共享设置区域，由其单独清单提供行为实现。",
+        "保留新开局默认与当前战局两个清晰状态，不误改当前旧档。",
+        "仅接 World load、新开局、存读档、单位成长与 AI 评分必要 hook；写实语义须另核补给与视野。",
+        "不用 bottom_geometry 固定移动原版 tmp_okButton 到 (536,616)/460×64。"
+      ],
+      "portBlockers": [
+        "难度与旧科技/receipt 聚合事务强耦合，必须拆除旧科技而保留一致提交/回滚。",
+        "敌军成长依赖原关系与单位 UID；不能用每回合重复提高属性的简化替代。",
+        "写实档涉及更多持久化和目标资格，不是纯数值档。",
+        "当前 UI Scene vtable 0x8c65a8、字段与内嵌 XML 布局要校验原版，不盲移。"
+      ],
+      "excludeLegacyFeatures": [
+        "自定义科技树/科技开局事务",
+        "旧外交/宣称/国家目标系统",
+        "额外人口上限",
+        "回合加速显示与忙碌状态改造",
+        "整套 undo/history/frontier 扩展",
+        "旧地图新增国家/城市/将领",
+        "设置页音乐/存档/其他控件整体重排",
+        "旧挑战作为用户可选新档位"
+      ]
+    }
+  ],
+  "globalExclusions": [
+    "不迁移整个旧 650-hook native、完整 forms165/ui52/active92/Ui50 或整份 layout.xml。",
+    "不带入旧 UI 美化、征服地图扩展、新外交、科技树、人口加成、城市/招募改版及自定义将领装备内容。",
+    "不实现特洛伊/荷马序章；该需求属于后续内容设计。",
+    "不修改旧工程或已发布 APK。"
+  ],
+  "nextRequiredChecks": [
+    "按新基底确认三个最小入口、指针 tag/ABI/状态内存和原回调；此清单不宣称已验证移植。",
+    "图鉴以实际原版数据重建并验证所有展示/获取条目；浏览前后存档与钱包不变。",
+    "军情覆盖己军在盟国/敌国领土、过滤空结果、死亡/移动后旧行失效与正常镜头定位。",
+    "难度新局、保存读档、切全局设置、重复回合与旧档无记录均验证档位/成长不丢不重；写实视野资格与补给边界单独验证。"
+  ],
+  "auditLimits": [
+    "未编译或执行新基底；当前源码哈希只证明审计来源。",
+    "catalogue 发行成员存在已由实际成员目录确认；本次未下载其内容或恢复专用生成器。",
+    "资源在原版 12.4 的可用性除已核来源外未重新遍历大包；自定义样式须回归原版素材。"
+  ]
+}

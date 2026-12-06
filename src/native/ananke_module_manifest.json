@@ -1,0 +1,3838 @@
+{
+  "schema": 1,
+  "sourceDir": "reference-source/native-project/r92/native",
+  "totalFilesAudited": 467,
+  "counts": {
+    "RETAIN_CLEAN": 389,
+    "RETAIN_NEEDS_DECOUPLING": 44,
+    "EXCLUDE_REMOVED": 34
+  },
+  "files": [
+    {
+      "file": "abort171.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1368,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "abort171.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3578,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "acquisition2928.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 23873,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "actions92.S",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 2762,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "actions92.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 14718,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "actions92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 779,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "active92.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "general_active_tactics_F008",
+      "forbiddenSymbolHits": [],
+      "bytes": 494,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "active92.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "general_active_tactics_F008",
+      "forbiddenSymbolHits": [],
+      "bytes": 91338,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "active92.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "general_active_tactics_F008",
+      "forbiddenSymbolHits": [],
+      "bytes": 1620,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "active_data92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 51366,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ad_country_sheet_geometry.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 738,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai2918.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5901,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai2918.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: ai_tactics2922",
+      "forbiddenSymbolHits": [
+        "ai_tactics2922"
+      ],
+      "bytes": 16671,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 921,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai2918.ld",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 175,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_cards2922.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 17007,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_coalition2925.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3009,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_development2934.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3077,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_development2934.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7250,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_historical2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9824,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_historical2925.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1676,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_player2922.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "剥离 ai_tactics2922 / ai_policy2922 电脑主动战法与国策施放链，保留拟人 AI 核心决策",
+      "forbiddenSymbolHits": [
+        "ai_policy2922",
+        "ai_tactics2922"
+      ],
+      "bytes": 24159,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_player2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1397,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_policy2922.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 5873,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_policy2922.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 371,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_queue167.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 908,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_tactics2922.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "general_active_tactics_F008",
+      "forbiddenSymbolHits": [],
+      "bytes": 7200,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_tactics2922.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "general_active_tactics_F008",
+      "forbiddenSymbolHits": [],
+      "bytes": 469,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_technology2922.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 274,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_technology2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6860,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_technology2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 475,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_trade2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6182,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ai_trade2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 394,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ai_treaty_letter2925.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 13243,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "area104.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3681,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "area104.ld",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 390,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "army_identity2918.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 822,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "army_identity2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5684,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "army_identity2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 626,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "atlas147.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3868,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "atlas147.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 16728,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "atlas_dimensions2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 868,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "atlas_limit2930.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2482,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "back95.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 571,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "back95.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1812,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "backpack2928.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1994,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "backpack2928.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 8605,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "balance2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 736,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "battle72.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2451,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "battle72.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 8967,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "battle72.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1614,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "battle_drawer2925.inc",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: drawer2925, drawer_actions2925, btn_intrinsic_open92",
+      "forbiddenSymbolHits": [
+        "drawer2925",
+        "drawer_actions2925",
+        "btn_intrinsic_open92"
+      ],
+      "bytes": 16683,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "battle_hud176.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "分离独立军情(military_intelligence)与移动撤回(F003)入口，剥离快捷栏与战法按钮",
+      "forbiddenSymbolHits": [
+        "active_bind92",
+        "drawer2925",
+        "btn_intrinsic_open92"
+      ],
+      "bytes": 21688,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "battle_storage72.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2901,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "bonds35.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 13593,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign63.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 903,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "campaign63.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: policy195, active92",
+      "forbiddenSymbolHits": [
+        "policy195",
+        "active92"
+      ],
+      "bytes": 17461,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "campaign63.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1474,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign63_defs.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 408,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign_density2926.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 461,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign_mission2922.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: raven_story, 27401",
+      "forbiddenSymbolHits": [
+        "raven_story",
+        "27401"
+      ],
+      "bytes": 13230,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "campaign_mission2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 397,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign_mission_data2922.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401, 27964",
+      "forbiddenSymbolHits": [
+        "27401",
+        "27964"
+      ],
+      "bytes": 36799,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign_modal2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 12247,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "campaign_view144.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 837,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "campaign_view144.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "仅保留 52 章(0-51)与前传 12 章(201-212)封面焦点绑定，排除 chapter_52..58（F034）",
+      "forbiddenSymbolHits": [
+        "27401",
+        "27964"
+      ],
+      "bytes": 10357,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "chapter_cover_data2925.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "裁剪掉 chapter_52..58 封面，保留 0..51 原版保留封面",
+      "forbiddenSymbolHits": [
+        "27401",
+        "27964"
+      ],
+      "bytes": 6629,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_data2937.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4765,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_geometry2932.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4789,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruit_map2930.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: ai_policy2922",
+      "forbiddenSymbolHits": [
+        "ai_policy2922"
+      ],
+      "bytes": 1324,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2526,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment2930.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4514,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment_map2930.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7224,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment_roster2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 853,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment_roster2930.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2268,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment_tags2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 319,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment_text2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2892,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_recruitment_ui2930.inc",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: drawer2925",
+      "forbiddenSymbolHits": [
+        "drawer2925"
+      ],
+      "bytes": 44946,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "city_sprite2932.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 536,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "claims176.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 881,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "claims176.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 35762,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "claims176_load.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3342,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "claims176_tree976.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3095,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "claims176_tree976.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 8209,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "claims_routes2913.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1076,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "clamp101.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 557,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "clamp101.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1311,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "collection176.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 645,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "collection176.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9465,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "common_theme2932.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 11958,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "common_toolbar2925.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4405,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "counter92.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 10249,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "counter92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 691,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country52.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5779,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "country_compat2937.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 831,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_data147.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 246088,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_dossiers2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4996,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_fit106.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6067,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "country_fit106.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1374,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_input2915.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 880,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "country_lookup2937.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 586,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_picker2913.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 18285,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_picker2913_state.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 923,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_scenarios106.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 618,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "country_scene106.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 503,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "country_scene106.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 12506,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "cw_menu_catalog.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1238,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "daily_ui2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2050,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "daily_ui2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 139,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "detail_ui166.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2357,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "difficulty2917.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1614,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "difficulty2917.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 544,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "difficulty2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7157,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "difficulty2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1882,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "difficulty2918_internal.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1410,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "difficulty_config2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2218,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "difficulty_ui2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6717,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "difficulty_ui2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 418,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "difficulty_ui2918_layout.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9209,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "diplomacy_cards124.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 26723,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_events124.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1995,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_facilities2925.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3285,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "diplomacy_history2934.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 11993,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_layout2932.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9523,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_muster2925.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1316,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "diplomacy_notice_ui124.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4619,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_policy2934.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2996,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_relations2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5898,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_routes124.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5348,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_table2932.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 19778,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_unified2934.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 34864,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "diplomacy_view124.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1485,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "dispatch162.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 11518,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "display92.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1913,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "display92.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1965,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "display_data92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 778389,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "display_identity2927.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5803,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "drawer_actions2925.def",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "battle_shortcut_drawer_F007",
+      "forbiddenSymbolHits": [],
+      "bytes": 3553,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "dynamic_dip_theme2932.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4708,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "east95_route_select.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2906,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "east95_route_tiles.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 631,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "elf_loader76.py",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3938,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ember_native_adapter.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6247,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ember_reward.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1673,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ember_reward.inc",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401",
+      "forbiddenSymbolHits": [
+        "27401"
+      ],
+      "bytes": 2398,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "enemy_strength2918.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "保留难度梯度(difficulty_levels)，剥离旧国策/主动战法修正",
+      "forbiddenSymbolHits": [],
+      "bytes": 11597,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "enemy_strength2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 723,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "engine161.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 829,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "engine161.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 11226,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "enterwar177.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 850,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "entities92.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1447,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "entities92.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 18453,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "entities92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1086,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "equipment107.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4527,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "equipment107.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1488,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "equipment_art153.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1443,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "equipment_backup107.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3019,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "equipment_growth2937.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 666,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "equipment_growth2937.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "改为仅校验前传新增专武(26101+)与原版12.4/12.5成长契约，不整表导入旧29项",
+      "forbiddenSymbolHits": [],
+      "bytes": 1832,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "equipment_growth2937_data.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1956,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "equipment_instances2937.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6773,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "equipment_instances2937.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 968,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "equipment_scene107.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 15195,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "era_touch147.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4790,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "facility_capacity2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3842,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "facility_layout2924.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 21538,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_data2913.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 176670,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_data2913.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 688,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_details2913.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 14683,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_details2913.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1296,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_details2913_ui.inc",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: drawer2925",
+      "forbiddenSymbolHits": [
+        "drawer2925"
+      ],
+      "bytes": 13573,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_ops291305.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1517,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_ops291305.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 30127,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_ops291305.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1964,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_profile2913.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1357,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_quote2913.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2091,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_quote2913.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 18349,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_quote2913.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1804,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "faction_runtime2913.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "保留国家军制差异(F020)，解耦悬空的 EW6_CrownlessRelation136 依赖",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 37577,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "faction_runtime2913.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 2316,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "forms165.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 937,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "forms165.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: ui_scale2930",
+      "forbiddenSymbolHits": [
+        "ui_scale2930"
+      ],
+      "bytes": 18190,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "frontier_build_place95.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 444,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "frontier_country_words2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4304,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "frontier_fog2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 18318,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "frontier_load2928.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2713,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "frontier_name_rows2926.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3263,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "frontier_player2928.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4163,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "frontier_players2928.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3930,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "gear50.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 422,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "general_roster_ui2937.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1074,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "general_tip2930.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7027,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "general_tip_geometry2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1777,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "goldskin2928.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9175,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "goldskin2928.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 917,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "growth144.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5846,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "guard10.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 451,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "guard10.ld",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 126,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "harbor_clock136.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 665,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "harbor_clock136.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1741,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "harbor_clock136.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 309,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "harbor_diplomacy136.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6512,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "harbor_events136.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 18676,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "harbor_events136.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 1167,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "harbor_origin136.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 1245,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "headquarters157.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1431,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "history92.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1480,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "history92.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92, raven_story",
+      "forbiddenSymbolHits": [
+        "active92",
+        "raven_story"
+      ],
+      "bytes": 7379,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "history92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 635,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "hq_schedule159.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4809,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "hud_diplomacy_geometry2932.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2026,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "identity92.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2286,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "identity92.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 19560,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "identity92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2295,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "intrinsic_identity2927.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4715,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2912.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 76510,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "kb2912.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2476,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2912_capital_names.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 65892,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2912_contain.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 125493,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2912_country_anim.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 14243,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2912_era_anim.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 13347,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2912_traits_fit.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2958,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2915_save_browser.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 512,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2915_save_browser.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 17290,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2916_diplomacy.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3200,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb2917_challenge.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4322,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "kb4_text.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 896,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "labels90.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 593,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "labels90.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 644,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "layout146.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 826,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "layout146.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6294,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "layout171.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 957,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "layout171.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5671,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "life92.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 13228,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "life92.ld",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1459,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "manual_slots2925.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 10755,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "map_art2922.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1264,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_art2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9443,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_art2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 863,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "map_art_render2922.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1105,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_art_render2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 14396,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_art_render2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 759,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "map_heads157.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 541,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_heads157.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4555,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_overview2936.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 15068,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "map_polity2936.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4447,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "map_victory_bindings2937.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2629,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "map_victory_runtime2937.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2833,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "menu104.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2128,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "menu104.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 20006,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "menu_theme2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9055,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "menu_theme2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 559,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "morale92.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2326,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "morale92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 522,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "move_presentation2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5327,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "music155.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2602,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "music155.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 21879,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "music_battle2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4108,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "music_pools2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 301,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "music_shuffle2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2580,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "music_shuffle2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 319,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "music_titles2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1647,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "nameplate110.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 12128,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "nameplate_data110.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401",
+      "forbiddenSymbolHits": [
+        "27401"
+      ],
+      "bytes": 870477,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "national_rewards2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6489,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "national_rewards2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1069,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "national_rewards2918_data.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 68481,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "national_rewards_ui2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7242,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "national_rewards_ui2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 752,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "national_rewards_ui2918_layout.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7224,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "native10.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5113,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "native10.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 36790,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "native10.ld",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 5356,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "native_layout72.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5068,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "native_relocations66.py",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 933,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "officer_colours2927.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 11280,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "officer_context2927.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2157,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "officer_epithets2927.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2962,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "officer_looks2927.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 22394,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "opponent2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4819,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "opponent2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 669,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "passive_replacements104.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 296,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "perf_q.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2370,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "person_art74.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 212,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "phone_book106.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 376,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "phone_book106.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3358,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "picker-actors.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6406,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "picker_footer2928.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1649,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "picker_label2928.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2312,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "picker_victory2928.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5307,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "policy195.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 691,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "policy195.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 10834,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "policy195.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 3079,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "policy195.ld",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 163,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "policy_core195.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 3341,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "policy_data195.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "national_policy",
+      "forbiddenSymbolHits": [],
+      "bytes": 8472,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "portrait147.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1872,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "portraits52.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5766,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "presets10.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 473110,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "profile_config_retry2918.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 372,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "profile_config_retry2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1348,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "profile_ui2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3189,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "profile_ui2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 215,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "progression104.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_rank_title_progression_F018",
+      "forbiddenSymbolHits": [],
+      "bytes": 4733,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "progression104.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_rank_title_progression_F018",
+      "forbiddenSymbolHits": [],
+      "bytes": 537,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "progression92.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 227,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "progression92.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6002,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "progression_data104.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 256,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "public55.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4283,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "public_roots55.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 8895,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven105.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5847,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven105.ld",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "剔除 raven_story 链接段保留（F034）",
+      "forbiddenSymbolHits": [
+        "raven_story"
+      ],
+      "bytes": 273,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_asset108.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 345,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_atlas109.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2446,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_extract140.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 20960,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_extract140.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 811,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_flow141.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401",
+      "forbiddenSymbolHits": [
+        "27401"
+      ],
+      "bytes": 10573,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_flow141.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 641,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_language109.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7226,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_loader108.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 960,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_loader108.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 9828,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_merge108.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 32275,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_merge108.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1099,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_orders138.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 22473,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_orders138.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 726,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_reward142.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 2831,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_reward142.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 4814,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_routes139.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 431,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_routes139.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 15464,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_routes139.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 692,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_story137.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 741,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_story137.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 17044,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "raven_story137.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 562,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_tables105.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1131,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "raven_unlock143.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_raven_campaign_content_F034",
+      "forbiddenSymbolHits": [],
+      "bytes": 1404,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism2918.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "补齐 EW6_CrownlessRelation136 与 EW6_RealismSupplyMorale2922 真实原版接口绑定（禁止空实现）",
+      "forbiddenSymbolHits": [],
+      "bytes": 18071,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1565,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "realism_orders2918.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2509,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism_orders2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4029,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism_orders2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 179,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "realism_orders2918.ld",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 276,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism_supply_ui2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6523,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism_supply_ui2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 170,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "realism_visibility_ui2918.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5015,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism_visibility_ui2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 8614,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "realism_visibility_ui2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 739,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "realism_visibility_ui2918.ld",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 365,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "receipts92.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 17765,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "receipts92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2710,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "recommend92.S",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "保留配将推荐跳板，移除 drawer_stock_click2925 / drawer_close_controls2925(F007)",
+      "forbiddenSymbolHits": [
+        "drawer_stock_click2925"
+      ],
+      "bytes": 1143,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "recommend92.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 20398,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "recommend_countries2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 34542,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "recommend_widgets106.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 611,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "registers92.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1571,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "release_profile73.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 151,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "render_texture_lease124.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 378,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_apply.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1097,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_bundle2934.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1228,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_contract_ui.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 51671,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_contracts.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5345,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_journal.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3262,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_rules.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6409,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_runtime.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6943,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_ui.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5794,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rep_world_routes.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5192,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "reward_readability2935.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 8404,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "reward_slots157.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 618,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "reward_slots157.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2473,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "reward_stars157.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 445,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "rewards148.S",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401",
+      "forbiddenSymbolHits": [
+        "27401"
+      ],
+      "bytes": 845,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "rewards148.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401, 27964",
+      "forbiddenSymbolHits": [
+        "27401",
+        "27964"
+      ],
+      "bytes": 11297,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "roster61.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1892,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "roster61.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 8411,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "save150.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1269,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "save_sync.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 432,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "saveguard2915.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2358,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "saveguard2915.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "适配 ANANKE 双轨读档（conquest1..31/101..110 + mcs1..6）与防覆盖守卫",
+      "forbiddenSymbolHits": [],
+      "bytes": 8503,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "scenario_skills2923.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 6743,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "sea_art2926.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2496,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "sea_chart2926.S.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 902,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "sea_chart2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4756,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "search48.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1750,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "search48.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5275,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "search48.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 650,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "search_bridge48.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3311,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "settings144.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4139,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "settings_controls2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1646,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "skill_art157.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 27080,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "skill_level_badge2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 513,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "skill_lookup151.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1787,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skill_merges158.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 597,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "skill_value144.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 811,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skills59.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2699,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skills59.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7625,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skills98.S",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_passive_rework_F015",
+      "forbiddenSymbolHits": [],
+      "bytes": 5694,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skills98.c",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_passive_rework_F015",
+      "forbiddenSymbolHits": [],
+      "bytes": 25917,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skills98_tables.h",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "legacy_passive_rework_F015",
+      "forbiddenSymbolHits": [],
+      "bytes": 26699,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skin48.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2881,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "skin_catalog2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 28638,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "skin_catalog_art2926.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 13018,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "skin_catalog_entry2926.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1348,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "speed_bridge17.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5447,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "speed_protocol17.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1411,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "stage_cover_data2922.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "裁剪掉 27401-27964 旧薪火史关卡条目，保留 437 个保留关卡映射",
+      "forbiddenSymbolHits": [
+        "27401",
+        "27964"
+      ],
+      "bytes": 19266,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "stage_preview148.h",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401, 27964",
+      "forbiddenSymbolHits": [
+        "27401",
+        "27964"
+      ],
+      "bytes": 4157,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "stage_reward2918.S",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401",
+      "forbiddenSymbolHits": [
+        "27401"
+      ],
+      "bytes": 3103,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "stage_reward2918.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: 27401",
+      "forbiddenSymbolHits": [
+        "27401"
+      ],
+      "bytes": 14035,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "stage_reward2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 411,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "stage_reward_ui2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5446,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "stage_reward_ui2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 243,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "stage_thumbnail2918.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 332,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "stage_thumbnail2918.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "仅保留 437 个原版保留关 + 48 个前传关(28001-28048)，彻底移除 27401-27964",
+      "forbiddenSymbolHits": [],
+      "bytes": 3302,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "stage_tree165.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1194,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "starter2922.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 237,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "starter2922.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1141,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "starter2922.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 320,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "startup_termination79.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3828,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "startup_trace78.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4269,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "static_reloc_gate211.py",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5452,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "sync26.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5136,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "tactics26.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2923,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "technology2928.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 25869,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "technology2928.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1017,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "technology_icons2932.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 16747,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "texture149.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5490,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "tooltips176.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 11266,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "transitions149.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 834,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "transitions149.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4118,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "turn_timing_core2930.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3053,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "turn_timing_runtime2930.inc",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 5810,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "turns92.S",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "去除战法与国策回合钩子跳板，仅保留净化的回合派发桩",
+      "forbiddenSymbolHits": [],
+      "bytes": 1743,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "turns92.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "剥离 active_turn92 / policy_turn195 调用，保留回合事务、补给/迷雾/外交、F035/F036 优化与诊断",
+      "forbiddenSymbolHits": [
+        "policy195",
+        "ai_policy2922",
+        "active92"
+      ],
+      "bytes": 9549,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "turns92.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 901,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ui50.S",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "同步裁剪旧快捷抽屉和 UI 缩放钩子",
+      "forbiddenSymbolHits": [],
+      "bytes": 8014,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui50.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "保留军情、撤回与查将入口绑定；剥离 manual_ui_scaling 与旧快捷抽屉绑定",
+      "forbiddenSymbolHits": [],
+      "bytes": 16054,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui50.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 3654,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ui52.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "保留设置页常规开关与自动五比例，彻底剥离 ui_scale_value2930/store/show 手动缩放(F001)",
+      "forbiddenSymbolHits": [
+        "ui_scale_value2930",
+        "ui_scale_store2930",
+        "ui_scale_show2930"
+      ],
+      "bytes": 13866,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui53.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2327,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui54.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2250,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui55.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1851,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui58.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2601,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui59.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1207,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui59.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4596,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "ui_bridge50.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4235,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ui_scale2930.inc",
+      "classification": "EXCLUDE_REMOVED",
+      "reason": "manual_ui_scaling_F001",
+      "forbiddenSymbolHits": [],
+      "bytes": 3717,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "undo178.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1443,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "undo178.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 17815,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "undo178.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1259,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "upgrade67.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1528,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "upgrade67.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1325,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "upgrade_caps67.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 46913,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "upgrade_projection2922.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2409,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "upstream_conflicts2917.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2208,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "victories2928.S",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 329,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "victories2928.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 31487,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "victories2928.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2714,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "victory_panel2928.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 15303,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "victory_strategy2936.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2974,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "viewport165.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2135,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "vision2918.c",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 12371,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "vision2918.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1706,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ward_acquire2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 4791,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ward_prices2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 1933,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "ward_sources2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 7405,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "wardrobe_traits2925.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 2477,
+      "referencedInBuildPy": false
+    },
+    {
+      "file": "world105.c",
+      "classification": "RETAIN_NEEDS_DECOUPLING",
+      "reason": "扫描到跨模块引用违禁符号: active92",
+      "forbiddenSymbolHits": [
+        "active92"
+      ],
+      "bytes": 5983,
+      "referencedInBuildPy": true
+    },
+    {
+      "file": "world105.h",
+      "classification": "RETAIN_CLEAN",
+      "reason": "不涉及 10 项已移除功能且无违禁符号引用",
+      "forbiddenSymbolHits": [],
+      "bytes": 429,
+      "referencedInBuildPy": false
+    }
+  ]
+}

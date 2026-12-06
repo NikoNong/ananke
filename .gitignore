@@ -1,0 +1,46 @@
+# Container & host environment dotfiles
+/.bash_logout
+/.bashrc
+/.profile
+/.sudo_as_admin_successful
+/.android/
+/.cache/
+/.config/
+/.gemini/
+/.git-credentials
+/.gitconfig
+/.gradle/
+/.local/
+/.ssh/
+
+# External baselines, stock APKs, downloaded packages & large binary caches
+/vendor/
+/baselines/
+/build/
+/dist/
+/tmp/
+
+# Python & native build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.o
+*.a
+*.elf
+*.so
+*.dex
+*.class
+*.jar
+
+# Binary releases, keystores & cryptographic seeds (never commit secrets or huge binaries)
+*.apk
+*.apk.zip
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.seed
+key.txt
+token*
+.env
+*.secret

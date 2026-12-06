@@ -1,0 +1,1221 @@
+{
+  "totalStages": 461,
+  "retainedStockStages": 437,
+  "excludedRavenStages": 24,
+  "chapters": [
+    {
+      "chapterIndex0Based": 0,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_0.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 208352,
+      "crc32": "760f732a",
+      "stages": [
+        10001,
+        10002,
+        10003,
+        10004
+      ]
+    },
+    {
+      "chapterIndex0Based": 1,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_1.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 155308,
+      "crc32": "32b3d9e0",
+      "stages": [
+        10101,
+        10102,
+        10103,
+        10104,
+        10105,
+        10106,
+        10107
+      ]
+    },
+    {
+      "chapterIndex0Based": 2,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_2.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 172322,
+      "crc32": "c2ec2561",
+      "stages": [
+        10108,
+        10109,
+        10110,
+        10111,
+        10112,
+        10113,
+        10114,
+        10115
+      ]
+    },
+    {
+      "chapterIndex0Based": 3,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_3.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 179920,
+      "crc32": "58988083",
+      "stages": [
+        10201,
+        10202,
+        10203,
+        10204,
+        10205
+      ]
+    },
+    {
+      "chapterIndex0Based": 4,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_4.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 158418,
+      "crc32": "877b0c79",
+      "stages": [
+        10206,
+        10207,
+        10208
+      ]
+    },
+    {
+      "chapterIndex0Based": 5,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_5.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 177244,
+      "crc32": "47129905",
+      "stages": [
+        10209,
+        10210,
+        10211
+      ]
+    },
+    {
+      "chapterIndex0Based": 6,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_6.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 162190,
+      "crc32": "26b8b618",
+      "stages": [
+        10212,
+        10213,
+        10214,
+        10215
+      ]
+    },
+    {
+      "chapterIndex0Based": 7,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_7.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 139264,
+      "crc32": "0b9cbff0",
+      "stages": [
+        10301,
+        10302,
+        10303,
+        10304,
+        10305,
+        10306,
+        10307,
+        10308
+      ]
+    },
+    {
+      "chapterIndex0Based": 8,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_8.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 167410,
+      "crc32": "f59e3e39",
+      "stages": [
+        10309,
+        10310,
+        10311,
+        10312,
+        10313,
+        10314,
+        10315,
+        10316,
+        10317
+      ]
+    },
+    {
+      "chapterIndex0Based": 9,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_9.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 221164,
+      "crc32": "a71109d4",
+      "stages": [
+        10318,
+        10319,
+        10320,
+        10321,
+        10322,
+        10323,
+        10324,
+        10325
+      ]
+    },
+    {
+      "chapterIndex0Based": 10,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_10.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 203702,
+      "crc32": "81efba8c",
+      "stages": [
+        10326,
+        10327,
+        10328,
+        10329,
+        10330,
+        10331,
+        10332
+      ]
+    },
+    {
+      "chapterIndex0Based": 11,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_11.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 213320,
+      "crc32": "b0fb4089",
+      "stages": [
+        10401,
+        10402,
+        10403,
+        10404,
+        10405,
+        10406,
+        10407,
+        10408,
+        10409,
+        10410
+      ]
+    },
+    {
+      "chapterIndex0Based": 12,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_12.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 207856,
+      "crc32": "cfba489f",
+      "stages": [
+        10411,
+        10412,
+        10413,
+        10414,
+        10415
+      ]
+    },
+    {
+      "chapterIndex0Based": 13,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_13.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 209362,
+      "crc32": "0f4f9caf",
+      "stages": [
+        10501,
+        10502,
+        10503,
+        10504
+      ]
+    },
+    {
+      "chapterIndex0Based": 14,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_14.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 178942,
+      "crc32": "fca30267",
+      "stages": [
+        10505,
+        10506,
+        10507,
+        10508,
+        10509,
+        10510,
+        10511,
+        10512,
+        10513,
+        10514,
+        10515
+      ]
+    },
+    {
+      "chapterIndex0Based": 15,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_15.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 187252,
+      "crc32": "2c65c1bb",
+      "stages": [
+        10601,
+        10602,
+        10603,
+        10604,
+        10605,
+        10606,
+        10607
+      ]
+    },
+    {
+      "chapterIndex0Based": 16,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_16.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 180250,
+      "crc32": "7833f407",
+      "stages": [
+        10608,
+        10609,
+        10610,
+        10611,
+        10612,
+        10613,
+        10614,
+        10615
+      ]
+    },
+    {
+      "chapterIndex0Based": 17,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_17.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 198630,
+      "crc32": "79deeb99",
+      "stages": [
+        10701,
+        10702,
+        10703,
+        10704,
+        10705,
+        10706,
+        10707,
+        10708,
+        10709,
+        10710,
+        10711,
+        10712,
+        10713,
+        10714,
+        10715
+      ]
+    },
+    {
+      "chapterIndex0Based": 18,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_18.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 164504,
+      "crc32": "ca0956f4",
+      "stages": [
+        10801,
+        10802,
+        10803,
+        10804,
+        10805
+      ]
+    },
+    {
+      "chapterIndex0Based": 19,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_19.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 210582,
+      "crc32": "096bdbb4",
+      "stages": [
+        10806,
+        10807,
+        10808,
+        10809
+      ]
+    },
+    {
+      "chapterIndex0Based": 20,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_20.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 171874,
+      "crc32": "bae33e24",
+      "stages": [
+        10810,
+        10811,
+        10812,
+        10813,
+        10814,
+        10815
+      ]
+    },
+    {
+      "chapterIndex0Based": 21,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_21.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 174346,
+      "crc32": "3e02fdd3",
+      "stages": [
+        10901,
+        10902,
+        10903,
+        10904
+      ]
+    },
+    {
+      "chapterIndex0Based": 22,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_22.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 168346,
+      "crc32": "4107e524",
+      "stages": [
+        10905,
+        10906,
+        10907,
+        10908,
+        10909,
+        10910,
+        10911
+      ]
+    },
+    {
+      "chapterIndex0Based": 23,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_23.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 167676,
+      "crc32": "7d4b504e",
+      "stages": [
+        10912,
+        10913,
+        10914,
+        10915,
+        10916,
+        10917,
+        10918
+      ]
+    },
+    {
+      "chapterIndex0Based": 24,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_24.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 190518,
+      "crc32": "cc2f5588",
+      "stages": [
+        10919,
+        10920,
+        10921
+      ]
+    },
+    {
+      "chapterIndex0Based": 25,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_25.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 177386,
+      "crc32": "42f2c280",
+      "stages": [
+        10922,
+        10923,
+        10924,
+        10925,
+        10926,
+        10927
+      ]
+    },
+    {
+      "chapterIndex0Based": 26,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_26.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 171378,
+      "crc32": "31ef6f40",
+      "stages": [
+        10928,
+        10929,
+        10930,
+        10931,
+        10932
+      ]
+    },
+    {
+      "chapterIndex0Based": 27,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_27.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 209964,
+      "crc32": "8e10472e",
+      "stages": [
+        11001,
+        11002,
+        11003,
+        11004,
+        11005,
+        11006,
+        11007
+      ]
+    },
+    {
+      "chapterIndex0Based": 28,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_28.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 201624,
+      "crc32": "51b5e0a4",
+      "stages": [
+        11008,
+        11009,
+        11010,
+        11011,
+        11012,
+        11013,
+        11014,
+        11015,
+        11016,
+        11017,
+        11018,
+        11019,
+        11020,
+        11021,
+        11022,
+        11023
+      ]
+    },
+    {
+      "chapterIndex0Based": 29,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_29.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 167214,
+      "crc32": "af8410b4",
+      "stages": [
+        11024,
+        11025,
+        11026,
+        11027,
+        11028,
+        11029,
+        11030
+      ]
+    },
+    {
+      "chapterIndex0Based": 30,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_30.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 200212,
+      "crc32": "669778ea",
+      "stages": [
+        11031,
+        11032,
+        11033,
+        11034,
+        11035,
+        11036,
+        11037,
+        11038,
+        11040,
+        11041,
+        11042,
+        11043,
+        11044,
+        11045,
+        11046
+      ]
+    },
+    {
+      "chapterIndex0Based": 31,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_31.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 193716,
+      "crc32": "fbdfce37",
+      "stages": [
+        11047,
+        11048,
+        11049,
+        11050,
+        11051,
+        11052,
+        11053,
+        11054,
+        11055,
+        11056
+      ]
+    },
+    {
+      "chapterIndex0Based": 32,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_32.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 212438,
+      "crc32": "c8afab0b",
+      "stages": [
+        11057,
+        11058,
+        11059,
+        11060,
+        11061,
+        11062,
+        11063,
+        11064,
+        11065,
+        11066,
+        11067
+      ]
+    },
+    {
+      "chapterIndex0Based": 33,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_33.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 140470,
+      "crc32": "5d1963af",
+      "stages": [
+        11068,
+        11070,
+        11071,
+        11072,
+        11073,
+        11074,
+        11075,
+        11076,
+        11077,
+        11078,
+        11079,
+        11080
+      ]
+    },
+    {
+      "chapterIndex0Based": 34,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_34.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 189918,
+      "crc32": "54ced31a",
+      "stages": [
+        20101,
+        20102,
+        20103,
+        20104,
+        20105,
+        20106,
+        20107,
+        20108,
+        20109,
+        20110,
+        20111,
+        20112,
+        20113,
+        20114,
+        20115
+      ]
+    },
+    {
+      "chapterIndex0Based": 35,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_35.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 211782,
+      "crc32": "639201e9",
+      "stages": [
+        20201,
+        20202,
+        20203
+      ]
+    },
+    {
+      "chapterIndex0Based": 36,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_36.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 158210,
+      "crc32": "8fa9ffff",
+      "stages": [
+        20204,
+        20205,
+        20206,
+        20207,
+        20208,
+        20209,
+        20210,
+        20211,
+        20212,
+        20213,
+        20214,
+        20215
+      ]
+    },
+    {
+      "chapterIndex0Based": 38,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_38.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 181204,
+      "crc32": "6f9cf11e",
+      "stages": [
+        20301,
+        20302,
+        20303,
+        20304,
+        20305,
+        20306,
+        20307,
+        20308
+      ]
+    },
+    {
+      "chapterIndex0Based": 37,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_37.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 182260,
+      "crc32": "1e3b0c36",
+      "stages": [
+        20309,
+        20310,
+        20311,
+        20312,
+        20313,
+        20314,
+        20315
+      ]
+    },
+    {
+      "chapterIndex0Based": 39,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_39.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 163116,
+      "crc32": "721e7509",
+      "stages": [
+        20401,
+        20402,
+        20403,
+        20404,
+        20405,
+        20406,
+        20407,
+        20408,
+        20409,
+        20410
+      ]
+    },
+    {
+      "chapterIndex0Based": 40,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_40.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 182462,
+      "crc32": "b9975cbf",
+      "stages": [
+        20411,
+        20412,
+        20413,
+        20414,
+        20415,
+        20416,
+        20417,
+        20418,
+        20419
+      ]
+    },
+    {
+      "chapterIndex0Based": 41,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_41.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 146582,
+      "crc32": "2055fd6f",
+      "stages": [
+        20420,
+        20421,
+        20422,
+        20423,
+        20424,
+        20425,
+        20426,
+        20427,
+        20428,
+        20429,
+        20430
+      ]
+    },
+    {
+      "chapterIndex0Based": 42,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_42.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 155764,
+      "crc32": "19d6c7df",
+      "stages": [
+        20501,
+        20502,
+        20503,
+        20504,
+        20505,
+        20506,
+        20507,
+        20508,
+        20509,
+        20510,
+        20511,
+        20512,
+        20513,
+        20514,
+        20515
+      ]
+    },
+    {
+      "chapterIndex0Based": 43,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_43.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 183386,
+      "crc32": "3e1aa572",
+      "stages": [
+        20601,
+        20602,
+        20603,
+        20604,
+        20605,
+        20606,
+        20607,
+        20608,
+        20609,
+        20610,
+        20611,
+        20612,
+        20613,
+        20614,
+        20615
+      ]
+    },
+    {
+      "chapterIndex0Based": 44,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_44.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 215882,
+      "crc32": "7639e713",
+      "stages": [
+        20701,
+        20702,
+        20703,
+        20704,
+        20705,
+        20706,
+        20707,
+        20708
+      ]
+    },
+    {
+      "chapterIndex0Based": 45,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_45.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 204004,
+      "crc32": "8fca3d78",
+      "stages": [
+        20709,
+        20710,
+        20711,
+        20712,
+        20713,
+        20714,
+        20715
+      ]
+    },
+    {
+      "chapterIndex0Based": 46,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_46.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 177458,
+      "crc32": "e52f62b7",
+      "stages": [
+        20801,
+        20802,
+        20803,
+        20804,
+        20805,
+        20806,
+        20807,
+        20808,
+        20809,
+        20810,
+        20811,
+        20812,
+        20813,
+        20814,
+        20815
+      ]
+    },
+    {
+      "chapterIndex0Based": 47,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_47.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 185918,
+      "crc32": "b565905d",
+      "stages": [
+        20901,
+        20902,
+        20903,
+        20904,
+        20905,
+        20906,
+        20907,
+        20908,
+        20909
+      ]
+    },
+    {
+      "chapterIndex0Based": 48,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_48.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 185314,
+      "crc32": "a8da221e",
+      "stages": [
+        20910,
+        20911,
+        20912,
+        20913,
+        20914,
+        20915,
+        20916,
+        20917,
+        20918,
+        20919
+      ]
+    },
+    {
+      "chapterIndex0Based": 49,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_49.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 154212,
+      "crc32": "78644d33",
+      "stages": [
+        20920,
+        20921,
+        20922,
+        20923,
+        20924,
+        20925,
+        20926,
+        20927,
+        20928,
+        20929,
+        20930
+      ]
+    },
+    {
+      "chapterIndex0Based": 50,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_50.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 140776,
+      "crc32": "161c6f3b",
+      "stages": [
+        20931,
+        20932,
+        20933,
+        20934,
+        20935,
+        20936,
+        20937,
+        20938,
+        20939,
+        20940
+      ]
+    },
+    {
+      "chapterIndex0Based": 51,
+      "policy": "保留并迁移（原版章节与关卡替换美术）",
+      "coverAsset": "assets/image/campaign2925/chapter_51.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 168450,
+      "crc32": "d37318f7",
+      "stages": [
+        21001,
+        21002,
+        21003,
+        21004,
+        21005,
+        21006,
+        21007,
+        21008,
+        21009,
+        21010
+      ]
+    },
+    {
+      "chapterIndex0Based": 52,
+      "policy": "排除（属F034已取消的旧薪火史关卡）",
+      "coverAsset": "assets/image/campaign2925/chapter_52.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 185912,
+      "crc32": "57d34466",
+      "stages": [
+        27401,
+        27402,
+        27403,
+        27404
+      ]
+    },
+    {
+      "chapterIndex0Based": 53,
+      "policy": "排除（属F034已取消的旧薪火史关卡）",
+      "coverAsset": "assets/image/campaign2925/chapter_53.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 205060,
+      "crc32": "bf665575",
+      "stages": [
+        27411,
+        27412,
+        27413,
+        27414
+      ]
+    },
+    {
+      "chapterIndex0Based": 54,
+      "policy": "排除（属F034已取消的旧薪火史关卡）",
+      "coverAsset": "assets/image/campaign2925/chapter_54.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 178940,
+      "crc32": "a890ffef",
+      "stages": [
+        27421,
+        27422,
+        27423,
+        27424
+      ]
+    },
+    {
+      "chapterIndex0Based": 56,
+      "policy": "排除（属F034已取消的旧薪火史关卡）",
+      "coverAsset": "assets/image/campaign2925/chapter_56.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 146406,
+      "crc32": "2d643de6",
+      "stages": [
+        27931,
+        27932,
+        27933,
+        27934
+      ]
+    },
+    {
+      "chapterIndex0Based": 57,
+      "policy": "排除（属F034已取消的旧薪火史关卡）",
+      "coverAsset": "assets/image/campaign2925/chapter_57.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 195478,
+      "crc32": "6f5a9e26",
+      "stages": [
+        27951,
+        27952,
+        27953,
+        27954
+      ]
+    },
+    {
+      "chapterIndex0Based": 58,
+      "policy": "排除（属F034已取消的旧薪火史关卡）",
+      "coverAsset": "assets/image/campaign2925/chapter_58.webp",
+      "focusXY": [
+        0.5,
+        0.5
+      ],
+      "bytes": 191034,
+      "crc32": "60847a9a",
+      "stages": [
+        27961,
+        27962,
+        27963,
+        27964
+      ]
+    }
+  ]
+}

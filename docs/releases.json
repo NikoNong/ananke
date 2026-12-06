@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "game": "ANANKE",
+  "repo": "NikoNong/ananke",
+  "pages_url": "https://nikonong.github.io/ananke/",
+  "releases": [
+    {
+      "tag": "v1.0.0-alpha1",
+      "version": "1.0.0-alpha1",
+      "title": "ANANKE Alpha 1",
+      "published_at_utc": "2026-12-06T18:35:11Z",
+      "engine": "Purgatory 12.5 ARM64 + EW6GRD1 + Grok v2",
+      "release_url": "https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha1",
+      "highlights": [
+        "arm64-v8a",
+        "16KB对齐",
+        "v1/v2/v3签名",
+        "12章48关+10王国会战",
+        "97名将",
+        "0缺字粗体字库"
+      ],
+      "changelog": [
+        "完成 Purgatory 12.5 基底 ARM64 原生引擎重链（574 钩点、16KB 页对齐、v1+v2+v3 签名），严格剥离国策、active92 战法、快捷栏、手动 UI 缩放与 27401–27964 关卡。",
+        "全面修复 12.5 内置粗体字库缺字问题：重建 noto_black_cn.otf 与 noto_black_tw.otf，自动化字形门禁实测 3,442 中文字形 + 104 英文字符 0 缺字。",
+        "正式合入 Grok v2 首期美术与逐章短文本：纯英文透明底 Logo、14 套分层时代动态主菜单、99 张 UI 切图、首章 6 将立绘、3 枚迈锡尼兵种与 12 章 48 关 432 条对白 + 97 名将短传，同时完整保留原版 52 章 437 关与双轨王国会战读档（conquest<ID>.sav + mcs1–6.sav）。",
+        "新增 classes7.dex SAF 存档桥梁与主界面右下角纯图标双圆钮本地存档弹窗（自由选路径提取/导入、导入前自选路径备份确认与异常自动回滚），严禁测试存档内置正式包并独立提供全解锁测试档与加密完整工程包。"
+      ],
+      "assets": [
+        {
+          "filename": "ANANKE-Installer-1.0.0-alpha1.apk",
+          "label": "① ANANKE Installer (Android 安装器 APK)",
+          "description": "推荐安卓设备直接安装；选择原版 ttzl12.5_sign.apk.1 后于手机端本地合成并签发完整 16KB 页对齐 + v1/v2/v3 签名的 ANANKE 正式包。",
+          "bytes": 251131130,
+          "human_size": "239.50 MiB",
+          "sha256": "0f64412d0b751f9760b6894557ec9b7ec6c631d6940f926c679c395134b00af1",
+          "hosted_on": "github_release",
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Installer-1.0.0-alpha1.apk"
+        },
+        {
+          "filename": "ANANKE-Installer-1.0.0-alpha1.apk.zip",
+          "label": "① 补充：ANANKE Installer (外层 ZIP)",
+          "description": "推荐受浏览器限制无法直装 .apk 时下载；无压缩 ZIP 封装，解压即得 ANANKE-Installer APK。",
+          "bytes": 251131294,
+          "human_size": "239.50 MiB",
+          "sha256": "26c329a4e8ccde7f75be5ca56608e8b4a13dc35fa3930ee691ffa7cde1e8875a",
+          "hosted_on": "github_release",
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Installer-1.0.0-alpha1.apk.zip"
+        },
+        {
+          "filename": "ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+          "label": "③ 独立全解锁测试存档",
+          "description": "含 12 章 48 关前传、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，请在游戏主界面右下角「本地存档」图标直接导入。",
+          "bytes": 1823,
+          "human_size": "1.8 KiB",
+          "sha256": "45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e",
+          "hosted_on": "github_release",
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip"
+        },
+        {
+          "filename": "ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip",
+          "label": "④ 完整工程源码 + 签名密钥包",
+          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：***REMOVED***）。",
+          "bytes": 22152911,
+          "human_size": "21.13 MiB",
+          "sha256": "a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e",
+          "hosted_on": "github_release",
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip"
+        },
+        {
+          "filename": "SHA256SUMS.txt",
+          "label": "⑤ SHA-256 完整校验清单",
+          "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
+          "bytes": 631,
+          "human_size": "631 B",
+          "sha256": "bc45cf323049aa6c9556736cddb1e215ac01fbe3e0ce2b2cd613a8fd4d21a3ca",
+          "hosted_on": "github_release",
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/SHA256SUMS.txt"
+        },
+        {
+          "filename": "ANANKE-Game-1.0.0-alpha1.apk",
+          "label": "② ANANKE 预合成游戏整包 (Android arm64 APK)",
+          "description": "基于 Purgatory 12.5 重链重封的预合成整包（2.98 GiB，超出 GitHub Releases 单文件 2 GiB 物理上限；通过 Installer 手机端本地合成可得逐字节一致产物）。",
+          "bytes": 3194835165,
+          "human_size": "2.98 GiB",
+          "sha256": "e0b21be803905cbce619d7112e65ab7a538b9d7da7bffb9950b15d06ff7eeca1",
+          "hosted_on": "external_pending",
+          "download_url": ""
+        },
+        {
+          "filename": "ANANKE-Game-1.0.0-alpha1.apk.zip",
+          "label": "② 补充：ANANKE 游戏整包 (外层 ZIP64)",
+          "description": "游戏整包对应的外层 ZIP64 封装（2.98 GiB，超 GitHub 单文件 2 GiB 上限）。",
+          "bytes": 3194835435,
+          "human_size": "2.98 GiB",
+          "sha256": "bbba14a0bd9157620aa11e889b2935fc416a0d8091b54c93a842d662ff1835db",
+          "hosted_on": "external_pending",
+          "download_url": ""
+        }
+      ]
+    }
+  ],
+  "updated_at_utc": "2026-12-06T18:35:11Z"
+}

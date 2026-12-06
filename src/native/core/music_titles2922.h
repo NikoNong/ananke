@@ -1,0 +1,31 @@
+/* Generated player captions; not added to the Raven dictionary. */
+#define MUSIC_COUNT2922 27u
+static const char music_titles2922[27][2][80]={
+{"01 · 长夜守城","01 · The Last Watch"},
+{"02 · 万里山河","02 · Lands Beyond the Horizon"},
+{"03 · 主佑征旗","03 · Banners under Heaven"},
+{"04 · 烽烟照夜","04 · Night beneath the Fires"},
+{"05 · 行伍长歌","05 · The March Goes On"},
+{"06 · 铁阵如林","06 · A Forest of Spears"},
+{"07 · 书阁灯影","07 · Lamplight over the Chronicles"},
+{"08 · 圣所长祷","08 · Prayer in the Sanctuary"},
+{"09 · 凯旋入城","09 · Through the Victors' Gate"},
+{"10 · 魂归故土","10 · Rest in the Homeland"},
+{"11 · 灯下戎装","11 · Arms by Lamplight"},
+{"12 · 千里驿路","12 · A Thousand Miles of Road"},
+{"13 · 未竟盟誓","13 · The Unfinished Oath"},
+{"14 · 苇荡鸦声","14 · Ravens over the Reeds"},
+{"15 · 沧海孤征","15 · Voyage across the Grey Sea"},
+{"16 · 重城未破","16 · The Walls Still Stand"},
+{"17 · 静候军号","17 · Waiting for the Horn"},
+{"18 · 雨歇归营","18 · Home to Camp after Rain"},
+{"19 · 王旗初展","19 · The Royal Standards Rise"},
+{"20 · 破晓列阵","20 · Ranks before Dawn"},
+{"21 · 马蹄过隘","21 · Hooves through the Pass"},
+{"22 · 弦鸣城下","22 · Bowstrings beneath the Walls"},
+{"23 · 风过长草","23 · Wind across the Long Grass"},
+{"24 · 沙路星火","24 · Sparks along the Desert Road"},
+{"25 · 霜林归途","25 · Home through the Frosted Woods"},
+{"26 · 潮尽孤帆","26 · A Lone Sail beyond the Tide"},
+{"27 · 王冠之重","27 · The Weight of the Crown"}
+};

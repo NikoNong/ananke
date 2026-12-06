@@ -1,0 +1,47 @@
+{
+  "packages": [
+    {
+      "path": "/workspace/Gemini_史料任务包.zip",
+      "bytes": 37263,
+      "files": 13,
+      "sha256": "c218117f57baadc7aff2c17d09119b6e3b1638bd3cc44fc493906f86db42085e"
+    },
+    {
+      "path": "/workspace/Grok_剧情美术UI任务包.zip",
+      "bytes": 38069,
+      "files": 13,
+      "sha256": "b10ee4f1be1d1995be4cce9d6c44f43bd8e5e1da4b524301fc7c765bdb41ec4c"
+    },
+    {
+      "path": "/workspace/Suno_固定参数与提示词.zip",
+      "bytes": 80291,
+      "files": 56,
+      "sha256": "2514442a4e4006e149bc8b53074df3419aa51e6687b5dde1d87db4c81fde50a0"
+    },
+    {
+      "path": "/workspace/Codex_工程接手包.zip",
+      "bytes": 2464100,
+      "files": 552,
+      "sha256": "88aa8551b0b6509bab0dfbd5bac237c01cfb914f05fb15c440684da7098bb856"
+    }
+  ],
+  "sunoCards": 48,
+  "diversityUsed": [
+    "无",
+    "普通",
+    "最大",
+    "超强",
+    "高"
+  ],
+  "vocalArrangements": [
+    "女声与结尾童声插入",
+    "女声主唱与男女声合唱",
+    "女声吟唱",
+    "男声吟唱",
+    "男女声合唱",
+    "纯音乐"
+  ],
+  "sourceSnapshotFiles": 507,
+  "newGameBuilt": false,
+  "audioGenerated": false
+}

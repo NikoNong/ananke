@@ -1,0 +1,719 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "outRoot": "build/grok_runtime_assets",
+  "totalFiles": 173,
+  "totalBytes": 92334829,
+  "brandLogo": {
+    "1x": {
+      "path": "assets/image/ananke/logo.png",
+      "bytes": 76248
+    },
+    "2x": {
+      "path": "assets/image/ananke/logo@2x.png",
+      "bytes": 150569
+    }
+  },
+  "gameMipmapsReplaced": 22,
+  "installerMipmapsGenerated": [
+    {
+      "path": "installer/res/mipmap-mdpi/ic_launcher.png",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 6283
+    },
+    {
+      "path": "installer/res/mipmap-hdpi/ic_launcher.png",
+      "size": [
+        72,
+        72
+      ],
+      "bytes": 13468
+    },
+    {
+      "path": "installer/res/mipmap-xhdpi/ic_launcher.png",
+      "size": [
+        96,
+        96
+      ],
+      "bytes": 23128
+    },
+    {
+      "path": "installer/res/mipmap-xxhdpi/ic_launcher.png",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 50219
+    },
+    {
+      "path": "installer/res/mipmap-xxxhdpi/ic_launcher.png",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 86252
+    }
+  ],
+  "themes14": [
+    {
+      "index": 0,
+      "dir": "01_epic_特洛伊与史诗归途",
+      "zh": "特洛伊与史诗归途",
+      "en": "Troy & Epic Return",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          48,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t00.png",
+      "mainBytes": 2811040,
+      "skyPng": "assets/image/ananke/themes/t00_sky.png",
+      "skyBytes": 1361658,
+      "fgPng": "assets/image/ananke/themes/t00_fg.png",
+      "fgBytes": 1126273
+    },
+    {
+      "index": 1,
+      "dir": "02_archaic_城邦兴起",
+      "zh": "城邦兴起",
+      "en": "Rise of the Polis",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t01.png",
+      "mainBytes": 2933450,
+      "skyPng": "assets/image/ananke/themes/t01_sky.png",
+      "skyBytes": 1126643,
+      "fgPng": "assets/image/ananke/themes/t01_fg.png",
+      "fgBytes": 1086258
+    },
+    {
+      "index": 2,
+      "dir": "03_classical_古典希腊",
+      "zh": "古典希腊",
+      "en": "Classical Greece",
+      "cw_crops": [
+        [
+          200,
+          0,
+          960,
+          720
+        ],
+        [
+          60,
+          0,
+          1080,
+          720
+        ],
+        [
+          40,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          72,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t02.png",
+      "mainBytes": 3042382,
+      "skyPng": "assets/image/ananke/themes/t02_sky.png",
+      "skyBytes": 826217,
+      "fgPng": "assets/image/ananke/themes/t02_fg.png",
+      "fgBytes": 1272813
+    },
+    {
+      "index": 3,
+      "dir": "04_hellenistic_马其顿与希腊化",
+      "zh": "马其顿与希腊化",
+      "en": "Macedon & Hellenistic",
+      "cw_crops": [
+        [
+          300,
+          0,
+          960,
+          720
+        ],
+        [
+          190,
+          0,
+          1080,
+          720
+        ],
+        [
+          110,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t03.png",
+      "mainBytes": 2701694,
+      "skyPng": "assets/image/ananke/themes/t03_sky.png",
+      "skyBytes": 1199858,
+      "fgPng": "assets/image/ananke/themes/t03_fg.png",
+      "fgBytes": 835890
+    },
+    {
+      "index": 4,
+      "dir": "05_republic_罗马共和国",
+      "zh": "罗马共和国",
+      "en": "Roman Republic",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t04.png",
+      "mainBytes": 3039548,
+      "skyPng": "assets/image/ananke/themes/t04_sky.png",
+      "skyBytes": 1134977,
+      "fgPng": "assets/image/ananke/themes/t04_fg.png",
+      "fgBytes": 1176619
+    },
+    {
+      "index": 5,
+      "dir": "06_empire_罗马帝国盛期",
+      "zh": "罗马帝国盛期",
+      "en": "High Roman Empire",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t05.png",
+      "mainBytes": 2718359,
+      "skyPng": "assets/image/ananke/themes/t05_sky.png",
+      "skyBytes": 1016365,
+      "fgPng": "assets/image/ananke/themes/t05_fg.png",
+      "fgBytes": 1055236
+    },
+    {
+      "index": 6,
+      "dir": "07_crisis_帝国危机",
+      "zh": "帝国危机",
+      "en": "Imperial Crisis",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t06.png",
+      "mainBytes": 2703519,
+      "skyPng": "assets/image/ananke/themes/t06_sky.png",
+      "skyBytes": 1293536,
+      "fgPng": "assets/image/ananke/themes/t06_fg.png",
+      "fgBytes": 931209
+    },
+    {
+      "index": 7,
+      "dir": "08_late_roman_帝国晚期",
+      "zh": "帝国晚期",
+      "en": "Late Roman Empire",
+      "cw_crops": [
+        [
+          0,
+          0,
+          960,
+          720
+        ],
+        [
+          0,
+          0,
+          1080,
+          720
+        ],
+        [
+          0,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t07.png",
+      "mainBytes": 2899967,
+      "skyPng": "assets/image/ananke/themes/t07_sky.png",
+      "skyBytes": 1300999,
+      "fgPng": "assets/image/ananke/themes/t07_fg.png",
+      "fgBytes": 1047048
+    },
+    {
+      "index": 8,
+      "dir": "09_late_antiquity_古代晚期",
+      "zh": "古代晚期",
+      "en": "Late Antiquity",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t08.png",
+      "mainBytes": 2859721,
+      "skyPng": "assets/image/ananke/themes/t08_sky.png",
+      "skyBytes": 1281655,
+      "fgPng": "assets/image/ananke/themes/t08_fg.png",
+      "fgBytes": 1139167
+    },
+    {
+      "index": 9,
+      "dir": "10_early_medieval_中世纪早期",
+      "zh": "中世纪早期",
+      "en": "Early Middle Ages",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t09.png",
+      "mainBytes": 2643627,
+      "skyPng": "assets/image/ananke/themes/t09_sky.png",
+      "skyBytes": 1021682,
+      "fgPng": "assets/image/ananke/themes/t09_fg.png",
+      "fgBytes": 1073217
+    },
+    {
+      "index": 10,
+      "dir": "11_high_medieval_中世纪盛期",
+      "zh": "中世纪盛期",
+      "en": "High Middle Ages",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t10.png",
+      "mainBytes": 2881580,
+      "skyPng": "assets/image/ananke/themes/t10_sky.png",
+      "skyBytes": 1241334,
+      "fgPng": "assets/image/ananke/themes/t10_fg.png",
+      "fgBytes": 1169057
+    },
+    {
+      "index": 11,
+      "dir": "12_late_medieval_中世纪晚期",
+      "zh": "中世纪晚期",
+      "en": "Late Middle Ages",
+      "cw_crops": [
+        [
+          40,
+          0,
+          960,
+          720
+        ],
+        [
+          20,
+          0,
+          1080,
+          720
+        ],
+        [
+          10,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t11.png",
+      "mainBytes": 2876269,
+      "skyPng": "assets/image/ananke/themes/t11_sky.png",
+      "skyBytes": 1475976,
+      "fgPng": "assets/image/ananke/themes/t11_fg.png",
+      "fgBytes": 969742
+    },
+    {
+      "index": 12,
+      "dir": "13_early_modern_近代早期",
+      "zh": "近代早期",
+      "en": "Early Modern Era",
+      "cw_crops": [
+        [
+          120,
+          0,
+          960,
+          720
+        ],
+        [
+          60,
+          0,
+          1080,
+          720
+        ],
+        [
+          40,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t12.png",
+      "mainBytes": 2626714,
+      "skyPng": "assets/image/ananke/themes/t12_sky.png",
+      "skyBytes": 992870,
+      "fgPng": "assets/image/ananke/themes/t12_fg.png",
+      "fgBytes": 921886
+    },
+    {
+      "index": 13,
+      "dir": "14_heroes_英雄集结",
+      "zh": "英雄集结",
+      "en": "Gathering of Heroes",
+      "cw_crops": [
+        [
+          200,
+          0,
+          960,
+          720
+        ],
+        [
+          140,
+          0,
+          1080,
+          720
+        ],
+        [
+          100,
+          0,
+          1152,
+          720
+        ],
+        [
+          0,
+          0,
+          1280,
+          720
+        ],
+        [
+          0,
+          40,
+          1280,
+          576
+        ]
+      ],
+      "mainPng": "assets/image/ananke/themes/t13.png",
+      "mainBytes": 2461886,
+      "skyPng": "assets/image/ananke/themes/t13_sky.png",
+      "skyBytes": 1121913,
+      "fgPng": "assets/image/ananke/themes/t13_fg.png",
+      "fgBytes": 763970
+    }
+  ],
+  "uiSlicesCount": 75,
+  "formalPortraitsReplaced": [
+    {
+      "generalId": 59004,
+      "webp": "assets/image/generalphoto/ananke_59004.webp"
+    },
+    {
+      "generalId": 59044,
+      "webp": "assets/image/generalphoto/ananke_59044.webp"
+    },
+    {
+      "generalId": 59045,
+      "webp": "assets/image/generalphoto/ananke_59045.webp"
+    },
+    {
+      "generalId": 59046,
+      "webp": "assets/image/generalphoto/ananke_59046.webp"
+    },
+    {
+      "generalId": 59047,
+      "webp": "assets/image/generalphoto/ananke_59047.webp"
+    },
+    {
+      "generalId": 59048,
+      "webp": "assets/image/generalphoto/ananke_59048.webp"
+    }
+  ],
+  "formalUnitsReplaced": [
+    {
+      "unitId": 400001,
+      "webp": "assets/image/units/unit_400001.webp"
+    },
+    {
+      "unitId": 400002,
+      "webp": "assets/image/units/unit_400002.webp"
+    },
+    {
+      "unitId": 400003,
+      "webp": "assets/image/units/unit_400003.webp"
+    }
+  ]
+}

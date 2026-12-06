@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "projectId": "classical-rebuild",
+  "displayName": "ANANKE",
+  "latinName": "ANANKE",
+  "brandingStatus": "adopted-for-production-handoff",
+  "versionName": "1.0.0",
+  "installer": {
+    "applicationId": "cn.lucian.ananke.installer",
+    "label": "ANANKE Installer",
+    "versionCode": 1,
+    "foreignLabel": "ANANKE Installer"
+  },
+  "game": {
+    "applicationId": "cn.lucian.ananke.game",
+    "label": "ANANKE",
+    "versionCode": 1,
+    "foreignLabel": "ANANKE"
+  },
+  "applicationIdentityStatus": "planned-not-applied-or-built",
+  "base": {
+    "name": "Purgatory 12.4",
+    "bytes": 2721091488,
+    "sha256": "67beb3fc0783d908da71051b16fa2df8821e60ba28c3e9079add8cd9f9e7c947"
+  },
+  "retainedFeatures": [
+    "encyclopedia",
+    "military_intelligence",
+    "difficulty_levels",
+    "human_ai",
+    "supply",
+    "fog_of_war",
+    "general_search",
+    "movement_undo",
+    "general_recommendations",
+    "equipment_recommendations",
+    "country_recommendations",
+    "dynamic_portraits",
+    "skin_large_preview",
+    "general_titles_biographies",
+    "vertical_general_roster",
+    "extra_general_skill_slots",
+    "signature_weapon_synergy",
+    "equipment_slot_locks",
+    "conquest_general_capacity",
+    "national_military_systems",
+    "branch_technology",
+    "country_formation_routes",
+    "national_victory_targets",
+    "national_achievement_rewards",
+    "diplomacy_reputation",
+    "diplomacy_agreements",
+    "ai_coalition",
+    "diplomacy_letters_events",
+    "map_marker_navigation",
+    "city_recruitment_panel",
+    "campaign_event_framework",
+    "turn_computation_optimization",
+    "turn_timing_diagnostics",
+    "game_speed_levels",
+    "texture_memory_optimization",
+    "save_integrity_protection",
+    "idempotent_reward_transactions",
+    "modal_interaction_fixes",
+    "equipment_detail_layout_fixes",
+    "conquest_population_capacity",
+    "movement_range_markers",
+    "ai_overview_bounds",
+    "building_capacity_display",
+    "signature_skill_icons",
+    "roster_rotation_recommendations"
+  ],
+  "humanAiDefault": false,
+  "installerCapabilities": [
+    "numeric_progress",
+    "install_session_recovery",
+    "save_management",
+    "diagnostic_export"
+  ],
+  "importLegacyCrownlessSaveAutomatically": false,
+  "newContent": {
+    "opening": "特洛伊远征：奥利斯集结与登陆特洛伊",
+    "narrative": "史诗序章，之后过渡到古典历史主线",
+    "sequence": [
+      "特洛伊与归途",
+      "希腊城邦",
+      "希波战争",
+      "马其顿与希腊化诸国",
+      "罗马共和国",
+      "罗马帝国",
+      "衔接原版首章"
+    ],
+    "originalChapterJoinYear": "AD 451/452 (verified via country_scenarios106.h & map95_452.pkm; CH12_M04 ends AD 450)",
+    "joinYearRequiresOriginalCampaignData": true,
+    "firstPlayableMilestone": "internal-two-mission-pipeline-validation-only",
+    "epicSetting": "公元前13—12世纪背景，具体年份为叙事设定",
+    "plannedChapters": 12,
+    "plannedMissionBudget": 48,
+    "missionBudgetStatus": "planning-estimate-not-implemented",
+    "releaseRequirement": "complete-prequel-through-original-first-chapter",
+    "openingEra": "Late Bronze Age",
+    "earlierBronzeAgeExpansion": "deferred-not-in-current-production",
+    "scopeClarification": "specs/开篇与界面保留补充.md"
+  },
+  "explicitlyRemovedFeatures": [
+    "national_policy",
+    "manual_ui_scaling",
+    "battle_shortcut_drawer",
+    "general_active_tactics",
+    "legacy_general_passive_rework",
+    "legacy_rank_title_progression",
+    "stage_council_bonuses",
+    "legacy_medieval_map_expansion",
+    "legacy_raven_campaign_content",
+    "private_save_refit_presets"
+  ],
+  "delivery": {
+    "scope": "complete-prequel-and-original-continuation",
+    "stagePurpose": "internal-production-and-validation",
+    "trojanOnlyRelease": false,
+    "newApkBuilt": false,
+    "separateRolePackages": [
+      "Gemini",
+      "Grok",
+      "Suno",
+      "Codex"
+    ]
+  },
+  "productionOwnership": {
+    "historicalResearchAndReview": "Gemini",
+    "narrativeAndArt": "Grok",
+    "animatedMenuArt": "Grok",
+    "bgmAndScore": "Suno",
+    "missionImplementationAndRuntimeIntegration": "Engineering (Codex / Google Antigravity)"
+  },
+  "menuPresentation": {
+    "coverage": "every-era-in-final-game-including-retained-original-eras",
+    "mode": "animated",
+    "pairBackgroundWithEraBgm": true,
+    "selection": "random-pair-on-menu-entry",
+    "avoidImmediateRepeatWhenPossible": true,
+    "registryStatus": "planned-awaiting-original-era-inventory-and-assets",
+    "actualIntegratedSets": 0
+  },
+  "restoreOtherCrownlessGameplayToStock": true,
+  "uiPresentation": {
+    "updatedOn": "2026-12-04",
+    "status": "planned-not-applied",
+    "coverage": "all-game-ui-and-custom-installer-ui",
+    "primaryReference": {
+      "url": "https://drive.google.com/file/d/1wNeA254Tzc25bBe11yEjRYO6XN0c7ZFx/view?usp=drive_link",
+      "driveFileId": "1wNeA254Tzc25bBe11yEjRYO6XN0c7ZFx",
+      "fileName": "HnVideoEditor_2026_11_25_191802698.mp4",
+      "pageTitleVerified": true,
+      "fullVideoReviewStatus": "pending-for-newly-designated-reference"
+    },
+    "supportingArtPack": "https://drive.google.com/file/d/1XYT7eAywuaaU83wvSSzN5YgvqVKggs-m/view",
+    "conquest": {
+      "displayName": "王国会战",
+      "layout": "preserve-current",
+      "countrySelectionInteraction": "preserve-current",
+      "repairBrokenActions": true,
+      "preserveDistinctLoadCategories": [
+        "per-era-battle-save",
+        "six-manual-save-slots"
+      ],
+      "saveSpecification": "specs/王国会战读档保留.md"
+    },
+    "visualStyle": "consistent-with-ad-video-across-all-screens",
+    "preserveFunctionalBehavior": true,
+    "requiresVisualAndBehaviorVerification": true,
+    "specification": "specs/UI统一与王国会战.md",
+    "supersedesBlanketStockUiAppearanceRollback": true,
+    "manualUiScaleControl": false,
+    "automaticAspectRatioAdaptation": true,
+    "retainCoverAndBackgroundReplacement": true,
+    "retainLayoutAndInteractionFixes": true,
+    "retentionBeyond49ItemReview": true,
+    "scopeClarification": "specs/开篇与界面保留补充.md",
+    "coverReplacementScope": [
+      "campaign-chapter-covers",
+      "mission-backgrounds"
+    ],
+    "retainLegacyCampaignArtworkBindings": true,
+    "chapterArtworkSeparateFromMainMenu": true
+  },
+  "musicGeneration": {
+    "workflow": "user-copies-per-track-cards-into-Suno",
+    "uiMode": "高级",
+    "model": "v6",
+    "parameters": "fixed-per-track",
+    "diversityLevelsAllowed": [
+      "无",
+      "普通",
+      "高",
+      "超强",
+      "最大"
+    ],
+    "forceAllTracksInstrumental": false,
+    "voiceArrangements": [
+      "instrumental",
+      "male",
+      "female",
+      "mixed-choir",
+      "selective-child-voice-inserts"
+    ],
+    "sourceOfUiControls": "user-screenshots-2026-12-04",
+    "catalog": "music/suno_cards.json",
+    "coversConfirmedPrequelEraGroups": 8,
+    "originalLaterEraCatalog": "pending-original-data-review",
+    "audioGenerated": false,
+    "originalCampaignBgmPolicy": "retain-stock-tracks-and-usage",
+    "legacyReplacementTracksRequireSeparateInventory": true
+  },
+  "migrationReview": {
+    "state": "decisions-complete-for-reviewed-catalog",
+    "decisions": "migration/retention_decisions.json",
+    "unansweredItemsAreNotApproved": true,
+    "reviewList": "migration/feature_review.json",
+    "exclusionSpecification": "specs/保留功能的依赖拆分.md",
+    "reviewedItemCount": 49,
+    "pendingQuestions": [],
+    "runtimeMigrationComplete": false
+  },
+  "equipmentGrowth": {
+    "mode": "stock-12.4",
+    "newEquipmentUsesStockRules": true,
+    "importOldEquipmentTables": false,
+    "copyLegacyGrowthHooksAutomatically": false,
+    "decisionId": "F009"
+  },
+  "generalSkills": {
+    "extraSlotCapacity": 8,
+    "grantFreeSkills": false,
+    "raiseLearnedLevelsAutomatically": false,
+    "importLegacyPassiveRework": false,
+    "retainPlayerChosenAndEmptySlots": true,
+    "originalDefaultSkillsRemainUnchanged": true
+  },
+  "generalProgression": {
+    "mode": "stock-12.4",
+    "importLegacyTitleConversion": false
+  },
+  "diplomacy": {
+    "reputation": true,
+    "agreementsTradeMarriage": true,
+    "realTransactionsRequired": true,
+    "persistentInBattleSave": true,
+    "legacyPolicyIntegration": false,
+    "status": "pending",
+    "aiCoalitions": true,
+    "lettersAndEvents": true
+  },
+  "mapContentPolicy": {
+    "originalEraMaps": "stock-12.4",
+    "importLegacyExpansion": false,
+    "newAncientScenarios": "full-planned-prequel",
+    "countryFormationVictoryTechnology": "apply-separately-approved-features-with-era-valid-data"
+  },
+  "conquestPopulationBonus": {
+    "enabled": true,
+    "formula": "min(ceil(baseCapacity/6),32)",
+    "mode": "single-player-conquest",
+    "reapplyOnLoad": false,
+    "decisionId": "F043"
+  },
+  "initialProgression": {
+    "normalGameplay": true,
+    "preUnlockedRoster": false,
+    "privateRefitTool": false,
+    "freeMaxGrowth": false
+  },
+  "foreignName": "ANANKE",
+  "greekName": "ἀνάγκη",
+  "nameLanguage": "Ancient Greek",
+  "brandingSpecification": "specs/项目名称与品牌约定.md",
+  "projectModel": "purgatory-expansion-mod",
+  "originalGameRequired": true,
+  "engineStrategy": {
+    "direction": "upstream-dependent-mod-with-versioned-adapters-and-evolvable-runtime",
+    "purpose": "long-term-mod-maintenance",
+    "specification": "specs/长期模组路线与引擎边界.md",
+    "currentBaseline": "Purgatory 12.4",
+    "upstreamEngineSourceAvailable": false,
+    "sourceAvailabilityScope": "current-inspected-handoff",
+    "defaultStandaloneEngineRewrite": false,
+    "automaticCompatibilityWithFutureUpstreamVersions": false,
+    "frameworkImplementationStatus": "planned-not-implemented",
+    "futureEngineEvolution": "upstream-interfaces-first; evaluate-subsystem-or-upstream-dependent-runtime-replacement",
+    "independentAppIdentityPurpose": "mod-identification-and-save-isolation",
+    "currentRuntime": "upstream-core",
+    "longTermUpstreamDependentRuntimeReplacement": "feasibility-option-not-implemented",
+    "engineReplacementDoesNotImplyIndependentGame": true,
+    "installerRuntimeManagement": "planned-not-implemented",
+    "futureUpstreamCompatibilityGuarantee": false,
+    "compatibilityPlan": "specs/原版更新兼容与自动适配方案.md",
+    "ruleCoreReuse": "preferred-feasibility-target-not-yet-proven"
+  },
+  "upstreamCompatibility": {
+    "status": "planned-not-implemented",
+    "componentFingerprints": true,
+    "versionedReadersAndCanonicalData": true,
+    "stableIdsAndAssetBindings": true,
+    "threeWayMergeInputs": [
+      "previous-stock-baseline",
+      "new-stock-baseline",
+      "approved-mod-delta"
+    ],
+    "unknownGameplaySemantics": "require-capability-implementation",
+    "nativeBindingCandidates": "locate-then-qualify-not-auto-patch",
+    "automaticAcceptance": "only-under-explicit-supported-contracts-and-behavior-qualification",
+    "adapterDistribution": "version-matched-package-or-runtime-update",
+    "saveMigration": "versioned-backup-and-explicit-conversion",
+    "unknownFutureVersionsGuaranteed": false,
+    "measuredCompatibilityRate": null,
+    "approvedNewRuntimeCombinations": [],
+    "additionalMethods": [
+      "controlled-upstream-behavior-experiments",
+      "development-only-differential-execution",
+      "bounded-interface-separation-probes",
+      "dependency-aware-regression-isolation",
+      "transactional-upgrade-and-copy-save-migration",
+      "reusable-versioned-compatibility-cases"
+    ]
+  },
+  "problemSolving": {
+    "specification": "specs/问题处理与兼容验证流程.md",
+    "approach": "evidence-hypothesis-bounded-experiment-alternative",
+    "reuseExistingArtifactsFirst": true,
+    "preserveRequestedBehavior": true,
+    "continueIndependentWork": true,
+    "distinguishPlannedCodedExecutedAndValidated": true
+  },
+  "namingPolicy": "english-only-no-chinese-project-or-track-titles",
+  "supportedEngineeringAgents": [
+    "Google Antigravity",
+    "OpenAI Codex"
+  ],
+  "activeBaseline": {
+    "version": "Purgatory 12.5",
+    "fileName": "ttzl12.5_sign.apk.1",
+    "driveUrl": "https://drive.google.com/file/d/12GiwM75fXkYOetm_n8XlQflN0H6w8Y-j/view?usp=drivesdk",
+    "bytes": 2994926102,
+    "sha256": "6332a3c5a1ace0f17f4db477297b54a5c6e9cc219264aaf3638d76b53fd91cb8",
+    "archiveEntries": 25217,
+    "historicalSnapshot": "Purgatory 12.4 (2,721,091,488 bytes, sha256=67beb3fc0783d908da71051b16fa2df8821e60ba28c3e9079add8cd9f9e7c947)"
+  },
+  "originalChapterJoinYear": 451,
+  "originalConquestFirstScenarioYear": 452
+}

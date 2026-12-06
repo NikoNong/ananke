@@ -1,0 +1,22 @@
+{
+  "release": "11.18.1",
+  "share": "https://qfile.qq.com/q/bG7ZdIf1Pq",
+  "fileName": "11.18.1.apk.1",
+  "package": "com.easytech.androidttzldomesday.ew6w3",
+  "versionName": "2.9.3",
+  "versionCode": 184,
+  "bytes": 2719499034,
+  "sha256": "c1897b61c98bb30f9d00aaad19aa8ccb7f54732db2f6f8fc18855874988b6b0d",
+  "sha1": "2b47601818c2e8f92943a9a0272d206022186914",
+  "md5": "5f31bc4bcd6e00aa80829be8c4208435",
+  "signingCertificateSHA256": "6bd00cb101c71c0287a64652dc8e1f53f0074e0c570368ea928060ac47cd9ab0",
+  "engine": "lib/arm64-v8a/libeuropean-war-6w.so",
+  "engineSHA256": "763e27499d015f595d690a38ff9827383c53d77bf7672240103c21b3a6776ec8",
+  "engineProgramHeaders": 281,
+  "previousSHA256": "94531e674d4e2084ab389e90fe7b4de8e35a289812401976d1c60da19c6f3880",
+  "previousEngineSHA256": "5c949a68b4fc34a4e28067053bc01f06ffd23bd9270daf9fef28eeccef13f864",
+  "upstreamInstructionChanges": [
+    1964680,
+    32030720
+  ]
+}

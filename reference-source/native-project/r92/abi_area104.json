@@ -1,0 +1,109 @@
+{
+  "sourceSHA256": "2d4156d20195a04d35eddd0f9cd9cdc5669f8e50ab3b4698692c00de7c11f257",
+  "sites": [
+    {
+      "name": "owner_1f0b60",
+      "va": "0x1f0b60",
+      "resume": "0x1f0b64",
+      "before": "019000f9",
+      "instruction": "str x1, [x0, #0x120]",
+      "areaRegister": "x0",
+      "valueRegister": "x1",
+      "originalContextSHA256": "aefe177e7f6f3679c8fd47d2f2517a78711d9071068427ea2ba46e7606e76de3"
+    },
+    {
+      "name": "owner_1f1468",
+      "va": "0x1f1468",
+      "resume": "0x1f146c",
+      "before": "9f9200f9",
+      "instruction": "str xzr, [x20, #0x120]",
+      "areaRegister": "x20",
+      "valueRegister": "xzr",
+      "originalContextSHA256": "573b567ce15f8e815f4c3716115b819328a6e798597173d19bf0f1797694d529"
+    },
+    {
+      "name": "owner_1f14e4",
+      "va": "0x1f14e4",
+      "resume": "0x1f14e8",
+      "before": "9f9200f9",
+      "instruction": "str xzr, [x20, #0x120]",
+      "areaRegister": "x20",
+      "valueRegister": "xzr",
+      "originalContextSHA256": "1eb956d224babc044bb107f8033dcf50b061e11744520625e11dcdc522f724ef"
+    },
+    {
+      "name": "owner_1f1d68",
+      "va": "0x1f1d68",
+      "resume": "0x1f1d6c",
+      "before": "d49200f9",
+      "instruction": "str x20, [x22, #0x120]",
+      "areaRegister": "x22",
+      "valueRegister": "x20",
+      "originalContextSHA256": "2441ad833471eb6b97483fb2f402218221b5f9209c70371a39fa3a8ab3c06f5d"
+    },
+    {
+      "name": "owner_1f1db8",
+      "va": "0x1f1db8",
+      "resume": "0x1f1dbc",
+      "before": "d49200f9",
+      "instruction": "str x20, [x22, #0x120]",
+      "areaRegister": "x22",
+      "valueRegister": "x20",
+      "originalContextSHA256": "7a19ae8ebcf8f8139d29407285aa121a075c08246a2647df45bfe67ee1e91f5c"
+    },
+    {
+      "name": "owner_1f1e48",
+      "va": "0x1f1e48",
+      "resume": "0x1f1e4c",
+      "before": "749200f9",
+      "instruction": "str x20, [x19, #0x120]",
+      "areaRegister": "x19",
+      "valueRegister": "x20",
+      "originalContextSHA256": "7e3ff6859cf89ee8c60c2c3559bc3a001ace3b3dff17f97334e590b9d4401a99"
+    },
+    {
+      "name": "owner_1f1ed0",
+      "va": "0x1f1ed0",
+      "resume": "0x1f1ed4",
+      "before": "749200f9",
+      "instruction": "str x20, [x19, #0x120]",
+      "areaRegister": "x19",
+      "valueRegister": "x20",
+      "originalContextSHA256": "f25c1f6a88f350091925e08102c953b5094fa4d1e9d35dc0a1a999f267639b7f"
+    },
+    {
+      "name": "owner_1f22c8",
+      "va": "0x1f22c8",
+      "resume": "0x1f22cc",
+      "before": "7f9200f9",
+      "instruction": "str xzr, [x19, #0x120]",
+      "areaRegister": "x19",
+      "valueRegister": "xzr",
+      "originalContextSHA256": "190a05fe08c43c83b4441d5d9679779491d476018b05588f706c3329be0af0e5"
+    },
+    {
+      "name": "owner_1f2424",
+      "va": "0x1f2424",
+      "resume": "0x1f2428",
+      "before": "7f9200f9",
+      "instruction": "str xzr, [x19, #0x120]",
+      "areaRegister": "x19",
+      "valueRegister": "xzr",
+      "originalContextSHA256": "442ff23c523991de34664cb41c0553574539be38a0a1ecaa8cf9b5562ce7f639"
+    },
+    {
+      "name": "owner_1f4580",
+      "va": "0x1f4580",
+      "resume": "0x1f4584",
+      "before": "1f9000f9",
+      "instruction": "str xzr, [x0, #0x120]",
+      "areaRegister": "x0",
+      "valueRegister": "xzr",
+      "originalContextSHA256": "454ee9866aa75ce8609fe736cb9dac89ec0b16edd8d72a65ed3fec0283047931"
+    }
+  ],
+  "scope": "Audited original area-owner setter, capture, clear and teardown stores; only tracked live map areas count.",
+  "excluded": "Constructor and unrelated field-offset matches. Generic Lua writes have a separate recognition adapter.",
+  "auditedPredecessorSHA256": "5c949a68b4fc34a4e28067053bc01f06ffd23bd9270daf9fef28eeccef13f864",
+  "runtimeStructureCompatibilityVerified": false
+}

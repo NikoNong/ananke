@@ -1,0 +1,86 @@
+<FontResource>
+	<SysFont>
+		<item name="sysfont">
+			<def platform="win32" font="Arial" file=""/>
+			<def platform="wp" font="" file="NotoSansHans.otf"/>
+			<def platform="ios" font="Arial" file=""/>
+			<def platform="mac" font="Arial" file=""/>
+			<def platform="android" font="Arial" file=""/>
+		</item>
+	</SysFont>
+	<PAD>
+		<HD>
+			<file name="font_editor" lang="false" size="36" file="editor/font_editor" ext="otf" shadow="false" shadowoffset="1,1" outline="2"/>
+			<file name="font_ascii" lang="false" file="font/font_ascii" filehd="false"/>
+			<file name="font_num_1" lang="true" size="40" file="font/noto" ext="otf" offsety="-2"/>
+			<file name="font_num_2" lang="true" size="56" file="font/noto" ext="otf" offsety="-2"/>
+			<file name="font_num_3" lang="true" size="80" file="font/noto" ext="otf" offsety="-4"/>
+			<file name="font_num_4" lang="true" size="100" file="font/noto" ext="otf" offsety="-4"/>
+			<file name="font_text_1" lang="true" size="32" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1"/>
+			<file name="font_text_2" lang="true" size="36" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1"/>
+			<file name="font_text_3" lang="true" size="42" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-2"/>
+			<file name="font_text_4" lang="true" size="56" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-2"/>
+			<file name="font_text_4o" lang="true" size="56" file="font/noto" ext="otf" shadow="true" shadowoffset="0.5,0.5" shadowcolor="123,109,71,255" outline="1" offsety="-4"/>
+			<file name="font_text_5" lang="true" size="66" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-3"/>
+			<file name="font_text_6" lang="true" size="80" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-4"/>
+			<file name="font_domination" lang="true" size="36" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="0"/>
+			<file name="font_fight_num" lang="true" size="42" file="font/noto"  ext="otf" shadow="true" shadowoffset="1,1" outline="0" offsety="0"/>
+			<file name="font_city" lang="true" size="24" file="font/noto" ext="otf" shadow="true" shadowoffset="0.5,0.5" offsety="-2"/>
+			<file name="font_age" lang="false" file="font/font_age" filehd="true"/>
+			<file name="font_text_newgame_1" lang="true" size="26" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_2" lang="true" size="26" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_3" lang="true" size="28" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_4" lang="true" size="20" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_currency" lang="false" size="48" file="font/font_currency" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+		</HD>
+		<SD>
+			<file name="font_editor" lang="false" size="18" file="editor/font_editor" ext="otf" shadow="false" shadowoffset="1,1" outline="1"/>
+			<file name="font_ascii" lang="false" file="font/font_ascii" filehd="false"/>
+			<file name="font_num_1" lang="true" size="20" file="font/noto" ext="otf" offsety="-2"/>
+			<file name="font_num_2" lang="true" size="28" file="font/noto" ext="otf" offsety="-2"/>
+			<file name="font_num_3" lang="true" size="40" file="font/noto" ext="otf" offsety="-4"/>
+			<file name="font_num_4" lang="true" size="50" file="font/noto" ext="otf" offsety="-4"/>
+			<file name="font_text_1" lang="true" size="16" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1"/>
+			<file name="font_text_2" lang="true" size="18" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1"/>
+			<file name="font_text_3" lang="true" size="21" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-2"/>
+			<file name="font_text_4" lang="true" size="28" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-2"/>
+			<file name="font_text_4o" lang="true" size="38" file="font/noto" ext="otf" shadow="true" shadowoffset="0.5,0.5" shadowcolor="123,109,71,255" outline="1" offsety="-4"/>
+			<file name="font_text_5" lang="true" size="33" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-3"/>
+			<file name="font_text_6" lang="true" size="40" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-4"/>
+			<file name="font_domination" lang="true" size="18" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="0"/>
+			<file name="font_fight_num" lang="true" size="42" file="font/noto"  ext="otf" shadow="true" shadowoffset="1,1" outline="0" offsety="0"/>
+			<file name="font_city" lang="true" size="12" file="font/noto" ext="otf" shadow="true" shadowoffset="0.5,0.5" offsety="-1"/>
+			<file name="font_age" lang="false" file="font/font_age" filehd="true"/>
+			<file name="font_text_newgame_1" lang="true" size="26" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_2" lang="true" size="26" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_3" lang="true" size="28" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_4" lang="true" size="20" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_currency" lang="false" size="24" file="font/font_currency" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+		</SD>
+	</PAD>
+	<PHONE>
+		<HD>
+			<file name="font_ascii" lang="false" file="font/font_ascii" filehd="false"/>
+			<file name="font_num_1" lang="true" size="20" file="font/noto" ext="otf" offsety="-1"/>
+			<file name="font_num_2" lang="true" size="28" file="font/noto" ext="otf" offsety="-1"/>
+			<file name="font_num_3" lang="true" size="40" file="font/noto" ext="otf" offsety="-2"/>
+			<file name="font_num_4" lang="true" size="50" file="font/noto" ext="otf" offsety="-2"/>
+			<file name="font_text_1" lang="true" size="16" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-0.5"/>
+			<file name="font_text_2" lang="true" size="18" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-0.5"/>
+			<file name="font_text_3" lang="true" size="21" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1"/>
+			<file name="font_text_4" lang="true" size="28" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1"/>
+			<file name="font_text_4o" lang="true" size="33" file="font/noto" ext="otf" shadow="true" shadowoffset="0.5,0.5" shadowcolor="123,109,71,255" outline="1" offsety="-2"/>
+			<file name="font_text_5" lang="true" size="33" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1.5"/>
+			<file name="font_text_6" lang="true" size="40" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-2"/>
+			<file name="font_domination" lang="true" size="18" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="0"/>
+			<file name="font_fight_num" lang="true" size="42" file="font/noto"  ext="otf" shadow="true" shadowoffset="1,1" outline="0" offsety="0"/>
+			<file name="font_city" lang="true" size="18" file="font/noto" ext="otf" shadow="true" shadowoffset="0.5,0.5" offsety="-1"/>
+			<file name="font_age" lang="false" file="font/font_age" filehd="true" contentscale="2"/>
+			<file name="font_text_newgame_1" lang="true" size="26" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_2" lang="true" size="26" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_3" lang="true" size="28" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_text_newgame_4" lang="true" size="20" file="font/noto" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+			<file name="font_currency" lang="false" size="24" file="font/font_currency" ext="otf" shadow="false" shadowoffset="1,1" outline="0" offsety="-1" />
+		</HD>
+	</PHONE>
+</FontResource>

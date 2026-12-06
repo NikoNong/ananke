@@ -1,0 +1,3558 @@
+{
+  "brand": "ANANKE",
+  "baseline": "purgatory-12.5",
+  "sourceEngineSHA256": "6ca51cec0d6c15d48120d7edebe2f0e982e9975ad743c508d0d935454c4d4e02",
+  "sourceProgramHeaders": 312,
+  "outputPath": "build/native_ananke_125/libeuropean-war-6w.so",
+  "outputSHA256": "c7cf658573679ce61a5b20d0e789d97f8d71779818300e337ffca89ffe1ec282",
+  "outputBytes": 36865480,
+  "compiledSources": 197,
+  "excludedSources": [
+    "active92.S",
+    "active92.c",
+    "ai_policy2922.c",
+    "ai_tactics2922.c",
+    "harbor_events136.c",
+    "harbor_origin136.S",
+    "policy195.S",
+    "policy195.c",
+    "policy_core195.c",
+    "progression104.c",
+    "raven105.S",
+    "raven_extract140.c",
+    "raven_flow141.c",
+    "raven_orders138.c",
+    "raven_reward142.S",
+    "raven_reward142.c",
+    "raven_routes139.S",
+    "raven_routes139.c",
+    "raven_story137.S",
+    "raven_story137.c",
+    "raven_unlock143.c",
+    "skills98.S",
+    "skills98.c",
+    "starter2922.S",
+    "starter2922.c"
+  ],
+  "forbiddenSymbolsChecked": 0,
+  "patchesCount": 574,
+  "patches": [
+    {
+      "va": "0x1b5480",
+      "before": "18250194",
+      "after": "2d969c95",
+      "purpose": "victory_score2936"
+    },
+    {
+      "va": "0x1b54b8",
+      "before": "2f070294",
+      "after": "6a969c95",
+      "purpose": "victory_settlement2936"
+    },
+    {
+      "va": "0x16e9394",
+      "before": "1f0001eb",
+      "after": "40ac4115",
+      "purpose": "achievement_next2936"
+    },
+    {
+      "va": "0x16e9410",
+      "before": "bf0214eb",
+      "after": "02d73b95",
+      "purpose": "achievement_cmp_refresh2936"
+    },
+    {
+      "va": "0x16e894c",
+      "before": "1f0017eb",
+      "after": "b9d93b95",
+      "purpose": "achievement_cmp_update2936"
+    },
+    {
+      "va": "0x17a20e0",
+      "before": "1f0319eb",
+      "after": "daf33895",
+      "purpose": "achievement_cmp_chapter2936"
+    },
+    {
+      "va": "0x22f814",
+      "before": "df0217eb",
+      "after": "13be8e95",
+      "purpose": "achievement_cmp_storage2936"
+    },
+    {
+      "va": "0x22f8e0",
+      "before": "e80640f9",
+      "after": "e6bd8e95",
+      "purpose": "achievement_step_x23_2936"
+    },
+    {
+      "va": "0x22f8e4",
+      "before": "a80000b4",
+      "after": "10000014",
+      "purpose": "achievement_save_successor_resume2936"
+    },
+    {
+      "va": "0x22fda0",
+      "before": "df0217eb",
+      "after": "b0bc8e95",
+      "purpose": "achievement_cmp_storage2936"
+    },
+    {
+      "va": "0x22fde0",
+      "before": "e80640f9",
+      "after": "a6bc8e95",
+      "purpose": "achievement_step_x23_2936"
+    },
+    {
+      "va": "0x22fde4",
+      "before": "e80000b5",
+      "after": "18000014",
+      "purpose": "achievement_list_fast_successor_resume2936"
+    },
+    {
+      "va": "0x22fdf8",
+      "before": "e80640f9",
+      "after": "a0bc8e95",
+      "purpose": "achievement_step_x23_2936"
+    },
+    {
+      "va": "0x22fdfc",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "achievement_list_grow_successor_resume2936"
+    },
+    {
+      "va": "0x22fe98",
+      "before": "091c40f9",
+      "after": "ac919415",
+      "purpose": "achievement_visible2936"
+    },
+    {
+      "va": "0x22ff1c",
+      "before": "091c40f9",
+      "after": "89919415",
+      "purpose": "achievement_ready2936"
+    },
+    {
+      "va": "0x234c74",
+      "before": "1f0317eb",
+      "after": "6fb29395",
+      "purpose": "stage_cmp_x24_x23_2936"
+    },
+    {
+      "va": "0x234d14",
+      "before": "080740f9",
+      "after": "5fb29395",
+      "purpose": "stage_step_x24_x23_2936"
+    },
+    {
+      "va": "0x234d18",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_save_progress_next2936"
+    },
+    {
+      "va": "0x234d70",
+      "before": "df0218eb",
+      "after": "3cb29395",
+      "purpose": "stage_cmp_x22_x24_2936"
+    },
+    {
+      "va": "0x234de8",
+      "before": "080740f9",
+      "after": "33b29395",
+      "purpose": "stage_step_x24_x22_2936"
+    },
+    {
+      "va": "0x234dec",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_save_unlock_next2936"
+    },
+    {
+      "va": "0x234e44",
+      "before": "df0218eb",
+      "after": "07b29395",
+      "purpose": "stage_cmp_x22_x24_2936"
+    },
+    {
+      "va": "0x234ebc",
+      "before": "080740f9",
+      "after": "feb19395",
+      "purpose": "stage_step_x24_x22_2936"
+    },
+    {
+      "va": "0x234ec0",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_save_history_next2936"
+    },
+    {
+      "va": "0x234f18",
+      "before": "ff0218eb",
+      "after": "ccb19395",
+      "purpose": "stage_cmp_x23_x24_2936"
+    },
+    {
+      "va": "0x234f34",
+      "before": "3f031aeb",
+      "after": "d1b19395",
+      "purpose": "stage_cmp_x25_x26_2936"
+    },
+    {
+      "va": "0x234fcc",
+      "before": "480740f9",
+      "after": "c3b19395",
+      "purpose": "stage_step_x26_x25_2936"
+    },
+    {
+      "va": "0x234fd0",
+      "before": "a80000b4",
+      "after": "d9ffff17",
+      "purpose": "stage_save_country_next2936"
+    },
+    {
+      "va": "0x235014",
+      "before": "080740f9",
+      "after": "9fb19395",
+      "purpose": "stage_step_x24_x23_2936"
+    },
+    {
+      "va": "0x235018",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_save_era_next2936"
+    },
+    {
+      "va": "0x235094",
+      "before": "df0217eb",
+      "after": "f3a78e95",
+      "purpose": "achievement_cmp_storage2936"
+    },
+    {
+      "va": "0x235130",
+      "before": "e80640f9",
+      "after": "d2a78e95",
+      "purpose": "achievement_step_x23_2936"
+    },
+    {
+      "va": "0x235134",
+      "before": "a80000b4",
+      "after": "10000014",
+      "purpose": "stage_save_route_next2936"
+    },
+    {
+      "va": "0x2341d0",
+      "before": "bf0216eb",
+      "after": "4bb59395",
+      "purpose": "stage_cmp_x21_x22_2936"
+    },
+    {
+      "va": "0x2341e8",
+      "before": "c80640f9",
+      "after": "4bb59395",
+      "purpose": "stage_step_x22_x21_2936"
+    },
+    {
+      "va": "0x2341ec",
+      "before": "a80000b4",
+      "after": "f9ffff17",
+      "purpose": "stage_clear_progress_next2936"
+    },
+    {
+      "va": "0x234284",
+      "before": "df0217eb",
+      "after": "77ab8e95",
+      "purpose": "achievement_cmp_storage2936"
+    },
+    {
+      "va": "0x2342b0",
+      "before": "e80640f9",
+      "after": "72ab8e95",
+      "purpose": "achievement_step_x23_2936"
+    },
+    {
+      "va": "0x2342b4",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_clear_era_next2936"
+    },
+    {
+      "va": "0x236da0",
+      "before": "ff0218eb",
+      "after": "2aaa9395",
+      "purpose": "stage_cmp_x23_x24_2936"
+    },
+    {
+      "va": "0x236e04",
+      "before": "080740f9",
+      "after": "23aa9395",
+      "purpose": "stage_step_x24_x23_2936"
+    },
+    {
+      "va": "0x236e08",
+      "before": "a80000b4",
+      "after": "10000014",
+      "purpose": "stage_progress_totals_next2936"
+    },
+    {
+      "va": "0x236e6c",
+      "before": "1f0117eb",
+      "after": "33aa9395",
+      "purpose": "stage_cmp_x8_x23_2936"
+    },
+    {
+      "va": "0x236eb0",
+      "before": "df0217eb",
+      "after": "6ca08e95",
+      "purpose": "achievement_cmp_storage2936"
+    },
+    {
+      "va": "0x236ef4",
+      "before": "e80640f9",
+      "after": "61a08e95",
+      "purpose": "achievement_step_x23_2936"
+    },
+    {
+      "va": "0x236ef8",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_grade_query_next2936"
+    },
+    {
+      "va": "0x236f94",
+      "before": "ff0219eb",
+      "after": "efa99395",
+      "purpose": "stage_cmp_x23_x25_2936"
+    },
+    {
+      "va": "0x237084",
+      "before": "280740f9",
+      "after": "bfa99395",
+      "purpose": "stage_step_x25_x23_2936"
+    },
+    {
+      "va": "0x237088",
+      "before": "480400b4",
+      "after": "2d000014",
+      "purpose": "stage_grouped_stars_existing_next2936"
+    },
+    {
+      "va": "0x237108",
+      "before": "280740f9",
+      "after": "9ea99395",
+      "purpose": "stage_step_x25_x23_2936"
+    },
+    {
+      "va": "0x23710c",
+      "before": "08fcffb5",
+      "after": "0c000014",
+      "purpose": "stage_grouped_stars_added_next2936"
+    },
+    {
+      "va": "0x237f94",
+      "before": "bf0216eb",
+      "after": "daa59395",
+      "purpose": "stage_cmp_x21_x22_2936"
+    },
+    {
+      "va": "0x237fcc",
+      "before": "c80640f9",
+      "after": "d2a59395",
+      "purpose": "stage_step_x22_x21_2936"
+    },
+    {
+      "va": "0x237fd0",
+      "before": "a80000b4",
+      "after": "12000014",
+      "purpose": "stage_summary_campaign_next2936"
+    },
+    {
+      "va": "0x238030",
+      "before": "bf0217eb",
+      "after": "cea59395",
+      "purpose": "stage_cmp_x21_x23_2936"
+    },
+    {
+      "va": "0x23806c",
+      "before": "e80640f9",
+      "after": "cea59395",
+      "purpose": "stage_step_x23_x21_2936"
+    },
+    {
+      "va": "0x238070",
+      "before": "a80000b4",
+      "after": "10000014",
+      "purpose": "stage_summary_conquest_next2936"
+    },
+    {
+      "va": "0x1de71c",
+      "before": "1ce5b415",
+      "after": "27c59515",
+      "purpose": "frontier_get_string2926"
+    },
+    {
+      "va": "0x203cb44",
+      "before": "4e030094",
+      "after": "d9052095",
+      "purpose": "kb2917_diplomacy_new_world"
+    },
+    {
+      "va": "0x1afecc",
+      "before": "0800261e",
+      "after": "97c19595",
+      "purpose": "frontier_player_camp_entry2928"
+    },
+    {
+      "va": "0x1afb9c",
+      "before": "de360194",
+      "after": "9ac29595",
+      "purpose": "frontier_player_restore_entry2928"
+    },
+    {
+      "va": "0x2392b4",
+      "before": "27080094",
+      "after": "2a938e95",
+      "purpose": "ai2918_plan_entry"
+    },
+    {
+      "va": "0x240294",
+      "before": "2fecff97",
+      "after": "32778e95",
+      "purpose": "ai2918_plan_entry"
+    },
+    {
+      "va": "0x2403ec",
+      "before": "d9ebff97",
+      "after": "dc768e95",
+      "purpose": "ai2918_plan_entry"
+    },
+    {
+      "va": "0x240fb8",
+      "before": "e6e8ff97",
+      "after": "e9738e95",
+      "purpose": "ai2918_plan_entry"
+    },
+    {
+      "va": "0x23e580",
+      "before": "ff0302d1",
+      "after": "977e8e15",
+      "purpose": "ai2918_attack_entry"
+    },
+    {
+      "va": "0x23c838",
+      "before": "9f03086b",
+      "after": "13868e15",
+      "purpose": "ai2918_move_entry"
+    },
+    {
+      "va": "0x1f0774",
+      "before": "009440f9",
+      "after": "a0b68f15",
+      "purpose": "ai2918_army_entry"
+    },
+    {
+      "va": "0x1f106c",
+      "before": "087440f9",
+      "after": "7fb48f15",
+      "purpose": "ai2918_garrison_entry"
+    },
+    {
+      "va": "0x7b80008",
+      "before": "fe67bca9",
+      "after": "b578a917",
+      "purpose": "ai2918_targets_entry"
+    },
+    {
+      "va": "0x1f516c",
+      "before": "ff8301d1",
+      "after": "2fb59715",
+      "purpose": "rv_ui_draw_entry2918"
+    },
+    {
+      "va": "0x1f55e8",
+      "before": "008c40f9",
+      "after": "98b49715",
+      "purpose": "rv_ui_effect_entry2918"
+    },
+    {
+      "va": "0x1f5458",
+      "before": "007840f9",
+      "after": "84b59715",
+      "purpose": "rv_ui_garrison_entry2918"
+    },
+    {
+      "va": "0x1fc2c8",
+      "before": "ff4302d1",
+      "after": "709a9715",
+      "purpose": "rv_ui_city_entry2918"
+    },
+    {
+      "va": "0x1d04ac",
+      "before": "b2800094",
+      "after": "7f4a9895",
+      "purpose": "rv_ui_getarmy_entry2918"
+    },
+    {
+      "va": "0x1d05e8",
+      "before": "95a240f9",
+      "after": "974a9815",
+      "purpose": "rv_ui_moving_entry2918"
+    },
+    {
+      "va": "0x1ce7a8",
+      "before": "e80f19fc",
+      "after": "b0529815",
+      "purpose": "rv_ui_panel_entry2918"
+    },
+    {
+      "va": "0x1ea148",
+      "before": "8698e915",
+      "after": "afe49715",
+      "purpose": "rv_ui_click_entry2918"
+    },
+    {
+      "va": "0x26fa1c",
+      "before": "5603fe97",
+      "after": "23cd9595",
+      "purpose": "rv_ui_getarmy_entry2918"
+    },
+    {
+      "va": "0x5801f4c",
+      "before": "95f9ff97",
+      "after": "892d4094",
+      "purpose": "realism_visibility_map2922"
+    },
+    {
+      "va": "0x1e8964",
+      "before": "60000094",
+      "after": "ba289a95",
+      "purpose": "faction_battle_ready2922"
+    },
+    {
+      "va": "0x1e9b8c",
+      "before": "d6fbff97",
+      "after": "30249a95",
+      "purpose": "faction_battle_ready2922"
+    },
+    {
+      "va": "0x1e9c68",
+      "before": "9ffbff97",
+      "after": "f9239a95",
+      "purpose": "faction_battle_ready2922"
+    },
+    {
+      "va": "0x1e9d78",
+      "before": "5bfbff97",
+      "after": "b5239a95",
+      "purpose": "faction_battle_ready2922"
+    },
+    {
+      "va": "0x1ea0a4",
+      "before": "90faff97",
+      "after": "ea229a95",
+      "purpose": "faction_battle_ready2922"
+    },
+    {
+      "va": "0x2ad938",
+      "before": "11f30094",
+      "after": "81c28c95",
+      "purpose": "stage_thumbnail_entry2918"
+    },
+    {
+      "va": "0x19762c",
+      "before": "08f84ef9",
+      "after": "881b9115",
+      "purpose": "army_identity_lookup_entry2918"
+    },
+    {
+      "va": "0x7c46870",
+      "before": "f70f1cf8",
+      "after": "075fa617",
+      "purpose": "army_identity_available_entry2918"
+    },
+    {
+      "va": "0x184791c",
+      "before": "d8310094",
+      "after": "b9f13e95",
+      "purpose": "profile_config_load_entry2918"
+    },
+    {
+      "va": "0x1847934",
+      "before": "d2310094",
+      "after": "b3f13e95",
+      "purpose": "profile_config_load_entry2918"
+    },
+    {
+      "va": "0x204b4c",
+      "before": "a576e915",
+      "after": "9e7a9715",
+      "purpose": "realism_orders_entry2918"
+    },
+    {
+      "va": "0x23570c",
+      "before": "a0aaf515",
+      "after": "15a38e15",
+      "purpose": "stage_reward_entry2918"
+    },
+    {
+      "va": "0x1770700",
+      "before": "fd7bbaa9",
+      "after": "27b73915",
+      "purpose": "stage_reward_gate_entry2918"
+    },
+    {
+      "va": "0x17642a0",
+      "before": "480a80d2",
+      "after": "63e83915",
+      "purpose": "result_sync_retry_entry"
+    },
+    {
+      "va": "0x17707e8",
+      "before": "010000d4",
+      "after": "11b73995",
+      "purpose": "result_sync_retry_entry"
+    },
+    {
+      "va": "0x2076344",
+      "before": "1f832439",
+      "after": "27a01515",
+      "purpose": "diplomacy_grade_entry"
+    },
+    {
+      "va": "0x16e4000",
+      "before": "fd7bbba9",
+      "after": "14494115",
+      "purpose": "music_play155"
+    },
+    {
+      "va": "0x16e4be0",
+      "before": "72ffff97",
+      "after": "b3434195",
+      "purpose": "music_init155"
+    },
+    {
+      "va": "0x16e45dc",
+      "before": "89feff97",
+      "after": "9d464195",
+      "purpose": "music_original155"
+    },
+    {
+      "va": "0x16e60e0",
+      "before": "6c020094",
+      "after": "5d424195",
+      "purpose": "music_player155"
+    },
+    {
+      "va": "0x174a00c",
+      "before": "00013fd6",
+      "after": "e2ad3f95",
+      "purpose": "music_gallery_path155"
+    },
+    {
+      "va": "0x2c8d70",
+      "before": "f50f1df8",
+      "after": "b55d9115",
+      "purpose": "history_open_entry155"
+    },
+    {
+      "va": "0x2c8734",
+      "before": "f30f1ef8",
+      "after": "5a5f9115",
+      "purpose": "history_close_entry155"
+    },
+    {
+      "va": "0x254108",
+      "before": "ebab006d",
+      "after": "f7309315",
+      "purpose": "main_open_entry155"
+    },
+    {
+      "va": "0x16e4bf0",
+      "before": "e00c00b4",
+      "after": "4a484115",
+      "purpose": "music_refresh165"
+    },
+    {
+      "va": "0x16e573c",
+      "before": "41030014",
+      "after": "e0424115",
+      "purpose": "music_pick165"
+    },
+    {
+      "va": "0x16e454c",
+      "before": "fd7bbea9",
+      "after": "00474115",
+      "purpose": "music_original_pick165"
+    },
+    {
+      "va": "0x17c64c",
+      "before": "c0035fd6",
+      "after": "00eb9615",
+      "purpose": "music_tick165"
+    },
+    {
+      "va": "0x1e8ca8",
+      "before": "d6ec5394",
+      "after": "38329595",
+      "purpose": "music_battle156"
+    },
+    {
+      "va": "0x77405c8",
+      "before": "200600b4",
+      "after": "1b8bbb17",
+      "purpose": "hq_range157"
+    },
+    {
+      "va": "0x774047c",
+      "before": "200600b4",
+      "after": "cb8fbb17",
+      "purpose": "hq_bind159"
+    },
+    {
+      "va": "0x7740788",
+      "before": "251d0214",
+      "after": "548fbb17",
+      "purpose": "hq_tick159"
+    },
+    {
+      "va": "0x189e344",
+      "before": "e00200f9",
+      "after": "a6093a15",
+      "purpose": "map_texture_guard161"
+    },
+    {
+      "va": "0x189c988",
+      "before": "e00200f9",
+      "after": "15103a15",
+      "purpose": "map_texture_guard161"
+    },
+    {
+      "va": "0x1f4a3d4",
+      "before": "f79e8997",
+      "after": "a5c41f95",
+      "purpose": "world_load161"
+    },
+    {
+      "va": "0x1af4a0",
+      "before": "6b06ff97",
+      "after": "492e9695",
+      "purpose": "load_open177"
+    },
+    {
+      "va": "0x1b0c34",
+      "before": "8600ff97",
+      "after": "c6b69095",
+      "purpose": "save_open_entry2915"
+    },
+    {
+      "va": "0x16d4f8",
+      "before": "f70f1cf8",
+      "after": "9cc49115",
+      "purpose": "manual_slot_resolve_entry2925"
+    },
+    {
+      "va": "0xdb15d8",
+      "before": "f353bca9",
+      "after": "fe7d6615",
+      "purpose": "manual_slot_open2925"
+    },
+    {
+      "va": "0xdb1ea8",
+      "before": "9efacf97",
+      "after": "2eb26015",
+      "purpose": "manual_slot_write_entry2925"
+    },
+    {
+      "va": "0xdb16e0",
+      "before": "f353bca9",
+      "after": "ae7f6615",
+      "purpose": "manual_slot_restore2925"
+    },
+    {
+      "va": "0xdb17c8",
+      "before": "f353bea9",
+      "after": "6b7f6615",
+      "purpose": "manual_slot_probe2925"
+    },
+    {
+      "va": "0xdb1878",
+      "before": "f353bca9",
+      "after": "f37c6615",
+      "purpose": "manual_slot_meta2925"
+    },
+    {
+      "va": "0x1f4a53c",
+      "before": "00ffff97",
+      "after": "e8c11f95",
+      "purpose": "load_header177"
+    },
+    {
+      "va": "0x1af50c",
+      "before": "bd6a7694",
+      "after": "482e9695",
+      "purpose": "load_world177"
+    },
+    {
+      "va": "0x1f4a5a0",
+      "before": "9bffff97",
+      "after": "89c11f95",
+      "purpose": "failed_scene161"
+    },
+    {
+      "va": "0x1eaf6c",
+      "before": "e80f1bfc",
+      "after": "eb3f9515",
+      "purpose": "manager_tick161"
+    },
+    {
+      "va": "0x2404d4",
+      "before": "162c40f9",
+      "after": "28829315",
+      "purpose": "ai_build_queue167"
+    },
+    {
+      "va": "0x200718",
+      "before": "f90f1bf8",
+      "after": "c38b9715",
+      "purpose": "conquest_population_entry2925"
+    },
+    {
+      "va": "0x28e5bc",
+      "before": "ff4301d1",
+      "after": "23549515",
+      "purpose": "tech_reset_click_entry2925"
+    },
+    {
+      "va": "0x28eba0",
+      "before": "79010014",
+      "after": "c1c29215",
+      "purpose": "tech_detail_reset2925"
+    },
+    {
+      "va": "0x2000ee8",
+      "before": "08050090",
+      "after": "e3891f15",
+      "purpose": "overview_frame_entry2925"
+    },
+    {
+      "va": "0x179d8ec",
+      "before": "fd7b41a9",
+      "after": "5b0a3e15",
+      "purpose": "portrait_detail_image2925"
+    },
+    {
+      "va": "0x5440674",
+      "before": "403700b4",
+      "after": "65724614",
+      "purpose": "detail_layout_entry146"
+    },
+    {
+      "va": "0x5424348",
+      "before": "6806bb96",
+      "after": "35e34694",
+      "purpose": "detail_badge_size_entry146"
+    },
+    {
+      "va": "0x16ec844",
+      "before": "fd7bbda9",
+      "after": "06c23b15",
+      "purpose": "card_fit_entry146"
+    },
+    {
+      "va": "0x2b2be0",
+      "before": "9036bb15",
+      "after": "99b49115",
+      "purpose": "atlas_open_entry147"
+    },
+    {
+      "va": "0x2b3a70",
+      "before": "0833bb15",
+      "after": "0eb19115",
+      "purpose": "atlas_resume_entry147"
+    },
+    {
+      "va": "0x2b2cb4",
+      "before": "603240f9",
+      "after": "96b49115",
+      "purpose": "atlas_restore_entry147"
+    },
+    {
+      "va": "0x2b275c",
+      "before": "d937bb15",
+      "after": "4db69115",
+      "purpose": "atlas_enter_entry147"
+    },
+    {
+      "va": "0x2b3c10",
+      "before": "a80240f9",
+      "after": "3ab19115",
+      "purpose": "atlas_card_entry147"
+    },
+    {
+      "va": "0x2b3e04",
+      "before": "003040f9",
+      "after": "d2b09115",
+      "purpose": "atlas_select_entry147"
+    },
+    {
+      "va": "0x2bda18",
+      "before": "ff8301d1",
+      "after": "50899115",
+      "purpose": "country_open_entry147"
+    },
+    {
+      "va": "0x2bd63c",
+      "before": "ff0301d1",
+      "after": "618a9115",
+      "purpose": "country_tick_entry147"
+    },
+    {
+      "va": "0x2bdcb4",
+      "before": "ff4303d1",
+      "after": "dd889115",
+      "purpose": "country_layout_entry147"
+    },
+    {
+      "va": "0x1eff050",
+      "before": "aba6d414",
+      "after": "52842015",
+      "purpose": "portrait_small_entry147"
+    },
+    {
+      "va": "0x2be820",
+      "before": "8d83fc97",
+      "after": "e8f99595",
+      "purpose": "kb2913_country_map_dispatch"
+    },
+    {
+      "va": "0x2be304",
+      "before": "e923bc6d",
+      "after": "f7fc9515",
+      "purpose": "kb2915_country_down"
+    },
+    {
+      "va": "0x2be3f8",
+      "before": "ff8301d1",
+      "after": "d5fc9515",
+      "purpose": "kb2915_country_move"
+    },
+    {
+      "va": "0x2be6ac",
+      "before": "ff4306d1",
+      "after": "43fc9515",
+      "purpose": "kb2915_country_up"
+    },
+    {
+      "va": "0x2be1d4",
+      "before": "ff0301d1",
+      "after": "94fd9515",
+      "purpose": "kb2915_country_wheel"
+    },
+    {
+      "va": "0x2be26c",
+      "before": "ff0301d1",
+      "after": "89fd9515",
+      "purpose": "kb2915_country_wheel_secondary"
+    },
+    {
+      "va": "0x278da8",
+      "before": "ff8302d1",
+      "after": "669d9215",
+      "purpose": "loading_open_entry149"
+    },
+    {
+      "va": "0x278cbc",
+      "before": "ff0301d1",
+      "after": "a29d9215",
+      "purpose": "loading_tick_entry149"
+    },
+    {
+      "va": "0x1739f4",
+      "before": "ffc302d1",
+      "after": "55b29615",
+      "purpose": "texture_entry149"
+    },
+    {
+      "va": "0x1732e4",
+      "before": "f70f1cf8",
+      "after": "24b49615",
+      "purpose": "texture_shutdown149"
+    },
+    {
+      "va": "0x1730ec",
+      "before": "f70f1cf8",
+      "after": "afb49615",
+      "purpose": "texture_destruct149"
+    },
+    {
+      "va": "0x2b3864",
+      "before": "c4abfe97",
+      "after": "003040f9",
+      "purpose": "kingdom2914: find stock notification widgets in live Form"
+    },
+    {
+      "va": "0x2b38a8",
+      "before": "b3abfe97",
+      "after": "003040f9",
+      "purpose": "kingdom2914: find stock notification widgets in live Form"
+    },
+    {
+      "va": "0x2b390c",
+      "before": "9aabfe97",
+      "after": "003040f9",
+      "purpose": "kingdom2914: find stock notification widgets in live Form"
+    },
+    {
+      "va": "0x209aa8",
+      "before": "6c2140b9",
+      "after": "c5508f15",
+      "purpose": "skill_initial_value144"
+    },
+    {
+      "va": "0x19bf6c",
+      "before": "e8071d32",
+      "after": "43439615",
+      "purpose": "skill_type_level151"
+    },
+    {
+      "va": "0x1d4ef0",
+      "before": "f657bda9",
+      "after": "27049015",
+      "purpose": "crownless_skill_render_entry90"
+    },
+    {
+      "va": "0x1d5000",
+      "before": "20008052",
+      "after": "6ffc8f15",
+      "purpose": "skill_arrow_entry29"
+    },
+    {
+      "va": "0x26e5a8",
+      "before": "7eddfd97",
+      "after": "6d9f8d95",
+      "purpose": "turn_timing_register2930"
+    },
+    {
+      "va": "0x26e8ac",
+      "before": "07effd97",
+      "after": "d79e8d95",
+      "purpose": "turn_timing_local2930"
+    },
+    {
+      "va": "0x26e90c",
+      "before": "0beffd97",
+      "after": "b09e8d95",
+      "purpose": "turn_timing_world2930"
+    },
+    {
+      "va": "0x26ec20",
+      "before": "2aeefd97",
+      "after": "fa9d8d95",
+      "purpose": "turn_timing_local2930"
+    },
+    {
+      "va": "0x26ec2c",
+      "before": "43eefd97",
+      "after": "e89d8d95",
+      "purpose": "turn_timing_world2930"
+    },
+    {
+      "va": "0x2620b0",
+      "before": "6bd0fc17",
+      "after": "4fc88d15",
+      "purpose": "skill_detail_entry29"
+    },
+    {
+      "va": "0x1d4f5c",
+      "before": "94570694",
+      "after": "b8fc8f95",
+      "purpose": "skill_level_text_entry29"
+    },
+    {
+      "va": "0x262784",
+      "before": "8a210494",
+      "after": "aec68d95",
+      "purpose": "skill_level_text_entry29"
+    },
+    {
+      "va": "0x2c6228",
+      "before": "f50f1df8",
+      "after": "753b8c15",
+      "purpose": "skill_tip_entry52"
+    },
+    {
+      "va": "0x2c6338",
+      "before": "f657bda9",
+      "after": "543b8c15",
+      "purpose": "equip_tip_entry2930"
+    },
+    {
+      "va": "0x2c6250",
+      "before": "483400b0",
+      "after": "0a000014",
+      "purpose": "2908792"
+    },
+    {
+      "va": "0x2c6284",
+      "before": "5104fd97",
+      "after": "f9378c95",
+      "purpose": "skill_click_entry35"
+    },
+    {
+      "va": "0x261f04",
+      "before": "083d40f9",
+      "after": "68c98d15",
+      "purpose": "upgrade_count59"
+    },
+    {
+      "va": "0x29e32c",
+      "before": "083d40f9",
+      "after": "6bd88c15",
+      "purpose": "reset_count59"
+    },
+    {
+      "va": "0x2c5434",
+      "before": "083d40f9",
+      "after": "363c8c15",
+      "purpose": "detail_count59"
+    },
+    {
+      "va": "0x26b95c",
+      "before": "f44fbea9",
+      "after": "10a48d15",
+      "purpose": "ui_option_init50"
+    },
+    {
+      "va": "0x26c5d0",
+      "before": "ffc301d1",
+      "after": "73a28d15",
+      "purpose": "option_open_entry52"
+    },
+    {
+      "va": "0x16e44b4",
+      "before": "a304b097",
+      "after": "b5c23b95",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16e4508",
+      "before": "8e04b017",
+      "after": "a0c23b15",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16e4544",
+      "before": "7f04b017",
+      "after": "91c23b15",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16e4610",
+      "before": "4c04b017",
+      "after": "5ec23b15",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16e4970",
+      "before": "7403b097",
+      "after": "86c13b95",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16e4998",
+      "before": "6a03b017",
+      "after": "7cc13b15",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16e656c",
+      "before": "75fcaf17",
+      "after": "87ba3b15",
+      "purpose": "settings_music_visible_entry155"
+    },
+    {
+      "va": "0x16a7b0",
+      "before": "a0ca0194",
+      "after": "74a69195",
+      "purpose": "speed_tick_entry"
+    },
+    {
+      "va": "0x16a788",
+      "before": "2008201e",
+      "after": "83a69195",
+      "purpose": "real_frame_seconds"
+    },
+    {
+      "va": "0x1e9ad68",
+      "before": "0008211e",
+      "after": "0fe51c95",
+      "purpose": "animation_clock_entry"
+    },
+    {
+      "va": "0x1b83c8",
+      "before": "35960094",
+      "after": "60008052",
+      "purpose": "single_speed_multiplier"
+    },
+    {
+      "va": "0x1b89ac",
+      "before": "bc940094",
+      "after": "60008052",
+      "purpose": "single_speed_multiplier"
+    },
+    {
+      "va": "0x1e8914",
+      "before": "e2d4ff97",
+      "after": "60008052",
+      "purpose": "single_speed_multiplier"
+    },
+    {
+      "va": "0x1b23e0",
+      "before": "4e010094",
+      "after": "388d9095",
+      "purpose": "roster_quota_entry61"
+    },
+    {
+      "va": "0x1b240c",
+      "before": "43010094",
+      "after": "2d8d9095",
+      "purpose": "roster_quota_entry61"
+    },
+    {
+      "va": "0x204f08",
+      "before": "0a8443b9",
+      "after": "f9418f15",
+      "purpose": "roster_append_entry61"
+    },
+    {
+      "va": "0x205b7c",
+      "before": "08c8218b",
+      "after": "d73e8f15",
+      "purpose": "roster_get_entry61"
+    },
+    {
+      "va": "0x205b88",
+      "before": "089c43b9",
+      "after": "e33e8f15",
+      "purpose": "roster_contains_entry61"
+    },
+    {
+      "va": "0x205c18",
+      "before": "099c43b9",
+      "after": "ba3e8f15",
+      "purpose": "roster_index_entry61"
+    },
+    {
+      "va": "0x205cac",
+      "before": "089c43b9",
+      "after": "9f3e8f15",
+      "purpose": "roster_full_entry61"
+    },
+    {
+      "va": "0x205d3c",
+      "before": "ff8302d1",
+      "after": "803e8f15",
+      "purpose": "roster_rebuild_entry61"
+    },
+    {
+      "va": "0x1b2b50",
+      "before": "b3237a14",
+      "after": "888b9015",
+      "purpose": "campaign_clear_entry63"
+    },
+    {
+      "va": "0x1fc76c",
+      "before": "f70f1cf8",
+      "after": "12648f15",
+      "purpose": "roster_ctor_entry61"
+    },
+    {
+      "va": "0x1fd72c",
+      "before": "882ac279",
+      "after": "32608f15",
+      "purpose": "roster_load_entry61"
+    },
+    {
+      "va": "0x1fea54",
+      "before": "817b7ab8",
+      "after": "785b8f15",
+      "purpose": "roster_income_entry61"
+    },
+    {
+      "va": "0x1b0cf4",
+      "before": "c3406414",
+      "after": "15939015",
+      "purpose": "campaign_save_entry63"
+    },
+    {
+      "va": "0x1af614",
+      "before": "4f476414",
+      "after": "d2989015",
+      "purpose": "campaign_load_entry63"
+    },
+    {
+      "va": "0x184be80",
+      "before": "09d30c91",
+      "after": "7f263615",
+      "purpose": "roster_modern_entry61"
+    },
+    {
+      "va": "0x18452c8",
+      "before": "59fbff97",
+      "after": "182e3c95",
+      "purpose": "kb4_text_entry"
+    },
+    {
+      "va": "0x18452e8",
+      "before": "51fbff97",
+      "after": "102e3c95",
+      "purpose": "kb4_text_entry"
+    },
+    {
+      "va": "0x24e974",
+      "before": "23075614",
+      "after": "071c8e15",
+      "purpose": "battle_begin_entry72"
+    },
+    {
+      "va": "0x24eb34",
+      "before": "e103142a",
+      "after": "0f1c8e15",
+      "purpose": "battle_primary_entry72"
+    },
+    {
+      "va": "0x24edd4",
+      "before": "e103142a",
+      "after": "bd1b8e15",
+      "purpose": "battle_counter_entry72"
+    },
+    {
+      "va": "0x1e72400",
+      "before": "d1370614",
+      "after": "418d1d15",
+      "purpose": "campaign_dispatch63"
+    },
+    {
+      "va": "0x259324",
+      "before": "f44fbea9",
+      "after": "c70a8e15",
+      "purpose": "recommend_scene_entry92"
+    },
+    {
+      "va": "0x2c00fc",
+      "before": "a996fc97",
+      "after": "7f3e9295",
+      "purpose": "enterwar_bind177"
+    },
+    {
+      "va": "0x2beb4c",
+      "before": "603240f9",
+      "after": "b5788c15",
+      "purpose": "country_scene_entry106"
+    },
+    {
+      "va": "0x2c5404",
+      "before": "612100f0",
+      "after": "f75e8c15",
+      "purpose": "book_edges_entry106"
+    },
+    {
+      "va": "0x254104",
+      "before": "ec0f1afc",
+      "after": "d4228e15",
+      "purpose": "menu_scene_entry104"
+    },
+    {
+      "va": "0x252f54",
+      "before": "603240f9",
+      "after": "63278e15",
+      "purpose": "menu_entrance_entry145"
+    },
+    {
+      "va": "0x17586b8",
+      "before": "c39e6815",
+      "after": "3af03915",
+      "purpose": "luck_render_entry59"
+    },
+    {
+      "va": "0x2e6478",
+      "before": "080040f9",
+      "after": "9fd98b15",
+      "purpose": "menu_layout_entry135"
+    },
+    {
+      "va": "0x169ccc",
+      "before": "c0035fd6",
+      "after": "184c9715",
+      "purpose": "viewport_resize165"
+    },
+    {
+      "va": "0x2e7e00",
+      "before": "ff0301d1",
+      "after": "e3a69015",
+      "purpose": "form_layout165"
+    },
+    {
+      "va": "0x27899c",
+      "before": "ff0301d1",
+      "after": "a57c9215",
+      "purpose": "gui_layout165"
+    },
+    {
+      "va": "0x2e629c",
+      "before": "00013fd6",
+      "after": "ccea9095",
+      "purpose": "widget_arrange_call171"
+    },
+    {
+      "va": "0x2e62ec",
+      "before": "00013fd6",
+      "after": "fdea9095",
+      "purpose": "widget_arrange_hidden171"
+    },
+    {
+      "va": "0x2e6380",
+      "before": "a81640f9",
+      "after": "1eeb9015",
+      "purpose": "widget_arrange_done171"
+    },
+    {
+      "va": "0x155a60",
+      "before": "b03c00d0",
+      "after": "b62d9715",
+      "purpose": "abort_entry171"
+    },
+    {
+      "va": "0x161ef0",
+      "before": "903c0090",
+      "after": "e7fc9615",
+      "purpose": "abort_message_entry171"
+    },
+    {
+      "va": "0x15bdd0",
+      "before": "903c00f0",
+      "after": "84159715",
+      "purpose": "stack_fail_entry171"
+    },
+    {
+      "va": "0x2e58cc",
+      "before": "08504539",
+      "after": "93ec9015",
+      "purpose": "form_input_entry165"
+    },
+    {
+      "va": "0x2e5990",
+      "before": "7b90b015",
+      "after": "80ec9015",
+      "purpose": "form_draw_entry165"
+    },
+    {
+      "va": "0x16ed038",
+      "before": "fd7b41a9",
+      "after": "1fbf3b15",
+      "purpose": "menu_constructor104"
+    },
+    {
+      "va": "0x1768c1c",
+      "before": "680640b9",
+      "after": "6cd43915",
+      "purpose": "campaign_reward_difficulty144"
+    },
+    {
+      "va": "0x176b028",
+      "before": "5d556815",
+      "after": "6ccb3915",
+      "purpose": "campaign_view_entry144"
+    },
+    {
+      "va": "0x2ad580",
+      "before": "ff4303d1",
+      "after": "21c28c15",
+      "purpose": "stage_catalog_entry173"
+    },
+    {
+      "va": "0x293f84",
+      "before": "fd7b49a9",
+      "after": "cd319215",
+      "purpose": "backpack_bank_end2928"
+    },
+    {
+      "va": "0x294694",
+      "before": "fd7b49a9",
+      "after": "1a309215",
+      "purpose": "backpack_bank_selected2928"
+    },
+    {
+      "va": "0x1dc968c",
+      "before": "604641f9",
+      "after": "2e5c2515",
+      "purpose": "backpack_bank_empty2928"
+    },
+    {
+      "va": "0x294df4",
+      "before": "684a41f9",
+      "after": "692e9215",
+      "purpose": "backpack_mount_before2928"
+    },
+    {
+      "va": "0x295014",
+      "before": "fd7b48a9",
+      "after": "f32d9215",
+      "purpose": "backpack_mount_end2928"
+    },
+    {
+      "va": "0x295270",
+      "before": "fd7b45a9",
+      "after": "6d2d9215",
+      "purpose": "backpack_mount_selected2928"
+    },
+    {
+      "va": "0x2949b0",
+      "before": "418042b9",
+      "after": "eb2f9215",
+      "purpose": "backpack_mount_click2928"
+    },
+    {
+      "va": "0x2935cc",
+      "before": "684641f9",
+      "after": "aa349215",
+      "purpose": "backpack_sale_open2928"
+    },
+    {
+      "va": "0x293924",
+      "before": "604641f9",
+      "after": "f2339215",
+      "purpose": "backpack_sale_confirm2928"
+    },
+    {
+      "va": "0x2043514",
+      "before": "dac20094",
+      "after": "2b751b95",
+      "purpose": "victory_diplomacy_entry2928"
+    },
+    {
+      "va": "0x1ea960",
+      "before": "002aff97",
+      "after": "bbc19b95",
+      "purpose": "victory_stock_result2928"
+    },
+    {
+      "va": "0x2043660",
+      "before": "b2feff97",
+      "after": "2e5f2295",
+      "purpose": "victory_diplomatic_score2928"
+    },
+    {
+      "va": "0x16f4b40",
+      "before": "ff4302d1",
+      "after": "8c4a4115",
+      "purpose": "claims_fill176"
+    },
+    {
+      "va": "0x16f52c0",
+      "before": "ff0303d1",
+      "after": "94484115",
+      "purpose": "claims_detail176"
+    },
+    {
+      "va": "0x16f46d0",
+      "before": "fd7bbea9",
+      "after": "4b4f4115",
+      "purpose": "claims_open176"
+    },
+    {
+      "va": "0x16f4988",
+      "before": "ff4302d1",
+      "after": "69494115",
+      "purpose": "claims_apply176"
+    },
+    {
+      "va": "0x170f014",
+      "before": "4a7540f9",
+      "after": "4b7540f9",
+      "purpose": "claims_city_area: load building into x11"
+    },
+    {
+      "va": "0x170f018",
+      "before": "8a0000b4",
+      "after": "8b0000b4",
+      "purpose": "claims_city_area: skip empty plot"
+    },
+    {
+      "va": "0x1fb868",
+      "before": "037d0094",
+      "after": "04369595",
+      "purpose": "recruit_tech_has_J"
+    },
+    {
+      "va": "0x1fb9cc",
+      "before": "aa7c0094",
+      "after": "ab359595",
+      "purpose": "recruit_tech_has_J"
+    },
+    {
+      "va": "0x2b78a4",
+      "before": "f48cfd97",
+      "after": "f5459295",
+      "purpose": "recruit_tech_has_J"
+    },
+    {
+      "va": "0x2b7d3c",
+      "before": "1ece0094",
+      "after": "3aa69195",
+      "purpose": "lock_text_entry_J"
+    },
+    {
+      "va": "0x7c7c218",
+      "before": "f7781696",
+      "after": "5e0aab97",
+      "purpose": "tech_load_J"
+    },
+    {
+      "va": "0x7c7c238",
+      "before": "ef781696",
+      "after": "560aab97",
+      "purpose": "tech_load_J"
+    },
+    {
+      "va": "0x7c7c24c",
+      "before": "ea781616",
+      "after": "510aab17",
+      "purpose": "tech_load_J"
+    },
+    {
+      "va": "0x21ada0",
+      "before": "69ffff97",
+      "after": "8f159495",
+      "purpose": "ai_technology_entry2922"
+    },
+    {
+      "va": "0x23918c",
+      "before": "19250094",
+      "after": "18d89395",
+      "purpose": "ai_player_card_plan2922"
+    },
+    {
+      "va": "0x203be0",
+      "before": "5d880094",
+      "after": "22ac9495",
+      "purpose": "ai_player_card_dispatch2922"
+    },
+    {
+      "va": "0x204ae4",
+      "before": "9c840014",
+      "after": "61a89415",
+      "purpose": "ai_player_card_dispatch2922"
+    },
+    {
+      "va": "0x225d2c",
+      "before": "1378ff97",
+      "after": "07239495",
+      "purpose": "ai_player_card_consume2922"
+    },
+    {
+      "va": "0x1d02b4",
+      "before": "ff4301d1",
+      "after": "85389015",
+      "purpose": "map_art_labels_entry2922"
+    },
+    {
+      "va": "0xa08400",
+      "before": "45642415",
+      "after": "185a7b15",
+      "purpose": "map_overview_draw2936"
+    },
+    {
+      "va": "0x2be76c",
+      "before": "faecfb97",
+      "after": "37869895",
+      "purpose": "map_overview_pick2936"
+    },
+    {
+      "va": "0x1ea108",
+      "before": "933eff97",
+      "after": "d0d79b95",
+      "purpose": "map_overview_pick2936"
+    },
+    {
+      "va": "0x1742bc",
+      "before": "08822915",
+      "after": "aba89115",
+      "purpose": "map_art_shader_bind_entry2922"
+    },
+    {
+      "va": "0x17438c",
+      "before": "ee812915",
+      "after": "89a89115",
+      "purpose": "map_art_shader_index_entry2922"
+    },
+    {
+      "va": "0x4bd4b78",
+      "before": "e60313aa",
+      "after": "a0266814",
+      "purpose": "map_art_layer_entry2922"
+    },
+    {
+      "va": "0x1e9c6a8",
+      "before": "3fe1b494",
+      "after": "7e5b2295",
+      "purpose": "map_art_surface_draw2922"
+    },
+    {
+      "va": "0x1e182c",
+      "before": "e8630191",
+      "after": "76f38f95",
+      "purpose": "sea_atlas_entry2926"
+    },
+    {
+      "va": "0x1e9ac24",
+      "before": "2161082a",
+      "after": "840e1d95",
+      "purpose": "sea_wave_entry2926"
+    },
+    {
+      "va": "0x5800754",
+      "before": "a81640f9",
+      "after": "70773714",
+      "purpose": "map_art_fx_zoom_entry2923"
+    },
+    {
+      "va": "0x1fd094",
+      "before": "ea740094",
+      "after": "4d0a9595",
+      "purpose": "tech_save_J"
+    },
+    {
+      "va": "0x28e7a8",
+      "before": "0530fe97",
+      "after": "9bc49295",
+      "purpose": "tech_status_J"
+    },
+    {
+      "va": "0x28ebf8",
+      "before": "f12efe97",
+      "after": "87c39295",
+      "purpose": "tech_status_J"
+    },
+    {
+      "va": "0x28ec14",
+      "before": "ea2efe97",
+      "after": "80c39295",
+      "purpose": "tech_status_J"
+    },
+    {
+      "va": "0x28ec2c",
+      "before": "e42efe97",
+      "after": "7ac39295",
+      "purpose": "tech_status_J"
+    },
+    {
+      "va": "0x28ec48",
+      "before": "dd2efe97",
+      "after": "73c39295",
+      "purpose": "tech_status_J"
+    },
+    {
+      "va": "0x203818",
+      "before": "7b5c0094",
+      "after": "40ef9495",
+      "purpose": "tech_can_J"
+    },
+    {
+      "va": "0x204a50",
+      "before": "ed570094",
+      "after": "b2ea9495",
+      "purpose": "tech_can_J"
+    },
+    {
+      "va": "0x21ab5c",
+      "before": "aaffff97",
+      "after": "6f929495",
+      "purpose": "tech_can_J"
+    },
+    {
+      "va": "0x28e604",
+      "before": "0031fe97",
+      "after": "c5c39295",
+      "purpose": "tech_can_J"
+    },
+    {
+      "va": "0x28f3cc",
+      "before": "8e2dfe97",
+      "after": "53c09295",
+      "purpose": "tech_can_J"
+    },
+    {
+      "va": "0x28ed90",
+      "before": "59000094",
+      "after": "f5c19295",
+      "purpose": "tech_cell_render_J"
+    },
+    {
+      "va": "0x28edc0",
+      "before": "4d000094",
+      "after": "e9c19295",
+      "purpose": "tech_cell_render_J"
+    },
+    {
+      "va": "0x28e834",
+      "before": "297975f8",
+      "after": "01499295",
+      "purpose": "tree_s4_J"
+    },
+    {
+      "va": "0x28ec78",
+      "before": "08d969f8",
+      "after": "ff479295",
+      "purpose": "tree_s5_J"
+    },
+    {
+      "va": "0x28ed8c",
+      "before": "02697af8",
+      "after": "e2479295",
+      "purpose": "tree_s6a_J"
+    },
+    {
+      "va": "0x28edbc",
+      "before": "02697af8",
+      "after": "e2479295",
+      "purpose": "tree_s6b_J"
+    },
+    {
+      "va": "0x2ba084",
+      "before": "287968f8",
+      "after": "109b9195",
+      "purpose": "tree_s7_J"
+    },
+    {
+      "va": "0x28e830",
+      "before": "290140f9",
+      "after": "1f2003d5",
+      "purpose": "J5: column base is loaded by clamped cell stub"
+    },
+    {
+      "va": "0x28ec74",
+      "before": "080140f9",
+      "after": "1f2003d5",
+      "purpose": "J5: column base is loaded by clamped cell stub"
+    },
+    {
+      "va": "0x28ed88",
+      "before": "080140f9",
+      "after": "1f2003d5",
+      "purpose": "J5: column base is loaded by clamped cell stub"
+    },
+    {
+      "va": "0x28edb8",
+      "before": "080d40f9",
+      "after": "1f2003d5",
+      "purpose": "J5: column base is loaded by clamped cell stub"
+    },
+    {
+      "va": "0x2ba080",
+      "before": "290140f9",
+      "after": "1f2003d5",
+      "purpose": "J5: column base is loaded by clamped cell stub"
+    },
+    {
+      "va": "0xa02400",
+      "before": "fd7bb2a9",
+      "after": "4d7c7415",
+      "purpose": "collection_status176"
+    },
+    {
+      "va": "0x9f43d4",
+      "before": "fddae597",
+      "after": "f3397595",
+      "purpose": "collection_progress_format176"
+    },
+    {
+      "va": "0xa00038",
+      "before": "da96df97",
+      "after": "ca0a7595",
+      "purpose": "collection_close_bind176"
+    },
+    {
+      "va": "0x2ac22c",
+      "before": "ff8301d1",
+      "after": "99589215",
+      "purpose": "reward_tooltip176"
+    },
+    {
+      "va": "0x2ab890",
+      "before": "ffc302d1",
+      "after": "84cb8c15",
+      "purpose": "reward_open157"
+    },
+    {
+      "va": "0x6300930",
+      "before": "ff0303d1",
+      "after": "70770b14",
+      "purpose": "map_head_entry157"
+    },
+    {
+      "va": "0x2ae114",
+      "before": "8d1cfe97",
+      "after": "7ec89195",
+      "purpose": "stage_preview_entry148"
+    },
+    {
+      "va": "0x1dee20",
+      "before": "880240f9",
+      "after": "20f48f15",
+      "purpose": "crownless_back_entry95"
+    },
+    {
+      "va": "0x1b4150",
+      "before": "23f4fd95",
+      "after": "49889095",
+      "purpose": "turns_begin_entry92"
+    },
+    {
+      "va": "0x1a0988",
+      "before": "638f0194",
+      "after": "58d69095",
+      "purpose": "turns_end_entry92"
+    },
+    {
+      "va": "0x1b3fec",
+      "before": "ca410194",
+      "after": "bf889095",
+      "purpose": "turns_end_entry92"
+    },
+    {
+      "va": "0x177480c",
+      "before": "fdfdff97",
+      "after": "19a23995",
+      "purpose": "harbor_skipped_entry136"
+    },
+    {
+      "va": "0x177490c",
+      "before": "bdfdff97",
+      "after": "d9a13995",
+      "purpose": "harbor_skipped_entry136"
+    },
+    {
+      "va": "0x200cdcc",
+      "before": "a4060094",
+      "after": "fc401795",
+      "purpose": "harbor_diplomacy_publish136"
+    },
+    {
+      "va": "0x2031470",
+      "before": "012000b9",
+      "after": "3ab11615",
+      "purpose": "harbor_diplomacy_turn136"
+    },
+    {
+      "va": "0x205b634",
+      "before": "92effe97",
+      "after": "5ca42195",
+      "purpose": "ai_treaty_inbox2925"
+    },
+    {
+      "va": "0x203a7cc",
+      "before": "e80300aa",
+      "after": "268b1615",
+      "purpose": "harbor_diplomacy_apply136"
+    },
+    {
+      "va": "0x20243d0",
+      "before": "e1060094",
+      "after": "25992295",
+      "purpose": "rep_confirm_invitation"
+    },
+    {
+      "va": "0x20262d0",
+      "before": "85170094",
+      "after": "2c912295",
+      "purpose": "rep_record_invitation"
+    },
+    {
+      "va": "0x203c924",
+      "before": "eb630094",
+      "after": "3a392295",
+      "purpose": "rep_update_ai_relations"
+    },
+    {
+      "va": "0x20567f0",
+      "before": "8356ff97",
+      "after": "33d12195",
+      "purpose": "rep_record_ai_relation"
+    },
+    {
+      "va": "0x203b950",
+      "before": "dfc1ad14",
+      "after": "d5342215",
+      "purpose": "rep_world_selection"
+    },
+    {
+      "va": "0x203bf88",
+      "before": "d6fcff97",
+      "after": "91261695",
+      "purpose": "rep_reload_legacy_entry"
+    },
+    {
+      "va": "0x203a108",
+      "before": "08008012",
+      "after": "94432215",
+      "purpose": "rep_quote2934"
+    },
+    {
+      "va": "0x20311d4",
+      "before": "800100b4",
+      "after": "996f2215",
+      "purpose": "rep_advance2934"
+    },
+    {
+      "va": "0x2054584",
+      "before": "3eeeff97",
+      "after": "4aeb2195",
+      "purpose": "rep_country_diplomacy2934"
+    },
+    {
+      "va": "0x2020874",
+      "before": "58420094",
+      "after": "c3bb2295",
+      "purpose": "rep_metrics_advance2934"
+    },
+    {
+      "va": "0x240f34",
+      "before": "f200ff97",
+      "after": "3b778e95",
+      "purpose": "ai_development_candidate2934_entry"
+    },
+    {
+      "va": "0x2020860",
+      "before": "62010034",
+      "after": "1f2003d5",
+      "purpose": "rep_run_round_with_unknown_metrics2934"
+    },
+    {
+      "va": "0x2020870",
+      "before": "22008052",
+      "after": "1f2003d5",
+      "purpose": "rep_preserve_actual_metrics_flag2934"
+    },
+    {
+      "va": "0x203bfc4",
+      "before": "ffc305d1",
+      "after": "77851615",
+      "purpose": "harbor_diplomacy_rebuild136"
+    },
+    {
+      "va": "0x20148f8",
+      "before": "fd7bbaa9",
+      "after": "79231715",
+      "purpose": "harbor_diplomacy_sync136"
+    },
+    {
+      "va": "0x203d87c",
+      "before": "e80f19fc",
+      "after": "e77f1615",
+      "purpose": "harbor_diplomacy_extend136"
+    },
+    {
+      "va": "0x26d280",
+      "before": "f629fd97",
+      "after": "afc28d95",
+      "purpose": "diplomacy_muster_offer2925"
+    },
+    {
+      "va": "0x2c05dc",
+      "before": "b71a7614",
+      "after": "dd758c15",
+      "purpose": "diplomacy_muster_press2925"
+    },
+    {
+      "va": "0x28e318",
+      "before": "882240b9",
+      "after": "9b3e8d15",
+      "purpose": "diplomacy_muster_accept2925"
+    },
+    {
+      "va": "0x1f2d74",
+      "before": "21030054",
+      "after": "a5ab8f15",
+      "purpose": "diplomacy_facility_move2925"
+    },
+    {
+      "va": "0x1cea10",
+      "before": "889240f9",
+      "after": "8e3c9015",
+      "purpose": "diplomacy_facility_button2925"
+    },
+    {
+      "va": "0x26e8c8",
+      "before": "400200b4",
+      "after": "00bd8d15",
+      "purpose": "diplomacy_facility_apply2925"
+    },
+    {
+      "va": "0x201b64",
+      "before": "089040f9",
+      "after": "68708f15",
+      "purpose": "diplomacy_facility_order_gate2925"
+    },
+    {
+      "va": "0x26f344",
+      "before": "600100b4",
+      "after": "52ba8d15",
+      "purpose": "diplomacy_facility_confirm2925"
+    },
+    {
+      "va": "0x203d970",
+      "before": "c0030054",
+      "after": "4a801615",
+      "purpose": "diplomacy_roster_duplicate2925"
+    },
+    {
+      "va": "0x203c100",
+      "before": "c9040035",
+      "after": "1f2003d5",
+      "purpose": "diplomacy: evaluate every corps of an existing polity"
+    },
+    {
+      "va": "0x203c134",
+      "before": "086b3b38",
+      "after": "61861615",
+      "purpose": "diplomacy_combine_liveness2925"
+    },
+    {
+      "va": "0x200765c",
+      "before": "cdffff17",
+      "after": "1d591715",
+      "purpose": "diplomacy_recipient2925"
+    },
+    {
+      "va": "0x203bf80",
+      "before": "8c000094",
+      "after": "e4841695",
+      "purpose": "harbor_diplomacy_restore136"
+    },
+    {
+      "va": "0x19c81c",
+      "before": "45270714",
+      "after": "07e09015",
+      "purpose": "rank_limit_entry59"
+    },
+    {
+      "va": "0x208050",
+      "before": "086440f9",
+      "after": "ff318f15",
+      "purpose": "rank_can_entry59"
+    },
+    {
+      "va": "0x2081dc",
+      "before": "ff8301d1",
+      "after": "b0318f15",
+      "purpose": "rank_upgrade_entry59"
+    },
+    {
+      "va": "0x2ea954",
+      "before": "2b6f6b14",
+      "after": "43ae8b15",
+      "purpose": "crownless_rank_image_entry92"
+    },
+    {
+      "va": "0x260748",
+      "before": "bd40fc97",
+      "after": "368e9695",
+      "purpose": "upgrade_projection_entry2922"
+    },
+    {
+      "va": "0x25f454",
+      "before": "7a45fc97",
+      "after": "f3929695",
+      "purpose": "upgrade_projection_entry2922"
+    },
+    {
+      "va": "0x2615b0",
+      "before": "683700d0",
+      "after": "a98a9615",
+      "purpose": "rank_carousel2925"
+    },
+    {
+      "va": "0x25fce0",
+      "before": "08110036",
+      "after": "07919615",
+      "purpose": "title_carousel2925"
+    },
+    {
+      "va": "0x206b4c",
+      "before": "ff4301d1",
+      "after": "e6548f15",
+      "purpose": "init_clamp_entry101"
+    },
+    {
+      "va": "0x2067ac",
+      "before": "f85fbca9",
+      "after": "263f8f15",
+      "purpose": "identity_ctor_entry92"
+    },
+    {
+      "va": "0x206b08",
+      "before": "0cc7f815",
+      "after": "9f3e8f15",
+      "purpose": "identity_dtor_entry92"
+    },
+    {
+      "va": "0x1c8a40",
+      "before": "e80740f9",
+      "after": "20379015",
+      "purpose": "identity_save_entry92"
+    },
+    {
+      "va": "0x1c7f24",
+      "before": "fb1740f9",
+      "after": "393a9015",
+      "purpose": "identity_load_entry92"
+    },
+    {
+      "va": "0x1f4a48",
+      "before": "ee435714",
+      "after": "c2878f15",
+      "purpose": "identity_army_ctor_entry92"
+    },
+    {
+      "va": "0x1f4a94",
+      "before": "5b445714",
+      "after": "fe878f15",
+      "purpose": "identity_army_dtor_entry92"
+    },
+    {
+      "va": "0x2031d4",
+      "before": "d0b7ff97",
+      "after": "bf4f8f95",
+      "purpose": "entities_recruit_entry92"
+    },
+    {
+      "va": "0x56801c0",
+      "before": "d5c3ad96",
+      "after": "185c3d94",
+      "purpose": "entities_summon_entry92"
+    },
+    {
+      "va": "0x233310",
+      "before": "206f40f9",
+      "after": "18908e15",
+      "purpose": "entities_script_birth_entry92"
+    },
+    {
+      "va": "0x17f964",
+      "before": "0dfcff97",
+      "after": "995c9195",
+      "purpose": "identity_hq_primary_entry92"
+    },
+    {
+      "va": "0x17f990",
+      "before": "02fcff97",
+      "after": "df5c9195",
+      "purpose": "identity_hq_backup_entry92"
+    },
+    {
+      "va": "0x2076a4c",
+      "before": "88feff97",
+      "after": "01811595",
+      "purpose": "identity_hq_io_entry92"
+    },
+    {
+      "va": "0x2076b74",
+      "before": "3efeff97",
+      "after": "b7801595",
+      "purpose": "identity_hq_io_entry92"
+    },
+    {
+      "va": "0x2076c98",
+      "before": "f5fdff97",
+      "after": "6e801595",
+      "purpose": "identity_hq_io_entry92"
+    },
+    {
+      "va": "0x17f9c4",
+      "before": "881640f9",
+      "after": "725d9115",
+      "purpose": "identity_hq_end_entry92"
+    },
+    {
+      "va": "0x17ed80",
+      "before": "4801c0d2",
+      "after": "2e7c9115",
+      "purpose": "save150_read_size"
+    },
+    {
+      "va": "0x17edd8",
+      "before": "880240b9",
+      "after": "2e7c9115",
+      "purpose": "save150_read_header"
+    },
+    {
+      "va": "0x17efc0",
+      "before": "000000fd",
+      "after": "d37b9115",
+      "purpose": "save150_write_header"
+    },
+    {
+      "va": "0x1f62e0",
+      "before": "604e00b9",
+      "after": "7e848f15",
+      "purpose": "actions_guard_movement_refill92"
+    },
+    {
+      "va": "0x7c6e3bc",
+      "before": "014c00b9",
+      "after": "91a4a517",
+      "purpose": "actions_guard_movement_set92"
+    },
+    {
+      "va": "0x1f85dc",
+      "before": "604e00b9",
+      "after": "537c8f15",
+      "purpose": "actions_guard_movement_conditional92"
+    },
+    {
+      "va": "0x1f8618",
+      "before": "08a40929",
+      "after": "8e7c8f15",
+      "purpose": "actions_guard_movement_percent92"
+    },
+    {
+      "va": "0x1f8674",
+      "before": "604e00b9",
+      "after": "c17c8f15",
+      "purpose": "actions_guard_turn_movement92"
+    },
+    {
+      "va": "0x1f8684",
+      "before": "7f4a0179",
+      "after": "077d8f15",
+      "purpose": "actions_guard_turn_flags92"
+    },
+    {
+      "va": "0x1f24e0",
+      "before": "68920239",
+      "after": "ba958f15",
+      "purpose": "actions_guard_area_active92"
+    },
+    {
+      "va": "0x225cb8",
+      "before": "1f900239",
+      "after": "0ec88e15",
+      "purpose": "actions_guard_status_active92"
+    },
+    {
+      "va": "0x63000bc",
+      "before": "9f920239",
+      "after": "575f0b14",
+      "purpose": "actions_guard_move_active92"
+    },
+    {
+      "va": "0x8100628",
+      "before": "1f900239",
+      "after": "465e9317",
+      "purpose": "actions_guard_battle_reactivate92"
+    },
+    {
+      "va": "0x1f1d98",
+      "before": "1a910239",
+      "after": "b4988f15",
+      "purpose": "actions_guard_owner_active92"
+    },
+    {
+      "va": "0x5680188",
+      "before": "7f920239",
+      "after": "02603d14",
+      "purpose": "actions_guard_quota_active92"
+    },
+    {
+      "va": "0x1f1f54",
+      "before": "1f490179",
+      "after": "d9988f15",
+      "purpose": "actions_guard_owner_flags92"
+    },
+    {
+      "va": "0x1f17f4",
+      "before": "8650ff97",
+      "after": "16b48f95",
+      "purpose": "faction_ops_capture_entry291305"
+    },
+    {
+      "va": "0x1f175c",
+      "before": "73dee995",
+      "after": "92b48f95",
+      "purpose": "faction_natural_capture_entry2913"
+    },
+    {
+      "va": "0x1fc56c",
+      "before": "655b6814",
+      "after": "b3898f15",
+      "purpose": "faction_quote_entry2913"
+    },
+    {
+      "va": "0x7c468b0",
+      "before": "f90f1bf8",
+      "after": "e860a617",
+      "purpose": "faction_buy_entry2913"
+    },
+    {
+      "va": "0x28ba2c",
+      "before": "08000094",
+      "after": "994c8d95",
+      "purpose": "faction_trade_init_entry2913"
+    },
+    {
+      "va": "0x28c358",
+      "before": "ff0301d1",
+      "after": "544a8d15",
+      "purpose": "faction_trade_add_entry2913"
+    },
+    {
+      "va": "0x28c534",
+      "before": "ff0301d1",
+      "after": "ed498d15",
+      "purpose": "faction_trade_sub_entry2913"
+    },
+    {
+      "va": "0x28c748",
+      "before": "f30f1ef8",
+      "after": "78498d15",
+      "purpose": "faction_trade_commit_entry2913"
+    },
+    {
+      "va": "0x1bc5a8",
+      "before": "f70f1cf8",
+      "after": "f0899015",
+      "purpose": "undo_begin_entry178"
+    },
+    {
+      "va": "0x1bc758",
+      "before": "013401b9",
+      "after": "d4899015",
+      "purpose": "undo_dst_entry178"
+    },
+    {
+      "va": "0x1bc760",
+      "before": "f657bda9",
+      "after": "1b8a9015",
+      "purpose": "undo_run_entry178"
+    },
+    {
+      "va": "0x1e8bdc",
+      "before": "c04eff97",
+      "after": "0ad98f95",
+      "purpose": "undo_select_entry178"
+    },
+    {
+      "va": "0x1e9b38",
+      "before": "e94aff97",
+      "after": "33d58f95",
+      "purpose": "undo_select_entry178"
+    },
+    {
+      "va": "0x1f10e0",
+      "before": "136900f9",
+      "after": "c09c8f15",
+      "purpose": "history_entry_place92"
+    },
+    {
+      "va": "0x1f1268",
+      "before": "136900f9",
+      "after": "f29c8f15",
+      "purpose": "history_entry_recruit_place92"
+    },
+    {
+      "va": "0x1f15d8",
+      "before": "136900f9",
+      "after": "aa9c8f15",
+      "purpose": "history_entry_move92"
+    },
+    {
+      "va": "0x18493b0",
+      "before": "e86a00f9",
+      "after": "c83d3615",
+      "purpose": "history_entry_batch_relocate92"
+    },
+    {
+      "va": "0x184f118",
+      "before": "b66a00f9",
+      "after": "02273615",
+      "purpose": "history_entry_relocate92"
+    },
+    {
+      "va": "0x1ddf254",
+      "before": "956a00f9",
+      "after": "47e71f15",
+      "purpose": "history_entry_swap_first92"
+    },
+    {
+      "va": "0x1ddf258",
+      "before": "766a00f9",
+      "after": "dae71f15",
+      "purpose": "history_entry_swap_second92"
+    },
+    {
+      "va": "0x1f0b60",
+      "before": "019000f9",
+      "after": "f7ac8f15",
+      "purpose": "area_entry_owner_1f0b60"
+    },
+    {
+      "va": "0x1f1468",
+      "before": "9f9200f9",
+      "after": "00ab8f15",
+      "purpose": "area_entry_owner_1f1468"
+    },
+    {
+      "va": "0x1f14e4",
+      "before": "9f9200f9",
+      "after": "2cab8f15",
+      "purpose": "area_entry_owner_1f14e4"
+    },
+    {
+      "va": "0x1f1d68",
+      "before": "d49200f9",
+      "after": "56a98f15",
+      "purpose": "area_entry_owner_1f1d68"
+    },
+    {
+      "va": "0x1f1db8",
+      "before": "d49200f9",
+      "after": "8da98f15",
+      "purpose": "area_entry_owner_1f1db8"
+    },
+    {
+      "va": "0x1f1e48",
+      "before": "749200f9",
+      "after": "b4a98f15",
+      "purpose": "area_entry_owner_1f1e48"
+    },
+    {
+      "va": "0x1f1ed0",
+      "before": "749200f9",
+      "after": "dda98f15",
+      "purpose": "area_entry_owner_1f1ed0"
+    },
+    {
+      "va": "0x1f22c8",
+      "before": "7f9200f9",
+      "after": "2aa98f15",
+      "purpose": "area_entry_owner_1f22c8"
+    },
+    {
+      "va": "0x1f2424",
+      "before": "7f9200f9",
+      "after": "1ea98f15",
+      "purpose": "area_entry_owner_1f2424"
+    },
+    {
+      "va": "0x1f4580",
+      "before": "1f9000f9",
+      "after": "12a18f15",
+      "purpose": "area_entry_owner_1f4580"
+    },
+    {
+      "va": "0x1f0b70",
+      "before": "011500f9",
+      "after": "28a28f15",
+      "purpose": "life_entry_owner_1f0b70"
+    },
+    {
+      "va": "0x1f1d78",
+      "before": "141500f9",
+      "after": "f19d8f15",
+      "purpose": "life_entry_owner_1f1d78"
+    },
+    {
+      "va": "0x1f1d8c",
+      "before": "141400f9",
+      "after": "379e8f15",
+      "purpose": "life_entry_owner_1f1d8c"
+    },
+    {
+      "va": "0x1f1dc8",
+      "before": "141500f9",
+      "after": "739e8f15",
+      "purpose": "life_entry_owner_1f1dc8"
+    },
+    {
+      "va": "0x1f1de4",
+      "before": "141500f9",
+      "after": "b79e8f15",
+      "purpose": "life_entry_owner_1f1de4"
+    },
+    {
+      "va": "0x1f1e64",
+      "before": "091500f9",
+      "after": "e29e8f15",
+      "purpose": "life_entry_owner_1f1e64"
+    },
+    {
+      "va": "0x1f1edc",
+      "before": "281500f9",
+      "after": "0f9f8f15",
+      "purpose": "life_entry_owner_1f1edc"
+    },
+    {
+      "va": "0x1f1f30",
+      "before": "091500f9",
+      "after": "459f8f15",
+      "purpose": "life_entry_owner_1f1f30"
+    },
+    {
+      "va": "0x1f2434",
+      "before": "1f1500f9",
+      "after": "4f9e8f15",
+      "purpose": "life_entry_owner_1f2434"
+    },
+    {
+      "va": "0x1f4590",
+      "before": "1f1500f9",
+      "after": "43968f15",
+      "purpose": "life_entry_owner_1f4590"
+    },
+    {
+      "va": "0x1f5044",
+      "before": "68d20829",
+      "after": "e1938f15",
+      "purpose": "life_entry_health_1f5044"
+    },
+    {
+      "va": "0x1f5050",
+      "before": "744600b9",
+      "after": "29948f15",
+      "purpose": "life_entry_health_1f5050"
+    },
+    {
+      "va": "0x1f63e0",
+      "before": "084400b9",
+      "after": "908f8f15",
+      "purpose": "life_entry_health_1f63e0"
+    },
+    {
+      "va": "0x1f6450",
+      "before": "7f4600b9",
+      "after": "bf8f8f15",
+      "purpose": "life_entry_health_1f6450"
+    },
+    {
+      "va": "0x1f6524",
+      "before": "0a4400b9",
+      "after": "d58f8f15",
+      "purpose": "life_entry_health_1f6524"
+    },
+    {
+      "va": "0x1f65e0",
+      "before": "0a4400b9",
+      "after": "f18f8f15",
+      "purpose": "life_entry_health_1f65e0"
+    },
+    {
+      "va": "0x1f6674",
+      "before": "084400b9",
+      "after": "17908f15",
+      "purpose": "life_entry_health_1f6674"
+    },
+    {
+      "va": "0x1f6700",
+      "before": "0a4400b9",
+      "after": "3f908f15",
+      "purpose": "life_entry_health_1f6700"
+    },
+    {
+      "va": "0x1f6784",
+      "before": "094400b9",
+      "after": "69908f15",
+      "purpose": "life_entry_health_1f6784"
+    },
+    {
+      "va": "0x1f8974",
+      "before": "6a4600b9",
+      "after": "38888f15",
+      "purpose": "life_entry_health_1f8974"
+    },
+    {
+      "va": "0x1fe840",
+      "before": "161500f9",
+      "after": "d0708f15",
+      "purpose": "life_entry_owner_1fe840"
+    },
+    {
+      "va": "0x1761294",
+      "before": "884600b9",
+      "after": "86e63915",
+      "purpose": "life_entry_health_1761294"
+    },
+    {
+      "va": "0x1761514",
+      "before": "c84600b9",
+      "after": "31e63915",
+      "purpose": "life_entry_health_1761514"
+    },
+    {
+      "va": "0x17615bc",
+      "before": "d74600b9",
+      "after": "52e63915",
+      "purpose": "life_entry_health_17615bc"
+    },
+    {
+      "va": "0x1762da8",
+      "before": "804600b9",
+      "after": "a2e03915",
+      "purpose": "life_entry_health_1762da8"
+    },
+    {
+      "va": "0x184bdbc",
+      "before": "744600b9",
+      "after": "e83c3615",
+      "purpose": "life_entry_health_184bdbc"
+    },
+    {
+      "va": "0x184bfb4",
+      "before": "744600b9",
+      "after": "b53c3615",
+      "purpose": "life_entry_health_184bfb4"
+    },
+    {
+      "va": "0x5360ad4",
+      "before": "684600b9",
+      "after": "38ea4914",
+      "purpose": "life_entry_health_5360ad4"
+    },
+    {
+      "va": "0x538021c",
+      "before": "684600b9",
+      "after": "b16c4914",
+      "purpose": "life_entry_health_538021c"
+    },
+    {
+      "va": "0x53a021c",
+      "before": "684600b9",
+      "after": "fcec4814",
+      "purpose": "life_entry_health_53a021c"
+    },
+    {
+      "va": "0x53c021c",
+      "before": "684600b9",
+      "after": "476d4814",
+      "purpose": "life_entry_health_53c021c"
+    },
+    {
+      "va": "0x53e021c",
+      "before": "684600b9",
+      "after": "92ed4714",
+      "purpose": "life_entry_health_53e021c"
+    },
+    {
+      "va": "0x540021c",
+      "before": "684600b9",
+      "after": "dd6d4714",
+      "purpose": "life_entry_health_540021c"
+    },
+    {
+      "va": "0x542021c",
+      "before": "684600b9",
+      "after": "28ee4614",
+      "purpose": "life_entry_health_542021c"
+    },
+    {
+      "va": "0x620039c",
+      "before": "084400b9",
+      "after": "136e0f14",
+      "purpose": "life_entry_health_620039c"
+    },
+    {
+      "va": "0x6f03d40",
+      "before": "684600b9",
+      "after": "f55fdb17",
+      "purpose": "life_entry_health_6f03d40"
+    },
+    {
+      "va": "0x2eb5b4",
+      "before": "4b43f515",
+      "after": "8eaa8b15",
+      "purpose": "crownless_set_text92"
+    },
+    {
+      "va": "0x2eb068",
+      "before": "f44fbea9",
+      "after": "6cac8b15",
+      "purpose": "officer_label_destroy2927"
+    },
+    {
+      "va": "0x7220094",
+      "before": "1f150071",
+      "after": "1f210071",
+      "purpose": "hq2930: accept supported eight-skill HQ records"
+    },
+    {
+      "va": "0x1b41688",
+      "before": "3f100071",
+      "after": "3f1c0071",
+      "purpose": "skills2917: permit all eight live slots"
+    },
+    {
+      "va": "0x22a8d4",
+      "before": "280040b9",
+      "after": "3bab8e15",
+      "purpose": "sengoku_shop_decode2926"
+    },
+    {
+      "va": "0x22a578",
+      "before": "28e28452",
+      "after": "22ac8e15",
+      "purpose": "sengoku_shop_buy2926"
+    },
+    {
+      "va": "0x206f0c",
+      "before": "23714815",
+      "after": "da398f15",
+      "purpose": "sengoku_equip_owner2926"
+    },
+    {
+      "va": "0xaeb100",
+      "before": "88f6fff0",
+      "after": "6cd67015",
+      "purpose": "wardrobe_refresh_guard2926"
+    },
+    {
+      "va": "0xda1020",
+      "before": "5cfeff97",
+      "after": "f1b66895",
+      "purpose": "gold_stock_offer2928"
+    },
+    {
+      "va": "0xad30c4",
+      "before": "672dda97",
+      "after": "8d367195",
+      "purpose": "wardrobe_open_entry2926"
+    },
+    {
+      "va": "0xaf509c",
+      "before": "cbd7e197",
+      "after": "11846b95",
+      "purpose": "crownless_bio_scene92"
+    },
+    {
+      "va": "0x279028",
+      "before": "e8c70394",
+      "after": "4a748d95",
+      "purpose": "crownless_bio_config20_92"
+    },
+    {
+      "va": "0x657178",
+      "before": "944ff497",
+      "after": "0ffc7d95",
+      "purpose": "crownless_bio_config21_92"
+    },
+    {
+      "va": "0x2c681c",
+      "before": "eb910294",
+      "after": "313e8c95",
+      "purpose": "crownless_bio_scene92"
+    },
+    {
+      "va": "0x7f50000",
+      "before": "02908452",
+      "after": "02a98952",
+      "purpose": "equipment_growth2937_mov_cost_bytes_low"
+    },
+    {
+      "va": "0x7f50004",
+      "before": "80350190",
+      "after": "c0ec0190",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x7f50008",
+      "before": "00000091",
+      "after": "00000091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x7f50010",
+      "before": "2200a072",
+      "after": "2200a072",
+      "purpose": "equipment_growth2937_mov_cost_bytes_high"
+    },
+    {
+      "va": "0x7f50018",
+      "before": "88cd00b0",
+      "after": "88ec01b0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x7f5001c",
+      "before": "08d10f91",
+      "after": "08010091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x7f50028",
+      "before": "3fa102f1",
+      "after": "3f0103f1",
+      "purpose": "equipment_growth2937_cmp_record_bound"
+    },
+    {
+      "va": "0x7f50060",
+      "before": "88350190",
+      "after": "c8ec0190",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x7f50064",
+      "before": "08010091",
+      "after": "08010091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x7f5025c",
+      "before": "88cd00b0",
+      "after": "88ec01b0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x7f50260",
+      "before": "08d10f91",
+      "after": "08010091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x7f5026c",
+      "before": "3fa102f1",
+      "after": "3f0103f1",
+      "purpose": "equipment_growth2937_cmp_record_bound"
+    },
+    {
+      "va": "0x7f502ac",
+      "before": "88350190",
+      "after": "c8ec0190",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x7f502b0",
+      "before": "08010091",
+      "after": "08010091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x803473c",
+      "before": "091a8052",
+      "after": "a91d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8034740",
+      "before": "f7000090",
+      "after": "b745fff0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034744",
+      "before": "f7a21991",
+      "after": "f7123a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034768",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8034a3c",
+      "before": "091a8052",
+      "after": "a91d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8034a60",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8034a80",
+      "before": "69c60090",
+      "after": "69e50190",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034a84",
+      "before": "29010091",
+      "after": "29010091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034acc",
+      "before": "0a1a8052",
+      "after": "aa1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8034ad0",
+      "before": "e9000090",
+      "after": "a945fff0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034ad4",
+      "before": "29a11991",
+      "after": "29113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034af8",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8034b10",
+      "before": "6ac600b0",
+      "after": "6ae501b0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034b14",
+      "before": "4ad10f91",
+      "after": "4a010091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034c40",
+      "before": "0b1a8052",
+      "after": "ab1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8034c44",
+      "before": "ea000090",
+      "after": "aa45fff0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034c48",
+      "before": "4aa11991",
+      "after": "4a113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034c6c",
+      "before": "3f3d0371",
+      "after": "3fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8034df4",
+      "before": "0a1a8052",
+      "after": "aa1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8034df8",
+      "before": "e9000090",
+      "after": "a945fff0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034dfc",
+      "before": "29a11991",
+      "after": "29113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034e20",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8034fb4",
+      "before": "0b1a8052",
+      "after": "ab1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8034fb8",
+      "before": "ea000090",
+      "after": "aa45fff0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8034fbc",
+      "before": "4aa11991",
+      "after": "4a113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8034fe0",
+      "before": "3f3d0371",
+      "after": "3fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8035104",
+      "before": "ff030dd1",
+      "after": "ff030fd1",
+      "purpose": "equipment_growth2937_stack_bytes"
+    },
+    {
+      "va": "0x8035128",
+      "before": "02688052",
+      "after": "02788052",
+      "purpose": "equipment_growth2937_mov_stack_bytes"
+    },
+    {
+      "va": "0x8035160",
+      "before": "cc0000f0",
+      "after": "ac45ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8035164",
+      "before": "8ca11991",
+      "after": "8c113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x803517c",
+      "before": "101a8052",
+      "after": "b01d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x80351a0",
+      "before": "ff3d0371",
+      "after": "ffb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x80351c8",
+      "before": "111a8052",
+      "after": "b11d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x80351ec",
+      "before": "1f3e0371",
+      "after": "1fb20371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x80352a0",
+      "before": "ff030d91",
+      "after": "ff030f91",
+      "purpose": "equipment_growth2937_stack_bytes"
+    },
+    {
+      "va": "0x8035550",
+      "before": "0a1a8052",
+      "after": "aa1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8035554",
+      "before": "cb0000f0",
+      "after": "ab45ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8035558",
+      "before": "6ba11991",
+      "after": "6b113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8035584",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8036074",
+      "before": "0b1a8052",
+      "after": "ab1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8036078",
+      "before": "cc0000d0",
+      "after": "ac45ffb0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x803607c",
+      "before": "8ca11991",
+      "after": "8c113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x80360a0",
+      "before": "5f3d0371",
+      "after": "5fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8036440",
+      "before": "fe4fbfa9",
+      "after": "978da217",
+      "purpose": "equipment_growth_uid2937"
+    },
+    {
+      "va": "0x80364b0",
+      "before": "0d1a8052",
+      "after": "ad1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x80364b4",
+      "before": "cc0000d0",
+      "after": "ac45ffb0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x80364b8",
+      "before": "8ca11991",
+      "after": "8c113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x80364dc",
+      "before": "7f3d0371",
+      "after": "7fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x80382e8",
+      "before": "fe67bca9",
+      "after": "2286a217",
+      "purpose": "equipment_growth_worn_level2937"
+    },
+    {
+      "va": "0x8038318",
+      "before": "0a1a8052",
+      "after": "aa1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x803831c",
+      "before": "c9000090",
+      "after": "8945fff0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8038320",
+      "before": "29a11991",
+      "after": "29113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8038344",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8039428",
+      "before": "b60000f0",
+      "after": "9645ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x803942c",
+      "before": "d6a21991",
+      "after": "d6123a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8039434",
+      "before": "38c600f0",
+      "after": "38e501f0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8039438",
+      "before": "18030091",
+      "after": "18030091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8039440",
+      "before": "5ac60090",
+      "after": "5ae50190",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8039444",
+      "before": "5ad30f91",
+      "after": "5a030091",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8039468",
+      "before": "081a8052",
+      "after": "a81d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x803948c",
+      "before": "7f3f0371",
+      "after": "7fb30371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x80396dc",
+      "before": "b80000f0",
+      "after": "9845ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x80396e0",
+      "before": "18a31991",
+      "after": "18133a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x80396fc",
+      "before": "091a8052",
+      "after": "a91d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8039724",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x803991c",
+      "before": "0a1a8052",
+      "after": "aa1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8039920",
+      "before": "a90000f0",
+      "after": "8945ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8039924",
+      "before": "29a11991",
+      "after": "29113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8039948",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8039aa8",
+      "before": "091a8052",
+      "after": "a91d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8039aac",
+      "before": "aa0000f0",
+      "after": "8a45ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8039ab0",
+      "before": "4aa11991",
+      "after": "4a113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8039ad4",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8039c84",
+      "before": "a90000f0",
+      "after": "8945ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8039c88",
+      "before": "29a11991",
+      "after": "29113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x8039ca8",
+      "before": "111a8052",
+      "after": "b11d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8039cd0",
+      "before": "1f3e0371",
+      "after": "1fb20371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8039d20",
+      "before": "0c1a8052",
+      "after": "ac1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x8039d44",
+      "before": "7f3d0371",
+      "after": "7fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x8039fcc",
+      "before": "b90000f0",
+      "after": "9945ffd0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x8039fd0",
+      "before": "39a31991",
+      "after": "39133a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x803a030",
+      "before": "091a8052",
+      "after": "a91d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x803a054",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x803a118",
+      "before": "0a1a8052",
+      "after": "aa1d8052",
+      "purpose": "equipment_growth2937_mov_count"
+    },
+    {
+      "va": "0x803a11c",
+      "before": "a90000d0",
+      "after": "8945ffb0",
+      "purpose": "equipment_growth2937_adrp"
+    },
+    {
+      "va": "0x803a120",
+      "before": "29a11991",
+      "after": "29113a91",
+      "purpose": "equipment_growth2937_add_address"
+    },
+    {
+      "va": "0x803a144",
+      "before": "1f3d0371",
+      "after": "1fb10371",
+      "purpose": "equipment_growth2937_cmp_last"
+    },
+    {
+      "va": "0x1df654",
+      "before": "2486c215",
+      "after": "cade9b15",
+      "purpose": "rep_scene_open124"
+    },
+    {
+      "va": "0x203ddf0",
+      "before": "3f0b7015",
+      "after": "ba622215",
+      "purpose": "rep_owned_mode124"
+    },
+    {
+      "va": "0x26edd4",
+      "before": "a0eb7714",
+      "after": "409f9915",
+      "purpose": "rep_map_entry124"
+    },
+    {
+      "va": "0x1af4e4",
+      "before": "146c7614",
+      "after": "adbc9015",
+      "purpose": "save_file_footer_entry124"
+    }
+  ],
+  "codeVA": "0x65d0000",
+  "stateVA": "0xb000000",
+  "extraCodeVA147": "0x6710000",
+  "catalogueCodeBase2928": "0x6704000",
+  "presentationCodeBase2928": "0x65c4000",
+  "extraCodeVA2913": "0x6804000",
+  "combinedCodeBase2930": "0x67c4000",
+  "repairCodeVA2936": "0x68c4000",
+  "staticRelocationGateA": {
+    "passed": true,
+    "relocations": 19434,
+    "forbidden": 0,
+    "kinds": {
+      "R_AARCH64_CALL26": 3057,
+      "R_AARCH64_ADR_PREL_PG_HI21": 7661,
+      "R_AARCH64_ADD_ABS_LO12_NC": 6733,
+      "R_AARCH64_JUMP26": 347,
+      "R_AARCH64_LDST64_ABS_LO12_NC": 636,
+      "299": 632,
+      "R_AARCH64_LDST32_ABS_LO12_NC": 6,
+      "R_AARCH64_ADR_PREL_LO21": 356,
+      "R_AARCH64_CONDBR19": 6
+    }
+  },
+  "staticRelocationGateB": {
+    "passed": true,
+    "wordsScanned": 101381,
+    "hits": 0,
+    "ranges": [
+      [
+        "0x65c4000",
+        "0x66d061c"
+      ],
+      [
+        "0x6704000",
+        "0x6793b93"
+      ],
+      [
+        "0x6804000",
+        "0x68afee0"
+      ],
+      [
+        "0x67c4000",
+        "0x67f0dad"
+      ],
+      [
+        "0x68c4000",
+        "0x68ecc64"
+      ],
+      [
+        "0xb000000",
+        "0xbd00000"
+      ]
+    ]
+  },
+  "loaderChecks": {
+    "phoff": 36847616,
+    "phnum": 319,
+    "phdrVA": 198180864,
+    "phdrBytes": 17864,
+    "hostVA": 198180864,
+    "hostFileBytes": 17864,
+    "androidRuntimeTest": false
+  },
+  "inlineSpeedLabels": {
+    "passed": true,
+    "labels": 8,
+    "finalLinkedStorageChecked": true,
+    "inlineUTF8": true,
+    "absolutePointersRejected": true
+  },
+  "branchRelays": {},
+  "status": "host_executed"
+}

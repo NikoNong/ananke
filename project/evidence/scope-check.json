@@ -1,0 +1,19 @@
+{
+  "approvedSixFeatures": {
+    "scopeValid": true,
+    "migrationComplete": false
+  },
+  "unfinishedRelease": {
+    "rejected": true,
+    "reason": "Feature not migrated and validated: encyclopedia"
+  },
+  "oldModBinary": {
+    "rejected": true,
+    "reason": "Build from the original game, not the previous Crownless binary"
+  },
+  "nationalPolicy": {
+    "rejected": true,
+    "reason": "Exactly the six approved retained features are required"
+  },
+  "actualRuntimeVerified": false
+}

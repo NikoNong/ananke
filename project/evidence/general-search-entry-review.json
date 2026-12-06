@@ -1,0 +1,16 @@
+{
+  "version": "2.9.37",
+  "publishedInstallerSHA256": "062a3e83184070562e311b7bdbd34f1f60eb3f715133c1c86bf175d0ce6cbe33",
+  "checkedOn": "2026-12-04",
+  "sealedLayoutSHA256": "54732c5510a5bc38860c7fbc7ff9e675fa677d86c16d1d66e58858a3fa41f4e0",
+  "matchesPublishedResourceDigest": true,
+  "authenticatedDecryptionPassed": true,
+  "signatureVerification": "Not reverified: legacy fixed-offset public-key lookup is not valid for this issued resource; the published resource hash was checked instead.",
+  "plainLayoutSHA256": "db266fa1bbebf3b58b4578193d55899ff5ccf3eb81ea310260bcbec9b29119a6",
+  "searchButtonCount": 0,
+  "searchButtons": [],
+  "nativeBinding": "r92/native/ui50.c:142",
+  "legacyUI": "/workspace/Crownless/FW/安卓工坊工程/game_src/cn/lucian/ttzl/patch/GeneralSearchUi.java",
+  "androidDeviceRun": false,
+  "finding": "Search filtering and the legacy button callback remain in source, but btn_junlue_search50 is absent from the published layout. No replacement entry found in the reviewed native source."
+}

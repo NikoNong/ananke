@@ -1,0 +1,2188 @@
+{
+  "schema": 3,
+  "purpose": "exact reviewed authored equipment growth qualification; never enable arbitrary stock IDs",
+  "stockNativeUpgradeCap": 10,
+  "count": 29,
+  "entries": [
+    {
+      "id": 1157,
+      "name": "先知战旗",
+      "template": 6022,
+      "templateName": "渡鸦旗",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 1,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "MoraleFlat",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": true,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "BaseSkillTypes": [
+          48
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 48,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "MoraleFlat": 9
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 15000,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "baf58e9c5ad51ebc091cf91bfe1f8858ef59b67c53d4946aaec2fec63a6944b4",
+      "afterSHA256": "5b17864088c1b57c4fe359d4261e2fac8cdd9c36b36b92d663c06b3f50df03cb"
+    },
+    {
+      "id": 7901,
+      "name": "铆脊短剑",
+      "template": 8863,
+      "templateName": "格伦瓦尔德之剑",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:1",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "ArmyTypeAttack": [
+          {
+            "Type": 1,
+            "Percent": 4
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 1,
+            "Percent": 13
+          }
+        ]
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 8000,
+        "CostMedals": 0,
+        "BuyBackGold": 800
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "4bc0b539c6921a675879007daae85c96a5f437827957a56c76c14e71ae1a9d44",
+      "afterSHA256": "b510f22058abfc9828ff1544f8fd74faf3ca1eb5eddad411d560e881ec829480"
+    },
+    {
+      "id": 7902,
+      "name": "白蜡木骑矛",
+      "template": 8917,
+      "templateName": "野猪之矛",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:2",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "ArmyTypeAttack": [
+          {
+            "Type": 2,
+            "Percent": 2
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 2,
+            "Percent": 11
+          }
+        ]
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 3800,
+        "CostMedals": 0,
+        "BuyBackGold": 380
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "d8ea91c5d5e7dd73fcaac0dadd5602b98181c534d1fefa74b2394dfc8881d9ad",
+      "afterSHA256": "62de3950614a521642c51974622672a657a7b203a65988e700448e205bedf9dd"
+    },
+    {
+      "id": 7903,
+      "name": "榆木长弓",
+      "template": 8878,
+      "templateName": "猎狮之弓",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:3",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "ArmyTypeAttack": [
+          {
+            "Type": 3,
+            "Percent": 3
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 3,
+            "Percent": 12
+          }
+        ]
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 5000,
+        "CostMedals": 0,
+        "BuyBackGold": 500
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "584faeab12ce8854f9d3b7fd8cbbcf44c4b2171336952fef837811ffe81a5e6b",
+      "afterSHA256": "2a568c88c465c6f47c2ccf7af406f8057f80cb9dcf4dd88212a622dbb65c909a"
+    },
+    {
+      "id": 7904,
+      "name": "登舷钩索",
+      "template": 6024,
+      "templateName": "航海地图",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:4",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 3
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 12
+          }
+        ]
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 5000,
+        "CostMedals": 0,
+        "BuyBackGold": 500
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "b6eddb59726165d8f6f1bd8783315179e6459c42e8c1368ae038339e6343a98a",
+      "afterSHA256": "c18701d411975e35ef3bb63a969d22dd4c6e6fc6435ea671d442d367716bb5ea"
+    },
+    {
+      "id": 7905,
+      "name": "麻布衬甲",
+      "template": 1604,
+      "templateName": "帝国元帅礼服",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "HPPercent",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "HPPercent": 8
+      },
+      "level10Overrides": {
+        "HPPercent": 17
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 6000,
+        "CostMedals": 0,
+        "BuyBackGold": 600
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "0370303689aa50152778eec3fab7900650ce8f35e89659b462783bb5c417f4cc",
+      "afterSHA256": "81a962d44b9a9f02f210153e635c6ca338c04a6ab473db5aaf1e61671c4b1b8b"
+    },
+    {
+      "id": 7906,
+      "name": "铁箍圆盾",
+      "template": 8877,
+      "templateName": "义军大盾",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "DefensePercent",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 8
+      },
+      "level10Overrides": {
+        "DefensePercent": 17
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 8000,
+        "CostMedals": 0,
+        "BuyBackGold": 800
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "416ef88a3eb316e2c8a16be4ecd87f1dd2faeec297cc93d43524840e1a013bbb",
+      "afterSHA256": "1a01fb36d9bdc9ab57ebdcae1d884365d3a6c32ddd06d37766fefe47747da06f"
+    },
+    {
+      "id": 7907,
+      "name": "油蜡行军靴",
+      "template": 106,
+      "templateName": "猩红长靴",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "DefensePercent",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 1,
+        "MovementFlat": 1
+      },
+      "level10Overrides": {
+        "DefensePercent": 10
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 4000,
+        "CostMedals": 0,
+        "BuyBackGold": 400
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "03ed3ca878ae0ed5ac71a5f0512dce17f7ffee367788ada2e12ce83200280d4d",
+      "afterSHA256": "4218d5c806fbd9ad22f6d9487a27381c3daded4332edf91db5f6268aafab46b3"
+    },
+    {
+      "id": 7908,
+      "name": "草药挎包",
+      "template": 6004,
+      "templateName": "金苹果",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "HealFlat",
+      "secondary": null,
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "HealFlat": 5
+      },
+      "level10Overrides": {
+        "HealFlat": 14
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 3,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 6000,
+        "CostMedals": 0,
+        "BuyBackGold": 600
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "9a866737a6eb32c0a2e86cc32c2cd703e0da55c5e0bd3b45fcda6513d729cdca",
+      "afterSHA256": "4b171d7d75ab61e4e3bea3253178e4955b750debf38ffce7cbf5844476a4bd2e"
+    },
+    {
+      "id": 7909,
+      "name": "堡卫佩剑",
+      "template": 8863,
+      "templateName": "格伦瓦尔德之剑",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 3,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "AllAttackPercent",
+      "secondary": null,
+      "secondaryDivisor": 2,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 3
+      },
+      "level10Overrides": {
+        "AllAttackPercent": 12
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 22500,
+        "CostMedals": 0,
+        "BuyBackGold": 2250
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "8dad783fa3ad101f8c45c0b51559f15082e93613b3f2594089bcb8d08cc29bcb",
+      "afterSHA256": "bc972a1b7f07b3519ba3f6021bbb23a94c20fbc6784fc3a50579cc037e2fefd5"
+    },
+    {
+      "id": 7910,
+      "name": "锻钢板甲",
+      "template": 1604,
+      "templateName": "帝国元帅礼服",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 4,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "HPPercent",
+      "secondary": null,
+      "secondaryDivisor": 2,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "HPPercent": 20,
+        "BaseSkillTypes": [
+          991
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 991,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "HPPercent": 29
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 100000,
+        "CostMedals": 0,
+        "BuyBackGold": 10000
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "c1989cb1894245dad5e9241d9cceb68c6ada8dc6ff5e2d81183faed5e2504596",
+      "afterSHA256": "39183a4bbabc9c3617e503f1225e6f92cbfa689620193b65021dca0873701105"
+    },
+    {
+      "id": 7911,
+      "name": "橡木城垒盾",
+      "template": 8877,
+      "templateName": "义军大盾",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 5,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "DefensePercent",
+      "secondary": null,
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 28,
+        "BaseSkillTypes": [
+          845
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 845,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "DefensePercent": 37
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 240000,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "b8d5e2903c65337143919720a841f878a5239c28f206d47d6f34f69be31bf11b",
+      "afterSHA256": "a70dc8d87603276a441d15aebdf70f1ea14b0cbe8caf169a9fdb3a1c0e8325ff"
+    },
+    {
+      "id": 7912,
+      "name": "河谷重战马",
+      "template": 6032,
+      "templateName": "札甲马铠",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "ArmyTypeAttack:2",
+      "secondary": "AllAttackPercent",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 3,
+        "MovementFlat": 2,
+        "ArmyTypeAttack": [
+          {
+            "Type": 2,
+            "Percent": 7
+          }
+        ],
+        "BaseSkillTypes": [
+          977
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 977,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 2,
+            "Percent": 16
+          }
+        ],
+        "AllAttackPercent": 12
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [],
+        "InShop": 1,
+        "CostGold": 0,
+        "CostMedals": 450,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "e0cc41a7e1258690351e838ac9a53f45def292594b0469accb47681e4967a240",
+      "afterSHA256": "6b625d186e1bc1d1255f502dc59b5fa6232b4ab989da371e775583e179dab4fb"
+    },
+    {
+      "id": 26002,
+      "name": "伍斯特筑堡特许状",
+      "template": 8858,
+      "templateName": "克拉伦顿宪章",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "DefensePercent",
+      "secondary": "HealFlat",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 5,
+        "HealFlat": 2,
+        "BaseSkillTypes": [
+          1201,
+          1202
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1201,
+            "Levels": 1
+          },
+          {
+            "SkillType": 1202,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "DefensePercent": 14,
+        "HealFlat": 11
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          3324,
+          1610
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "54f28c9d0032cee8250ba7531476a142d18f92c229b8313754243f3412951c7a",
+      "afterSHA256": "91018dec778f4de1a4c58c342667640aba1b99f8ae2e86488c7026cb4a25ecf0"
+    },
+    {
+      "id": 26003,
+      "name": "《阿尔弗烈德王传》抄本",
+      "template": 6000,
+      "templateName": "民法大全",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "ExperiencePercent",
+      "secondary": null,
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "ExperiencePercent": 20,
+        "BaseSkillTypes": [
+          1203
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1203,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ExperiencePercent": 29
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          3323
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "f4a8fbfccf4a5c7b8a7476a30d6235692b06037f8693ed97c43071b943d73b1e",
+      "afterSHA256": "8aa34c962af099c447aa5b3310bc2aba62af2222a8ba9843d1487ca99be67020"
+    },
+    {
+      "id": 26004,
+      "name": "西格弗斯王便士",
+      "template": 6024,
+      "templateName": "航海地图",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "ArmyTypeAttack:4",
+      "secondary": "CritRate",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "CritRate": 8,
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 15
+          }
+        ],
+        "BaseSkillTypes": [
+          1205
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1205,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 24
+          }
+        ],
+        "CritRate": 17
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          32762
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "9ec2aa0e4e5a43b8cad14807be1b3c30e5949c3d0adb19ba360dd98ad4a7bca6",
+      "afterSHA256": "b749593a7b5a34c6745dac85c7288116ee78caf387fa13e1e823c49b6cb5a4af"
+    },
+    {
+      "id": 26005,
+      "name": "六十桨长船",
+      "template": 6024,
+      "templateName": "航海地图",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "ArmyTypeAttack:4",
+      "secondary": "DefensePercent",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 12,
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 15
+          }
+        ],
+        "BaseSkillTypes": [
+          1206
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1206,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 24
+          }
+        ],
+        "DefensePercent": 21
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          32763
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "7f1c7df8d7166110633b23eb27b528beb0b4978ceee0d689856d387b085e680d",
+      "afterSHA256": "0b3a25de197727c744d5d4f12bea88053d6d5fc933d8908e2dd18215a636f812"
+    },
+    {
+      "id": 26006,
+      "name": "埃塞尔伍尔夫戒指",
+      "template": 6001,
+      "templateName": "信仰之刃",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "AllAttackPercent",
+      "secondary": "HPPercent",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 10,
+        "HPPercent": 10,
+        "BaseSkillTypes": [
+          1204
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1204,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "AllAttackPercent": 19,
+        "HPPercent": 19
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          10091
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "0e4dbf3122ddb12ea41686a1a0893fc7ce8dd29dc48a51ef5ad42b767ee85360",
+      "afterSHA256": "3d7c537ab5d13c5ff1e20b568a1af537ba0ef5c58b485d27dc6a8f98eecc4da0"
+    },
+    {
+      "id": 26007,
+      "name": "阿瑟尔尼誓矛",
+      "template": 8917,
+      "templateName": "野猪之矛",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "ArmyTypeAttack:1",
+      "secondary": "DefensePercent",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 6,
+        "ArmyTypeAttack": [
+          {
+            "Type": 1,
+            "Percent": 10
+          }
+        ],
+        "BaseSkillTypes": [
+          1207
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1207,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 1,
+            "Percent": 19
+          }
+        ],
+        "DefensePercent": 15
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          32760
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "5e6a8c66d13e86f03cdcf16d4408f6886ea25eff1863bee426af3b3fbd9752aa",
+      "afterSHA256": "85774bcf5ae226015a0bb35f321e9bd6c04196202e7f1a80f6778eb89849e3cb"
+    },
+    {
+      "id": 26008,
+      "name": "康威战旗",
+      "template": 8849,
+      "templateName": "凯旋战旗",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "DefensePercent",
+      "secondary": "AllAttackPercent",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 5,
+        "DefensePercent": 8,
+        "BaseSkillTypes": [
+          1208
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 1208,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "DefensePercent": 17,
+        "AllAttackPercent": 14
+      },
+      "preserved": {
+        "Type": 1,
+        "Only": 1,
+        "EquipGeneralIds": [
+          32761
+        ],
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "fdf651f7c8067924759a251a383a1748df4e0f0379fa4e14430bbf1f37d585a8",
+      "afterSHA256": "e36e204c38d8ed464b9016d6eb5bebce253e3b1ad465ac12e6611f06381a69c6"
+    },
+    {
+      "id": 26011,
+      "name": "撒克逊短刀",
+      "template": 8863,
+      "templateName": "格伦瓦尔德之剑",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 2,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:1",
+      "secondary": "AllAttackPercent",
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 6,
+        "ArmyTypeAttack": [
+          {
+            "Type": 1,
+            "Percent": 13
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 1,
+            "Percent": 22
+          }
+        ],
+        "AllAttackPercent": 9
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "fb622b6d3014f2ea315a28be2ca4de5c648907dd4fac56192db2cb4e26fb3756",
+      "afterSHA256": "78accd3a4a419ff38ca96a5dddc9c147c17c1d696c011db76a7a2cd1b0d5c8b4"
+    },
+    {
+      "id": 26012,
+      "name": "椴木圆盾",
+      "template": 8852,
+      "templateName": "残破的木盾",
+      "templateQuality": 1,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 1,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "DefensePercent",
+      "secondary": "HPPercent",
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 6,
+        "HPPercent": 5
+      },
+      "level10Overrides": {
+        "DefensePercent": 15,
+        "HPPercent": 8
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "435865e927f458a0dff7cc36acdab74cab4066633e562e9a842681825929298e",
+      "afterSHA256": "e2a19b0274b99afc41f4c2fdaf7cdb871845eef1faa1966b4d265ebfc0bc99e3"
+    },
+    {
+      "id": 26013,
+      "name": "翼形骑矛",
+      "template": 8917,
+      "templateName": "野猪之矛",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 3,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:2",
+      "secondary": "DefensePercent",
+      "secondaryDivisor": 2,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 9,
+        "ArmyTypeAttack": [
+          {
+            "Type": 2,
+            "Percent": 16
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 2,
+            "Percent": 25
+          }
+        ],
+        "DefensePercent": 13
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "c09dcd4da05f8777f46388bb01f2e49b46ab0034de30fa2dc498e0dad7ce807e",
+      "afterSHA256": "04dcf04aa874088ccf6bf04978ab0dd0ec28b3f839eb41702dfb8e1fa7972ed2"
+    },
+    {
+      "id": 26014,
+      "name": "投石索",
+      "template": 8878,
+      "templateName": "猎狮之弓",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 1,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:3",
+      "secondary": "CritRate",
+      "secondaryDivisor": 3,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "CritRate": 2,
+        "ArmyTypeAttack": [
+          {
+            "Type": 3,
+            "Percent": 8
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 3,
+            "Percent": 17
+          }
+        ],
+        "CritRate": 5
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "2cf9586e1b331ef923a4adff2aa3b32f2e99ed600d473657620d7afc0548b85e",
+      "afterSHA256": "0bebd07d6b4b88958be22471999f5edb1daf77ce969c216c62d69a3700851761"
+    },
+    {
+      "id": 26015,
+      "name": "海象皮缆绳",
+      "template": 6024,
+      "templateName": "航海地图",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 4,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "ArmyTypeAttack:4",
+      "secondary": "CritRate",
+      "secondaryDivisor": 2,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "CritRate": 5,
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 21
+          }
+        ]
+      },
+      "level10Overrides": {
+        "ArmyTypeAttack": [
+          {
+            "Type": 4,
+            "Percent": 30
+          }
+        ],
+        "CritRate": 9
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "309d9446341c2a83dee2b56f3dd92439643bec341e72d967ed24ade99078f3f2",
+      "afterSHA256": "7d5827f0419fad2103162758805a9b0eb79569cf85f246d78c270f7522876ae0"
+    },
+    {
+      "id": 26016,
+      "name": "堡镇征役簿",
+      "template": 8858,
+      "templateName": "克拉伦顿宪章",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 4,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "HealFlat",
+      "secondary": "DefensePercent",
+      "secondaryDivisor": 2,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "DefensePercent": 8,
+        "HealFlat": 10
+      },
+      "level10Overrides": {
+        "HealFlat": 19,
+        "DefensePercent": 12
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 3,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "5968df137dbfc60b86843449bb746714bb92cc9f37f282d5fb31ed25647f934d",
+      "afterSHA256": "248498cbcd1cf00d5fbb5872cfa32507beddbbf9dc73aa944f1add522c98a3b7"
+    },
+    {
+      "id": 26017,
+      "name": "银臂环",
+      "template": 6001,
+      "templateName": "信仰之刃",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 5,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": false,
+      "primary": "AllAttackPercent",
+      "secondary": "CritRate",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 18,
+        "CritRate": 6
+      },
+      "level10Overrides": {
+        "AllAttackPercent": 27,
+        "CritRate": 15
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": null,
+        "InShop": 0,
+        "CostGold": 1,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "d911384391dd71930b127ffb272746dbf590c6cf4df2c523fe740b1a045b37cb",
+      "afterSHA256": "6a8d0cf31c844a009e41854c0852ec2e87ed1ca4885a28e0afa95af860ae3c4f"
+    },
+    {
+      "id": 26018,
+      "name": "长篠朱漆铳",
+      "template": 9020,
+      "templateName": "波斯火枪",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "AllAttackPercent",
+      "secondary": null,
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 8,
+        "BaseSkillTypes": [
+          897
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 897,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "AllAttackPercent": 17
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [
+          58020,
+          58018
+        ],
+        "InShop": 1,
+        "CostGold": 15000,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "7cb7dfa805f00afbe95bfd5a82b1b152f0d0ca8ff286833b47463a1a2ecfd8f7",
+      "afterSHA256": "293c20b774175e604a389a09e3f2206d53b9b72bf10b696245ea5378d5e5f123"
+    },
+    {
+      "id": 26019,
+      "name": "诹访朱漆军配",
+      "template": 8993,
+      "templateName": "双头鹰杖",
+      "templateQuality": 6,
+      "templateUse": "functional framework comparison only; not copied bonuses or quality",
+      "costTemplateId": 6000,
+      "costTemplateName": "民法大全",
+      "source": {
+        "legacyRow": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+        "v2BaseRow": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+        "artInventory": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json"
+      },
+      "allowUpgrade": true,
+      "Quality": 6,
+      "levelcap": 10,
+      "defaultAcquiredLevel": 1,
+      "qualityBasis": "explicit 2.9.37 authored field retaining the established custom artwork family; not present in legacy table",
+      "sameQualityStockTemplateExists": true,
+      "primary": "DefensePercent",
+      "secondary": "AllAttackPercent",
+      "secondaryDivisor": 1,
+      "growthRule": "primary += level-1; secondary += floor((level-1)/secondaryDivisor); values are totals replacing the same V2 key",
+      "newEffectAxis": false,
+      "baseBonuses": {
+        "FiveStats": {
+          "Leadership": 0,
+          "Force": 0,
+          "Strategy": 0,
+          "Governance": 0,
+          "Charm": 0
+        },
+        "AllAttackPercent": 5,
+        "DefensePercent": 6,
+        "BaseSkillTypes": [
+          341
+        ],
+        "SkillUpgrades": [
+          {
+            "SkillType": 341,
+            "Levels": 1
+          }
+        ]
+      },
+      "level10Overrides": {
+        "DefensePercent": 15,
+        "AllAttackPercent": 14
+      },
+      "preserved": {
+        "Type": 0,
+        "Only": 1,
+        "EquipGeneralIds": [
+          58021,
+          58019
+        ],
+        "InShop": 1,
+        "CostGold": 15000,
+        "CostMedals": 0,
+        "BuyBackGold": 0
+      },
+      "level1Unchanged": true,
+      "skillsUnchangedAtEveryLevel": true,
+      "beforeSHA256": "ebf5450919994924dcc5299b7e0ae7b3a589c8c718494a5572e2173d3e3cc39d",
+      "afterSHA256": "f1af02e788e73e1ae4ec697a212d4784ad4d113264cb6f1eab3c528502bc2992"
+    }
+  ],
+  "inputBindings": [
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/inputs/plain/assets/json/EquipmentSettings.json",
+      "bytes": 813809,
+      "sha256": "08e57427cae030eac9c64e7b8bae574ce56538062fafa0f270f1691e32090a0e"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/inputs/plain/assets/json_e/EquipmentSettings.json",
+      "bytes": 23332,
+      "sha256": "b7d7e98ecb77ec6fcbf641a761acafb0be7e5c606b3f2626846724524211ee9c"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/inputs/plain/assets/data/EquipmentSettings.json",
+      "bytes": 183264,
+      "sha256": "1da4f8b3b69d8a22c3bb850770aea977903fb6eb37148782c61de1e4fd6bd481"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment/EquipmentSettings.json",
+      "bytes": 1653110,
+      "sha256": "ba13b139feb4ec263cc4ac8c3bf2e7e1dad8a1f11c6c046219e3e98aa40ccb07"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/old-stock-plain/assets/json/EquipmentSettings.json",
+      "bytes": 184131,
+      "sha256": "a5f5388ef28c73762c6ca516aed270485978ebbce6c3da9f7ac0ce056993e74b"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/json-EquipmentSettings.json",
+      "bytes": 195453,
+      "sha256": "0960ec372297658a97f5b17fb1f3ad1f41d7a027c71950e6e01c57faf88e8564"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/triage/actual-equipment/data-EquipmentSettings.json",
+      "bytes": 195453,
+      "sha256": "68f4d6df654d255faaa2eb8a8957282c59278e53c27c2f43f5d53691c748a7b8"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/ui-review2937/equipment-art/equipment-art-inventory2937.json",
+      "bytes": 147977,
+      "sha256": "b59d73edac834968fed92e8408e582d05c04c7bfe10d4b902576ccf80488cf74"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/authored-equipment-source-inventory295.json",
+      "bytes": 10901,
+      "sha256": "c15eaaf8dc5959f75babb1d0a3cfc481bcf2b7a235bd988479a58a4f8f6388ee"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/inputs/plain/assets/json/ItemSettings.json",
+      "bytes": 15962,
+      "sha256": "b68feb2e1e888cea6d6b3169a7d7bbf3344a94439d8b166e6239727f4f40971e"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/inputs/original-growth-inputs124.json",
+      "bytes": 3926,
+      "sha256": "43dcf06ed999c8e64fb6179559293b30312b884ca18a3ad5d9008e183e50c08d"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/resources/reviewed-equipment-manifest.json",
+      "bytes": 71082,
+      "sha256": "e0313f64c2eeae2b85a0efada59b31d4d6eb2d8c4de07b908081c8077a774d8d"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/build-2.9.37-124/source-input.json",
+      "bytes": 4317,
+      "sha256": "c8dfba7faba6e2c7eed78faf7821f4a6a1a30bc2a0792227a976bbabdb4f566f"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/reviewed-equipment-manifest.json",
+      "bytes": 75221,
+      "sha256": "d5cc0959be1ffb5802f1af8e4717cae72fc253ad36c954d5cc4791802d3d7278"
+    },
+    {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/repair_runtime_plan.py",
+      "bytes": 5825,
+      "sha256": "a0a0ab8bb314960f076ef0aa5aaf9418ab876722c5e96fb67654f4d4c154dbe2"
+    }
+  ],
+  "outputs": {
+    "effectiveMain466": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/EquipmentSettings.effective.json",
+      "bytes": 1710452,
+      "sha256": "46438af9e524607f71f57c297b5acb19e3af13812267aa30a2732490ed5fa284"
+    },
+    "runtimeMain29": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/EquipmentSettingsV2.rows",
+      "bytes": 79763,
+      "sha256": "d628601eb4214efa39e8912206ee6960c3da04e7ddb37dc47dab9450824b0cdf"
+    },
+    "customRows29": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/EquipmentSettings.custom29.json",
+      "bytes": 83947,
+      "sha256": "487f51d1b4dbf721ffa7b68a7a1372be9a2d8514733f876791f007acb3e26542"
+    },
+    "jsonEOriginal68Disabled1157": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/assets/json_e/EquipmentSettings.json",
+      "bytes": 33327,
+      "sha256": "fd9be2d9fa8f126711f16b7d4c82046b1dcf18496e94bec8d54b1853abcbee0b"
+    },
+    "jsonECustom28": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/EquipmentSettingsV2.json_e.rows",
+      "bytes": 77500,
+      "sha256": "772152d46f002589ff6d36cf32bf742db56a24699593a12a61e5ec59ee450b8f"
+    },
+    "effectiveData462": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/assets/data/EquipmentSettings.json",
+      "bytes": 352036,
+      "sha256": "a1c54a375d33e114be7dad86db63f57b0895b9a66ebb77c75b3655033f0ccd39"
+    },
+    "runtimeDefault28": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/EquipmentSettings.rows",
+      "bytes": 77500,
+      "sha256": "772152d46f002589ff6d36cf32bf742db56a24699593a12a61e5ec59ee450b8f"
+    }
+  },
+  "newDesignExplicit": true,
+  "designNotes": [
+    "All 29 actual custom equipment rows use the existing 10-level native transaction format.",
+    "Low qualities have no matching stock whitelist growth sample. Their quality and modest growth are explicitly new MOD rules, not claimed stock metadata.",
+    "Every acquired instance starts at the native Level 1. This overlay grants no item, level, currency or material.",
+    "Existing movement, skills, exclusive owners, base attributes and purchase prices are preserved. Only review-listed primary/secondary numeric axes grow.",
+    "The skill-only Prophet Banner gains a new MoraleFlat axis from Level 2; its original skill is unchanged.",
+    "Every paid level improves a primary attribute; no payment buys a hidden empty level.",
+    "Costs are the actual latest stock 6000 schedule, including material 6602 from Level 6. Costs are not replaced by Gold-only approximations.",
+    "json_e original 1157 Steel Helmet Medal explicitly remains non-upgradeable and receives no custom banner row."
+  ],
+  "costsByDestinationLevel": {
+    "1": {},
+    "2": {
+      "Gold": 1000
+    },
+    "3": {
+      "Gold": 2000
+    },
+    "4": {
+      "Gold": 4000
+    },
+    "5": {
+      "Gold": 6000
+    },
+    "6": {
+      "Gold": 8000,
+      "Items": [
+        [
+          6602,
+          2
+        ]
+      ]
+    },
+    "7": {
+      "Gold": 10000,
+      "Items": [
+        [
+          6602,
+          3
+        ]
+      ]
+    },
+    "8": {
+      "Gold": 15000,
+      "Items": [
+        [
+          6602,
+          4
+        ]
+      ]
+    },
+    "9": {
+      "Gold": 20000,
+      "Items": [
+        [
+          6602,
+          5
+        ]
+      ]
+    },
+    "10": {
+      "Gold": 25000,
+      "Items": [
+        [
+          6602,
+          6
+        ]
+      ]
+    }
+  },
+  "unchangedLatestOriginalMainRows": 437,
+  "unchangedSharedLegacyRows": 433,
+  "dataVariant": {
+    "count": 462,
+    "originalRowsUnchanged": 433,
+    "customGrowthRows": 29
+  },
+  "jsonEVariant": {
+    "baseOriginalCount": 68,
+    "oneExplicitNoUpgradeField": 1157,
+    "customGrowthRows": 28,
+    "effectiveCount": 96
+  },
+  "legacyCommonIDChanges": [],
+  "excludedOtherConditionalSourceGroup": {
+    "ids": [
+      25001,
+      25002,
+      25003,
+      25004,
+      25005,
+      25006,
+      25007,
+      25008,
+      25009,
+      25010,
+      25011,
+      25012,
+      25013,
+      25014,
+      25015,
+      25016,
+      25017,
+      25018,
+      25019,
+      25020,
+      25021,
+      25022,
+      25023,
+      25024
+    ],
+    "status": "inactive legacy identity-gated source, not active equipment",
+    "evidence": {
+      "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/authored-equipment-source-inventory295.json",
+      "bytes": 10901,
+      "sha256": "c15eaaf8dc5959f75babb1d0a3cfc481bcf2b7a235bd988479a58a4f8f6388ee"
+    },
+    "markerPresent": false,
+    "resourcePaths": [],
+    "reason": "Actual published overlay path scan contains neither activation marker nor art/table resource; no existing equip row was omitted."
+  },
+  "validationContract": "Execution outcomes belong in the separate growth-system-review2937.json bound to this frozen input manifest and the actual candidate native SHA256; never mutate this source manifest when a test completes.",
+  "generator": {
+    "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/repair_runtime_plan.py",
+    "bytes": 5825,
+    "sha256": "a0a0ab8bb314960f076ef0aa5aaf9418ab876722c5e96fb67654f4d4c154dbe2"
+  },
+  "sourceVersion": "12.4",
+  "sourceNativeSHA256": "2d4156d20195a04d35eddd0f9cd9cdc5669f8e50ab3b4698692c00de7c11f257",
+  "sourceAPK": {
+    "name": "ttzl12.4.apk.1",
+    "path": "/workspace/crownless-repair-2.9.30/inputs/latest-stock-124/ttzl12.4.apk.1",
+    "bytes": 2721091488,
+    "sha256": "67beb3fc0783d908da71051b16fa2df8821e60ba28c3e9079add8cd9f9e7c947",
+    "sourceURL": "https://qfile.qq.com/q/ejLEAPaGkw",
+    "source": "normal QQ file-transfer browser download",
+    "complete": true,
+    "sourceVersion": "12.4",
+    "wholeArchiveSHA256IndependentlyComputed": true,
+    "browserCaptchasBypassed": false,
+    "originalFileModified": false
+  },
+  "sourceInput": {
+    "path": "/workspace/crownless-repair-2.9.30/build-2.9.37-124/source-input.json",
+    "bytes": 4317,
+    "sha256": "c8dfba7faba6e2c7eed78faf7821f4a6a1a30bc2a0792227a976bbabdb4f566f"
+  },
+  "authenticatedInputReceipt": {
+    "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/inputs/original-growth-inputs124.json",
+    "bytes": 3926,
+    "sha256": "43dcf06ed999c8e64fb6179559293b30312b884ca18a3ad5d9008e183e50c08d"
+  },
+  "predecessorManifest": {
+    "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/resources/reviewed-equipment-manifest.json",
+    "bytes": 71082,
+    "sha256": "e0313f64c2eeae2b85a0efada59b31d4d6eb2d8c4de07b908081c8077a774d8d"
+  },
+  "inheritedRuleGenerator": {
+    "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/resources/build_growth_resources.py",
+    "bytes": 13181,
+    "sha256": "e5b78a1ef66bbc75071a09d623dcca5dc29612a017c252760b8a192322559a3f"
+  },
+  "protocolPredecessorManifest": {
+    "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/reviewed-equipment-manifest.json",
+    "bytes": 75221,
+    "sha256": "d5cc0959be1ffb5802f1af8e4717cae72fc253ad36c954d5cc4791802d3d7278"
+  },
+  "runtimePlanProtocol": {
+    "arity": 4,
+    "donor": 0,
+    "fallback": "complete reviewed object",
+    "changes": [
+      {
+        "output": "runtimeMain29",
+        "before": {
+          "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/EquipmentSettingsV2.rows",
+          "bytes": 40021,
+          "sha256": "cb0981839d215bb1ad0c23903c72e3040a27cae814ed963643b98ae9a24cb070"
+        },
+        "after": {
+          "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/EquipmentSettingsV2.rows",
+          "bytes": 79763,
+          "sha256": "d628601eb4214efa39e8912206ee6960c3da04e7ddb37dc47dab9450824b0cdf"
+        },
+        "rowCount": 29,
+        "objectChanges": 0,
+        "donorChanges": 0,
+        "protocol": "[id, donor, changes, complete fallback row]"
+      },
+      {
+        "output": "runtimeDefault28",
+        "before": {
+          "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/EquipmentSettings.rows",
+          "bytes": 38885,
+          "sha256": "21519ff6e02148da65170e07c547ab0c56e416ccb14e7158d3eb6f41eecfbd32"
+        },
+        "after": {
+          "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/EquipmentSettings.rows",
+          "bytes": 77500,
+          "sha256": "772152d46f002589ff6d36cf32bf742db56a24699593a12a61e5ec59ee450b8f"
+        },
+        "rowCount": 28,
+        "objectChanges": 0,
+        "donorChanges": 0,
+        "protocol": "[id, donor, changes, complete fallback row]"
+      },
+      {
+        "output": "jsonECustom28",
+        "before": {
+          "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources/EquipmentSettingsV2.json_e.rows",
+          "bytes": 38885,
+          "sha256": "21519ff6e02148da65170e07c547ab0c56e416ccb14e7158d3eb6f41eecfbd32"
+        },
+        "after": {
+          "path": "/workspace/crownless-repair-2.9.30/compat-new-stock/20261203/equipment-growth2937/profile124/resources-protocol124/EquipmentSettingsV2.json_e.rows",
+          "bytes": 77500,
+          "sha256": "772152d46f002589ff6d36cf32bf742db56a24699593a12a61e5ec59ee450b8f"
+        },
+        "rowCount": 28,
+        "objectChanges": 0,
+        "donorChanges": 0,
+        "protocol": "[id, donor, changes, complete fallback row]"
+      }
+    ],
+    "equipmentObjectsChanged": 0
+  },
+  "predecessorPayloadEquality": {
+    "effectiveMain466": {
+      "sha256": "46438af9e524607f71f57c297b5acb19e3af13812267aa30a2732490ed5fa284",
+      "bytes": 1710452,
+      "unchanged": true
+    },
+    "runtimeMain29": {
+      "sha256": "cb0981839d215bb1ad0c23903c72e3040a27cae814ed963643b98ae9a24cb070",
+      "bytes": 40021,
+      "unchanged": true
+    },
+    "customRows29": {
+      "sha256": "487f51d1b4dbf721ffa7b68a7a1372be9a2d8514733f876791f007acb3e26542",
+      "bytes": 83947,
+      "unchanged": true
+    },
+    "jsonEOriginal68Disabled1157": {
+      "sha256": "fd9be2d9fa8f126711f16b7d4c82046b1dcf18496e94bec8d54b1853abcbee0b",
+      "bytes": 33327,
+      "unchanged": true
+    },
+    "jsonECustom28": {
+      "sha256": "21519ff6e02148da65170e07c547ab0c56e416ccb14e7158d3eb6f41eecfbd32",
+      "bytes": 38885,
+      "unchanged": true
+    },
+    "effectiveData462": {
+      "sha256": "a1c54a375d33e114be7dad86db63f57b0895b9a66ebb77c75b3655033f0ccd39",
+      "bytes": 352036,
+      "unchanged": true
+    },
+    "runtimeDefault28": {
+      "sha256": "21519ff6e02148da65170e07c547ab0c56e416ccb14e7158d3eb6f41eecfbd32",
+      "bytes": 38885,
+      "unchanged": true
+    }
+  }
+}

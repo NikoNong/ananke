@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "retainedChaptersCount": 52,
+  "retainedStageCount": 437,
+  "totalFilesVerified": 974,
+  "missingCount": 0,
+  "missing": [],
+  "crcMismatchCount": 0,
+  "crcMismatch": [],
+  "leakedExcludedCount": 0,
+  "leakedExcluded": [],
+  "outputDir": "build/assets_retained"
+}

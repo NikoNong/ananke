@@ -1,0 +1,145 @@
+{
+  "version": 9211,
+  "sourceSHA256": "2d4156d20195a04d35eddd0f9cd9cdc5669f8e50ab3b4698692c00de7c11f257",
+  "sites": [
+    {
+      "name": "movement_refill92",
+      "va": "0x1f62e0",
+      "before": "604e00b9",
+      "instruction": "str w0, [x19, #0x4c]",
+      "armyRegister": "x19",
+      "resume": "0x1f62e4"
+    },
+    {
+      "name": "movement_set92",
+      "va": "0x7c6e3bc",
+      "before": "014c00b9",
+      "instruction": "str w1, [x0, #0x4c]",
+      "armyRegister": "x0",
+      "resume": "0x1f8598"
+    },
+    {
+      "name": "movement_conditional92",
+      "va": "0x1f85dc",
+      "before": "604e00b9",
+      "instruction": "str w0, [x19, #0x4c]",
+      "armyRegister": "x19",
+      "resume": "0x1f85e0"
+    },
+    {
+      "name": "movement_percent92",
+      "va": "0x1f8618",
+      "before": "08a40929",
+      "instruction": "stp w8, w9, [x0, #0x4c]",
+      "armyRegister": "x0",
+      "resume": "0x1f861c"
+    },
+    {
+      "name": "turn_movement92",
+      "va": "0x1f8674",
+      "before": "604e00b9",
+      "instruction": "str w0, [x19, #0x4c]",
+      "armyRegister": "x19",
+      "resume": "0x1f8678"
+    },
+    {
+      "name": "turn_flags92",
+      "va": "0x1f8684",
+      "before": "7f4a0179",
+      "instruction": "strh wzr, [x19, #0xa4]",
+      "armyRegister": "x19",
+      "resume": "0x1f8688"
+    },
+    {
+      "name": "area_active92",
+      "va": "0x1f24e0",
+      "before": "68920239",
+      "instruction": "strb w8, [x19, #0xa4]",
+      "armyRegister": "x19",
+      "resume": "0x1f24e4"
+    },
+    {
+      "name": "status_active92",
+      "va": "0x225cb8",
+      "before": "1f900239",
+      "instruction": "strb wzr, [x0, #0xa4]",
+      "armyRegister": "x0",
+      "resume": "0x225cbc"
+    },
+    {
+      "name": "move_active92",
+      "va": "0x63000bc",
+      "before": "9f920239",
+      "instruction": "strb wzr, [x20, #0xa4]",
+      "armyRegister": "x20",
+      "resume": "0x63000c0"
+    },
+    {
+      "name": "battle_reactivate92",
+      "va": "0x8100628",
+      "before": "1f900239",
+      "instruction": "strb wzr, [x0, #0xa4]",
+      "armyRegister": "x0",
+      "resume": "0x810062c"
+    },
+    {
+      "name": "owner_active92",
+      "va": "0x1f1d98",
+      "before": "1a910239",
+      "instruction": "strb w26, [x8, #0xa4]",
+      "armyRegister": "x8",
+      "resume": "0x1f1d9c"
+    },
+    {
+      "name": "quota_active92",
+      "va": "0x5680188",
+      "before": "7f920239",
+      "instruction": "strb wzr, [x19, #0xa4]",
+      "armyRegister": "x19",
+      "resume": "0x568018c"
+    },
+    {
+      "name": "owner_flags92",
+      "va": "0x1f1f54",
+      "before": "1f490179",
+      "instruction": "strh wzr, [x8, #0xa4]",
+      "armyRegister": "x8",
+      "resume": "0x1f1f58"
+    }
+  ],
+  "scope": "Verified native reset stores plus the original Lua action setter and known direct movement/acted writes; not classification or suppression of every extra-attack queue.",
+  "luaBindings": {
+    "Lua_WritePointerOperation_uint8t": {
+      "name": "Lua_WritePointerOperation_uint8t",
+      "function": 1057668,
+      "wrapper": 1057704,
+      "registration": 1025576,
+      "mainTarget": null
+    },
+    "Lua_WritePointerOperation_uint16t": {
+      "name": "Lua_WritePointerOperation_uint16t",
+      "function": 1058564,
+      "wrapper": 1058600,
+      "registration": 1025824,
+      "mainTarget": null
+    },
+    "Lua_WritePointerOperation_uint32t": {
+      "name": "Lua_WritePointerOperation_uint32t",
+      "function": 1059460,
+      "wrapper": 1059496,
+      "registration": 1026072,
+      "mainTarget": null
+    },
+    "Lua_CUnitArmySetArmyActive": {
+      "name": "Lua_CUnitArmySetArmyActive",
+      "function": 1070864,
+      "wrapper": 1070888,
+      "registration": 1037108,
+      "mainTarget": null
+    }
+  },
+  "compatibilityEvidence": "r103/abi_bridge.json",
+  "compatibilityNote": "movement_set92 observes the transformed w1 after the upstream 2.9.5 event gate; both old resume and new tail are RET",
+  "auditedPredecessorSHA256": "5c949a68b4fc34a4e28067053bc01f06ffd23bd9270daf9fef28eeccef13f864",
+  "runtimeStructureCompatibilityVerified": false
+}

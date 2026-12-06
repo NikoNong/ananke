@@ -1,0 +1,829 @@
+{
+  "char_set_sizes": {
+    "generated_data": 1698,
+    "grok_D_data": 1649,
+    "grok_all_text": 2009,
+    "ui_code": 1206,
+    "union_game": 2104,
+    "union_all": 2262
+  },
+  "stock_fonts": {
+    "assets/font/noto_cn.otf": {
+      "sfntVersion": "'OTTO'",
+      "outline": "CFF ",
+      "glyph_count": 30995,
+      "cmap_count": 30847,
+      "names": {
+        "1": "思源宋体 CN",
+        "2": "Bold",
+        "4": "思源宋体 CN Bold",
+        "6": "SourceHanSerifCN-Bold"
+      },
+      "missing_counts": {
+        "generated_data": 0,
+        "grok_D_data": 0,
+        "union_game": 1,
+        "union_all": 7
+      },
+      "missing_chars_union_game": "Š",
+      "missing_chars_union_all": "Š☧네시아에키",
+      "size_bytes": 11772444
+    },
+    "assets/font/noto_tw.otf": {
+      "sfntVersion": "'OTTO'",
+      "outline": "CFF ",
+      "glyph_count": 30995,
+      "cmap_count": 30847,
+      "names": {
+        "1": "思源宋体 CN",
+        "2": "Bold",
+        "4": "思源宋体 CN Bold",
+        "6": "SourceHanSerifCN-Bold"
+      },
+      "missing_counts": {
+        "generated_data": 0,
+        "grok_D_data": 0,
+        "union_game": 1,
+        "union_all": 7
+      },
+      "missing_chars_union_game": "Š",
+      "missing_chars_union_all": "Š☧네시아에키",
+      "size_bytes": 11772444
+    },
+    "assets/font/noto_black_cn.otf": {
+      "sfntVersion": "'OTTO'",
+      "outline": "CFF ",
+      "glyph_count": 2284,
+      "cmap_count": 2256,
+      "names": {
+        "1": "Noto Serif CJK SC Black",
+        "2": "Regular",
+        "4": "Noto Serif CJK SC Black",
+        "6": "NotoSerifCJKsc-Black"
+      },
+      "missing_counts": {
+        "generated_data": 253,
+        "grok_D_data": 227,
+        "union_game": 401,
+        "union_all": 497
+      },
+      "missing_chars_union_game": "ÆáãóüŠипс–’‹›ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≤①②▼○●★　ァフ丐亏仆仙估伸佗佯侃倡健储僚兜兢册冗写冤净凌凸函凿刎剔勉勿匣匿午厅厩叉叩叹吊听咬咱唱啸喊喘嗓嘱嚼址均坞坡垄垛垣垫堆堤堵墩壕夕央夹套妥姊娄嫌孺宕审宰宴寨尸屋屯屿岬岭峙峭崖川巷帧帷帽弧循徽忒怜怨悯惫惹慨懂懒房扇扔扛扯扳扼抄抚拍拢拱拷拼挚挤捆掐插揭搁搬摸撞擎擒敲斜旃旬昏晓晨暑暮枯柳栈栋栖案桨桩桶梓梣梧梯棍棒棵椭楔楷楼榴槛檐欠歪殁殓殖毙毡氛沟沧泊泛泼洪浅测浓浦浮浴涡涨淡渔溢滂滑滞滤滩漂漩濒灰炙烘烬烽煮熄熏爪犁狱球琐璧甥甫甬电疼瘟瘪盐盒眷睁睛睡矩砍砖砧碑碰碱碾磐祀祭祷秒秣稔稿窄窗窝窦竖竣竭竿笈笨笼筒筛筝篑簧粉粟纠纯绪缝缨缰罢罩翎耕肇肌肘肚肤肥胄胞胸脊腱膀膝臻舷芝芦苇苛荷莲菜萝葱蔓薪街衬袋袤觅览诊诛详谊谏谕谙谛贿赌赔赘跌跛跸蹄躺轨轰辈辑逾邑郭鏖针钉钩铅铭铲铸锚锥镀镖镫镰闭闲阁陡隙雕雾霆鞍页颂颊饬饷饿驯驿骸鬼魁魅鱼鸣鸦鸿麓齿龄＋／",
+      "missing_chars_union_all": "±Æáãóö÷üŠαипс–’‹›ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≈≤①②③④⑤▼○●★☧　ァフ丐乳亏亭仆仙估伸佗佯侃倡健储傲僚兜兢册冗写冤净凌凝凸凹函凿刎剔勉勿匣匿午厅厩叉叩叹吊听吻咬咱唱啸喊喘嗓嘱嚼址均坍坞坡垄垛垣垫堆堤堵塑墩壕夕央夹套奶妥姊娄嫌孺宋宕审宰宴寨尸屋屯屿岩岬岭峙峭崖川巷巾帧帷帽幡廊弧循徽忒怜怨悯惫惹慨懂懒房扁扇扔扛扯扳扼抄抚拍拢拱拷拼挚挤捆掐插揭搁搬摊摸撞擎擒敲斑斜旃旬昏映晃晓晨晰暑暖暮杆枚枯柔柳栈栋栖桅案桨桩桶梓梢梣梧梯棍棒棵椭椴楔楷楼榴槛橙檐欠歪殁殓殖毙毡氛沟沧油泊泛泼洪洽浅测浑浓浦浮浴涡涨淌淡渔渠渲溢滂滑滞滤滩漂漩潭濒灰灼炊炙炬炽烁烘烬烽焙煮熄熏燕爪爽犁狱玻珐球琅琐琥璃璧瓷甥甫甬电疼瘟瘪盐盒眉眷睁睛睡矩砌砍砖砧碑碰碱碾磐祀祭祷秒秣稔稿窄窗窝窦竖竣竭竿笈笨笼筐筒筛筝篑簧粉粒粗粝粟糊纛纠纯绪绶缆缕缝缨缰罐罢罩翎翘耕肇肌肘肚肤肥胄胞胸脊腔腱膀膝臻舷艇芝芦芯苇苛荷莲菜萝葱蔓薪",
+      "size_bytes": 765116
+    },
+    "assets/font/noto_black_tw.otf": {
+      "sfntVersion": "'OTTO'",
+      "outline": "CFF ",
+      "glyph_count": 2381,
+      "cmap_count": 2356,
+      "names": {
+        "1": "Noto Serif CJK TC Black",
+        "2": "Regular",
+        "4": "Noto Serif CJK TC Black",
+        "6": "NotoSerifCJKtc-Black"
+      },
+      "missing_counts": {
+        "generated_data": 724,
+        "grok_D_data": 687,
+        "union_game": 965,
+        "union_all": 1085
+      },
+      "missing_chars_union_game": "ÆáãóüŠипс–’‹›ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≤①②▼○●★　ァフ万与丐专业丛东丝丢两严个丰临丽举么义乌乐乔乡书买乱亏云亚产亲仅仆从仓仙仪们价众优会伟传伤伦伪估伸佗余佣佯侃侦侧倡倾健偿储僚儿兑兜兢兰关兴兹养兽内册冗写军农冤冲决况冻净凉凌减几凭凯凶凸击函凿刎划则刚创删别剑剔剧劝办动劲劳势勉勋勿匣区医匿午华单卖卢卫却厅历厉压厌厩参叉双发变叙叠叩叶号叹吊吓吕吗听启员咬咱响唱啸喊喘嗓嘱嚼团园围图圆圣址均坏块坚坛坝坞坠坡垄垒垛垣垫堆堤堵墙墩壕壮声处夕够央头夸夹夺奋套奥妇妥姊娄娅嫌孙学孺宁宕宝实审宫宰宴宽宾寨寻尔尘尝尸尽层屋屡屯屿岁岛岬岭峙峡峭崖崭巅川巩巷币帅师帐帜带帧帮帷帽并广库应庞废异弃张弥弧弯弹强归当录彻径循徽忒怀态怜怨总恋恒恶悬悯惊惨惩惫惯惹愤愿慨懂懒戏房扇扑扔扛执扩扫扬扯扰扳扼抄抚抢护报拍拟拢拥拦择拱拷拼挂挚挡挤挥捆损换捣据掐插揭搁搬携摄摆摇摸撑撞擎擒敌数敲斗斜斩断旃无旧旬旷昏昼显",
+      "missing_chars_union_all": "±Æáãóö÷üŠαипс–’‹›ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≈≤①②③④⑤▼○●★☧　ァフ万与丐专业丛东丝丢两严个丰临丽举么义乌乐乔乡书买乱乳亏云亚产亭亲仅仆从仓仙仪们价众优会伟传伤伦伪估伸佗余佣佯侃侦侧倡倾健偿储傲僚儿兑兜兢兰关兴兹养兽内册冗写军农冤冲决况冻净凉凌减凝几凭凯凶凸凹击函凿刎划则刚创删别剑剔剧劝办动劲劳势勉勋勿匣区医匿午华单卖卢卫却厅历厉压厌厩参叉双发变叙叠叩叶号叹吊吓吕吗听启吻员咬咱响唱啸喊喘嗓嘱嚼团园围图圆圣址均坍坏块坚坛坝坞坠坡垄垒垛垣垫堆堤堵塑墙墩壕壮声处夕够央头夸夹夺奋套奥奶妇妥姊娄娅嫌孙学孺宁宋宕宝实审宫宰宴宽宾寨寻尔尘尝尸尽层屋屡屯屿岁岛岩岬岭峙峡峭崖崭巅川巩巷巾币帅师帐帜带帧帮帷帽幡并广库应庙庞废廊异弃张弥弧弯弹强归当录彻径循徽忒忧怀态怜怨总恋恒恶悬悯惊惨惩惫惯惹愤愿慨懂懒戏户房扁扇扑扔扛执扩扫扬扯扰扳扼抄抚抢护报拍拟拢拥拦择拱拷拼挂挚挡挤挥捆损换捣据掐插",
+      "size_bytes": 943476
+    },
+    "assets/font/noto_en.otf": {
+      "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+      "outline": "glyf",
+      "glyph_count": 3244,
+      "cmap_count": 2792,
+      "names": {
+        "1": "Noto Serif SemBd",
+        "2": "Regular",
+        "4": "Noto Serif SemiBold",
+        "6": "NotoSerif-SemiBold"
+      },
+      "missing_counts": {
+        "generated_data": 1690,
+        "grok_D_data": 1643,
+        "union_game": 2084,
+        "union_all": 2238
+      },
+      "missing_chars_union_game": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≤①②▼○●★　、。《》「」ァフ一丁七万三上下不与丐专且世丘业丛东丝丢两严个中丰串临丹为主丽举久么义之乌乎乐乔乘九乞也乡书买乱了予争事二于亏云互五亚些亡交亦产亨享京亮亲人什仁仅仆仇今介仍从仓他仗付仙代令以仪们件价任份仿伊伍伏伐休众优伙会伟传伤伦伪伯估伴伸伺伽但位低住佐佑体何佗余作你佣佩佯使侃侄例供依侦侧侵便促俄俘保俟信修俱倍倒候倚借倡倦值倾假偏做停健偷偿储像僚僭儿允元兄充兆先光克免兑兜兢入全八公六兰共关兴兵其具典兹养兼兽内册再冒冕冗写军农冠冤冬冰冲决况冷冻净准凉凌减几凡凭凯凶凸出击函凿刀刃分切刎划列则刚创初删判利别到制刷券刺刻削前剑剔剧剩副剿力劝办功加务动助努劫励劲劳势勃勇勉勋勒募勤勿包匈匕化北匣匹区医匿十千升午半华协卑卒卓单卖南博卜占卡卢卫印危即却卷卸厄厅历厉压厌厚原厩去参又叉及友双反发叔取受变叙叛叠口古句另叩只叫召可台史右叶号司叹吃各合吉吊同名后吏向吓吕吗",
+      "missing_chars_union_all": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≈≤①②③④⑤▼○●★☧　、。《》「」ァフ一丁七万三上下不与丐专且世丘业丛东丝丢两严个中丰串临丹为主丽举久么义之乌乎乐乔乘九乞也乡书买乱乳了予争事二于亏云互五亚些亡交亦产亨享京亭亮亲人什仁仅仆仇今介仍从仓他仗付仙代令以仪们仰件价任份仿伊伍伏伐休众优伙会伟传伤伦伪伯估伴伸伺伽但位低住佐佑体何佗余作你佣佩佯使侃侄例供依侦侧侵便促俄俘保俟信修俱倍倒候倚借倡倦值倾假偏做停健偶偷偿储傲像僚僭儿允元兄充兆先光克免兑兜兢入全八公六兰共关兴兵其具典兹养兼兽内册再冒冕冗写军农冠冤冬冰冲决况冷冻净准凉凌减凝几凡凭凯凶凸凹出击函凿刀刃分切刎划列则刚创初删判利别到制刷券刺刻削前剑剔剧剩剪副割剿力劝办功加务动助努劫励劲劳势勃勇勉勋勒募勤勿包匈匕化北匣匹区医匿十千升午半华协卑卒卓单卖南博卜占卡卢卫印危即却卷卸厄厅历厉压厌厚原厩去参又叉及友双反发叔取受变叙叛叠口古句另叩只叫召可台史右叶号司",
+      "size_bytes": 573760
+    },
+    "assets/font/noto_black_en.otf": {
+      "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+      "outline": "glyf",
+      "glyph_count": 3243,
+      "cmap_count": 2793,
+      "names": {
+        "1": "Noto Serif",
+        "2": "Bold",
+        "4": "Noto Serif Bold",
+        "6": "NotoSerif-Bold"
+      },
+      "missing_counts": {
+        "generated_data": 1690,
+        "grok_D_data": 1643,
+        "union_game": 2084,
+        "union_all": 2238
+      },
+      "missing_chars_union_game": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≤①②▼○●★　、。《》「」ァフ一丁七万三上下不与丐专且世丘业丛东丝丢两严个中丰串临丹为主丽举久么义之乌乎乐乔乘九乞也乡书买乱了予争事二于亏云互五亚些亡交亦产亨享京亮亲人什仁仅仆仇今介仍从仓他仗付仙代令以仪们件价任份仿伊伍伏伐休众优伙会伟传伤伦伪伯估伴伸伺伽但位低住佐佑体何佗余作你佣佩佯使侃侄例供依侦侧侵便促俄俘保俟信修俱倍倒候倚借倡倦值倾假偏做停健偷偿储像僚僭儿允元兄充兆先光克免兑兜兢入全八公六兰共关兴兵其具典兹养兼兽内册再冒冕冗写军农冠冤冬冰冲决况冷冻净准凉凌减几凡凭凯凶凸出击函凿刀刃分切刎划列则刚创初删判利别到制刷券刺刻削前剑剔剧剩副剿力劝办功加务动助努劫励劲劳势勃勇勉勋勒募勤勿包匈匕化北匣匹区医匿十千升午半华协卑卒卓单卖南博卜占卡卢卫印危即却卷卸厄厅历厉压厌厚原厩去参又叉及友双反发叔取受变叙叛叠口古句另叩只叫召可台史右叶号司叹吃各合吉吊同名后吏向吓吕吗",
+      "missing_chars_union_all": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≈≤①②③④⑤▼○●★☧　、。《》「」ァフ一丁七万三上下不与丐专且世丘业丛东丝丢两严个中丰串临丹为主丽举久么义之乌乎乐乔乘九乞也乡书买乱乳了予争事二于亏云互五亚些亡交亦产亨享京亭亮亲人什仁仅仆仇今介仍从仓他仗付仙代令以仪们仰件价任份仿伊伍伏伐休众优伙会伟传伤伦伪伯估伴伸伺伽但位低住佐佑体何佗余作你佣佩佯使侃侄例供依侦侧侵便促俄俘保俟信修俱倍倒候倚借倡倦值倾假偏做停健偶偷偿储傲像僚僭儿允元兄充兆先光克免兑兜兢入全八公六兰共关兴兵其具典兹养兼兽内册再冒冕冗写军农冠冤冬冰冲决况冷冻净准凉凌减凝几凡凭凯凶凸凹出击函凿刀刃分切刎划列则刚创初删判利别到制刷券刺刻削前剑剔剧剩剪副割剿力劝办功加务动助努劫励劲劳势勃勇勉勋勒募勤勿包匈匕化北匣匹区医匿十千升午半华协卑卒卓单卖南博卜占卡卢卫印危即却卷卸厄厅历厉压厌厚原厩去参又叉及友双反发叔取受变叙叛叠口古句另叩只叫召可台史右叶号司",
+      "size_bytes": 570708
+    },
+    "assets/font/noto_num.ttf": {
+      "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+      "outline": "glyf",
+      "glyph_count": 654,
+      "cmap_count": 203,
+      "names": {
+        "1": "Noto Serif",
+        "2": "Bold",
+        "4": "Noto Serif Bold",
+        "6": "NotoSerif-Bold"
+      },
+      "missing_counts": {
+        "generated_data": 1697,
+        "grok_D_data": 1647,
+        "union_game": 2096,
+        "union_all": 2251
+      },
+      "missing_chars_union_game": "Šипс–—’“”…‹›ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≤①②▼○●★　、。《》「」ァフ一丁七万三上下不与丐专且世丘业丛东丝丢两严个中丰串临丹为主丽举久么义之乌乎乐乔乘九乞也乡书买乱了予争事二于亏云互五亚些亡交亦产亨享京亮亲人什仁仅仆仇今介仍从仓他仗付仙代令以仪们件价任份仿伊伍伏伐休众优伙会伟传伤伦伪伯估伴伸伺伽但位低住佐佑体何佗余作你佣佩佯使侃侄例供依侦侧侵便促俄俘保俟信修俱倍倒候倚借倡倦值倾假偏做停健偷偿储像僚僭儿允元兄充兆先光克免兑兜兢入全八公六兰共关兴兵其具典兹养兼兽内册再冒冕冗写军农冠冤冬冰冲决况冷冻净准凉凌减几凡凭凯凶凸出击函凿刀刃分切刎划列则刚创初删判利别到制刷券刺刻削前剑剔剧剩副剿力劝办功加务动助努劫励劲劳势勃勇勉勋勒募勤勿包匈匕化北匣匹区医匿十千升午半华协卑卒卓单卖南博卜占卡卢卫印危即却卷卸厄厅历厉压厌厚原厩去参又叉及友双反发叔取受变叙叛叠口古句另叩只叫召可台史右叶号司叹吃",
+      "missing_chars_union_all": "Šαипс–—’“”…‹›ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ→⇄−≈≤①②③④⑤▼○●★☧　、。《》「」ァフ一丁七万三上下不与丐专且世丘业丛东丝丢两严个中丰串临丹为主丽举久么义之乌乎乐乔乘九乞也乡书买乱乳了予争事二于亏云互五亚些亡交亦产亨享京亭亮亲人什仁仅仆仇今介仍从仓他仗付仙代令以仪们仰件价任份仿伊伍伏伐休众优伙会伟传伤伦伪伯估伴伸伺伽但位低住佐佑体何佗余作你佣佩佯使侃侄例供依侦侧侵便促俄俘保俟信修俱倍倒候倚借倡倦值倾假偏做停健偶偷偿储傲像僚僭儿允元兄充兆先光克免兑兜兢入全八公六兰共关兴兵其具典兹养兼兽内册再冒冕冗写军农冠冤冬冰冲决况冷冻净准凉凌减凝几凡凭凯凶凸凹出击函凿刀刃分切刎划列则刚创初删判利别到制刷券刺刻削前剑剔剧剩剪副割剿力劝办功加务动助努劫励劲劳势勃勇勉勋勒募勤勿包匈匕化北匣匹区医匿十千升午半华协卑卒卓单卖南博卜占卡卢卫印危即却卷卸厄厅历厉压厌厚原厩去参又叉及友双反发叔取受变叙叛叠口古",
+      "size_bytes": 111892
+    }
+  },
+  "system_fonts": {
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc": [
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK JP",
+          "2": "Bold",
+          "4": "Noto Sans CJK JP Bold",
+          "6": "NotoSansCJKjp-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 0,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK KR",
+          "2": "Bold",
+          "4": "Noto Sans CJK KR Bold",
+          "6": "NotoSansCJKkr-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 1,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK SC",
+          "2": "Bold",
+          "4": "Noto Sans CJK SC Bold",
+          "6": "NotoSansCJKsc-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 2,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK TC",
+          "2": "Bold",
+          "4": "Noto Sans CJK TC Bold",
+          "6": "NotoSansCJKtc-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 3,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK HK",
+          "2": "Bold",
+          "4": "Noto Sans CJK HK Bold",
+          "6": "NotoSansCJKhk-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 4,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK JP",
+          "2": "Bold",
+          "4": "Noto Sans Mono CJK JP Bold",
+          "6": "NotoSansMonoCJKjp-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 5,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK KR",
+          "2": "Bold",
+          "4": "Noto Sans Mono CJK KR Bold",
+          "6": "NotoSansMonoCJKkr-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 6,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK SC",
+          "2": "Bold",
+          "4": "Noto Sans Mono CJK SC Bold",
+          "6": "NotoSansMonoCJKsc-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 7,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK TC",
+          "2": "Bold",
+          "4": "Noto Sans Mono CJK TC Bold",
+          "6": "NotoSansMonoCJKtc-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 8,
+        "ttc_size_bytes": 20050760
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK HK",
+          "2": "Bold",
+          "4": "Noto Sans Mono CJK HK Bold",
+          "6": "NotoSansMonoCJKhk-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 9,
+        "ttc_size_bytes": 20050760
+      }
+    ],
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc": [
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK JP",
+          "2": "Bold",
+          "4": "Noto Serif CJK JP Bold",
+          "6": "NotoSerifCJKjp-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 0,
+        "ttc_size_bytes": 27294356
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK KR",
+          "2": "Bold",
+          "4": "Noto Serif CJK KR Bold",
+          "6": "NotoSerifCJKkr-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 1,
+        "ttc_size_bytes": 27294356
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK SC",
+          "2": "Bold",
+          "4": "Noto Serif CJK SC Bold",
+          "6": "NotoSerifCJKsc-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 2,
+        "ttc_size_bytes": 27294356
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK TC",
+          "2": "Bold",
+          "4": "Noto Serif CJK TC Bold",
+          "6": "NotoSerifCJKtc-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 3,
+        "ttc_size_bytes": 27294356
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK HK",
+          "2": "Bold",
+          "4": "Noto Serif CJK HK Bold",
+          "6": "NotoSerifCJKhk-Bold"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 4,
+        "ttc_size_bytes": 27294356
+      }
+    ],
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc": [
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK JP",
+          "2": "Regular",
+          "4": "Noto Sans CJK JP",
+          "6": "NotoSansCJKjp-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 0,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK KR",
+          "2": "Regular",
+          "4": "Noto Sans CJK KR",
+          "6": "NotoSansCJKkr-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 1,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK SC",
+          "2": "Regular",
+          "4": "Noto Sans CJK SC",
+          "6": "NotoSansCJKsc-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 2,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK TC",
+          "2": "Regular",
+          "4": "Noto Sans CJK TC",
+          "6": "NotoSansCJKtc-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 3,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans CJK HK",
+          "2": "Regular",
+          "4": "Noto Sans CJK HK",
+          "6": "NotoSansCJKhk-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 4,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK JP",
+          "2": "Regular",
+          "4": "Noto Sans Mono CJK JP",
+          "6": "NotoSansMonoCJKjp-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 5,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK KR",
+          "2": "Regular",
+          "4": "Noto Sans Mono CJK KR",
+          "6": "NotoSansMonoCJKkr-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 6,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK SC",
+          "2": "Regular",
+          "4": "Noto Sans Mono CJK SC",
+          "6": "NotoSansMonoCJKsc-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 7,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK TC",
+          "2": "Regular",
+          "4": "Noto Sans Mono CJK TC",
+          "6": "NotoSansMonoCJKtc-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 8,
+        "ttc_size_bytes": 19484784
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44810,
+        "names": {
+          "1": "Noto Sans Mono CJK HK",
+          "2": "Regular",
+          "4": "Noto Sans Mono CJK HK",
+          "6": "NotoSansMonoCJKhk-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 9,
+        "ttc_size_bytes": 19484784
+      }
+    ],
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc": [
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK JP",
+          "2": "Regular",
+          "4": "Noto Serif CJK JP",
+          "6": "NotoSerifCJKjp-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 0,
+        "ttc_size_bytes": 26286892
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK KR",
+          "2": "Regular",
+          "4": "Noto Serif CJK KR",
+          "6": "NotoSerifCJKkr-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 1,
+        "ttc_size_bytes": 26286892
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK SC",
+          "2": "Regular",
+          "4": "Noto Serif CJK SC",
+          "6": "NotoSerifCJKsc-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 2,
+        "ttc_size_bytes": 26286892
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK TC",
+          "2": "Regular",
+          "4": "Noto Serif CJK TC",
+          "6": "NotoSerifCJKtc-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 3,
+        "ttc_size_bytes": 26286892
+      },
+      {
+        "sfntVersion": "'OTTO'",
+        "outline": "CFF ",
+        "glyph_count": 65535,
+        "cmap_count": 44777,
+        "names": {
+          "1": "Noto Serif CJK HK",
+          "2": "Regular",
+          "4": "Noto Serif CJK HK",
+          "6": "NotoSerifCJKhk-Regular"
+        },
+        "missing_counts": {
+          "generated_data": 0,
+          "grok_D_data": 0,
+          "union_game": 1,
+          "union_all": 2
+        },
+        "missing_chars_union_game": "Š",
+        "missing_chars_union_all": "Š☧",
+        "index": 4,
+        "ttc_size_bytes": 26286892
+      }
+    ]
+  }
+}

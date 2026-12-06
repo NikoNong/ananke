@@ -1,0 +1,70 @@
+/* Keep the district UI identifiers alongside the other presentation resources. */
+#ifndef CITY_RECRUITMENT_TEXT2930_H
+#define CITY_RECRUITMENT_TEXT2930_H
+#define CR_STRING2930(key, value) static const char cr_##key##_2930[] __attribute__((section(".ropresentation2928"))) = value
+CR_STRING2930(panel,"cr2930_panel");
+CR_STRING2930(next,"cr2930_next");
+CR_STRING2930(prev,"cr2930_prev");
+CR_STRING2930(page,"cr2930_page");
+CR_STRING2930(row,"cr2930_row");
+CR_STRING2930(text,"cr2930_text");
+CR_STRING2930(lock,"cr2930_lock");
+CR_STRING2930(open,"cr2930_open");
+CR_STRING2930(title,"cr2930_title");
+CR_STRING2930(close,"cr2930_close");
+CR_STRING2930(mask,"cr2930_mask");
+CR_STRING2930(board,"cr2930_board");
+CR_STRING2930(open_text,"cr2930_open_text");
+CR_STRING2930(not_built_en,"    Not built");
+CR_STRING2930(not_built_zh,"    未建造");
+CR_STRING2930(tile_en,"    Tile ");
+CR_STRING2930(tile_zh,"    格 ");
+CR_STRING2930(occupied_en,"    Occupied");
+CR_STRING2930(occupied_zh,"    已驻军");
+CR_STRING2930(recruit_here_en,"    Recruit");
+CR_STRING2930(recruit_here_zh,"    选择兵种");
+CR_STRING2930(group_separator," · ");
+CR_STRING2930(page_separator," / ");
+CR_STRING2930(title_en,"District recruitment");
+CR_STRING2930(title_zh,"辖区招募");
+CR_STRING2930(open_en,"Recruit");
+CR_STRING2930(stock_recruit,"btn_recruit_army");
+CR_STRING2930(battle_scene,"SceneBattle");
+CR_STRING2930(stock_scene,"SceneBuildArmy");
+CR_STRING2930(stock_form,"form_build_army");
+CR_STRING2930(action_group,"gbox_gamefunc");
+CR_STRING2930(group_type,"GroupBox");
+CR_STRING2930(button_type,"Button");
+CR_STRING2930(army_list,"rpt_armylist");
+CR_STRING2930(army_selected,"img_selected");
+CR_STRING2930(army_image,"img_unit");
+CR_STRING2930(unit_file,"crownless/dispatch/district-units2930.bin");
+CR_STRING2930(stock_item_label,"lbl_item_name");
+CR_STRING2930(stock_item_button,"btn_army_item");
+CR_STRING2930(fee_zh,"基础金币/工业/人口 ");
+CR_STRING2930(fee_en,"Base gold / industry / pop ");
+CR_STRING2930(quality_en,"  Quality ");
+CR_STRING2930(quality_zh,"  品质 ");
+CR_STRING2930(level_en,"  City Lv ");
+CR_STRING2930(level_zh,"  需城市 ");
+CR_STRING2930(technology_en,"  Tech ");
+CR_STRING2930(technology_zh,"  需科技 ");
+CR_STRING2930(slash,"/");
+CR_STRING2930(line_break,"\n");
+CR_STRING2930(icon_prefix,"cr2930_icon");
+CR_STRING2930(icon_asset,"unit_icon_");
+CR_STRING2930(png,".png");
+CR_STRING2930(tags_id,"cr2930_tags");
+CR_STRING2930(tag_prefix,"cr2930_tag");
+CR_STRING2930(tag_caption,"cr2930_cap");
+CR_STRING2930(outer_zh,"不计");
+CR_STRING2930(outer_en,"Other district");
+CR_STRING2930(site_zh,"出兵格 · ");
+CR_STRING2930(site_en,"Spawn · ");
+CR_STRING2930(stock_cost,"group_cost");
+CR_STRING2930(summary,"cr2930_receipt");
+CR_STRING2930(label_type,"Label");
+CR_STRING2930(arrow," → ");
+CR_STRING2930(busy_prefix,"cr2930_busy");
+#undef CR_STRING2930
+#endif

@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "base": "original-stock-only",
+  "importPreviousModBinary": false,
+  "features": {
+    "encyclopedia": {
+      "label": "全图鉴集",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "military_intelligence": {
+      "label": "军情",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "difficulty_levels": {
+      "label": "难度梯度",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "human_ai": {
+      "label": "拟人AI",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "supply": {
+      "label": "补给",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "fog_of_war": {
+      "label": "迷雾",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "general_search": {
+      "label": "查将与筛选／常用将领",
+      "status": "pending",
+      "resourceTargets": [],
+      "previousReleaseStatus": "source-present-entry-missing",
+      "specification": "specs/查将入口与筛选.md",
+      "evidence": "evidence/general-search-entry-review.json"
+    },
+    "movement_undo": {
+      "label": "移动撤回",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "general_recommendations": {
+      "label": "配将建议",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "equipment_recommendations": {
+      "label": "装备推荐与一键配装",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "country_recommendations": {
+      "label": "开局国家推荐",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "dynamic_portraits": {
+      "label": "将领动态立绘",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "skin_large_preview": {
+      "label": "图鉴内皮肤大图预览",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "general_titles_biographies": {
+      "label": "补齐将领称号和人物介绍",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "vertical_general_roster": {
+      "label": "将领列表纵向滚动",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "extra_general_skill_slots": {
+      "label": "额外将领技能槽位",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "signature_weapon_synergy": {
+      "label": "新增人物专武与本人技能联动",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "equipment_slot_locks": {
+      "label": "配装时手动锁定装备",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "conquest_general_capacity": {
+      "label": "王国会战出战将领名额扩展",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "national_military_systems": {
+      "label": "国家军制差异",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "branch_technology": {
+      "label": "分支科技路线与重选",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "country_formation_routes": {
+      "label": "国家成立与继承路线",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "national_victory_targets": {
+      "label": "各国专属胜利目标与继续游戏",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "national_achievement_rewards": {
+      "label": "国家成就奖励",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "diplomacy_reputation": {
+      "label": "外交信誉与违约后果",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "diplomacy_agreements": {
+      "label": "外交条约、通商与联姻",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "ai_coalition": {
+      "label": "电脑国家结盟协作",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "diplomacy_letters_events": {
+      "label": "外交来信与事件",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "map_marker_navigation": {
+      "label": "地图国家标识去重与点击定位优化",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "city_recruitment_panel": {
+      "label": "集中式城市招兵面板",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "campaign_event_framework": {
+      "label": "剧情关卡任务、事件与分支解锁机制",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "turn_computation_optimization": {
+      "label": "过回合队列与重复计算优化",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "turn_timing_diagnostics": {
+      "label": "实际过回合耗时诊断",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "game_speed_levels": {
+      "label": "额外游戏倍速档位",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "texture_memory_optimization": {
+      "label": "贴图加载与内存优化",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "save_integrity_protection": {
+      "label": "额外存档保护",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "idempotent_reward_transactions": {
+      "label": "奖励与消耗防重复结算",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "modal_interaction_fixes": {
+      "label": "城市招兵窗口关闭与触控修复",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "equipment_detail_layout_fixes": {
+      "label": "装备详情与出售按钮排版修复",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "conquest_population_capacity": {
+      "label": "王国会战额外人口容量",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "movement_range_markers": {
+      "label": "移动范围分色提示",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "ai_overview_bounds": {
+      "label": "电脑回合地图概览范围修正",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "building_capacity_display": {
+      "label": "城内与辖区建筑容量说明",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "signature_skill_icons": {
+      "label": "人物专属技能独立图标",
+      "status": "pending",
+      "resourceTargets": []
+    },
+    "roster_rotation_recommendations": {
+      "label": "配将建议中的编队轮换",
+      "status": "pending",
+      "resourceTargets": []
+    }
+  },
+  "explicitlyRemovedFeatures": [
+    "national_policy",
+    "manual_ui_scaling",
+    "battle_shortcut_drawer",
+    "general_active_tactics",
+    "legacy_general_passive_rework",
+    "legacy_rank_title_progression",
+    "stage_council_bonuses",
+    "legacy_medieval_map_expansion",
+    "legacy_raven_campaign_content",
+    "private_save_refit_presets"
+  ],
+  "preservedStockCapabilities": {
+    "equipment_growth": {
+      "decisionId": "F009",
+      "status": "baseline-preserve",
+      "newEquipmentIntegration": "pending"
+    }
+  }
+}

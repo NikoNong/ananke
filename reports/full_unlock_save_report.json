@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "path": "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+  "bytes": 1823,
+  "sha256": "45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e",
+  "hqMagic": "CWS1",
+  "hqVersion": 117,
+  "generalsCount": 97,
+  "chaptersCount": 12,
+  "missionsCount": 48,
+  "conquestsCount": 10
+}

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "stock12_5LayoutWidgetCount": 30850,
+  "refLayoutWidgetCount": 33521,
+  "protectedNonNullNodes": [
+    {
+      "id": "btn_showAd",
+      "presentInStock12_5": true,
+      "presentInRefLayout": true,
+      "policyVisible": "false",
+      "keepInXml": true,
+      "ok": true
+    },
+    {
+      "id": "img_ad_switch",
+      "presentInStock12_5": true,
+      "presentInRefLayout": true,
+      "policyVisible": "false",
+      "keepInXml": true,
+      "ok": true
+    },
+    {
+      "id": "btn_load",
+      "presentInStock12_5": true,
+      "presentInRefLayout": true,
+      "policyVisible": "true",
+      "keepInXml": true,
+      "ok": true
+    },
+    {
+      "id": "rpt_stages",
+      "presentInStock12_5": true,
+      "presentInRefLayout": true,
+      "policyVisible": "true",
+      "keepInXml": true,
+      "ok": true
+    },
+    {
+      "id": "gbox_stageInfo",
+      "presentInStock12_5": true,
+      "presentInRefLayout": true,
+      "policyVisible": "true",
+      "keepInXml": true,
+      "ok": true
+    },
+    {
+      "id": "img_stage_photo",
+      "presentInStock12_5": true,
+      "presentInRefLayout": true,
+      "policyVisible": "false",
+      "keepInXml": true,
+      "ok": true
+    }
+  ],
+  "missingProtectedNodes": [],
+  "forbiddenExposedViolations": [],
+  "requiredControlsCount": 13,
+  "requiredControls": [
+    {
+      "id": "btn_option",
+      "scene": "main_menu",
+      "label": "主菜单设置（纯图标）",
+      "presentInLegacyRefLayout": true,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_save_local",
+      "scene": "main_menu",
+      "label": "本地存档入口（纯图标）",
+      "presentInLegacyRefLayout": true,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "ananke_save_panel",
+      "scene": "save_local_modal",
+      "label": "本地存档弹窗（提取/导入）",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "ananke_save_backup_panel",
+      "scene": "save_backup_prompt",
+      "label": "导入前路径备份确认弹窗",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_conquest_manual_load",
+      "scene": "conquest_era_and_country",
+      "label": "手动存档槽 (mcs1-6.sav)",
+      "presentInLegacyRefLayout": true,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "conquest_manual_load_overlay",
+      "scene": "conquest_era_and_country",
+      "label": "手动槽位独立弹窗",
+      "presentInLegacyRefLayout": true,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "kb2915_save_overlay",
+      "scene": "conquest_era_and_country",
+      "label": "时代战局存档浏览弹窗",
+      "presentInLegacyRefLayout": true,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "kb2912_cty_load",
+      "scene": "conquest_country",
+      "label": "继续存档 (conquest<ID>.sav)",
+      "presentInLegacyRefLayout": true,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_ananke_military_intel",
+      "scene": "battle_hud",
+      "label": "军情（独立入口）",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_ananke_move_undo",
+      "scene": "battle_hud",
+      "label": "移动撤回",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_ananke_search_appoint",
+      "scene": "general_appoint",
+      "label": "任命界面查将",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_ananke_search_roster",
+      "scene": "general_roster",
+      "label": "将领列表查将",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    },
+    {
+      "id": "btn_ananke_search_tavern",
+      "scene": "tavern",
+      "label": "酒馆查将与筛选",
+      "presentInLegacyRefLayout": false,
+      "registeredInAnankeSpec": true
+    }
+  ]
+}

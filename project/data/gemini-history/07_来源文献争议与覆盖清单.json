@@ -1,0 +1,140 @@
+{
+  "project": "ANANKE",
+  "version": "1.0.0",
+  "role": "Gemini Historical Research & Verification",
+  "coverage": {
+    "chaptersCovered": 12,
+    "missionsCovered": 48,
+    "prequelConquestScenarios": 10,
+    "coreGeneralsDocumented": 42,
+    "unitAndShipArchetypes": 20,
+    "eraMenuAuditGroups": 8
+  },
+  "primarySources": [
+    {
+      "era": "epic",
+      "work": "Homer, Iliad & Odyssey",
+      "edition": "M. L. West (Teubner, 1998-2000; Loeb Classical Library)",
+      "usage": "第1-2章核心叙事与人物饰词"
+    },
+    {
+      "era": "epic",
+      "work": "The Epic Cycle (Cypria, Aethiopis, Little Iliad, Iliupersis, Nostoi)",
+      "edition": "M. L. West, The Epic Cycle: A Commentary on the Lost Epics (Oxford University Press, 2013)",
+      "usage": "奥利斯集结、首登阵亡、木马夜袭及诸王归航"
+    },
+    {
+      "era": "epic",
+      "work": "Ahhiyawa & Wilusa Hittite Cuneiform Texts (CTH 76 Alaksandu Treaty, Tawagalawa Letter)",
+      "edition": "G. Beckman, T. Bryce & E. Cline, The Ahhiyawa Texts (SBL, 2011)",
+      "usage": "前13-12世纪小亚细亚地缘与特洛伊VIh/VIIa考古背景"
+    },
+    {
+      "era": "archaic_classical",
+      "work": "Herodotus, Histories (Books 1, 3-9)",
+      "edition": "A. D. Godley (Loeb) / R. Waterfield (Oxford)",
+      "usage": "第3-4章萨摩斯、阿拉利亚、伊奥尼亚、马拉松、温泉关、萨拉米斯、普拉提亚"
+    },
+    {
+      "era": "classical",
+      "work": "Thucydides, History of the Peloponnesian War (Books 1-8)",
+      "edition": "R. Crawley / S. Lattimore",
+      "usage": "特洛伊粮道论断(1.11)、勒兰丁战争(1.15)、派洛斯(4.3-40)、叙拉古远征(6-7卷)"
+    },
+    {
+      "era": "classical",
+      "work": "Xenophon, Hellenica (Books 1-7)",
+      "edition": "C. L. Brownson (Loeb)",
+      "usage": "羊河海战、留克特拉斜线阵(6.4)、曼丁尼亚"
+    },
+    {
+      "era": "hellenistic",
+      "work": "Arrian, Anabasis of Alexander (Books 1-7)",
+      "edition": "P. A. Brunt (Loeb)",
+      "usage": "第6章格拉尼库斯、提尔、高加米拉、海达斯佩斯"
+    },
+    {
+      "era": "hellenistic",
+      "work": "Diodorus Siculus, Bibliotheca Historica (Books 16-21) & Plutarch, Parallel Lives",
+      "edition": "Loeb Classical Library",
+      "usage": "喀罗尼亚(16.85-86)、伽比埃内银盾军(19.26-43)、伊普苏斯、皮洛士战记"
+    },
+    {
+      "era": "republic",
+      "work": "Polybius, Histories (Books 1-3, 15, 18, 38) & Livy, Ab Urbe Condita (Books 21-30)",
+      "edition": "W. R. Paton (Loeb)",
+      "usage": "第8章乌鸦吊桥海战、坎尼、扎马、中队军团对萨里莎方阵优劣分析(18.28-32)"
+    },
+    {
+      "era": "republic",
+      "work": "Julius Caesar, Commentarii de Bello Gallico & de Bello Civili; Appian, Civil Wars",
+      "edition": "H. J. Edwards (Loeb)",
+      "usage": "第9章阿莱西亚双重围墙(BG 7.68-89)、法萨卢斯(BC 3.84-99)、腓立比"
+    },
+    {
+      "era": "empire",
+      "work": "Tacitus, Annals & Agricola; Cassius Dio, Roman History (Books 50-72)",
+      "edition": "E. Cary (Loeb)",
+      "usage": "亚克兴(Dio 50)、条顿堡与长桥之战(Ann. 1-2)、布狄卡(Ann. 14)、达契亚与马克曼尼战争"
+    },
+    {
+      "era": "crisis_late_roman",
+      "work": "Res Gestae Divi Saporis (SKZ); Zosimus, Historia Nova; Ammianus Marcellinus, Res Gestae (Book 31); Jordanes, Getica",
+      "edition": "J. C. Rolfe (Loeb) / R. T. Ridley",
+      "usage": "第11-12章埃德萨、奈苏斯、伊迈/埃梅萨、米尔维安大桥、阿德里安堡(Amm. 31.12-13)、拉文纳与AD 450高卢前夜"
+    },
+    {
+      "era": "cartography",
+      "work": "Richard J. A. Talbert (ed.), Barrington Atlas of the Greek and Roman World",
+      "edition": "Princeton University Press, 2000",
+      "usage": "全篇城镇古名、海岸线变迁（如温泉关古海岸、米利都淤积前海湾）与罗马驿道核查"
+    }
+  ],
+  "scholarlyDisputes": [
+    {
+      "topic": "特洛伊战争历史年代与遗址层对应",
+      "options": [
+        "特洛伊VIh（约前1300年，地震兼兵燹）",
+        "特洛伊VIIa（约前1190-1180年，围城密集居住与火焚层）"
+      ],
+      "projectResolution": "叙事采用公元前13-12世纪之交的青铜晚期背景，城防美术兼采VI层巨石斜坡基座与VIIa战时加固特征，玩家文案不写死精确公元前某一年"
+    },
+    {
+      "topic": "勒兰丁战争（Lelantine War）确切年代",
+      "options": [
+        "前710-前650年间的长期间歇冲突"
+      ],
+      "projectResolution": "标为“约前8世纪末至前7世纪初”，聚焦城邦同盟与早期重装步兵转型，不伪造精确月份"
+    },
+    {
+      "topic": "温泉关古海岸线形态",
+      "options": [
+        "现代冲积平原宽达数公里",
+        "前480年马利亚湾海水直逼山脚，中门通道最窄处仅容车马通行（地质钻探证实）"
+      ],
+      "projectResolution": "地图制作严格采用前480年古海岸线，不按现代卫星海岸画宽阔平原"
+    },
+    {
+      "topic": "汉尼拔翻越阿尔卑斯具体山口",
+      "options": [
+        "小圣伯纳德山口",
+        "克拉皮耶山口（Col de Clapier）",
+        "特拉韦尔塞特山口（Col de la Traversette）"
+      ],
+      "projectResolution": "战略地图表现罗讷河谷至波河平原北侧高山走廊，不把单一争议山口写成唯一学界定论"
+    }
+  ],
+  "engineeringVerificationHooks": [
+    {
+      "item": "原版首章10101精确开篇年份回填",
+      "status": "narrowed-to-AD447-452-by-code-awaiting-CampaignSettings-unseal",
+      "action": "工程端（Codex 或 Antigravity）使用r92解封工具读取Purgatory 12.4的CampaignSettings.json首关年份，若首关为451沙隆则CH12_M04止于450；若首关为447巴尔干匈人战争则CH12_M04止于445"
+    },
+    {
+      "item": "原版保留时代完整主菜单目录补齐",
+      "status": "stock-31-conquest-eras-AD452-to-AD1553-identified",
+      "action": "建议将原版AD 452—AD 1553的31个征服年份归并为6—7组中世纪／近代早期主题组（延续旧版cw_menu_catalog 7组遗产并按ANANKE视觉重制），无需机械做31套重复主菜单"
+    }
+  ],
+  "engineeringTarget": "Codex / Google Antigravity Dual-Compatible"
+}

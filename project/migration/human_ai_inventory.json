@@ -1,0 +1,1412 @@
+{
+  "schema": 1,
+  "createdUTC": "2026-12-04T14:56:54.057754+00:00",
+  "task": "Read-only extraction inventory on original Purgatory12.4; authorized retained scope is encyclopedia, military intelligence, difficulty tiers, human-like AI, supply, fog; national policies expressly removed.",
+  "status": "inventory_complete_not_implemented_or_runtime_tested",
+  "sourceRoot": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native",
+  "sourceFiles": [
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/opponent2922.c",
+      "sha256": "565dc2b51d33daac68515af0f03d7ed503804ed18f8f6d5eea805d4fb24f94a8",
+      "bytes": 4819,
+      "role": "retain logic after extracting minimal state/ledger adapters; default-off preference and immutable new-conquest opt-in",
+      "includes": [
+        "opponent2922.h",
+        "difficulty2918.h",
+        "turns92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/opponent2922.h",
+      "sha256": "6d34f6be497335389b4851e7f5ef18b4f927344e05ee5d75b8ad287d8fbe9227",
+      "bytes": 669,
+      "role": "opt-in constants and interface",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_player2922.c",
+      "sha256": "e0c27deca6c8b67bafd4b4832b1d6398a3dcc793dc5a49af6bd6b50f5a56424e",
+      "bytes": 24159,
+      "role": "split: actual appointment/medicine/cards/retreat logic; replace broad runtime dependencies and original-data bindings",
+      "includes": [
+        "ai_player2922.h",
+        "ai_tactics2922.h",
+        "ai_trade2922.h",
+        "ai_policy2922.h",
+        "opponent2922.h",
+        "entities92.h",
+        "turns92.h",
+        "history92.h",
+        "battle72.h",
+        "realism2918.h",
+        "vision2918.h",
+        "undo178.h",
+        "ai_historical2925.inc",
+        "ai_cards2922.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_player2922.h",
+      "sha256": "a8030a1bb5d6e951da6d1b88519be0d4827128abc6946185a4a341516fcea764",
+      "bytes": 1397,
+      "role": "AI per-world and per-unit persistence identities",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_cards2922.inc",
+      "sha256": "65bd32b20f79f1020fffcc0689024dba22f6040e294580c356018d623e163f6e",
+      "bytes": 17007,
+      "role": "retain/rebind: real stock consumption and bounded native card decisions; not a toggle-only migration",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_technology2922.c",
+      "sha256": "3176460d82def40b9c4f86adf4e2bd319651a9e4e2c994376625cbdb3c0942e0",
+      "bytes": 6860,
+      "role": "retain/rebind: original research prerequisites/project/duration and real player-price debit",
+      "includes": [
+        "ai_technology2922.h",
+        "opponent2922.h",
+        "entities92.h",
+        "history92.h",
+        "undo178.h",
+        "turns92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_technology2922.S",
+      "sha256": "e4260e05909fa885144e4eea527f926c3843ad5ae97e9034b891faa4ada6016e",
+      "bytes": 274,
+      "role": "original AI research call adapter",
+      "includes": [
+        "native_layout72.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_technology2922.h",
+      "sha256": "ca084a441d9cc87f463ed5de40e455a06b409f8480195bdba773bd2a7d360b82",
+      "bytes": 475,
+      "role": "research adapter interface",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.c",
+      "sha256": "35da237eaf98df2bbd26030cee7f56a424e29bae372071fbdf1ace2e9131b03c",
+      "bytes": 16671,
+      "role": "shared with retained difficulty: retain bounded scoring; remove calls to excluded intrinsic/realism systems",
+      "includes": [
+        "ai2918.h",
+        "difficulty2918.h",
+        "battle72.h",
+        "vision2918.h",
+        "enemy_strength2918.h",
+        "ai_player2922.h",
+        "ai_tactics2922.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.S",
+      "sha256": "76099d3b18ccd03fa82874d7e454cab16343186f6022412f7c02fb47e16cf772",
+      "bytes": 5901,
+      "role": "original planner/scoring call adapters",
+      "includes": [
+        "native_layout72.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai2918.h",
+      "sha256": "a9c5a7f3b58715de831fd8e98b1255eda51e64095fbd83f3eb8016307f62d7c9",
+      "bytes": 921,
+      "role": "decision-lifetime state",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_trade2922.c",
+      "sha256": "8f15d5f5382e64742ff49e87a4f4181db53be449a68c9628c0460901c1c0995d",
+      "bytes": 6182,
+      "role": "split: AI exchange selection; original 12.4 market quote/pay adapter required",
+      "includes": [
+        "ai_trade2922.h",
+        "faction_quote2913.h",
+        "opponent2922.h",
+        "entities92.h",
+        "actions92.h",
+        "history92.h",
+        "battle72.h",
+        "undo178.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_trade2922.h",
+      "sha256": "dfc1442653de8e50a08e2f96fef9159fbf8197eb4dfa6435023f2f73521e3325",
+      "bytes": 394,
+      "role": "trade receipt domain",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_development2934.inc",
+      "sha256": "3d1addc2a52468fa760d3344e0b8170bbd36b6f9a5be4103af70ddbc9e130a3b",
+      "bytes": 7250,
+      "role": "split: recruit/research reserve decision; currently uses custom faction quote and diplomacy registry",
+      "includes": [
+        "ai_development2934.h",
+        "entities92.h",
+        "vision2918.h",
+        "realism2918.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_development2934.h",
+      "sha256": "61757139f0ec19ed759d07087933208d5a9a7059228ec0921b158b8b24a5f502",
+      "bytes": 3077,
+      "role": "development pure quote facts; retain only if reconnected to original prices",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_historical2925.inc",
+      "sha256": "1f96fb61f07495fc5908866fc23965101b01dbdd4c05f9e50933951b0fbd2ddc",
+      "bytes": 1676,
+      "role": "must rebuild or validate against original12.4 scenario/general IDs; not wholesale reuse",
+      "includes": [
+        "ai_historical2925.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_historical2925.h",
+      "sha256": "60a19be6ddd5b2aa0ead8472d40e42eab1678441c50bf68a28e1cc8238e63562",
+      "bytes": 9824,
+      "role": "historical appointment binding structure",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_policy2922.c",
+      "sha256": "52a9e52e7247fa5dd9eb537b16598f2d54ce7209df5497581c702728bd6776ee",
+      "bytes": 5873,
+      "role": "exclude current implementation: calls Crownless policy195 gameplay, not vanilla AI operation",
+      "includes": [
+        "ai_policy2922.h",
+        "policy195.h",
+        "entities92.h",
+        "battle72.h",
+        "vision2918.h",
+        "realism2918.h",
+        "turns92.h",
+        "opponent2922.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_policy2922.h",
+      "sha256": "2b348e737fabf565046c4c3a2fa53d883cb28358484ad083187fde4397d7df39",
+      "bytes": 371,
+      "role": "exclude national-policy API entirely; user expressly removed national policies",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_tactics2922.c",
+      "sha256": "5fc38bd2e84b29139f532aa81ccda68278b535bd38f9a0603701086a811b634e",
+      "bytes": 7200,
+      "role": "exclude current implementation: uses Crownless active92/morale92 intrinsic rules",
+      "includes": [
+        "ai_tactics2922.h",
+        "active92.h",
+        "opponent2922.h",
+        "entities92.h",
+        "turns92.h",
+        "battle72.h",
+        "history92.h",
+        "morale92.h",
+        "realism2918.h",
+        "vision2918.h",
+        "undo178.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_tactics2922.h",
+      "sha256": "d4fa6b0ab4f944d3fcec66f64ec962518ebf0b0eb4b535ff6c06f6a623b2e72a",
+      "bytes": 469,
+      "role": "excluded intrinsic receipt domain",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ai_coalition2925.c",
+      "sha256": "c79e1eefa7946d454d8c1e6414c56b2eb2872b05b68035e39d5bce3c82411b2d",
+      "bytes": 3009,
+      "role": "exclude existing alliance-letter/custom-diplomacy bundle; preserve upstream12.4 diplomacy",
+      "includes": [
+        "opponent2922.h",
+        "ai_treaty_letter2925.inc",
+        "rep_runtime.inc",
+        "rep_world_routes.inc",
+        "rep_contracts.inc",
+        "rep_journal.inc",
+        "diplomacy_unified2934.inc",
+        "rep_ui.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy195.c",
+      "sha256": "fd0c32a5317b7e514ffa588e20b43df72e14ea4f663ed0e09ec2492902b4d8e9",
+      "bytes": 10834,
+      "role": "excluded Crownless national-policy gameplay",
+      "includes": [
+        "policy195.h",
+        "actions92.h",
+        "entities92.h",
+        "turns92.h",
+        "battle72.h",
+        "opponent2922.h",
+        "history92.h",
+        "undo178.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/policy195.h",
+      "sha256": "c53b6077c5d4e440546602bb7eafe5376b671a63d15da6484487d7f36091b6b5",
+      "bytes": 3079,
+      "role": "excluded policy domain; referenced to identify coupling",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_quote2913.c",
+      "sha256": "b073ae150d85fce84579b3f7fc0781b2f92948569326c204dc7b1ddcb20f4855",
+      "bytes": 18349,
+      "role": "do not copy whole file; contains custom national perks/discounts/quotas, with useful original trade API adapter embedded",
+      "includes": [
+        "faction_quote2913.h",
+        "faction_runtime2913.h",
+        "undo178.h",
+        "army_identity2918.h",
+        "ai_trade2922.h",
+        "opponent2922.h",
+        "actions92.h",
+        "history92.h",
+        "battle72.h",
+        "city_recruitment2930.inc",
+        "ai_development2934.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/faction_quote2913.S",
+      "sha256": "b8cec246fe6a27ebf0ea6f5efe49e7bad9b1ccce952d01c95af0dda813cce62d",
+      "bytes": 2091,
+      "role": "do not copy wholesale; extract only independently verified original development hook",
+      "includes": [
+        "native_layout72.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918.c",
+      "sha256": "ae808e503eafa291b21ff3a7da149b4d51e7dd0c05b8e05d7908ad906e758adf",
+      "bytes": 7157,
+      "role": "retain difficulty coordination; branch technology is now user-approved F021, adapt activation transaction without national policies",
+      "includes": [
+        "difficulty2918_internal.h",
+        "technology2928.h",
+        "difficulty2917.h",
+        "turns92.h",
+        "opponent2922.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty2918.h",
+      "sha256": "782fe68bcbfe65a63a109e3de0c1e6209f8ad1a6744720ad28247a1437018944",
+      "bytes": 1882,
+      "role": "shared difficulty constants",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918.c",
+      "sha256": "6e3262c170aa05d009c02a5581fa5981e7d19fdf1673d0c1e428f374cedfacca",
+      "bytes": 6717,
+      "role": "extract opponent toggle callback only; not the old settings/window implementation",
+      "includes": [
+        "difficulty_ui2918.h",
+        "difficulty2918.h",
+        "enemy_strength2918.h",
+        "opponent2922.h",
+        "difficulty_ui2918_layout.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/difficulty_ui2918_layout.h",
+      "sha256": "0a2a412d922f05879c0fd1270596fcc3157c07aa6dca5f357fa8e136bec0483d",
+      "bytes": 9209,
+      "role": "do not reuse old Crownless panel assets/layout/text wholesale; update scope copy to shipped behavior",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.c",
+      "sha256": "5170b358866ec7e4c302a87727f7cb3e0da0cf6d7ac3a4d3ac91059daa5e7182",
+      "bytes": 17765,
+      "role": "extract codec/transaction core only; wrappers currently also carry excluded faction/undo features",
+      "includes": [
+        "receipts92.h",
+        "difficulty2918.h",
+        "difficulty2917.h",
+        "turns92.h",
+        "enemy_strength2918.h",
+        "entities92.h",
+        "opponent2922.h",
+        "faction_runtime2913.h",
+        "difficulty2917.h",
+        "difficulty2918_internal.h",
+        "ai_player2922.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/receipts92.h",
+      "sha256": "7a971fe06da4952ff8ba5dc2a2f69cf3a320c22cb2d0e3c4a34e7f077112d329",
+      "bytes": 2710,
+      "role": "minimal versioned per-World ledger foundation, or equivalent independently scoped serializer",
+      "includes": [
+        "native_layout72.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turns92.c",
+      "sha256": "f6143a5271080db471c3763c5dba9a93239f09b706c69428cf7006f632ec4d5e",
+      "bytes": 9549,
+      "role": "extract normal scheduler/once-per-owner accounting only; whole file imports many excluded mechanics",
+      "includes": [
+        "turns92.h",
+        "active92.h",
+        "harbor_events136.h",
+        "raven_orders138.h",
+        "raven_routes139.h",
+        "raven_extract140.h",
+        "raven_flow141.h",
+        "policy195.h",
+        "faction_ops291305.h",
+        "faction_runtime2913.h",
+        "realism2918.h",
+        "enemy_strength2918.h",
+        "ai_player2922.h",
+        "ai_technology2922.h",
+        "ai_policy2922.h",
+        "ai_trade2922.h",
+        "world105.h",
+        "turn_timing_runtime2930.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/turns92.h",
+      "sha256": "45fcfa8e0992f75ea6e222f64589e7c77c222b145d730b2302cd6e16c2f6281a",
+      "bytes": 901,
+      "role": "normal owner sequence and phase API",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.c",
+      "sha256": "05649850fdb0a4c7a46d9b557afd5dff7b581d38fb60286fda7038c3e7069092",
+      "bytes": 18453,
+      "role": "extract durable live-unit IDs/scan/birth/load mapping; not all identity/skill extensions",
+      "includes": [
+        "entities92.h",
+        "raven_flow141.h",
+        "active92.h",
+        "progression104.h",
+        "harbor_events136.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/entities92.h",
+      "sha256": "ded712aeeeaa4eef137a47711ff7e0b3ad9d37d5f141cd5b35ca96bac133d943",
+      "bytes": 1086,
+      "role": "unit identity receipt domains",
+      "includes": [
+        "identity92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/campaign63.c",
+      "sha256": "3db4a707cae68b5dc116ebb83cfd67a21a4a2e45916770544268d815316ba8e3",
+      "bytes": 17461,
+      "role": "do not copy wrapper chain: old campaigns/roster/active/morale/raven/history/expanded maps; replace with minimal original12.4 save adapter",
+      "includes": [
+        "raven_orders138.h",
+        "campaign63.h",
+        "campaign63_defs.h",
+        "battle72.h",
+        "receipts92.h",
+        "difficulty2918_internal.h",
+        "enemy_strength2918.h",
+        "turns92.h",
+        "entities92.h",
+        "progression104.h",
+        "progression_data104.h",
+        "actions92.h",
+        "active92.h",
+        "policy195.h",
+        "history92.h",
+        "counter92.h",
+        "world105.h",
+        "harbor_events136.h",
+        "east95_route_select.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/battle72.c",
+      "sha256": "2ffe2423afc14b3811ef9eb7d08f03eb77c0578a1a38b0a360c655ff2053d6fb",
+      "bytes": 8967,
+      "role": "do not copy combat rules; isolate read-only relation bridge if original relation API cannot be used directly",
+      "includes": [
+        "battle72.h",
+        "history92.h",
+        "counter92.h",
+        "active92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/ui50.h",
+      "sha256": "f085d32a5cbd974e5f411d66817e7b3b5ca92185143d34d0a003212554b2b9ef",
+      "bytes": 3654,
+      "role": "do not copy whole UI state; allocate small isolated AI/difficulty state with collision checks",
+      "includes": [
+        "native_layout72.h",
+        "search48.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/actions92.h",
+      "sha256": "c08854da32ab649e5c1de2d88a632afda6ef539ff1b4c87b752780ae71937691",
+      "bytes": 779,
+      "role": "current idle/resource-notification dependency to replace with original API adapter",
+      "includes": [
+        "entities92.h",
+        "turns92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/history92.h",
+      "sha256": "f1b6dc7051ac8eaddc28dfa83f85bd972a3ab9f4980fd7cdadbfee0f9f7513ec",
+      "bytes": 635,
+      "role": "minimal journal definitions and validation",
+      "includes": [
+        "entities92.h",
+        "turns92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/undo178.h",
+      "sha256": "ae2075f85d2f1d8e5339911e1bb39ff2da80f3132ed70fb8bc23c33394e5362e",
+      "bytes": 1259,
+      "role": "user-approved movement undo; migrate guard separately and replace legacy shared action/save coupling",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism2918.h",
+      "sha256": "886c994f72e9441bc71d469cab3e21ae75681f625cd7abeeab5bee6997abf41c",
+      "bytes": 1565,
+      "role": "retain supply rules/status API: 2 carry, 5% attrition, 25% HP floor; domain92042/schema2",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/vision2918.h",
+      "sha256": "14e5de00534b828d2035a154951b5743f3674fe52e1c7efce8551dea4bb67238",
+      "bytes": 1706,
+      "role": "retain visibility/frame/exploration API; domain92045",
+      "includes": [
+        "receipts92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/build_native92.py",
+      "sha256": "a33caf428787e2a4fe1b3497600f678a70adf60e9d91c20c9e43d32e275d177c",
+      "role": "source hook receipts only; never copy broad build/patch list"
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism2918.c",
+      "sha256": "45f862f4c547329fd4295f3d636622f585eda79fc16e1f3c8a21dd5012c261cd",
+      "bytes": 18071,
+      "role": "retain supply core with isolated ledger/lifecycle and original12.4 morale/relation adapters; no policy dependency",
+      "includes": [
+        "realism2918.h",
+        "difficulty2918.h",
+        "entities92.h",
+        "history92.h",
+        "turns92.h",
+        "undo178.h",
+        "battle72.h",
+        "vision2918.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/vision2918.c",
+      "sha256": "2d4e528675832ec8b8d8b6e78c313f9230e9d2bfbc010b04b96eb1739f897603",
+      "bytes": 12371,
+      "role": "retain symmetric current observation and explored terrain ledger; isolate storage from faction runtime",
+      "includes": [
+        "vision2918.h",
+        "receipts92.h",
+        "difficulty2918.h",
+        "entities92.h",
+        "turns92.h",
+        "history92.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.c",
+      "sha256": "d2b853dbe9d88d28e11d04bb25c936b956ed999b928f184c13a6f7c5ba30fccf",
+      "bytes": 8614,
+      "role": "extract visibility presentation/click gates and fog renderer call; remove unrelated custom modals and move markers",
+      "includes": [
+        "realism_visibility_ui2918.h",
+        "vision2918.h",
+        "difficulty2918.h",
+        "faction_details2913.h",
+        "campaign_mission2922.h",
+        "move_presentation2926.inc",
+        "frontier_fog2926.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.h",
+      "sha256": "cf844163632c089c4d21d4cf6214c4555ea5c1a617618c9e81dc0dab8c7d8f4e",
+      "bytes": 739,
+      "role": "visibility/inspection API only",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.S",
+      "sha256": "ac0e988d77e90ffdb2dc60147c2bf68cd36b0a271d75d733a8760bfd838d6877",
+      "bytes": 5015,
+      "role": "original instruction-preserving render and inspection wrappers; verify full12.4 ABI before migration",
+      "includes": [
+        "native_layout72.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_visibility_ui2918.ld",
+      "sha256": "4359adf496174686f28d10a385ffd90ccbfdda6e696079e78cefd91eadb91bee",
+      "bytes": 365,
+      "role": "wrapper continuation offsets, must use isolated rebuild linker",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/frontier_fog2926.inc",
+      "sha256": "8dc614b56d24a937e9bf517ceebf3d5af1cc0f39d657487e279156ae2da234de",
+      "bytes": 18318,
+      "role": "retain viewport fog draw from observation/immutable geography; remove expanded-map95 assumptions and do not restore Crownless map art",
+      "includes": [
+        "render_texture_lease124.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.c",
+      "sha256": "7360df3c8daf3368eff47726610ce3e85f176c3d54b5395d06b3f0a08e4f8dae",
+      "bytes": 4029,
+      "role": "extract realism_orders_allow2918 only; explicitly exclude conquest_population_capacity2925 and overview_bounds2925",
+      "includes": [
+        "realism_orders2918.h",
+        "difficulty2918.h",
+        "vision2918.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.h",
+      "sha256": "f166ac259776cf64fe4213aaeca63aafba358df37da473552514236c1c6f8b4e",
+      "bytes": 179,
+      "role": "normal move/attack observation-gate API",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.S",
+      "sha256": "a290ee79cb72355debb1fe64f07354617d9749f192a39892aa6064a836f37626",
+      "bytes": 2509,
+      "role": "extract only normal order-gate wrapper, not population/overview wrappers",
+      "includes": [
+        "native_layout72.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_orders2918.ld",
+      "sha256": "3aaee3deb59ba73b52170ca9154d6a33e58117d3bf02904bd9bcc5573379011d",
+      "bytes": 276,
+      "role": "extract only selected order continuation symbol",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_supply_ui2918.c",
+      "sha256": "32442ed0fa55752f2d3f6d174f9413734ec5f2678387ed14ff9ddaa99f270767",
+      "bytes": 6523,
+      "role": "extract selected-own-unit read-only supply display; remove music/faction tick, dispatch UI and Crownless layout coupling",
+      "includes": [
+        "realism_supply_ui2918.h",
+        "realism_visibility_ui2918.h",
+        "realism2918.h",
+        "difficulty2918.h",
+        "faction_details2913.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/realism_supply_ui2918.h",
+      "sha256": "5430a3cded13c577ca3970d98b02178ee574e4d37e3ec2e6751e175bbcdd3aa6",
+      "bytes": 170,
+      "role": "supply status display tick only",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/history92.c",
+      "sha256": "c78a5ac7925474b78d24982e040a49e3c3b45890cdec113fb7eb921d3d2fdaf9",
+      "bytes": 7379,
+      "role": "retain minimal real action journal needed for supply move/attack/ownership/full-turn proofs; do not import undo gameplay",
+      "includes": [
+        "history92.h",
+        "active92.h",
+        "harbor_events136.h",
+        "raven_story137.h",
+        "raven_routes139.h",
+        "raven_extract140.h",
+        "raven_flow141.h",
+        "undo178.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/history92.S",
+      "sha256": "77a8b6d7acd1d6b7a674dcf0e900171dd3ad486a908455a2430c865cfe6f59c3",
+      "bytes": 1480,
+      "role": "retain post-original-area-store exploration observation and minimal lifecycle journal, preserving raw tagged registers",
+      "includes": [
+        "native_layout72.h",
+        "registers92.inc"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/render_texture_lease124.h",
+      "sha256": "0daf630fa166c601d5529c2cbd05521aa6dcefe9685af261ac2574347a9b3ab4",
+      "bytes": 378,
+      "role": "fog texture release helper; original graphics lifetime only",
+      "includes": []
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/engine161.c",
+      "sha256": "48c31b32b47d72ad74da8c1dd9eeb26ceee68bb65a438e68c645e03a2573e481",
+      "bytes": 11226,
+      "role": "reference for manager tick call timing only; not a full engine module migration",
+      "includes": [
+        "ui50.h",
+        "difficulty2918_internal.h",
+        "realism_supply_ui2918.h",
+        "stage_reward_ui2918.h",
+        "perf_q.h"
+      ]
+    },
+    {
+      "path": "/dev/shm/cw-followup-1204/android/native-ui-build-final-1204-v4/project/r92/native/move_presentation2926.inc",
+      "sha256": "62bcae05f031b9ad51cb0eb5ab125bb51dfaf8a99ce35ce93d3ed8f54e0e10e9",
+      "bytes": 5327,
+      "role": "excluded movement markers; current fog wrapper references this unrelated draw pass",
+      "includes": []
+    }
+  ],
+  "originalBase": {
+    "apk": "/dev/shm/cw-followup-1204/original-12.4.regular.apk",
+    "apkBytes": 2721091488,
+    "member": "lib/arm64-v8a/libeuropean-war-6w.so",
+    "memberBytes": 33610865,
+    "memberSHA256": "2d4156d20195a04d35eddd0f9cd9cdc5669f8e50ab3b4698692c00de7c11f257",
+    "memberZipCRC32": "0x7aafc95e",
+    "apkFullSHA256ComputedHere": false
+  },
+  "conclusion": {
+    "dropInFileCopySafe": false,
+    "canExtractStandaloneModule": true,
+    "meaning": "可单独重写适配层后迁移；当前源文件不能直接拷贝。开关/账本/真实原生行为需一起接通。",
+    "switchOnlyCountsAsBehaviorComplete": false,
+    "behaviorMigrationCompleted": false,
+    "oldCrownlessGameplayMustNotReturnViaSharedDependencies": true,
+    "supplyAndFogRetained": true
+  },
+  "switch": {
+    "source": "opponent2922.c",
+    "functions": [
+      "opponent2922_preference",
+      "opponent2922_set_preference",
+      "opponent2922_stage",
+      "opponent2922_enabled",
+      "opponent2922_valid_bank"
+    ],
+    "preferenceFile": "cw-opponent2922.dat",
+    "temporaryFile": "cw-opponent2922.tmp",
+    "format": "20 bytes: magic 0x50323922, schema1, enabled0/1, reserved0, CRC32 of first16; temp write/flush/fsync/close/rename before memory commit",
+    "default": "off; missing/corrupt file stays off",
+    "scope": "Only new single-player conquest; new world opt-in is immutable. Existing/unmarked saves, campaign/expedition and coop are not retroactively enabled.",
+    "uiFunctions": [
+      "difficulty_ui2918.c:opponent_click",
+      "difficulty_ui2918.c:paint",
+      "difficulty_ui2918.c:bind"
+    ],
+    "uiDisposition": "Add small original-style toggle inside retained difficulty/settings integration; do not move old Crownless XML/graphics wholesale."
+  },
+  "activationChain": [
+    "difficulty2918_load_finish after original new-World load succeeds and scenario origin is established",
+    "one transaction pairs DIFFICULTY row with OPPONENT row; current source also stages technology2928; F021 now approves branch technology, but its new-project data and transaction coupling still require porting",
+    "original normal owner begin -> turns_enter92 -> complete author country-begin -> turns_leave92 fresh settling2",
+    "retained supply hooks bracket original owner-begin/end; realism2918_begin refreshes human explored terrain; all require a fresh genuine owner turn",
+    "ai_player2922_country_begin -> ai_trade2922_country_begin -> ai_technology2922_country_begin -> ai_policy2922_country_begin (last is excluded custom policy)",
+    "ai2918_plan_begin -> ai_tactics2922_try (excluded custom intrinsic) + ai_player2922_plan_begin; Ordinary+opt-in uses restrained profile1",
+    "native card planner/dispatch/consume hooks enforce genuine card state and paid/limited development"
+  ],
+  "behaviors": [
+    {
+      "name": "Tactical attack/move and wounded retreat",
+      "functions": [
+        "ai2918_plan_begin",
+        "ai2918_plan_end",
+        "ai2918_attack_score",
+        "ai2918_move_score",
+        "ai_player2922_plan_begin",
+        "ai_player2922_retreat_score"
+      ],
+      "plan": "retain read-only score adjustment/HP<=45 retreat toward own depot through original legal candidates, preserving authored fixed/script/guard priorities; share with difficulty without enabling enemy-growth bonuses implicitly",
+      "dependencyToRemove": "Remove active92 intrinsic abilities; retain approved realism2918 supply and vision2918 observation. Rebind relationships to the approved F026/F027 diplomacy on baseline12.4; no policy or custom active tactics."
+    },
+    {
+      "name": "Paid native research",
+      "functions": [
+        "ai_technology2922_country_begin",
+        "ai_technology2922_research",
+        "ai_technology2922_scheduled",
+        "tech_can_J"
+      ],
+      "plan": "retain original current-tier2 branches, prerequisites/time/project state, reserve floor and native resource debits; suppress duplicate stock AI scheduled choice only when opt-in active",
+      "nativeResearch": "0x21ab44",
+      "nativeDebits": [
+        "0x1feef8",
+        "0x1fef70",
+        "0x200108"
+      ],
+      "blocker": "tech_can_J currently resides in broader research/technology additions; bind its original12.4 equivalent with the separately approved F021 branch trees after baseline12.4 adaptation"
+    },
+    {
+      "name": "Card planning and consumption",
+      "functions": [
+        "ai_player_card_plan2922",
+        "ai_player_card_dispatch2922",
+        "ai_player_card_consume2922",
+        "cards_develop2922"
+      ],
+      "plan": "retain real stock/legal target/native dispatch path with once-per-owner counters, genuine payment and bounded attempts; do not supply fake inventory"
+    },
+    {
+      "name": "Appointment and medical supply",
+      "functions": [
+        "ai_player2922_country_begin",
+        "appointment",
+        "medical"
+      ],
+      "plan": "extract real battle-owned general appointment and native HP call0x1f65a4; preserve paid preparation, caps and save identity",
+      "limits": {
+        "worldSeats": 12,
+        "countrySeats": 3,
+        "medicineStock": 6,
+        "unitMedicineUses": 2
+      },
+      "dataBlocker": "Source references synthetic General32800..32803 and ai_historical2925 scenario/polity roster. Verify/rebuild against original12.4 rows; cannot bring all old General/skill/title/skin data."
+    },
+    {
+      "name": "Trade and development budget",
+      "functions": [
+        "ai_trade2922_country_begin",
+        "ai_development_candidate2934",
+        "ai_development_allowed2934",
+        "faction_trade_quote2922",
+        "faction_trade_pay2922"
+      ],
+      "plan": "retain AI choice only after replacing faction quote/perk machinery with original12.4 quote/pay/recruit APIs; original refusal remains refusal; no free resources",
+      "blocker": "current faction_quote and development snapshot also rely on custom discounts, quotas and diplomacy registry; do not wholesale port"
+    },
+    {
+      "name": "Crownless national policies and intrinsic abilities",
+      "functions": [
+        "ai_policy2922_country_begin",
+        "policy_ai_attempt195",
+        "policy_ai_enact195",
+        "ai_tactics2922_try",
+        "active_commit92",
+        "active_commit_target92"
+      ],
+      "plan": "Exclude ai_policy2922/policy195 entirely per explicit instruction. Exclude ai_tactics2922 as written because it adds Crownless intrinsic abilities; any genuine original12.4 action requires a separately verified adapter and must not restore national policies."
+    }
+  ],
+  "saveDependencies": {
+    "codec": "receipts92 CWR92 extension, transactional pending/live validation, then commit only after complete original load succeeds",
+    "domains": {
+      "opponentOptIn": 92046,
+      "AIPlayer": 92047,
+      "AICards": 92048,
+      "AITactics_excluded": 92049,
+      "AITrade": 92050,
+      "normalOwnerTurns": 92020,
+      "unitIdentity": [
+        92021,
+        92022,
+        92023,
+        92024
+      ],
+      "customPolicy_excluded": 195001,
+      "supply": 92042,
+      "fogExploration": 92045
+    },
+    "requiredFunctions": [
+      "receipts_lookup92",
+      "receipts_command92",
+      "receipts_encode92",
+      "receipts_decode92",
+      "receipts_load_begin92",
+      "receipts_load_end92",
+      "turns_transition92",
+      "turns_begin_settling92",
+      "entities_native92",
+      "entities_unit_scan_run92",
+      "entities_resolve_live_unit_row92",
+      "ai_player2922_valid_bank",
+      "ai_player2922_save_allowed",
+      "realism2918_valid_bank",
+      "vision2918_valid_bank",
+      "vision2918_observe_move",
+      "vision2918_observe_country",
+      "history_move92"
+    ],
+    "requirements": [
+      "Do not reuse pointers as persistent unit identity",
+      "Restoring does not create a new owner turn, free stock or extra appointment/research",
+      "Do not turn missing opt-in into enabled using the global preference",
+      "Only publish candidates after original loader success; fail closed without overwriting good archive",
+      "Support original12.4 unextended saves; do not infer support for arbitrary old Crownless saves from keeping a codec",
+      "Reduce validation domains to migrated features and preserve/explicitly reject foreign schema safely; current validator calls excluded modules"
+    ],
+    "notSafeToCopy": [
+      "campaign_save63/campaign_load63 full wrapper chain",
+      "receipts_clear92/receipts_save92/receipts_load_begin92 wrappers as written",
+      "turns_enter92/turns_leave92 full fan-out"
+    ]
+  },
+  "necessarySharedFoundation": [
+    "Small durable preference I/O adapter",
+    "Minimal versioned per-World transaction/serialization module shared with retained difficulty",
+    "Exact original normal owner-turn begin/end observation and once-per-owner sequence",
+    "Stable original live unit identity and birth/load hooks, preserving raw tagged pointers for original calls",
+    "Original12.4 research/card/trade/recruit/resource APIs and proper save/animation boundaries",
+    "Original relation adapter plus retained vision2918: EW6_CrownlessRelation136 is a custom Lua callback; its definition was not found in this supplied source snapshot, so copying callers alone would silently disable hostile decisions",
+    "Isolated small runtime storage; do not copy Ui50 or every JL_* reservation",
+    "Approved supply/vision core and minimal post-move/full-owner-turn action journal; supply and fog remain gated by saved difficulty profile3 unless separately redesigned",
+    "One shared current-observation predicate for AI, native unit inspection/rendering and retained military-intelligence UI; immutable terrain memory must never expose live enemies"
+  ],
+  "mustExclude": [
+    "National policies: policy195 and ai_policy2922",
+    "Crownless custom active tactics and ai_tactics2922 automatic casting",
+    "Old general passive-skill overhaul and title/rank conversion",
+    "Stage-council bonuses rejected by F025",
+    "Legacy expanded maps/countries/cities/troops rejected by F030",
+    "Legacy Raven campaign content rejected by F034; its reusable event framework is separately retained",
+    "Manual UI scaling and the rejected battle shortcut drawer",
+    "Private save-refit, full-roster or max-growth presets rejected by F049",
+    "Any independently discovered unreviewed legacy gameplay; no automatic enabling"
+  ],
+  "originalHooks": [
+    {
+      "address": "0x2392b4",
+      "currentWrapper": "ai2918_plan_entry",
+      "purpose": "free planning",
+      "currentBuildExpectedBytes": "27080094",
+      "original124ActualBytes": "27080094",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x240294",
+      "currentWrapper": "ai2918_plan_entry",
+      "purpose": "free planning",
+      "currentBuildExpectedBytes": "2fecff97",
+      "original124ActualBytes": "2fecff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x2403ec",
+      "currentWrapper": "ai2918_plan_entry",
+      "purpose": "free planning",
+      "currentBuildExpectedBytes": "d9ebff97",
+      "original124ActualBytes": "d9ebff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x240fb8",
+      "currentWrapper": "ai2918_plan_entry",
+      "purpose": "free planning",
+      "currentBuildExpectedBytes": "e6e8ff97",
+      "original124ActualBytes": "e6e8ff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x23e580",
+      "currentWrapper": "ai2918_attack_entry",
+      "purpose": "attack score",
+      "currentBuildExpectedBytes": "ff0302d1",
+      "original124ActualBytes": "ff0302d1",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x23c838",
+      "currentWrapper": "ai2918_move_entry",
+      "purpose": "move score",
+      "currentBuildExpectedBytes": "9f03086b",
+      "original124ActualBytes": "9f03086b",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1f0774",
+      "currentWrapper": "ai2918_army_entry",
+      "purpose": "army path",
+      "currentBuildExpectedBytes": "009440f9",
+      "original124ActualBytes": "009440f9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1f106c",
+      "currentWrapper": "ai2918_garrison_entry",
+      "purpose": "garrison path",
+      "currentBuildExpectedBytes": "087440f9",
+      "original124ActualBytes": "087440f9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x7b80008",
+      "currentWrapper": "ai2918_targets_entry",
+      "purpose": "target candidates",
+      "currentBuildExpectedBytes": "fe67bca9",
+      "original124ActualBytes": "fe67bca9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x21ada0",
+      "currentWrapper": "ai_technology_entry2922",
+      "purpose": "original AI research",
+      "currentBuildExpectedBytes": "69ffff97",
+      "original124ActualBytes": "69ffff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x23918c",
+      "currentWrapper": "ai_player_card_plan2922",
+      "purpose": "original card planner",
+      "currentBuildExpectedBytes": "19250094",
+      "original124ActualBytes": "19250094",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x203be0",
+      "currentWrapper": "ai_player_card_dispatch2922",
+      "purpose": "card dispatch",
+      "currentBuildExpectedBytes": "5d880094",
+      "original124ActualBytes": "5d880094",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x204ae4",
+      "currentWrapper": "ai_player_card_dispatch2922",
+      "purpose": "card dispatch tail",
+      "currentBuildExpectedBytes": "9c840014",
+      "original124ActualBytes": "9c840014",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x225d2c",
+      "currentWrapper": "ai_player_card_consume2922",
+      "purpose": "actual card consumption",
+      "currentBuildExpectedBytes": "1378ff97",
+      "original124ActualBytes": "1378ff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1b4150",
+      "currentWrapper": "turns_begin_entry92",
+      "purpose": "normal owner begin preserving author wrapper",
+      "currentBuildExpectedBytes": "23f4fd95",
+      "original124ActualBytes": "23f4fd95",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1a0988",
+      "currentWrapper": "turns_end_entry92",
+      "purpose": "normal owner end",
+      "currentBuildExpectedBytes": "638f0194",
+      "original124ActualBytes": "638f0194",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1b3fec",
+      "currentWrapper": "turns_end_entry92",
+      "purpose": "normal owner end",
+      "currentBuildExpectedBytes": "ca410194",
+      "original124ActualBytes": "ca410194",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x240f34",
+      "currentWrapper": "ai_development_candidate2934_entry",
+      "purpose": "original recruit candidate, optional extracted adapter",
+      "currentBuildExpectedBytes": "f200ff97",
+      "original124ActualBytes": "f200ff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1b0cf4",
+      "currentWrapper": "campaign_save_entry63",
+      "purpose": "locate original World writer only; do not migrate campaign63",
+      "currentBuildExpectedBytes": null,
+      "original124ActualBytes": "c3406414",
+      "expectedBytesMatch": null,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1af614",
+      "currentWrapper": "campaign_load_entry63",
+      "purpose": "locate original World reader only; do not migrate campaign63",
+      "currentBuildExpectedBytes": null,
+      "original124ActualBytes": "4f476414",
+      "expectedBytesMatch": null,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x2031d4",
+      "currentWrapper": "entities_recruit_entry92",
+      "purpose": "actual recruit birth",
+      "currentBuildExpectedBytes": "d0b7ff97",
+      "original124ActualBytes": "d0b7ff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x56801c0",
+      "currentWrapper": "entities_summon_entry92",
+      "purpose": "actual summon birth",
+      "currentBuildExpectedBytes": "d5c3ad96",
+      "original124ActualBytes": "d5c3ad96",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x233310",
+      "currentWrapper": "entities_script_birth_entry92",
+      "purpose": "original scripted birth",
+      "currentBuildExpectedBytes": "206f40f9",
+      "original124ActualBytes": "206f40f9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1f516c",
+      "currentWrapper": "rv_ui_draw_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "ff8301d1",
+      "original124ActualBytes": "ff8301d1",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1f55e8",
+      "currentWrapper": "rv_ui_effect_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "008c40f9",
+      "original124ActualBytes": "008c40f9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1f5458",
+      "currentWrapper": "rv_ui_garrison_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "007840f9",
+      "original124ActualBytes": "007840f9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1fc2c8",
+      "currentWrapper": "rv_ui_city_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "ff4302d1",
+      "original124ActualBytes": "ff4302d1",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1d04ac",
+      "currentWrapper": "rv_ui_getarmy_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "b2800094",
+      "original124ActualBytes": "b2800094",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1d05e8",
+      "currentWrapper": "rv_ui_moving_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "95a240f9",
+      "original124ActualBytes": "95a240f9",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1ce7a8",
+      "currentWrapper": "rv_ui_panel_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "e80f19fc",
+      "original124ActualBytes": "e80f19fc",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x1ea148",
+      "currentWrapper": "rv_ui_click_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "8698e915",
+      "original124ActualBytes": "8698e915",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x26fa1c",
+      "currentWrapper": "rv_ui_getarmy_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "5603fe97",
+      "original124ActualBytes": "5603fe97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x5801f4c",
+      "currentWrapper": "realism_visibility_map2922",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "95f9ff97",
+      "original124ActualBytes": "95f9ff97",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    },
+    {
+      "address": "0x204b4c",
+      "currentWrapper": "realism_orders_entry2918",
+      "purpose": "retained fog observation/presentation/order gate",
+      "currentBuildExpectedBytes": "a576e915",
+      "original124ActualBytes": "a576e915",
+      "expectedBytesMatch": true,
+      "fullABIValidated": false
+    }
+  ],
+  "hookValidationLimit": "Only original12.4 instruction bytes were read and compared. Matching bytes do not establish ABI/call-order correctness; no hook was installed.",
+  "futureMinimumAcceptance": [
+    "Toggle off: original12.4 AI decisions/actions/resources/RNG match a baseline; no new behavior or old-gameplay callbacks",
+    "Toggle on: observe a real paid research or card/trade/appointment action, not merely changed label/value",
+    "Native fixed-order/script/guard choices stay authoritative; no illegal targets or cross-turn cache",
+    "Save/reload preserves opt-in/limits/unit identity and cannot grant an extra action; unmarked original save remains off",
+    "Original settings and all non-retained systems stay stock; patch manifest contains only explicit allowlisted entrypoints",
+    "Supply: genuine full owner begin/end, move-and-return vs camping, own/allied/hosted-port/fort sources, starvation floor and original periodic damage, save/reload no double charge.",
+    "Fog: own unit2/city3 vision, symmetric AI observer and intelligence UI, newly hidden unit no HP/info leak, explored terrain no live data leak, legal blind human move and original occupancy remain authoritative.",
+    "No policy195 or ai_policy2922 imports, hooks, domains, menu text or callbacks in final allowlist."
+  ],
+  "actionsPerformed": {
+    "compiled": false,
+    "patchedOldProject": false,
+    "ranLargeWorldOrTests": false,
+    "readOriginalNativeHookBytes": true,
+    "wroteOnlyThisInventory": true
+  },
+  "updatedUTC": "2026-12-04T15:01:09.365957+00:00",
+  "authorizedScope": [
+    "全图鉴集",
+    "军情",
+    "难度梯度",
+    "拟人AI",
+    "补给",
+    "迷雾"
+  ],
+  "supply": {
+    "sources": [
+      "realism2918.c",
+      "realism2918.h",
+      "realism_supply_ui2918.c",
+      "history92.c",
+      "history92.S"
+    ],
+    "functions": [
+      "realism2918_enabled",
+      "realism2918_before_begin",
+      "realism2918_begin",
+      "realism2918_before_end",
+      "realism2918_end",
+      "realism2918_supply",
+      "realism2918_status",
+      "realism2918_valid_bank"
+    ],
+    "activation": "Current source: saved difficulty2918_ai_profile==3, single-player conquest(mode2, World+0x254 false); independent of human-AI on/off. Preserve this proven gate by default; do not quietly enable on every difficulty.",
+    "durableState": "92042/schema2: three mutable receipts per existing live UID for carry/dry/camp/ship-reserve, owner/full-turn proof, and before/after HP/periodic-effect/event snapshot; world-level initial live-port rule. Reserve16384 ledger rows. Reads never create UID/state.",
+    "realRules": {
+      "carry": 2,
+      "homeOrFriendlyDepot": "Full owner turn at own land/coast or valid own/allied depot restores1 up to2; actual city defence, linked same-owner host city for harbour, or matching living stationary fort garrison required. Operating port visual variant0 is valid.",
+      "fieldMovement": "Real movement/attack interrupts camp and consumes1; no deduction for partial spawn/conversion turn.",
+      "rest": "Land consecutive camp2 begins replenishing1; stationary ration conservation is part of supply. Ships in initially portless worlds have finite4 replenishments; live-port appearance ends fallback permanently.",
+      "starvation": "First empty action loses10 morale, subsequent empty action may lose ceil5% maxHP; never below ceil25% maxHP, and no extra loss when original periodic damage already applies.",
+      "normalNativeHPSetter": "0x1f63c4"
+    },
+    "externalAdapters": [
+      "EW6_CrownlessRelation136 read-only current own/allied relation adapter; do not import Crownless treaties/reputation",
+      "EW6_RealismSupplyMorale2922 probe sentinel2922 and real morale setter; definition absent from supplied r92 Lua/Python files, so extracting C alone would silently omit starvation/morale behavior. Rebind original12.4 real morale API and verify clamp/events.",
+      "Minimal actual move/attack/owner/revive action journal and save-in-flight guard; removing undo gameplay must not remove supply full-turn proof"
+    ],
+    "splitPlan": [
+      "Keep core and ledger, using isolated runtime/cache addresses instead of JL_FACTION_RUNTIME2913 storage.",
+      "Keep camping/finite ship reserve because they are explicit supply subrules, not national policies.",
+      "Extract a compact original12.4 unit-status readout; strip music_battle_tick2925/faction_battle_tick2922 and unrelated dispatch layout.",
+      "Country-turn bridge calls only retained supply/AI/difficulty functions and original author code; delete policy_begin195 and ai_policy2922_country_begin."
+    ],
+    "scopeBoundary": "Supply-internal carry/camp counters described here are observed existing supply behavior, not authorization to import separate rest actions, expedition modes, healing rules or their UI. Keep only necessary supply bookkeeping; any redesign of these subrules requires explicit scope coordination."
+  },
+  "fog": {
+    "sources": [
+      "vision2918.c",
+      "vision2918.h",
+      "realism_visibility_ui2918.c",
+      "realism_visibility_ui2918.S",
+      "realism_orders2918.c",
+      "frontier_fog2926.inc",
+      "history92.S"
+    ],
+    "functions": [
+      "vision2918_active",
+      "vision2918_visible",
+      "vision2918_invalidate",
+      "vision2918_invalidate_observer",
+      "vision2918_observe_move",
+      "vision2918_observe_country",
+      "vision2918_explored",
+      "vision_frame_begin2925",
+      "vision_frame_visible2925",
+      "vision_frame_explored2925",
+      "vision2918_valid_bank",
+      "realism_visibility_ui_area2918",
+      "realism_visibility_ui_army2918",
+      "realism_visibility_ui_panel2918",
+      "realism_visibility_ui_click2918",
+      "realism_visibility_manager_tick2918",
+      "realism_orders_allow2918",
+      "realism_visibility_map2922"
+    ],
+    "activation": "Same saved difficulty profile3/single-player conquest gate as supply, not the opponent preference. Unsupported worlds remain original.",
+    "observation": "Own territory visible; living own field unit observes radius2, living own city radius3 on valid hex graph; same observer rule for human and AI. Current unit intelligence differs from saved explored physical geography.",
+    "durableState": "92045 ledger: map tile-count/schema, observing owner+era, current world entity nonce, and bit blocks of60 explored tiles. Validate map/owner/world nonce; no stale-world reuse. Two observer transient LRU cache follows receipt revision/event and explicit AI boundary invalidation.",
+    "render": "Keep full author terrain pass then apply current viewport fog. Known terrain is rendered from immutable physical geography, never current political/army framebuffer. Unknown stays opaque until actual observation; raw world unit pointers remain unchanged.",
+    "assets": [
+      "image/conquest_fog.png must be verified or rebuilt for original12.4 world; shipped Crownless expanded image/conquest_fog95.png and map95 are not authorized"
+    ],
+    "splitPlan": [
+      "Extract fog pass without move_pass2926 or Crownless camera/population changes.",
+      "Strip faction_battle_modal2922/campaign_mission_modal2922 imports from click wrapper; retain original UI readiness.",
+      "Keep final move/attack gate: hidden enemies never become free empty paths; human blind march uses only original reachable empty destination and stops before hidden obstruction.",
+      "Use post-original successful Army.area store for exploration, plus genuine owner begin; unsuccessful moves/reload cannot explore.",
+      "Keep original render texture lease/release and GPU flush semantics; do not import the old resource cache/remaster merely because source includes helper."
+    ]
+  },
+  "aiIntelligenceVisibilityLink": {
+    "actualAIConsumers": [
+      "ai2918_get_army/get_garrison restrict only verified intelligence callers, preserving occupancy/collision/path readers",
+      "ai2918_filter_targets compacts existing legal target vector in place preserving tag/capacity",
+      "ai_player2922 nearby danger/retreat anchor reads visibility and retreat also reacts to supply==0",
+      "ai_cards2922 native card target checks and development demand restrict current observation, reject unsupplied actors where implemented",
+      "ai_development2934 checks visible threat before spending"
+    ],
+    "retainedMilitaryIntelligenceRequirement": "The separate military-intelligence screen must call the same human observer predicate before exposing live enemy units/HP/garrisons/current owners. Keep own forces visible; explored terrain alone is not evidence of current enemy state. No claim that its UI linkage is migrated or tested by this inventory.",
+    "uiActualConsumers": [
+      "native army/effect/garrison/city defence render wrappers",
+      "GetArmy inspection and selected-unit panel/click gates",
+      "manager tick clears selection that becomes hidden",
+      "supply readout displays only selected own living unit"
+    ],
+    "noGlobalMonkeypatch": "Never clear/replace simulation Area+0x128 or use the human observer for all AI countries. Preserve original legal path/occupancy and author scripted priorities.",
+    "policyRemoval": [
+      "Remove ai_policy2922.h include and ai_policy2922_valid_bank invocation from ai_player2922 validator; retain cards/trade and separately retained supply/fog validation.",
+      "Delete policy_begin195 and ai_policy2922_country_begin fanout from minimal turn adapter.",
+      "Do not load/link policy195.c, ai_policy2922.c, P195 receipt domain or related policy menu/text/fees; no compatibility stub may enact a policy.",
+      "Strip policy text from difficulty/opponent explanation; describe only real retained behaviors."
+    ]
+  },
+  "latestRetentionClarification": {
+    "general_active_tactics": "remove-confirmed-F008",
+    "battle_shortcut_drawer": "remove-confirmed-F007",
+    "movement_undo": "keep-confirmed-F003",
+    "requirement": "拟人 AI 不得继续通过 ai_tactics2922 调用旧战法；撤回已获准保留，需单独移植事务守卫，不能照旧初始清单删掉。",
+    "branch_technology": "keep-confirmed-F021",
+    "national_military_systems": "keep-confirmed-F020",
+    "conquest_general_capacity": "keep-confirmed-F019",
+    "country_formation_routes": "keep-confirmed-F022",
+    "national_victory_targets": "keep-confirmed-F023",
+    "national_achievement_rewards": "keep-confirmed-F024",
+    "diplomacy_reputation": "keep-confirmed-F026",
+    "diplomacy_agreements": "keep-confirmed-F027",
+    "stage_council_bonuses": "remove-confirmed-F025",
+    "ai_coalition": "keep-confirmed-F028",
+    "diplomacy_letters_events": "keep-confirmed-F029",
+    "legacy_medieval_map_expansion": "remove-confirmed-F030",
+    "campaign_event_framework": "keep-confirmed-F033",
+    "conquest_population_capacity": "keep-confirmed-F043",
+    "movement_range_markers": "keep-confirmed-F044",
+    "ai_overview_bounds": "keep-confirmed-F045",
+    "legacy_raven_campaign_content": "remove-confirmed-F034",
+    "private_save_refit_presets": "remove-confirmed-F049"
+  },
+  "scopeAuthority": "project.json and migration/retention_decisions.json supersede the initial six-feature-only inventory. Technical findings remain useful, but old exclusion recommendations are not new user decisions.",
+  "initialExclusionsForHistoricalReference": [
+    "Old Crownless campaign/roster expansion and alternate save wrapper chain",
+    "Raven/harbor orders/routes/extraction/flow gameplay",
+    "policy195 national policy system",
+    "active92/morale92 intrinsic-ability rule set",
+    "faction_runtime2913/faction_ops291305 national perks, quotas, recruitment discounts",
+    "Undo178/history gameplay: replace only necessary action-in-flight/save guards",
+    "ai_coalition2925 treaty letters, reputation/diplomacy rewrite and expanded countries/maps",
+    "Victory routes, early-country migration and prior army/general/skin/skill/name/title balance tables",
+    "Old settings layout, music systems and other Crownless UI/assets",
+    "Population-cap bonus conquest_population_capacity2925, custom AI camera overview_bounds2925 and move_presentation2926 markers bundled with fog files",
+    "Music/faction/custom-campaign UI ticks and Crownless expanded-map95 assets bundled with supply/visibility files",
+    "Standalone rest/expedition actions, recovery systems and campaign expansion outside retained supply accounting; no old rest or expedition module is implicitly authorized by keeping supply"
+  ],
+  "currentApprovedFeaturesFile": "project.json",
+  "initialExclusionsAreNotCurrentInstructions": true
+}

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "project": "ANANKE",
+  "version": "1.0.0",
+  "supportedAgents": [
+    "Google Antigravity",
+    "OpenAI Codex"
+  ],
+  "lastUpdated": "2026-12-06",
+  "statusScale": [
+    "planned",
+    "coded",
+    "host_executed",
+    "device_validated"
+  ],
+  "activeProductionBaseline": {
+    "key": "purgatory-12.5",
+    "bytes": 2994926102,
+    "sha256": "6332a3c5a1ace0f17f4db477297b54a5c6e9cc219264aaf3638d76b53fd91cb8",
+    "fallbackAuditKey": "purgatory-12.4",
+    "originalChapterJoinYear": 451,
+    "originalConquestFirstYear": 452
+  },
+  "tracks": {
+    "historicalResearch_Gemini": {
+      "status": "host_executed",
+      "package": "vendor/packages/ANANKE-Gemini-History-97gen.zip",
+      "verifiedCrossCheckSha256Match": true,
+      "generatedDataDir": "build/generated/data",
+      "validationReport": "reports/prequel_data_validation.json",
+      "summary": "Synced 97-general approved Gemini CSVs (59001-59097, weapons 26101-26197, passive skills 880001-880097, 20 units, 12 chapters, 48 missions, 10 conquests, 91 polities, 644 Raven keys, 0 Hangul characters)."
+    },
+    "narrativeArtUi_Grok": {
+      "status": "host_executed",
+      "device_validated": false,
+      "package": "vendor/packages/ANANKE-Grok-Story-Art-UI-v2.zip",
+      "packageBytes": 1302959057,
+      "packageSHA256": "26bf3d65ae1d62955c3f55a339b75a01cde8a766d99e154587af8fd8486cd330",
+      "runtimeAssetCount": 173,
+      "supersededPlaceholders": 9,
+      "placeholderRemainingCount": 279,
+      "themesCount": 14,
+      "fontFix": {
+        "notoBlackCnPath": "build/fonts_125/assets/font/noto_black_cn.otf",
+        "notoBlackCnBytes": 4333036,
+        "notoBlackTwPath": "build/fonts_125/assets/font/noto_black_tw.otf",
+        "notoBlackTwBytes": 4331052,
+        "zhUniqueCharsChecked": 3442,
+        "enUniqueCharsChecked": 104,
+        "missingCount": 0,
+        "coverageReport": "reports/font_glyph_coverage_report.json"
+      },
+      "batchNextPending": [
+        "Chapters 2-12 non-Ch1 general portraits/full-length sprites and non-Mycenaean unit sprites",
+        "Standalone refined slices for campaign stage picker, conquest save rows, equipment upgrade, codex tabs, diplomacy, and battle supply/fog panels"
+      ],
+      "grokAlignmentReport": "docs/grok_12.5_font_and_conquest_alignment.md",
+      "integrationReport": "reports/grok_v2_integration_report.json"
+    },
+    "musicGeneration_Suno": {
+      "status": "host_executed",
+      "note": "54 cards verified pure-English (ANANKE - <Title>) with v1.2 Koine Greek & Latin patches on tracks 19/31/43; extract_suno_share.py pipeline host-tested end-to-end; awaiting real public playlist URLs",
+      "pipelineScript": "tools_v1.2/extract_suno_share.py",
+      "testReport": "reports/suno_pipeline_test_report.json"
+    },
+    "baselineUnsealAndJoinYear": {
+      "status": "host_executed",
+      "assignedTo": "Google Antigravity",
+      "artifacts": [
+        "tools_v1.2/baselines.json",
+        "baselines/purgatory-12.5/baseline.json",
+        "baselines/diff-12.4-to-12.5.json",
+        "baselines/purgatory-12.5/unseal-report.json",
+        "docs/baseline_12.5_preflight_report.md",
+        "docs/grok_12.5_font_and_conquest_alignment.md"
+      ],
+      "summary": "12.5 SHA-256 registered and promoted; EW6GRD1 unsealed; 650/650 r92 hook bytes match 12.5 .so with 0 VA overlap; stage 10101 AD 451 / conquest 1 AD 452 confirmed; FreeType .ttf/.otf font mounting and 12.5 ConquerSettings Id=970 diff verified."
+    },
+    "native45FeaturesPort": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "artifacts": [
+        "docs/native_49_decoupling_matrix.md",
+        "src/native/ananke_module_manifest.json",
+        "src/native/decoupled/",
+        "src/native/generated/ananke_campaign_art_tables.h",
+        "src/native/ananke_save_ui.c",
+        "src/game_bridge/",
+        "src/java/cn/lucian/ananke/",
+        "build/native_ananke_125/libeuropean-war-6w.so",
+        "build/game_bridge/classes7.dex",
+        "reports/ananke_native_125_report.json",
+        "reports/native_decoupling_gate.json",
+        "reports/legacy_campaign_art_verification.json"
+      ],
+      "nativeEngine125": {
+        "path": "build/native_ananke_125/libeuropean-war-6w.so",
+        "bytes": 36865480,
+        "sha256": "c7cf658573679ce61a5b20d0e789d97f8d71779818300e337ffca89ffe1ec282",
+        "compiledSources": 197,
+        "excludedSources": 25,
+        "hooksPatched": 574,
+        "gateARelocs": 19434,
+        "gateBWordsScanned": 101381
+      },
+      "summary": "ARM64 native engine + in-game SAF save modal (ananke_save_ui.c + classes7.dex 31,624 B) compiled & relinked into 12.5 libeuropean-war-6w.so (36,865,480 B, 574 hooks, Gate A/B PASS, 0 forbidden symbols); 52 chapters + 437 retained stages (974 files) CRC32-verified; device runtime validation pending."
+    },
+    "adUiUnificationAnd5Ratios": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "artifacts": [
+        "docs/ui_reference_timeline.md",
+        "config/ananke_ui_layout_spec.json",
+        "reports/layout_safety_report.json",
+        "reports/layout_gate_5ratios/gate_report.json"
+      ],
+      "summary": "Extracted 10 keyframes from HnVideoEditor_2026_11_25_191802698.mp4; verified btn_showAd/img_ad_switch non-null preservation in sealed 12.5 layout.xml (visible=\"false\"); 40/40 Grok-rendered layout checks PASS across 8 scenes (incl. main menu, save local modal & save backup prompt) x 5 ratios (16:9, 20:9, 4:3, 3:2, 16:10); device validation pending."
+    },
+    "prequel48MissionsAnd10Conquests": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "artifacts": [
+        "build/generated/data/",
+        "build/sealed_assets_125/",
+        "reports/sealed_assets_125_report.json",
+        "src/native/decoupled/ananke_conquest_saves.c",
+        "tests/test_conquest_saves.c",
+        "build/placeholders/",
+        "reports/prequel_debug_hub.html"
+      ],
+      "summary": "12 prequel chapters (201-212), 48 missions (28001-28048 -> 10101), 10 conquest scenarios (101-110 -> 43 total with 33 stock rows), 91 polities (2001-2091), 97 generals (59001-59097) with Grok bios, 432 dialogues in def_dialogues.xml, 97 weapons (26101-26197), 97 passive skills (880001-880097), 20 units (400001-400020), 644+ Raven keys (0 Hangul), 279 active placeholders (9 superseded by Grok Ch1 portraits/units), 81 EW6GRD1-sealed runtime files (0 json_e touched), and 9/9 dual-track save isolation tests + 7/7 SAF validator tests PASS."
+    },
+    "installerAndSignedApk": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "artifacts": [
+        "installer/",
+        "build/dist/ANANKE-Installer-1.0.0-alpha1.apk",
+        "build/dist/ANANKE-Installer-1.0.0-alpha1.apk.zip",
+        "build/dist/ANANKE-Game-1.0.0-alpha1.apk",
+        "build/dist/ANANKE-Game-1.0.0-alpha1.apk.zip",
+        "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+        "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip",
+        "build/patched_meta_125/AndroidManifest.xml",
+        "build/patched_meta_125/resources.arsc",
+        "reports/installer_build_verification.json",
+        "reports/alpha1_apk_verification.json",
+        "reports/branding_gate.json"
+      ],
+      "installerAlpha1Apk": {
+        "path": "build/dist/ANANKE-Installer-1.0.0-alpha1.apk",
+        "bytes": 251131130,
+        "sha256": "0f64412d0b751f9760b6894557ec9b7ec6c631d6940f926c679c395134b00af1",
+        "outerZipBytes": 251131294,
+        "outerZipSHA256": "26c329a4e8ccde7f75be5ca56608e8b4a13dc35fa3930ee691ffa7cde1e8875a",
+        "applicationId": "cn.lucian.ananke.installer"
+      },
+      "gameAlpha1Apk": {
+        "path": "build/dist/ANANKE-Game-1.0.0-alpha1.apk",
+        "bytes": 3194835165,
+        "sha256": "e0b21be803905cbce619d7112e65ab7a538b9d7da7bffb9950b15d06ff7eeca1",
+        "outerZipBytes": 3194835435,
+        "outerZipSHA256": "bbba14a0bd9157620aa11e889b2935fc416a0d8091b54c93a842d662ff1835db",
+        "applicationId": "cn.lucian.ananke.game",
+        "versionCode": 10000,
+        "versionName": "1.0.0"
+      },
+      "fullUnlockTestSave": {
+        "path": "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+        "bytes": 1823,
+        "sha256": "45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e"
+      },
+      "completeProjectArchive": {
+        "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip",
+        "bytes": 22152911,
+        "sha256": "a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e",
+        "passwordProtected": true
+      },
+      "summary": "ANANKE Installer (251,131,130 B) and host-synthesized ANANKE-Game-1.0.0-alpha1.apk (3,194,835,165 B, v1+v2+v3 signed, 16KB aligned across all 4 lib/arm64-v8a/*.so libraries, classes6 untouched + classes7.dex SAF bridge, custom bold CJK fonts, 173 Grok runtime assets, 81 EW6GRD1 files + 279 active placeholders + 974 retained covers, 0 test-save leakage) passed all 6 verification gates on host. Real-phone installation/launch testing pending user side-load validation."
+    },
+    "releasePortalAndGithubPages": {
+      "status": "host_executed",
+      "repo": "NikoNong/ananke",
+      "tag": "v1.0.0-alpha1",
+      "pagesUrl": "https://nikonong.github.io/ananke/",
+      "githubSingleAssetCapBytes": 2147483648,
+      "oversizedAssets": [
+        "ANANKE-Game-1.0.0-alpha1.apk",
+        "ANANKE-Game-1.0.0-alpha1.apk.zip"
+      ],
+      "artifacts": [
+        "docs/index.html",
+        "docs/releases.json",
+        "tools/publish_release.py"
+      ]
+    }
+  }
+}

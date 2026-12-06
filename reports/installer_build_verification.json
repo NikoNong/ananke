@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "apkPath": "build/dist/ANANKE-Installer-1.0.0-alpha1.apk",
+  "apkBytes": 251131130,
+  "apkSHA256": "0f64412d0b751f9760b6894557ec9b7ec6c631d6940f926c679c395134b00af1",
+  "outerZipPath": "build/dist/ANANKE-Installer-1.0.0-alpha1.apk.zip",
+  "outerZipBytes": 251131294,
+  "outerZipSHA256": "26c329a4e8ccde7f75be5ca56608e8b4a13dc35fa3930ee691ffa7cde1e8875a",
+  "applicationId": "cn.lucian.ananke.installer",
+  "applicationLabel": "ANANKE Installer",
+  "versionName": "1.0.0",
+  "versionCode": "10000",
+  "dexCount": 1,
+  "dexFiles": [
+    "classes.dex"
+  ],
+  "payload": {
+    "overlayEntries": 108,
+    "contentEntries": 1404,
+    "deltaBytes": 3688848,
+    "overlayZipBytes": 68271757,
+    "contentZipBytes": 179198445,
+    "props": {
+      "profile": "ananke-12.5",
+      "original": "6332a3c5a1ace0f17f4db477297b54a5c6e9cc219264aaf3638d76b53fd91cb8",
+      "originalBytes": "2994926102",
+      "engineBase": "6ca51cec0d6c15d48120d7edebe2f0e982e9975ad743c508d0d935454c4d4e02",
+      "engineBytes": "36865480",
+      "engineResult": "c7cf658573679ce61a5b20d0e789d97f8d71779818300e337ffca89ffe1ec282",
+      "overlay": "a005fa679f4e332dcd84d2535ca4c34f34b386008989836b21b1cf754d1ba268",
+      "content": "84653a270356fe452578e9c78117080a2eafff8f1fbc5c221a0314e7a2bad6eb",
+      "delta": "5bf92e375321bde5aea3d7d9aa972587c4094b9e0a09ad45542c6976555eb96c",
+      "guardTemplate": "81224407e9f41e3dfe7e8092e5ee72fb47c26f124dd6f04fadf66cac7bfccbc7",
+      "certificateEnvelope": "04bdb4e026a3b8b97df19547369dba6c1dceb2ea5393e9e66c86970c735412e5",
+      "manifest": "9c26cee35dcaba3fdd9c1dab3e8bcece10da34b0fca0f1cc99fc21748a672569",
+      "resources": "c2cbd9bdaa0ab5f0a617475d857dc40b4afc6320ef891bd2e28ab1687755d862"
+    }
+  },
+  "zipalignP16Verified": true,
+  "apksignerVerified": true,
+  "badgingHead": [
+    "package: name='cn.lucian.ananke.installer' versionCode='10000' versionName='1.0.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "minSdkVersion:'26'",
+    "targetSdkVersion:'34'",
+    "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'",
+    "application-label:'ANANKE Installer'",
+    "application-icon-160:'res/mipmap-mdpi-v4/ic_launcher.png'"
+  ]
+}
