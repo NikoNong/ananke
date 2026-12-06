@@ -46,7 +46,14 @@ public final class AnankeSaveValidator {
     static final long MAX_FILE_BYTES = 32L * 1024L * 1024L;
     static final long MAX_TOTAL_BYTES = 128L * 1024L * 1024L;
     static final String TXN_DIR = ".ananke_save_txn";
+    static final String BACKUP_DIR = ".ananke_save_backups";
+    static final String BRIDGE_WORK_DIR = ".ananke_bridge_work";
     static final int TXN_MAGIC = 0x414E4B31; // "ANK1"
+    private static long snapshotSeq = 0L;
+
+    private static final Set<String> DEVICE_BOUND_FILES = new java.util.HashSet<>(Arrays.asList(
+            UUID_FILE, "update.json", "newindex.json"
+    ));
 
     private static final List<String> PROFILE_SIDECARS = Arrays.asList(
             "skin_stats.sav", "museum_stats.sav", "general_stars.sav", "commander_ability.sav",
@@ -58,6 +65,31 @@ public final class AnankeSaveValidator {
     static int faultAfterMoveCountForTest = 0;
 
     private AnankeSaveValidator() {}
+
+    public static String detectSaveFormatLabel(byte[] hq) {
+        if (hq != null && hq.length >= 4 && u32(hq, 0) == CROWNLESS_MAGIC) {
+            return "ANANKE 存档 (CWS1)";
+        }
+        return "原版 Purgatory 存档 (YSAE)";
+    }
+
+    public static File resolveGameSaveDir(File filesDir, File dataDir, File externalFilesDir) {
+        List<File> candidates = new ArrayList<>();
+        if (dataDir != null) candidates.add(dataDir);
+        if (filesDir != null && !candidates.contains(filesDir)) candidates.add(filesDir);
+        if (externalFilesDir != null && !candidates.contains(externalFilesDir)) candidates.add(externalFilesDir);
+        for (File dir : candidates) {
+            if (new File(dir, HQ).isFile()) {
+                return dir;
+            }
+        }
+        for (File dir : candidates) {
+            if (new File(dir, UUID_FILE).isFile() || new File(dir, "settings.cfg").isFile()) {
+                return dir;
+            }
+        }
+        return filesDir != null ? filesDir : (dataDir != null ? dataDir : externalFilesDir);
+    }
 
     static long u32(byte[] b, int off) {
         return (b[off] & 0xFFL)
@@ -225,7 +257,10 @@ public final class AnankeSaveValidator {
         if ("files/ew6_buff_state_v1.dat".equals(name)) {
             return true;
         }
-        if (name.equals(TXN_DIR) || name.startsWith(TXN_DIR + "/") || name.endsWith(".tmp")) {
+        if (name.equals(TXN_DIR) || name.startsWith(TXN_DIR + "/")
+                || name.equals(BACKUP_DIR) || name.startsWith(BACKUP_DIR + "/")
+                || name.equals(BRIDGE_WORK_DIR) || name.startsWith(BRIDGE_WORK_DIR + "/")
+                || name.endsWith(".tmp")) {
             return false;
         }
         return name.matches("[A-Za-z0-9_.-]{1,64}") && !name.startsWith(".");
@@ -248,7 +283,22 @@ public final class AnankeSaveValidator {
         if (rawBytes == null || rawBytes.length < 2) {
             throw new IOException("选择的存档文件为空");
         }
-        // Detect JSON vs ZIP
+        // Content-based detection independent of filename:
+        // 1. Raw headquarter.sav binary (YSAE or CWS1)
+        if (rawBytes.length >= 28) {
+            long magic = u32(rawBytes, 0);
+            if (magic == STOCK_MAGIC || magic == CROWNLESS_MAGIC) {
+                checkHq(rawBytes);
+                LinkedHashMap<String, byte[]> single = new LinkedHashMap<>();
+                single.put(HQ, rawBytes);
+                return single;
+            }
+        }
+        // 2. ZIP save package (PK\x03\x04)
+        if (rawBytes.length >= 4 && u32(rawBytes, 0) == 0x04034b50L) {
+            return parseZipSavePackage(rawBytes);
+        }
+        // 3. JSON save package ({ ... })
         int firstNonWs = 0;
         while (firstNonWs < rawBytes.length && Character.isWhitespace(rawBytes[firstNonWs] & 0xFF)) {
             firstNonWs++;
@@ -256,10 +306,7 @@ public final class AnankeSaveValidator {
         if (firstNonWs < rawBytes.length && rawBytes[firstNonWs] == '{') {
             return parseJsonSavePackage(new String(rawBytes, StandardCharsets.UTF_8));
         }
-        if (rawBytes.length >= 4 && u32(rawBytes, 0) == 0x04034b50L) {
-            return parseZipSavePackage(rawBytes);
-        }
-        throw new IOException("不支持的存档格式（仅支持 .zip 或 ANANKE .json 存档包）: " + displayName);
+        throw new IOException("认不出这个存档文件，请选 Purgatory 12.5 或 ANANKE 导出的存档: " + displayName);
     }
 
     static Map<String, byte[]> parseZipSavePackage(byte[] zipBytes) throws IOException {
@@ -432,18 +479,103 @@ public final class AnankeSaveValidator {
         deleteRecursive(active);
     }
 
-    public static String importAtomic(File filesDir, InputStream in, String displayName) throws IOException {
-        if (!filesDir.exists() && !filesDir.mkdirs()) {
-            throw new IOException("无法访问存档目录");
-        }
-        recoverIfNeeded(filesDir);
-        byte[] rawBytes = readAllBounded(in, MAX_TOTAL_BYTES);
-        Map<String, byte[]> parsed = parseIncomingArchive(rawBytes, displayName);
+    static synchronized String nextSnapshotFilename(String prefix) {
+        snapshotSeq = (snapshotSeq + 1L) % 10000L;
+        String ts = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.ROOT).format(new Date());
+        return String.format(Locale.ROOT, "%s_%s_%04d.zip", prefix, ts, snapshotSeq);
+    }
 
+    static LinkedHashMap<String, byte[]> collectLiveSaveEntries(File filesDir) throws IOException {
+        LinkedHashMap<String, byte[]> entries = new LinkedHashMap<>();
+        File[] files = filesDir.listFiles();
+        if (files != null) {
+            Arrays.sort(files);
+            for (File f : files) {
+                if (!f.isFile()) continue;
+                String nm = f.getName();
+                if (DEVICE_BOUND_FILES.contains(nm) || TXN_DIR.equals(nm) || BACKUP_DIR.equals(nm) || BRIDGE_WORK_DIR.equals(nm)) {
+                    continue;
+                }
+                if (isSafeRelativeSaveName(nm) && (nm.endsWith(".sav") || nm.endsWith(".bak")
+                        || nm.endsWith(".cfg") || nm.endsWith(".dat") || nm.endsWith(".bin") || nm.equals(META_FILE))) {
+                    entries.put(nm, readFileBytes(f, MAX_FILE_BYTES));
+                }
+            }
+        }
+        File nested = new File(filesDir, "files/ew6_buff_state_v1.dat");
+        if (nested.isFile()) {
+            entries.put("files/ew6_buff_state_v1.dat", readFileBytes(nested, MAX_FILE_BYTES));
+        }
+        return entries;
+    }
+
+    public static File createSnapshot(File filesDir, String prefix) throws IOException {
+        File hqFile = new File(filesDir, HQ);
+        if (!hqFile.isFile()) {
+            return null;
+        }
+        checkHq(readFileBytes(hqFile, MAX_FILE_BYTES));
+        LinkedHashMap<String, byte[]> entries = collectLiveSaveEntries(filesDir);
+        if (!entries.containsKey(HQ)) {
+            return null;
+        }
+        File backupDir = new File(filesDir, BACKUP_DIR);
+        if (!backupDir.exists() && !backupDir.mkdirs()) {
+            throw new IOException("无法创建存档备份目录");
+        }
+        String targetName = nextSnapshotFilename(prefix);
+        File target = new File(backupDir, targetName);
+        File tmp = File.createTempFile(prefix + "-", ".tmp", backupDir);
+        try {
+            StringBuilder manifest = new StringBuilder("ANANKE Save Snapshot (" + prefix + ")\n");
+            for (String k : entries.keySet()) {
+                manifest.append(k).append('\n');
+            }
+            try (FileOutputStream fos = new FileOutputStream(tmp);
+                 ZipOutputStream zos = new ZipOutputStream(fos)) {
+                for (Map.Entry<String, byte[]> e : entries.entrySet()) {
+                    zos.putNextEntry(new ZipEntry(e.getKey()));
+                    zos.write(e.getValue());
+                    zos.closeEntry();
+                }
+                zos.putNextEntry(new ZipEntry("ananke_backup_manifest.txt"));
+                zos.write(manifest.toString().getBytes(StandardCharsets.UTF_8));
+                zos.closeEntry();
+                zos.finish();
+                zos.flush();
+                fos.getFD().sync();
+            }
+            // Round-trip verify snapshot integrity before committing
+            Map<String, byte[]> verified = parseZipSavePackage(readFileBytes(tmp, MAX_TOTAL_BYTES));
+            checkHq(verified.get(HQ));
+            moveReplace(tmp, target);
+        } finally {
+            if (tmp.exists()) {
+                tmp.delete();
+            }
+        }
+        File[] samePrefix = backupDir.listFiles((dir, name) -> name.startsWith(prefix + "_") && name.endsWith(".zip"));
+        if (samePrefix != null && samePrefix.length > 10) {
+            Arrays.sort(samePrefix, (a, b) -> a.getName().compareTo(b.getName()));
+            for (int i = 0; i < samePrefix.length - 10; i++) {
+                samePrefix[i].delete();
+            }
+        }
+        return target;
+    }
+
+    public static boolean hasPreImportSnapshot(File filesDir) {
+        if (filesDir == null || !filesDir.isDirectory()) {
+            return false;
+        }
+        File backupDir = new File(filesDir, BACKUP_DIR);
+        File[] list = backupDir.listFiles((dir, name) -> name.startsWith("pre_import_") && name.endsWith(".zip"));
+        return list != null && list.length > 0;
+    }
+
+    static void retargetSaveEntries(File filesDir, Map<String, byte[]> parsed) throws IOException {
         byte[] hq = parsed.get(HQ);
         checkHq(hq);
-
-        // Retarget to current device UUID if present locally
         File localUuidFile = new File(filesDir, UUID_FILE);
         String localUuid = localUuidFile.isFile() ? readDeviceUuid(readFileBytes(localUuidFile, 4096)) : null;
         if (localUuid != null && !localUuid.isEmpty()) {
@@ -458,16 +590,12 @@ public final class AnankeSaveValidator {
                 }
             }
         }
-        // Keep local uuid intact; do not overwrite device identity from foreign ZIP
-        parsed.remove(UUID_FILE);
-
-        Set<String> removed = new LinkedHashSet<>();
-        for (String sidecar : PROFILE_SIDECARS) {
-            if (!parsed.containsKey(sidecar) && new File(filesDir, sidecar).isFile()) {
-                removed.add(sidecar);
-            }
+        for (String bound : DEVICE_BOUND_FILES) {
+            parsed.remove(bound);
         }
+    }
 
+    static void applyValidatedMapAtomic(File filesDir, Map<String, byte[]> parsed, Set<String> removed) throws IOException {
         File txnRoot = new File(filesDir, TXN_DIR);
         File staging = new File(txnRoot, "staging");
         File active = new File(txnRoot, "active");
@@ -546,6 +674,34 @@ public final class AnankeSaveValidator {
             }
             throw failure;
         }
+    }
+
+    public static String importAtomic(File filesDir, InputStream in, String displayName) throws IOException {
+        if (!filesDir.exists() && !filesDir.mkdirs()) {
+            throw new IOException("无法访问存档目录");
+        }
+        recoverIfNeeded(filesDir);
+        byte[] rawBytes = readAllBounded(in, MAX_TOTAL_BYTES);
+        Map<String, byte[]> parsed = parseIncomingArchive(rawBytes, displayName);
+        String fmtLabel = detectSaveFormatLabel(parsed.get(HQ));
+        retargetSaveEntries(filesDir, parsed);
+
+        Set<String> removed = new LinkedHashSet<>();
+        for (String sidecar : PROFILE_SIDECARS) {
+            if (!parsed.containsKey(sidecar) && new File(filesDir, sidecar).isFile()) {
+                removed.add(sidecar);
+            }
+        }
+
+        File snapshot = createSnapshot(filesDir, "pre_import");
+        try {
+            applyValidatedMapAtomic(filesDir, parsed, removed);
+        } catch (IOException failure) {
+            if (snapshot != null && snapshot.exists()) {
+                snapshot.delete();
+            }
+            throw failure;
+        }
 
         int conquestCount = 0;
         int manualCount = 0;
@@ -554,8 +710,44 @@ public final class AnankeSaveValidator {
             if (name.startsWith("mcs") && name.endsWith(".sav")) manualCount++;
         }
         return String.format(Locale.CHINA,
-                "已安全导入 %d 个存档文件（含总部档案，王国会战 %d 份 / 手动槽 %d 份）。",
-                parsed.size(), conquestCount, manualCount);
+                "已安全导入 %s，共 %d 个文件（含总部档案，王国会战 %d 份 / 手动槽 %d 份）。",
+                fmtLabel, parsed.size(), conquestCount, manualCount);
+    }
+
+    public static String restorePreImportSnapshot(File filesDir) throws IOException {
+        if (filesDir == null || !filesDir.isDirectory()) {
+            throw new IOException("存档目录不存在");
+        }
+        recoverIfNeeded(filesDir);
+        File backupDir = new File(filesDir, BACKUP_DIR);
+        File[] list = backupDir.listFiles((dir, name) -> name.startsWith("pre_import_") && name.endsWith(".zip"));
+        if (list == null || list.length == 0) {
+            throw new IOException("还没有可恢复的导入前备份，当前存档未作任何修改。");
+        }
+        Arrays.sort(list, (a, b) -> a.getName().compareTo(b.getName()));
+        File latest = list[list.length - 1];
+        Map<String, byte[]> snapshotEntries = parseZipSavePackage(readFileBytes(latest, MAX_TOTAL_BYTES));
+        retargetSaveEntries(filesDir, snapshotEntries);
+
+        Map<String, byte[]> currentLive = collectLiveSaveEntries(filesDir);
+        Set<String> removed = new LinkedHashSet<>();
+        for (String liveName : currentLive.keySet()) {
+            if (!snapshotEntries.containsKey(liveName)) {
+                removed.add(liveName);
+            }
+        }
+        for (String sidecar : PROFILE_SIDECARS) {
+            if (!snapshotEntries.containsKey(sidecar) && new File(filesDir, sidecar).isFile()) {
+                removed.add(sidecar);
+            }
+        }
+
+        createSnapshot(filesDir, "pre_restore");
+        applyValidatedMapAtomic(filesDir, snapshotEntries, removed);
+        latest.delete();
+        return String.format(Locale.CHINA,
+                "已恢复至最近一次导入前的存档备份（共恢复 %d 个文件），恢复前的当前存档也已自动备份。",
+                snapshotEntries.size());
     }
 
     public static String readSummary(File filesDir) {
@@ -625,23 +817,7 @@ public final class AnankeSaveValidator {
         byte[] hqBytes = readFileBytes(hqFile, MAX_FILE_BYTES);
         checkHq(hqBytes);
 
-        LinkedHashMap<String, byte[]> entries = new LinkedHashMap<>();
-        File[] files = filesDir.listFiles();
-        if (files != null) {
-            Arrays.sort(files);
-            for (File f : files) {
-                if (!f.isFile()) continue;
-                String nm = f.getName();
-                if (UUID_FILE.equals(nm) || TXN_DIR.equals(nm)) continue;
-                if (isSafeRelativeSaveName(nm) && (nm.endsWith(".sav") || nm.endsWith(".bak") || nm.endsWith(".cfg") || nm.endsWith(".dat") || nm.equals(META_FILE))) {
-                    entries.put(nm, readFileBytes(f, MAX_FILE_BYTES));
-                }
-            }
-        }
-        File nested = new File(filesDir, "files/ew6_buff_state_v1.dat");
-        if (nested.isFile()) {
-            entries.put("files/ew6_buff_state_v1.dat", readFileBytes(nested, MAX_FILE_BYTES));
-        }
+        LinkedHashMap<String, byte[]> entries = collectLiveSaveEntries(filesDir);
 
         if (!entries.containsKey(META_FILE)) {
             String metaJson = "{\n"

@@ -308,7 +308,7 @@ public final class AnankeCertBinder {
         return new SignerIdentity(pair.getPrivate(), cert);
     }
 
-    private static X509Certificate createSelfSignedRsaCert(KeyPair pair) throws Exception {
+    static X509Certificate createSelfSignedRsaCert(KeyPair pair) throws Exception {
         // sha256WithRSAEncryption OID: 1.2.840.113549.1.1.11 + NULL
         byte[] algId = derSeq(new byte[] {
                 0x06, 0x09, 0x2a, (byte) 0x86, 0x48, (byte) 0x86, (byte) 0xf7, 0x0d, 0x01, 0x01, 0x0b,

@@ -122,7 +122,7 @@ def verify_apk(
     xmltree = subprocess.check_output([aapt2, "dump", "xmltree", str(game_apk), "--file", "AndroidManifest.xml"], text=True)
     inst_badging = subprocess.check_output([aapt2, "dump", "badging", str(installer_apk)], text=True)
 
-    assert "package: name='cn.lucian.ananke.game' versionCode='10000' versionName='1.0.0'" in badging
+    assert "package: name='cn.lucian.ananke.game' versionCode='10003' versionName='1.0.0'" in badging
     assert "application-label:'ANANKE'" in badging
     assert "application-label-zh-CN:'ANANKE'" in badging
     assert "application-label-zh-TW:'ANANKE'" in badging
@@ -134,10 +134,14 @@ def verify_apk(
         "cn.lucian.ananke.game.firebaseinitprovider",
         "cn.lucian.ananke.game.mobileadsinitprovider",
         "cn.lucian.ananke.game.androidx-startup",
+        "cn.lucian.ananke.game.AnankeSaveBridgeProvider",
+        "cn.lucian.ananke.game.savebridge",
+        "cn.lucian.ananke.game.AnankeSaveBridgeActivity",
+        ":ananke_savebridge",
     ):
-        assert prov in xmltree, f"Missing provider {prov}"
+        assert prov in xmltree, f"Missing provider/bridge component {prov}"
 
-    assert "package: name='cn.lucian.ananke.installer' versionCode='10000' versionName='1.0.0'" in inst_badging
+    assert "package: name='cn.lucian.ananke.installer' versionCode='10003' versionName='1.0.0-alpha3'" in inst_badging
     assert "application-label:'ANANKE Installer'" in inst_badging
 
     native_report = json.loads(native_report_path.read_text(encoding="utf-8"))
@@ -349,7 +353,7 @@ def verify_apk(
         "state": "host_executed",
         "device_validated": False,
         "gameApk": {
-            "path": str(game_apk.relative_to(ROOT)),
+            "path": str(game_apk.resolve().relative_to(ROOT)),
             "bytes": game_apk.stat().st_size,
             "sha256": sha256_file(game_apk),
             "signerCertSHA256": game_cert_sha,
@@ -364,7 +368,7 @@ def verify_apk(
             "resourcesArsc": offsets["resources.arsc"],
         },
         "installerApk": {
-            "path": str(installer_apk.relative_to(ROOT)),
+            "path": str(installer_apk.resolve().relative_to(ROOT)),
             "bytes": installer_apk.stat().st_size,
             "sha256": sha256_file(installer_apk),
         },

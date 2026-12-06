@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip encrypted with password '***REMOVED***'."""
+"""Package ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip encrypted with password '***REMOVED***'."""
 from __future__ import annotations
 
 import hashlib
@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_ZIP = ROOT / "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip"
+OUT_ZIP = ROOT / "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip"
 STAGE_DIR = ROOT / "build/project_package_stage"
 KEYSTORE_SRC = ROOT / "build/keystore/ananke-dev.jks"
 REPORT_OUT = ROOT / "reports/complete_project_package_report.json"

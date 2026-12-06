@@ -24,7 +24,7 @@ MAX_GITHUB_ASSET_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB GitHub Releases hard pe
 ASSET_CATALOG = {
     "installer_apk": {
         "label": "① ANANKE Installer (Android 安装器 APK)",
-        "description": "推荐安卓设备直接安装；选择原版 ttzl12.5_sign.apk.1 后于手机端本地合成并签发完整 16KB 页对齐 + v1/v2/v3 签名的 ANANKE 正式包。",
+        "description": "推荐安卓设备直接安装；双 Tab 卡片架构支持 Purgatory 12.5 离线合成、APK 另存/恢复、应用外存档互通与前备份回滚、更新签名加解密备份与诊断导出。",
     },
     "installer_zip": {
         "label": "① 补充：ANANKE Installer (外层 ZIP)",
@@ -40,7 +40,7 @@ ASSET_CATALOG = {
     },
     "save_zip": {
         "label": "③ 独立全解锁测试存档",
-        "description": "含 12 章 48 关古典时代战役、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，请在游戏主界面右下角「本地存档」图标直接导入。",
+        "description": "含 12 章 48 关古典时代战役、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。",
     },
     "handoff_zip": {
         "label": "④ 完整工程源码 + 签名密钥包",
@@ -228,6 +228,11 @@ def update_releases_json(
 
 
 def build_release_body(entry: dict) -> str:
+    game_apk_asset = next(
+        (a for a in entry.get("assets", []) if "ananke-game" in a["filename"].lower() and a["filename"].lower().endswith(".apk")),
+        None,
+    )
+    game_size_note = f"{game_apk_asset['bytes']:,}" if game_apk_asset else "3,202,075,875+"
     lines = [
         f"# {entry['title']} (`{entry['tag']}`)",
         "",
@@ -246,9 +251,9 @@ def build_release_body(entry: dict) -> str:
     lines.extend([
         "",
         "> **说明**：",
-        "> 1.因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`3,194,835,165` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。",
+        f"> 1. 因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`{game_size_note}` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。",
         "> 2. `ANANKE-Complete-Project-With-Keystore-*.zip` 解压密码为 `***REMOVED***`。",
-        "> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，请在游戏主界面右下角「本地存档」图标直接导入。",
+        "> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。",
     ])
     return "\n".join(lines)
 

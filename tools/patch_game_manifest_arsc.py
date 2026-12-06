@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Binary-patch Purgatory 12.5 AndroidManifest.xml and resources.arsc for ANANKE (cn.lucian.ananke.game, 1.0.0)."""
+"""Binary-patch Purgatory 12.5 AndroidManifest.xml and resources.arsc for ANANKE (cn.lucian.ananke.game, 1.0.0, versionCode=10003),
+including injection of isolated :ananke_savebridge provider & transparent fallback activity."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +19,8 @@ AAPT2 = Path(os.environ.get("ANDROID_HOME", "/opt/android-sdk")) / "build-tools/
 
 STOCK_PKG = "com.easytech.androidttzldomesday.ew6w3"
 ANANKE_PKG = "cn.lucian.ananke.game"
+ANANKE_VERSION_CODE = 10003
+ANANKE_VERSION_NAME = "1.0.0"
 STOCK_LABELS = ("European War 6: 1914", "Purgatory", "Domesday:Barbarian to the End")
 
 
@@ -71,6 +74,8 @@ def rebuild_string_pool(chunk: bytes, transform) -> tuple[bytes, int]:
         strings.append(s)
 
     new_strings, replaced = transform(strings)
+    new_str_count = len(new_strings)
+    new_strings_start = hdr_size + 4 * new_str_count + len(styles_table)
 
     str_data = bytearray()
     new_offsets: list[int] = []
@@ -89,19 +94,19 @@ def rebuild_string_pool(chunk: bytes, transform) -> tuple[bytes, int]:
     pad_str = (-len(str_data)) % 4
     str_data += b"\x00" * pad_str
 
-    new_styles_start = (strings_start + len(str_data)) if styles_tail else 0
-    raw_new_size = strings_start + len(str_data) + len(styles_tail)
+    new_styles_start = (new_strings_start + len(str_data)) if styles_tail else 0
+    raw_new_size = new_strings_start + len(str_data) + len(styles_tail)
     tail_pad = (-raw_new_size) % 4
     new_chunk_size = raw_new_size + tail_pad
 
     header = struct.pack(
         "<HHI5I",
         ctype, hdr_size, new_chunk_size,
-        str_count, style_count, flags, strings_start, new_styles_start,
+        new_str_count, style_count, flags, new_strings_start, new_styles_start,
     )
     rebuilt = bytearray()
     rebuilt += header
-    rebuilt += struct.pack(f"<{str_count}I", *new_offsets)
+    rebuilt += struct.pack(f"<{new_str_count}I", *new_offsets)
     rebuilt += styles_table
     rebuilt += str_data
     rebuilt += styles_tail
@@ -110,13 +115,41 @@ def rebuild_string_pool(chunk: bytes, transform) -> tuple[bytes, int]:
     return bytes(rebuilt), replaced
 
 
+def _build_start_element(line: int, name_idx: int, attrs: list[tuple[int, int, int, int, int]]) -> bytes:
+    """Build a RES_XML_START_ELEMENT_TYPE (0x0102) chunk with 20-byte ResXMLTree_attrExt records."""
+    hdr = 16
+    attr_start = 20
+    attr_size = 20
+    attr_count = len(attrs)
+    size = 16 + attr_start + attr_count * attr_size
+    buf = bytearray()
+    buf += struct.pack("<HHIii", 0x0102, hdr, size, line, -1)
+    buf += struct.pack("<ii6H", -1, name_idx, attr_start, attr_size, attr_count, 0, 0, 0)
+    for ans, aname, araw, atype, adata in attrs:
+        # typedValue: size=8 (H), res0=0 (B), dataType (B), data (i/I unsigned packed)
+        buf += struct.pack("<3iHBBI", ans, aname, araw, 8, 0, atype, adata & 0xFFFFFFFF)
+    assert len(buf) == size
+    return bytes(buf)
+
+
+def _build_end_element(line: int, name_idx: int) -> bytes:
+    """Build a RES_XML_END_ELEMENT_TYPE (0x0103) chunk."""
+    return struct.pack("<HHI4i", 0x0103, 16, 24, line, -1, -1, name_idx)
+
+
 def patch_manifest(raw: bytes) -> tuple[bytes, dict]:
     xml_type, xml_hdr, xml_size = struct.unpack_from("<HHI", raw, 0)
     assert xml_type == 0x0003 and xml_size == len(raw)
     sp_size = struct.unpack_from("<I", raw, xml_hdr + 4)[0]
     sp_chunk = raw[xml_hdr : xml_hdr + sp_size]
 
-    counts = {"pkgStrings": 0, "verStrings": 0, "versionCode": 0}
+    counts = {
+        "pkgStrings": 0,
+        "verStrings": 0,
+        "versionCode": 0,
+        "saveBridgeInjected": 0,
+    }
+    added_meta: dict[str, int] = {}
 
     def transform(strings: list[str]) -> tuple[list[str], int]:
         out = []
@@ -130,40 +163,136 @@ def patch_manifest(raw: bytes) -> tuple[bytes, dict]:
             elif s == "2.9.6":
                 counts["verStrings"] += 1
                 rep += 1
-                out.append("1.0.0")
+                out.append(ANANKE_VERSION_NAME)
             else:
                 out.append(s)
+
+        # Verify stock res-map slots we rely on before inserting 'process' at index 48
+        assert out[0] == "theme" and out[3] == "name" and out[7] == "exported" and out[10] == "excludeFromRecents" and out[11] == "authorities"
+        assert "process" not in out[:48]
+        out.insert(48, "process")
+        added_meta["attr_process"] = 48
+
+        for key, val in (
+            ("cls_provider", f"{ANANKE_PKG}.AnankeSaveBridgeProvider"),
+            ("auth_provider", f"{ANANKE_PKG}.savebridge"),
+            ("proc_bridge", ":ananke_savebridge"),
+            ("cls_activity", f"{ANANKE_PKG}.AnankeSaveBridgeActivity"),
+        ):
+            added_meta[key] = len(out)
+            out.append(val)
         return out, rep
 
     new_sp, _ = rebuild_string_pool(sp_chunk, transform)
     assert counts["pkgStrings"] >= 8 and counts["verStrings"] == 1, counts
 
-    rest = bytearray(raw[xml_hdr + sp_size :])
+    def remap(idx: int) -> int:
+        if idx < 0:
+            return idx
+        return idx + 1 if idx >= 48 else idx
+
+    # Locate key stock string indices after remapping +1 for >= 48
+    idx_ns_android = remap(200)     # http://schemas.android.com/apk/res/android
+    idx_provider_tag = remap(214)   # provider
+    idx_activity_tag = remap(54)    # activity
+    idx_application_tag = remap(110)
+
+    rest_in = raw[xml_hdr + sp_size :]
+    chunks_out = bytearray()
     resources = ()
     pos = 0
-    while pos < len(rest):
-        kind, hdr, size = struct.unpack_from("<HHI", rest, pos)
-        assert 8 <= hdr <= size <= len(rest) - pos
-        if kind == 0x0180:  # RES_XML_RESOURCE_MAP_TYPE
-            resources = struct.unpack_from("<" + "I" * ((size - hdr) // 4), rest, pos + hdr)
-        elif kind == 0x0102:  # RES_XML_START_ELEMENT_TYPE
-            attr_start, attr_size, attr_count = struct.unpack_from("<HHH", rest, pos + 24)
-            for i in range(attr_count):
-                at = pos + 16 + attr_start + i * attr_size
-                name_idx = struct.unpack_from("<I", rest, at + 4)[0]
-                if name_idx < len(resources) and resources[name_idx] == 0x0101021B:  # android:versionCode
-                    dtype = rest[at + 15]
-                    old_val = struct.unpack_from("<I", rest, at + 16)[0]
-                    assert dtype in (16, 17) and old_val == 190, (dtype, old_val)
-                    struct.pack_into("<I", rest, at + 16, 10000)
-                    counts["versionCode"] += 1
-        pos += size
-    assert pos == len(rest) and counts["versionCode"] == 1, counts
+    injected = False
 
-    new_total = xml_hdr + len(new_sp) + len(rest)
+    while pos < len(rest_in):
+        kind, hdr, size = struct.unpack_from("<HHI", rest_in, pos)
+        assert 8 <= hdr <= size <= len(rest_in) - pos
+        chunk = bytearray(rest_in[pos : pos + size])
+
+        if kind == 0x0180:  # RES_XML_RESOURCE_MAP_TYPE
+            res_count = (size - hdr) // 4
+            assert res_count == 48, f"Expected 48 stock resource map entries, got {res_count}"
+            resources = struct.unpack_from(f"<{res_count}I", chunk, hdr)
+            new_resources = resources + (0x01010011,)  # android:process at index 48
+            new_size = hdr + len(new_resources) * 4
+            chunk = bytearray(struct.pack("<HHI", kind, hdr, new_size))
+            chunk += struct.pack(f"<{len(new_resources)}I", *new_resources)
+            resources = new_resources
+            chunks_out += chunk
+
+        elif kind in (0x0100, 0x0101):  # START / END NAMESPACE
+            line, comment, prefix, uri = struct.unpack_from("<4i", chunk, 8)
+            struct.pack_into("<4i", chunk, 8, line, remap(comment), remap(prefix), remap(uri))
+            chunks_out += chunk
+
+        elif kind == 0x0102:  # START_ELEMENT
+            line, comment, ns, name = struct.unpack_from("<4i", chunk, 8)
+            struct.pack_into("<4i", chunk, 8, line, remap(comment), remap(ns), remap(name))
+            attr_start, attr_size, attr_count = struct.unpack_from("<HHH", chunk, 24)
+            for i in range(attr_count):
+                at = 16 + attr_start + i * attr_size
+                ans, aname, araw, asz, az, atype, adata = struct.unpack_from("<3iHBBi", chunk, at)
+                # Note: aname is always < 48 in stock manifest, remap is still safe
+                new_aname = remap(aname)
+                new_adata = remap(adata) if atype == 0x03 else adata
+                if 0 <= new_aname < len(resources) and resources[new_aname] == 0x0101021B:  # android:versionCode
+                    assert atype in (16, 17) and adata == 190, (atype, adata)
+                    new_adata = ANANKE_VERSION_CODE
+                    counts["versionCode"] += 1
+                struct.pack_into("<3iHBBi", chunk, at, remap(ans), new_aname, remap(araw), asz, az, atype, new_adata)
+            chunks_out += chunk
+
+        elif kind == 0x0103:  # END_ELEMENT
+            line, comment, ns, name = struct.unpack_from("<4i", chunk, 8)
+            new_name = remap(name)
+            struct.pack_into("<4i", chunk, 8, line, remap(comment), remap(ns), new_name)
+            if new_name == idx_application_tag:
+                assert not injected, "Duplicate </application> encountered"
+                # Inject <provider> and <activity> right before </application>
+                # Attributes MUST be strictly ordered by ascending Android resource ID:
+                # provider: name (0x01010003=3), exported (0x01010010=7), process (0x01010011=48), authorities (0x01010018=11)
+                prov_start = _build_start_element(
+                    300,
+                    idx_provider_tag,
+                    [
+                        (idx_ns_android, 3, added_meta["cls_provider"], 0x03, added_meta["cls_provider"]),
+                        (idx_ns_android, 7, -1, 0x12, 0xFFFFFFFF),
+                        (idx_ns_android, 48, added_meta["proc_bridge"], 0x03, added_meta["proc_bridge"]),
+                        (idx_ns_android, 11, added_meta["auth_provider"], 0x03, added_meta["auth_provider"]),
+                    ],
+                )
+                prov_end = _build_end_element(300, idx_provider_tag)
+
+                # activity: theme (0x01010000=0), name (0x01010003=3), exported (0x01010010=7),
+                #           process (0x01010011=48), excludeFromRecents (0x01010017=10)
+                act_start = _build_start_element(
+                    305,
+                    idx_activity_tag,
+                    [
+                        (idx_ns_android, 0, -1, 0x01, 0x01030010),  # @android:style/Theme.Translucent.NoTitleBar
+                        (idx_ns_android, 3, added_meta["cls_activity"], 0x03, added_meta["cls_activity"]),
+                        (idx_ns_android, 7, -1, 0x12, 0xFFFFFFFF),
+                        (idx_ns_android, 48, added_meta["proc_bridge"], 0x03, added_meta["proc_bridge"]),
+                        (idx_ns_android, 10, -1, 0x12, 0xFFFFFFFF),
+                    ],
+                )
+                act_end = _build_end_element(305, idx_activity_tag)
+
+                chunks_out += prov_start + prov_end + act_start + act_end
+                injected = True
+                counts["saveBridgeInjected"] = 2
+
+            chunks_out += chunk
+        else:
+            raise AssertionError(f"Unexpected AXML chunk type: 0x{kind:04x}")
+
+        pos += size
+
+    assert pos == len(rest_in) and counts["versionCode"] == 1 and injected, (pos, counts, injected)
+
+    new_total = xml_hdr + len(new_sp) + len(chunks_out)
     out = bytearray(raw[:xml_hdr])
     struct.pack_into("<I", out, 4, new_total)
-    out += new_sp + rest
+    out += new_sp + chunks_out
     assert len(out) == new_total
     return bytes(out), counts
 
@@ -220,19 +349,23 @@ def verify_with_aapt2(manifest: Path, arsc: Path, scratch_apk: Path) -> dict:
     badging = subprocess.check_output([str(AAPT2), "dump", "badging", str(scratch_apk)], text=True)
     xmltree = subprocess.check_output([str(AAPT2), "dump", "xmltree", str(scratch_apk), "--file", "AndroidManifest.xml"], text=True)
 
-    assert "package: name='cn.lucian.ananke.game' versionCode='10000' versionName='1.0.0'" in badging, badging
+    assert f"package: name='{ANANKE_PKG}' versionCode='{ANANKE_VERSION_CODE}' versionName='{ANANKE_VERSION_NAME}'" in badging, badging
     assert "application-label:'ANANKE'" in badging, badging
     assert "application-label-zh-CN:'ANANKE'" in badging, badging
     assert "application-label-zh-TW:'ANANKE'" in badging, badging
     assert STOCK_PKG not in badging and STOCK_PKG not in xmltree, "Leaked old package namespace!"
     for prov in (
-        "cn.lucian.ananke.game.FacebookInitProvider",
-        "cn.lucian.ananke.game.AudienceNetworkContentProvider",
-        "cn.lucian.ananke.game.firebaseinitprovider",
-        "cn.lucian.ananke.game.mobileadsinitprovider",
-        "cn.lucian.ananke.game.androidx-startup",
+        f"{ANANKE_PKG}.FacebookInitProvider",
+        f"{ANANKE_PKG}.AudienceNetworkContentProvider",
+        f"{ANANKE_PKG}.firebaseinitprovider",
+        f"{ANANKE_PKG}.mobileadsinitprovider",
+        f"{ANANKE_PKG}.androidx-startup",
+        f"{ANANKE_PKG}.AnankeSaveBridgeProvider",
+        f"{ANANKE_PKG}.savebridge",
+        f"{ANANKE_PKG}.AnankeSaveBridgeActivity",
+        ":ananke_savebridge",
     ):
-        assert prov in xmltree, f"Missing rewritten provider authority: {prov}"
+        assert prov in xmltree, f"Missing manifest component/authority: {prov}"
     return {
         "packageLine": badging.splitlines()[0],
         "labels": [l for l in badging.splitlines() if l.startswith("application-label")],

@@ -114,15 +114,33 @@ public final class AnankeSaveValidatorTest {
             assertTrue(Arrays.equals(AnankeSaveValidator.readFileBytes(new File(tmpRoot, "skin_stats.sav"), 1024 * 1024), origSidecar),
                     "Rollback failed to restore removed sidecar!");
 
-            // 5. Test successful ZIP import + device ID retargeting + stale sidecar pruning
+            // 5. Test successful ZIP import + device ID retargeting + stale sidecar pruning + pre-import rollback snapshot
             String okMsg = AnankeSaveValidator.importAtomic(tmpRoot, new ByteArrayInputStream(validZipBytes), "incoming.zip");
-            assertTrue(okMsg.contains("已安全导入"), "Unexpected import success msg: " + okMsg);
+            assertTrue(okMsg.contains("已安全导入") && okMsg.contains("CWS1"), "Unexpected import success msg: " + okMsg);
+            assertTrue(AnankeSaveValidator.hasPreImportSnapshot(tmpRoot), "Expected pre-import snapshot to be saved");
             byte[] liveHqAfterZip = AnankeSaveValidator.readFileBytes(new File(tmpRoot, "headquarter.sav"), 1024 * 1024);
             AnankeSaveValidator.checkHq(liveHqAfterZip);
             int[] f3 = AnankeSaveValidator.locateField3Span(liveHqAfterZip);
             String liveDevId = new String(liveHqAfterZip, f3[2], f3[3] - f3[2], StandardCharsets.UTF_8);
             assertTrue("DEVICE-LOCAL-AAA".equals(liveDevId), "Expected retargeted device ID DEVICE-LOCAL-AAA, got " + liveDevId);
             assertTrue(!new File(tmpRoot, "skin_stats.sav").exists(), "Stale sidecar should be removed on clean import");
+            assertTrue(new File(tmpRoot, "mcs2.sav").isFile(), "Imported mcs2.sav missing");
+
+            // 5b. Test restorePreImportSnapshot restores origHq + conquest101 + sidecar AND removes newly added mcs2.sav
+            String rollbackMsg = AnankeSaveValidator.restorePreImportSnapshot(tmpRoot);
+            assertTrue(rollbackMsg.contains("已恢复至最近一次导入前的存档备份"), "Unexpected rollback msg: " + rollbackMsg);
+            assertTrue(!AnankeSaveValidator.hasPreImportSnapshot(tmpRoot), "Snapshot should be consumed after restore");
+            assertTrue(Arrays.equals(AnankeSaveValidator.readFileBytes(new File(tmpRoot, "headquarter.sav"), 1024 * 1024), origHq),
+                    "Rollback failed to restore origHq");
+            assertTrue(Arrays.equals(AnankeSaveValidator.readFileBytes(new File(tmpRoot, "skin_stats.sav"), 1024 * 1024), origSidecar),
+                    "Rollback failed to restore origSidecar");
+            assertTrue(!new File(tmpRoot, "mcs2.sav").exists(), "Rollback failed to remove mcs2.sav from undone import");
+
+            // 5c. Test filename-agnostic raw binary headquarter.sav import (stock YSAE magic under random .bin filename)
+            byte[] rawStockHq = buildValidHq(AnankeSaveValidator.STOCK_MAGIC, 117L, "FOREIGN-RAW", new byte[]{32, 77});
+            String rawMsg = AnankeSaveValidator.importAtomic(tmpRoot, new ByteArrayInputStream(rawStockHq), "totally_unrelated_name.bin");
+            assertTrue(rawMsg.contains("YSAE"), "Expected YSAE format label in raw binary import msg: " + rawMsg);
+            assertTrue(AnankeSaveValidator.hasPreImportSnapshot(tmpRoot), "Expected snapshot before raw import");
 
             // 6. Test .json import + ananke_save_meta.json summary
             byte[] jsonHq = buildValidHq(AnankeSaveValidator.CROWNLESS_MAGIC, 117L, "OTHER-DEVICE", new byte[]{32, 120});
@@ -155,7 +173,7 @@ public final class AnankeSaveValidatorTest {
                 }
             }
 
-            System.out.println("PASS AnankeSaveValidatorTest: all 7 assertions passed (YSAE/CWS1, SAF ZIP+JSON, retargeting, corrupt reject, fault rollback)");
+            System.out.println("PASS AnankeSaveValidatorTest: all assertions passed (YSAE/CWS1, raw binary, SAF ZIP+JSON, retargeting, fault rollback, pre-import restore)");
         } finally {
             AnankeSaveValidator.deleteRecursive(tmpRoot);
         }

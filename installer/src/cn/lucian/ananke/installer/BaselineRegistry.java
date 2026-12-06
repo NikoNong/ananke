@@ -8,9 +8,15 @@ import java.util.List;
  * ANANKE 安装器内置基底指纹注册表与版本校验契约（支持主基底 Purgatory 12.5 与历史参照 12.4）。
  */
 public final class BaselineRegistry {
+    public static final String INSTALLER_VERSION_DISPLAY = "1.0.0-alpha3";
     public static final String TARGET_GAME_PACKAGE = "cn.lucian.ananke.game";
     public static final String TARGET_GAME_DISPLAY_NAME = "ANANKE";
     public static final String TARGET_GAME_VERSION = "1.0.0";
+    public static final int TARGET_GAME_VERSION_CODE = 10003;
+    public static final String STOCK_PURGATORY_PACKAGE = "com.easytech.androidttzldomesday.ew6w3";
+    public static final String SAVE_BRIDGE_AUTHORITY = TARGET_GAME_PACKAGE + ".savebridge";
+    public static final String SAVE_BRIDGE_ACTIVITY = TARGET_GAME_PACKAGE + ".AnankeSaveBridgeActivity";
+    public static final long REQUIRED_FREE_BYTES = 12_348_030_976L; // 11.5 GiB
 
     public static final class BaselineSpec {
         public final String key;

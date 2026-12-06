@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate standalone ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip (NEVER bundled in formal game APK)."""
+"""Generate standalone ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip (NEVER bundled in formal game APK)."""
 from __future__ import annotations
 
 import hashlib
@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN_DATA = ROOT / "build/generated/data"
-OUT_ZIP = ROOT / "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip"
+OUT_ZIP = ROOT / "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip"
 REPORT_OUT = ROOT / "reports/full_unlock_save_report.json"
 
 
@@ -67,7 +67,7 @@ def generate(out_zip: Path = OUT_ZIP, report_path: Path = REPORT_OUT) -> dict:
     meta_obj = {
         "format": "ANANKE-SAVE-META-V1",
         "kind": "full_unlock_test_save",
-        "versionName": "1.0.0-alpha2",
+        "versionName": "1.0.0-alpha3",
         "exportedAt": now_str,
         "campaignProgress": f"全{len(an_chapters)}章{len(an_missions)}关 + 10大王国会战已解锁",
         "resources": "金币 9,999,999 · 勋章 99,999 · 秘银 999,999",
@@ -80,19 +80,23 @@ def generate(out_zip: Path = OUT_ZIP, report_path: Path = REPORT_OUT) -> dict:
     meta_bytes = (json.dumps(meta_obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
     readme = (
-        "ANANKE v1.0.0-alpha2 独立全解锁测试存档使用说明\n"
+        "ANANKE v1.0.0-alpha3 独立全解锁测试存档使用说明\n"
         "===================================================\n"
         "注意：本测试存档严格独立分发，绝不内置于正式游戏 APK。\n\n"
-        "导入方法：\n"
-        "1. 安装并进入 ANANKE 主界面。\n"
-        "2. 点击右下角圆形「本地存档」图标（设置按钮右侧）。\n"
-        "3. 点击「导入存档」-> 建议先选择「选择路径备份并继续」备份您的当前存档。\n"
-        "4. 在系统文件选择器中选中本文件 ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip，确认导入后点击「立即重载」即可生效。\n"
+        "导入方法（以下任选其一）：\n"
+        "方法一（游戏内导入）：\n"
+        "  1. 打开 ANANKE 进入主界面，点击右下角圆形「本地存档」图标（设置按钮右侧）。\n"
+        "  2. 点击「导入存档」并可选先行备份当前存档。\n"
+        "  3. 选中 ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip，确认导入后点「立即重载」。\n\n"
+        "方法二（通过 ANANKE Installer 导入）：\n"
+        "  1. 打开 ANANKE Installer，切换到底部「存档管理」Tab。\n"
+        "  2. 点击「导入游戏存档」，选择本文件并按提示选择导入前备份路径后确认导入。\n"
+        "  3. 如需撤销测试存档，可随时点击「恢复导入前的存档」一键回滚。\n"
     ).encode("utf-8")
 
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out_zip, "w", compression=ZIP_DEFLATED, compresslevel=6) as zf:
-        zf.comment = b"ANANKE Full-Unlock Test Save v1.0.0-alpha2"
+        zf.comment = b"ANANKE Full-Unlock Test Save v1.0.0-alpha3"
         for name, raw in (
             ("headquarter.sav", hq_bytes),
             ("headquarter.bak", hq_bak_bytes),

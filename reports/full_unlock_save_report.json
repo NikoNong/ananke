@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "status": "PASS",
-  "path": "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
-  "bytes": 1822,
-  "sha256": "177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b",
+  "path": "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+  "bytes": 1944,
+  "sha256": "3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002",
   "hqMagic": "CWS1",
   "hqVersion": 117,
   "generalsCount": 97,

@@ -147,58 +147,68 @@
       "assignedTo": "Google Antigravity",
       "artifacts": [
         "installer/",
-        "build/dist/ANANKE-Installer-1.0.0-alpha2.apk",
-        "build/dist/ANANKE-Installer-1.0.0-alpha2.apk.zip",
-        "build/dist/ANANKE-Game-1.0.0-alpha2.apk",
-        "build/dist/ANANKE-Game-1.0.0-alpha2.apk.zip",
-        "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
-        "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip",
+        "src/game_bridge/",
+        "tests/AnankeInstallerCoreTest.java",
+        "tests/AnankeSaveValidatorTest.java",
+        "tools/verify_alpha3_installer.py",
+        "build/dist/ANANKE-Installer-1.0.0-alpha3.apk",
+        "build/dist/ANANKE-Installer-1.0.0-alpha3.apk.zip",
+        "build/dist/ANANKE-Game-1.0.0-alpha3.apk",
+        "build/dist/ANANKE-Game-1.0.0-alpha3.apk.zip",
+        "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+        "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip",
         "build/patched_meta_125/AndroidManifest.xml",
         "build/patched_meta_125/resources.arsc",
         "reports/installer_build_verification.json",
-        "reports/alpha2_gates_verification.json",
-        "reports/alpha2_apk_verification.json",
+        "reports/alpha3_installer_verification.json",
+        "reports/alpha3_apk_verification.json",
+        "reports/alpha3_alpha2gates_verification.json",
         "reports/branding_gate.json"
       ],
-      "installerAlpha2Apk": {
-        "path": "build/dist/ANANKE-Installer-1.0.0-alpha2.apk",
-        "bytes": 272209146,
-        "sha256": "d8eeaa95dd5acd5b176e5994df05b523a38484be53f07d88a86d2b57000f0545",
-        "outerZipBytes": 272209310,
-        "outerZipSHA256": "255463c848dff884d9f55513b3547adf9a603ef34171cb8683a8e87a205216a8",
-        "applicationId": "cn.lucian.ananke.installer"
+      "installerAlpha3Apk": {
+        "path": "build/dist/ANANKE-Installer-1.0.0-alpha3.apk",
+        "bytes": 272250106,
+        "sha256": "2019d6435e62aff82ec4c8c1643b84e30dd7f5d432861d1bb5c353843c22b013",
+        "outerZipBytes": 272250270,
+        "outerZipSHA256": "b2d8ceed2ce4d40115e4eaa232ad23006db3265648b2de4c5aa61f6b1ff42ad1",
+        "applicationId": "cn.lucian.ananke.installer",
+        "applicationLabel": "ANANKE Installer",
+        "versionCode": 10003,
+        "versionName": "1.0.0-alpha3"
       },
-      "gameAlpha2Apk": {
-        "path": "build/dist/ANANKE-Game-1.0.0-alpha2.apk",
+      "gameAlpha3Apk": {
+        "path": "build/dist/ANANKE-Game-1.0.0-alpha3.apk",
         "bytes": 3202075875,
-        "sha256": "34f87c7ad1776e185772e5860d3f293511e4158832e1684ec818c09dd07e3aaf",
+        "sha256": "1de76bbcbb9141db59e74fd29a2d0c2b99ecd921c7cde4dc0f1b60d3aa3ef546",
         "outerZipBytes": 3202076145,
-        "outerZipSHA256": "29c9e901678f0e7c696262f553d2c4bd67ab29e3c26cf9801503bf838086e209",
+        "outerZipSHA256": "aa74d143f621f87b22b92ea99fb280257ffa939122a1b9452ef6192e7d9af16f",
         "applicationId": "cn.lucian.ananke.game",
-        "versionCode": 10000,
-        "versionName": "1.0.0"
+        "versionCode": 10003,
+        "versionName": "1.0.0",
+        "saveBridgeAuthority": "cn.lucian.ananke.game.savebridge",
+        "saveBridgeActivity": "cn.lucian.ananke.game.AnankeSaveBridgeActivity"
       },
       "fullUnlockTestSave": {
-        "path": "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
-        "bytes": 1822,
-        "sha256": "177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b"
+        "path": "build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+        "bytes": 1944,
+        "sha256": "3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002"
       },
       "completeProjectArchive": {
-        "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip",
+        "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip",
         "reportPath": "reports/complete_project_package_report.json",
         "passwordProtected": true
       },
-      "summary": "ANANKE Installer (272,209,146 B) and host-synthesized ANANKE-Game-1.0.0-alpha2.apk (3,202,075,875 B, v1+v2+v3 signed, 16KB aligned across all 4 lib/arm64-v8a/*.so libraries, 26,628 runtime.gidx rows & 1,476 BLAKE2b entries verified, 81 EW6GRD1 files, 300 Grok runtime assets + 108 text-free silhouettes/stock-matched units + 974 retained covers, 0 dead UI files, 0 test-save leakage) passed all 5 Alpha 2 hard gates + all 6 Alpha 1/2 structural gates on host. Real-phone installation/launch testing pending user side-load validation."
+      "summary": "Dual-Tab warm-parchment ANANKE Installer (272,250,106 B, versionCode 10003, 0 Crownless/TMZL residue in source or DEX, 11.5 GB check, SAF export/restore APK, cross-app SaveBridge with content-based YSAE/CWS1 detection & SAF pre-import backup + one-click rollback, PBKDF2/AES-GCM signing identity backup/restore, runtime diagnostics ZIP export) and host-synthesized ANANKE-Game-1.0.0-alpha3.apk (3,202,075,875 B, v1+v2+v3 signed, 16KB aligned, :ananke_savebridge provider & activity registered in AndroidManifest.xml + classes7.dex) passed all Alpha 3, Alpha 2, Alpha 1, font, branding, layout-safety, native-decoupling, and 5-ratio gates on host; real-phone runtime testing pending user side-load validation."
     },
     "releasePortalAndGithubPages": {
       "status": "host_executed",
       "repo": "NikoNong/ananke",
-      "tag": "v1.0.0-alpha2",
+      "tag": "v1.0.0-alpha3",
       "pagesUrl": "https://nikonong.github.io/ananke/",
       "githubSingleAssetCapBytes": 2147483648,
       "oversizedAssets": [
-        "ANANKE-Game-1.0.0-alpha2.apk",
-        "ANANKE-Game-1.0.0-alpha2.apk.zip"
+        "ANANKE-Game-1.0.0-alpha3.apk",
+        "ANANKE-Game-1.0.0-alpha3.apk.zip"
       ],
       "artifacts": [
         "docs/index.html",

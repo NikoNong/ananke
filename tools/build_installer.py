@@ -283,8 +283,8 @@ def run_build(out_apk: Path) -> dict:
         '--java', str(gen_dir),
         '--min-sdk-version', '26',
         '--target-sdk-version', '34',
-        '--version-code', '10000',
-        '--version-name', '1.0.0',
+        '--version-code', '10003',
+        '--version-name', '1.0.0-alpha3',
         str(res_zip),
     ])
 
@@ -364,7 +364,8 @@ def run_build(out_apk: Path) -> dict:
 
     assert "package: name='cn.lucian.ananke.installer'" in badging
     assert "application-label:'ANANKE Installer'" in badging
-    assert "versionName='1.0.0'" in badging
+    assert "versionCode='10003'" in badging
+    assert "versionName='1.0.0-alpha3'" in badging
 
     apk_sha = sha256_file(out_apk)
     outer_zip = out_apk.with_suffix('.apk.zip')
@@ -382,8 +383,8 @@ def run_build(out_apk: Path) -> dict:
         'outerZipSHA256': outer_zip_sha,
         'applicationId': 'cn.lucian.ananke.installer',
         'applicationLabel': 'ANANKE Installer',
-        'versionName': '1.0.0',
-        'versionCode': '10000',
+        'versionName': '1.0.0-alpha3',
+        'versionCode': '10003',
         'dexCount': len(dex_files),
         'dexFiles': [d.name for d in dex_files],
         'payload': payload_info,
@@ -398,7 +399,7 @@ def run_build(out_apk: Path) -> dict:
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--out', type=Path, default=DIST_DIR / 'ANANKE-Installer-1.0.0-alpha2.apk')
+    ap.add_argument('--out', type=Path, default=DIST_DIR / 'ANANKE-Installer-1.0.0-alpha3.apk')
     args = ap.parse_args()
     res = run_build(args.out)
     print(json.dumps(res, ensure_ascii=False, indent=2))
