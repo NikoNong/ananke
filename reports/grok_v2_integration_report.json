@@ -1,9 +1,9 @@
 {
-  "schema": 1,
+  "schema": 2,
   "status": "PASS",
   "outRoot": "build/grok_runtime_assets",
-  "totalFiles": 173,
-  "totalBytes": 92334829,
+  "totalFiles": 300,
+  "totalBytes": 110732818,
   "brandLogo": {
     "1x": {
       "path": "assets/image/ananke/logo.png",
@@ -675,45 +675,98 @@
       "fgBytes": 763970
     }
   ],
-  "uiSlicesCount": 75,
+  "uiSlicesActiveCount": 12,
+  "ad124UiCount": 18,
+  "atlasSpritesReskinned": 54,
+  "signatureSkillIcons": 97,
   "formalPortraitsReplaced": [
     {
       "generalId": 59004,
-      "webp": "assets/image/generalphoto/ananke_59004.webp"
+      "webp": "assets/image/generalphoto/ananke_59004.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
     },
     {
       "generalId": 59044,
-      "webp": "assets/image/generalphoto/ananke_59044.webp"
+      "webp": "assets/image/generalphoto/ananke_59044.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
     },
     {
       "generalId": 59045,
-      "webp": "assets/image/generalphoto/ananke_59045.webp"
+      "webp": "assets/image/generalphoto/ananke_59045.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
     },
     {
       "generalId": 59046,
-      "webp": "assets/image/generalphoto/ananke_59046.webp"
+      "webp": "assets/image/generalphoto/ananke_59046.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
     },
     {
       "generalId": 59047,
-      "webp": "assets/image/generalphoto/ananke_59047.webp"
+      "webp": "assets/image/generalphoto/ananke_59047.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
     },
     {
       "generalId": 59048,
-      "webp": "assets/image/generalphoto/ananke_59048.webp"
+      "webp": "assets/image/generalphoto/ananke_59048.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
     }
   ],
   "formalUnitsReplaced": [
     {
       "unitId": 400001,
-      "webp": "assets/image/units/unit_400001.webp"
+      "webp": "assets/image/units/unit_400001.webp",
+      "size": [
+        458,
+        150
+      ]
     },
     {
       "unitId": 400002,
-      "webp": "assets/image/units/unit_400002.webp"
+      "webp": "assets/image/units/unit_400002.webp",
+      "size": [
+        458,
+        150
+      ]
     },
     {
       "unitId": 400003,
-      "webp": "assets/image/units/unit_400003.webp"
+      "webp": "assets/image/units/unit_400003.webp",
+      "size": [
+        458,
+        150
+      ]
     }
-  ]
+  ],
+  "hdCoversSummary": {
+    "chapterPngs": 12,
+    "chapterWebps": 12,
+    "campaignBgs": 12,
+    "conquestCards": 10,
+    "stageWebps": 48
+  },
+  "deadUiFiles": 0
 }

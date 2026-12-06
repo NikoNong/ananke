@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "state": "host_executed",
+  "device_validated": false,
+  "gameApk": "build/dist/ANANKE-Game-1.0.0-alpha2.apk",
+  "installerApk": "build/dist/ANANKE-Installer-1.0.0-alpha2.apk",
+  "gates": {
+    "gate1_ui_reskin_modal_no_dead_ui": {
+      "status": "PASS",
+      "atlases": {
+        "assets/image/image_ui_hd.png": {
+          "size": [
+            5306,
+            2981
+          ],
+          "diffBBox": [
+            0,
+            0,
+            291,
+            195
+          ]
+        },
+        "assets/image/image_ui_hd2.png": {
+          "size": [
+            1510,
+            1418
+          ],
+          "diffBBox": [
+            0,
+            0,
+            90,
+            90
+          ]
+        },
+        "assets/image/image_ui_hd3.png": {
+          "size": [
+            1808,
+            1024
+          ],
+          "diffBBox": [
+            0,
+            0,
+            900,
+            72
+          ]
+        },
+        "assets/image/frame_general_photo.png": {
+          "size": [
+            256,
+            256
+          ],
+          "diffBBox": [
+            0,
+            0,
+            256,
+            256
+          ]
+        }
+      },
+      "ad124Count": 18,
+      "activeAnankeUiCount": 12
+    },
+    "gate2_chronicles_option_b_and_conquest_order_no_prequel": {
+      "status": "PASS",
+      "majorPrefix": [
+        201,
+        202,
+        203,
+        204,
+        1
+      ],
+      "conquestPrefix": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        1
+      ]
+    },
+    "gate3_zh_names_quality_1_4_and_unique_units": {
+      "status": "PASS",
+      "generalsCount": 97,
+      "unitsCount": 20,
+      "uniqueUnitModels": 20
+    },
+    "gate4_circular_rgba_portraits_and_hd_era_art": {
+      "status": "PASS",
+      "portraits512RGBA": 97,
+      "unitCards458x150": 20,
+      "chapterPngs": 12,
+      "conquestCards": 10,
+      "stageWebps": 48,
+      "signatureIcons": 97
+    },
+    "gate5_sign_16kb_nonnull_xml_and_zero_leak": {
+      "status": "PASS"
+    }
+  }
+}

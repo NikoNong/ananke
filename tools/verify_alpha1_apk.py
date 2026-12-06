@@ -261,7 +261,11 @@ def verify_apk(
             assert set(range(400001, 400021)).issubset({r["Id"] for r in ars}), ar_path
 
         majors = json.loads(unseal("assets/json/CampaignMajorChapters.json").decode("utf-8"))
-        assert any(r["Id"] == 22 and r["ChapterId"] == list(range(201, 213)) for r in majors)
+        assert majors[0]["Id"] == 201 and majors[0]["ChapterId"] == list(range(201, 207))
+        assert majors[1]["Id"] == 202 and majors[1]["ChapterId"] == list(range(207, 210))
+        assert majors[2]["Id"] == 203 and majors[2]["ChapterId"] == [210]
+        assert majors[3]["Id"] == 204 and majors[3]["ChapterId"] == [211, 212]
+        assert majors[4]["Id"] == 1
         camps = json.loads(unseal("assets/json/CampaignSettings.json").decode("utf-8"))
         assert set(range(201, 213)).issubset({r["Id"] for r in camps})
         stages = json.loads(unseal("assets/json/StageSettings.json").decode("utf-8"))
@@ -321,13 +325,13 @@ def verify_apk(
             assert gidx_rows[p][0] == 4, f"Res entry flags!=4: {p} got {gidx_rows[p][0]}"
             assert gz.read(p) == (grok_runtime_dir / p).read_bytes(), f"Grok res mismatch: {p}"
 
-        assert len(grok_asset_paths) == 151, len(grok_asset_paths)
-        assert {"assets/image/ananke/logo.png", "assets/image/ananke/themes/t13.png", "assets/image/ananke/ui/icon_scroll.png"}.issubset(grok_asset_set)
+        assert len(grok_asset_paths) == 278, len(grok_asset_paths)
+        assert {"assets/image/ananke/logo.png", "assets/image/ananke/themes/t13.png", "assets/image/ananke/ui/icon_scroll.png", "assets/image/image_ui_hd.png", "assets/ui/ad124/paper_large.png"}.issubset(grok_asset_set)
         for p in grok_asset_paths:
             assert gidx_rows[p][0] == 2, f"Grok asset entry flags!=2: {p} got {gidx_rows[p][0]}"
             assert gz.read(p) == (grok_runtime_dir / p).read_bytes(), f"Grok asset mismatch: {p}"
 
-        assert len(placeholder_paths) == 288 and len(placeholder_paths) - len(active_placeholder_paths) == 9
+        assert len(placeholder_paths) == 108 and len(active_placeholder_paths) == 108, (len(placeholder_paths), len(active_placeholder_paths))
         assert len(retained_paths) == 974
         for src_dir, rels in ((placeholders_dir, active_placeholder_paths), (retained_dir, retained_paths)):
             for p in rels:

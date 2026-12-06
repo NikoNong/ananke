@@ -1,0 +1,699 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "deadUiFiles": 0,
+  "deadUiCleanupVerified": true,
+  "reskinnedAtlases": [
+    "assets/image/image_ui_hd.png",
+    "assets/image/image_ui_hd2.png",
+    "assets/image/image_ui_hd3.png"
+  ],
+  "atlasSpriteBindingsCount": 54,
+  "atlasSpriteBindings": [
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "win_background.png",
+      "rect": [
+        1558,
+        1256,
+        291,
+        195
+      ],
+      "grokSource": "panel_羊皮纸面板_9s_256.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "frame_operation.png",
+      "rect": [
+        252,
+        182,
+        240,
+        112
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "general_select.png",
+      "rect": [
+        213,
+        822,
+        72,
+        72
+      ],
+      "grokSource": "portrait_立绘框_9s_160.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "btn_luck_toolbar.png",
+      "rect": [
+        2592,
+        2776,
+        122,
+        79
+      ],
+      "grokSource": "btn_红_主操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_general_name_0.png",
+      "rect": [
+        188,
+        440,
+        7,
+        48
+      ],
+      "grokSource": "name_名牌条_3s_h80.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_general_name_1.png",
+      "rect": [
+        603,
+        239,
+        7,
+        48
+      ],
+      "grokSource": "name_名牌条_gold"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_general_name_2.png",
+      "rect": [
+        603,
+        288,
+        7,
+        48
+      ],
+      "grokSource": "name_名牌条_purple"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_general_name_3.png",
+      "rect": [
+        592,
+        350,
+        7,
+        48
+      ],
+      "grokSource": "name_名牌条_blue"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_general_name_4.png",
+      "rect": [
+        382,
+        578,
+        7,
+        48
+      ],
+      "grokSource": "name_名牌条_green"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame0.png",
+      "rect": [
+        182,
+        500,
+        6,
+        6
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_neutral)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame1.png",
+      "rect": [
+        72,
+        1007,
+        12,
+        12
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_gold)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame2.png",
+      "rect": [
+        447,
+        342,
+        6,
+        6
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_purple)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame3.png",
+      "rect": [
+        454,
+        342,
+        6,
+        6
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_blue)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame4.png",
+      "rect": [
+        813,
+        231,
+        18,
+        18
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_green)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame_t1.png",
+      "rect": [
+        461,
+        342,
+        6,
+        6
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_t1)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame_t2.png",
+      "rect": [
+        468,
+        342,
+        6,
+        6
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_t2)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "gen_frame_t3.png",
+      "rect": [
+        475,
+        342,
+        6,
+        6
+      ],
+      "grokSource": "slot_装备技能槽_9s_96 (slot_t3)"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_resnum.png",
+      "rect": [
+        422,
+        487,
+        12,
+        12
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_res_num.png",
+      "rect": [
+        435,
+        487,
+        12,
+        12
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_res_num2.png",
+      "rect": [
+        33,
+        1007,
+        12,
+        12
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_army_lock.png",
+      "rect": [
+        472,
+        169,
+        12,
+        12
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "bg_loading_general.png",
+      "rect": [
+        723,
+        317,
+        24,
+        24
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "prog_bar.png",
+      "rect": [
+        632,
+        446,
+        12,
+        12
+      ],
+      "grokSource": "bar_编制条_友军_3s_120x14.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "prog_generalinfo_exp.png",
+      "rect": [
+        200,
+        391,
+        6,
+        18
+      ],
+      "grokSource": "bar_编制条_友军_3s_120x14.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "prog_bg2.png",
+      "rect": [
+        1008,
+        51,
+        12,
+        12
+      ],
+      "grokSource": "bar_编制条_底槽_3s_120x14.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "slider_thumb.png",
+      "rect": [
+        813,
+        250,
+        16,
+        30
+      ],
+      "grokSource": "slider_滑块_44.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd.png",
+      "sprite": "block.png",
+      "rect": [
+        485,
+        169,
+        6,
+        6
+      ],
+      "grokSource": "solid_white_block"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "genbtn1.png",
+      "rect": [
+        1,
+        1,
+        72,
+        62
+      ],
+      "grokSource": "btn_红_主操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "genbtn2.png",
+      "rect": [
+        1,
+        64,
+        72,
+        62
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "genbtn3.png",
+      "rect": [
+        74,
+        1,
+        72,
+        62
+      ],
+      "grokSource": "btn_红_主操作_选中_selected.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "btn_back.png",
+      "rect": [
+        27,
+        1348,
+        169,
+        70
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "btn_close.png",
+      "rect": [
+        27,
+        1250,
+        146,
+        68
+      ],
+      "grokSource": "btn_红_主操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "btn_equip_shop.png",
+      "rect": [
+        495,
+        813,
+        240,
+        62
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "btn_equipments.png",
+      "rect": [
+        656,
+        675,
+        122,
+        79
+      ],
+      "grokSource": "btn_蓝_次操作_选中_selected.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "btn_endturn.png",
+      "rect": [
+        544,
+        1325,
+        90,
+        90
+      ],
+      "grokSource": "hud_end_turn_结束回合_128.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "btn_pause.png",
+      "rect": [
+        819,
+        1114,
+        78,
+        78
+      ],
+      "grokSource": "hud_pause_暂停_85.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "generalshop_tab1.png",
+      "rect": [
+        868,
+        364,
+        72,
+        58
+      ],
+      "grokSource": "era_tile_前传_常态_9s_261x131.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "generalshop_tab2.png",
+      "rect": [
+        495,
+        752,
+        72,
+        58
+      ],
+      "grokSource": "era_tile_原版_选中_9s_261x131.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "bg_load.png",
+      "rect": [
+        1,
+        753,
+        176,
+        66
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "bg_load1.png",
+      "rect": [
+        1,
+        887,
+        202,
+        69
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "bg_load2.png",
+      "rect": [
+        219,
+        678,
+        202,
+        69
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "bg_load3.png",
+      "rect": [
+        178,
+        748,
+        202,
+        69
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "bg_conquest_top.png",
+      "rect": [
+        1,
+        957,
+        298,
+        58
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd2.png",
+      "sprite": "icon_load.png",
+      "rect": [
+        818,
+        988,
+        36,
+        34
+      ],
+      "grokSource": "icon_scroll_读档_140.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "genbtn4.png",
+      "rect": [
+        853,
+        250,
+        72,
+        62
+      ],
+      "grokSource": "btn_蓝_次操作_选中_selected.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_tmpform_title.png",
+      "rect": [
+        1,
+        372,
+        900,
+        72
+      ],
+      "grokSource": "title_标题条_3s_h90.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "lock.png",
+      "rect": [
+        780,
+        832,
+        44,
+        60
+      ],
+      "grokSource": "lock_章节锁_54x64.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "equip_lock.png",
+      "rect": [
+        382,
+        206,
+        36,
+        40
+      ],
+      "grokSource": "lock_章节锁_54x64.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_stage_1.png",
+      "rect": [
+        1,
+        110,
+        306,
+        72
+      ],
+      "grokSource": "btn_蓝_次操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_stage_2.png",
+      "rect": [
+        1,
+        183,
+        306,
+        72
+      ],
+      "grokSource": "btn_红_主操作_常态_normal.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_stage_3.png",
+      "rect": [
+        1,
+        256,
+        306,
+        72
+      ],
+      "grokSource": "title_标题条_3s_h90.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_stage_name.png",
+      "rect": [
+        50,
+        556,
+        306,
+        30
+      ],
+      "grokSource": "name_名牌条_3s_h80.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_stage_desc.png",
+      "rect": [
+        50,
+        587,
+        330,
+        30
+      ],
+      "grokSource": "hud_resbar_资源条_深色_9s.png"
+    },
+    {
+      "atlas": "assets/image/image_ui_hd3.png",
+      "sprite": "bg_loading.png",
+      "rect": [
+        123,
+        725,
+        899,
+        12
+      ],
+      "grokSource": "loading_载入线_底_1000x24.png"
+    }
+  ],
+  "frameGeneralPhoto": "assets/image/frame_general_photo.png",
+  "ad124UiTextures": [
+    "assets/ui/ad124/blue_left.png",
+    "assets/ui/ad124/blue_middle.png",
+    "assets/ui/ad124/blue_right.png",
+    "assets/ui/ad124/close.png",
+    "assets/ui/ad124/dark_paper.png",
+    "assets/ui/ad124/frame_bl.png",
+    "assets/ui/ad124/frame_bottom.png",
+    "assets/ui/ad124/frame_br.png",
+    "assets/ui/ad124/frame_left.png",
+    "assets/ui/ad124/frame_right.png",
+    "assets/ui/ad124/frame_tl.png",
+    "assets/ui/ad124/frame_top.png",
+    "assets/ui/ad124/frame_tr.png",
+    "assets/ui/ad124/paper.png",
+    "assets/ui/ad124/paper_large.png",
+    "assets/ui/ad124/title_left.png",
+    "assets/ui/ad124/title_middle.png",
+    "assets/ui/ad124/title_right.png"
+  ],
+  "anankeUiActiveTextures": [
+    "assets/image/ananke/ui/btn_blue_normal.png",
+    "assets/image/ananke/ui/btn_blue_pressed.png",
+    "assets/image/ananke/ui/btn_red_normal.png",
+    "assets/image/ananke/ui/btn_red_pressed.png",
+    "assets/image/ananke/ui/icon_close.png",
+    "assets/image/ananke/ui/icon_gear.png",
+    "assets/image/ananke/ui/icon_gear_pressed.png",
+    "assets/image/ananke/ui/icon_scroll.png",
+    "assets/image/ananke/ui/icon_scroll_pressed.png",
+    "assets/image/ananke/ui/panel_parchment_9s.png",
+    "assets/image/ananke/ui/slot_equip_9s.png",
+    "assets/image/ananke/ui/title_bar_3s.png"
+  ],
+  "signatureSkillIconsCount": 97,
+  "chapterPngCovers": [
+    "assets/image/campaign_chapters/chapter_201.png",
+    "assets/image/campaign_chapters/chapter_202.png",
+    "assets/image/campaign_chapters/chapter_203.png",
+    "assets/image/campaign_chapters/chapter_204.png",
+    "assets/image/campaign_chapters/chapter_205.png",
+    "assets/image/campaign_chapters/chapter_206.png",
+    "assets/image/campaign_chapters/chapter_207.png",
+    "assets/image/campaign_chapters/chapter_208.png",
+    "assets/image/campaign_chapters/chapter_209.png",
+    "assets/image/campaign_chapters/chapter_210.png",
+    "assets/image/campaign_chapters/chapter_211.png",
+    "assets/image/campaign_chapters/chapter_212.png"
+  ],
+  "chapterWebpCovers": [
+    "assets/image/ananke/chapters/ch_201.webp",
+    "assets/image/ananke/chapters/ch_202.webp",
+    "assets/image/ananke/chapters/ch_203.webp",
+    "assets/image/ananke/chapters/ch_204.webp",
+    "assets/image/ananke/chapters/ch_205.webp",
+    "assets/image/ananke/chapters/ch_206.webp",
+    "assets/image/ananke/chapters/ch_207.webp",
+    "assets/image/ananke/chapters/ch_208.webp",
+    "assets/image/ananke/chapters/ch_209.webp",
+    "assets/image/ananke/chapters/ch_210.webp",
+    "assets/image/ananke/chapters/ch_211.webp",
+    "assets/image/ananke/chapters/ch_212.webp"
+  ],
+  "campaignBgs": [
+    "assets/image/bgs/campaign_201.webp",
+    "assets/image/bgs/campaign_202.webp",
+    "assets/image/bgs/campaign_203.webp",
+    "assets/image/bgs/campaign_204.webp",
+    "assets/image/bgs/campaign_205.webp",
+    "assets/image/bgs/campaign_206.webp",
+    "assets/image/bgs/campaign_207.webp",
+    "assets/image/bgs/campaign_208.webp",
+    "assets/image/bgs/campaign_209.webp",
+    "assets/image/bgs/campaign_210.webp",
+    "assets/image/bgs/campaign_211.webp",
+    "assets/image/bgs/campaign_212.webp"
+  ],
+  "conquestCards": [
+    "assets/image/conquest_101.webp",
+    "assets/image/conquest_102.webp",
+    "assets/image/conquest_103.webp",
+    "assets/image/conquest_104.webp",
+    "assets/image/conquest_105.webp",
+    "assets/image/conquest_106.webp",
+    "assets/image/conquest_107.webp",
+    "assets/image/conquest_108.webp",
+    "assets/image/conquest_109.webp",
+    "assets/image/conquest_110.webp"
+  ],
+  "stageWebpsCount": 48
+}

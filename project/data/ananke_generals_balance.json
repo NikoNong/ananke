@@ -1,0 +1,3824 @@
+[
+  {
+    "generalId": 59001,
+    "nameZh": "阿喀琉斯",
+    "titleZh": "捷足的破城者",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 67,
+    "ExtendBattleAbility": 67,
+    "MuseumAbility": [
+      86,
+      96,
+      89,
+      96,
+      97
+    ],
+    "InitTitleLv": 13,
+    "MaxTitleLv": 27,
+    "InitMilitary": 5,
+    "CostMedals": 620,
+    "CostGold": 74000,
+    "ArenaHonor": 172,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880001,
+      66104,
+      257,
+      40056,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880001,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "阿喀琉斯·疾驱冲阵",
+      "descZh": "「捷足的破城者」专属被动特质：强化步兵与战车作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59002,
+    "nameZh": "赫克托尔",
+    "titleZh": "特洛伊的擎天柱",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 65,
+    "ExtendBattleAbility": 54,
+    "MuseumAbility": [
+      95,
+      95,
+      89,
+      85,
+      99
+    ],
+    "InitTitleLv": 14,
+    "MaxTitleLv": 28,
+    "InitMilitary": 6,
+    "CostMedals": 780,
+    "CostGold": 96000,
+    "ArenaHonor": 170,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880002,
+      11304,
+      11504,
+      19901,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880002,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "赫克托尔·疾驱冲阵",
+      "descZh": "「特洛伊的擎天柱」专属被动特质：强化步兵与骑乘战车作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59003,
+    "nameZh": "奥德修斯",
+    "titleZh": "多谋的航海家",
+    "Quality": 1,
+    "ArmyType": 4,
+    "FitArmyId": 400003,
+    "BattleAbility": 80,
+    "ExtendBattleAbility": 69,
+    "MuseumAbility": [
+      81,
+      80,
+      96,
+      84,
+      92
+    ],
+    "InitTitleLv": 15,
+    "MaxTitleLv": 29,
+    "InitMilitary": 7,
+    "CostMedals": 680,
+    "CostGold": 90000,
+    "ArenaHonor": 171,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880003,
+      220,
+      225,
+      40056,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880003,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "奥德修斯·撞角制海",
+      "descZh": "「多谋的航海家」专属被动特质：强化海军与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59004,
+    "nameZh": "阿伽门农",
+    "titleZh": "万民的牧者",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 45,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      86,
+      86,
+      85,
+      74,
+      84
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 4,
+    "CostMedals": 520,
+    "CostGold": 53200,
+    "ArenaHonor": 113,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880004,
+      66104,
+      257,
+      40071
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880004,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "阿伽门农·破阵锐锋",
+      "descZh": "「万民的牧者」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59005,
+    "nameZh": "埃尼亚斯",
+    "titleZh": "敬神的远航先祖",
+    "Quality": 3,
+    "ArmyType": 4,
+    "FitArmyId": 400003,
+    "BattleAbility": 20,
+    "ExtendBattleAbility": 42,
+    "MuseumAbility": [
+      71,
+      65,
+      66,
+      59,
+      64
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 4,
+    "CostMedals": 330,
+    "CostGold": 38600,
+    "ArenaHonor": 67,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880005,
+      321,
+      13403,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880005,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "埃尼亚斯·撞角制海",
+      "descZh": "「敬神的远航先祖」专属被动特质：强化步兵与海军作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59006,
+    "nameZh": "居鲁士二世",
+    "titleZh": "四方之王",
+    "Quality": 1,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 79,
+    "ExtendBattleAbility": 51,
+    "MuseumAbility": [
+      90,
+      85,
+      92,
+      91,
+      88
+    ],
+    "InitTitleLv": 13,
+    "MaxTitleLv": 28,
+    "InitMilitary": 7,
+    "CostMedals": 880,
+    "CostGold": 78000,
+    "ArenaHonor": 156,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880006,
+      12504,
+      12104,
+      40062,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880006,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "居鲁士二世·铁骑踏破",
+      "descZh": "「四方之王」专属被动特质：强化骑兵与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59007,
+    "nameZh": "米太亚得",
+    "titleZh": "马拉松决胜官",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400004,
+    "BattleAbility": 51,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      72,
+      79,
+      71,
+      78,
+      74
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 25,
+    "InitMilitary": 4,
+    "CostMedals": 440,
+    "CostGold": 60400,
+    "ArenaHonor": 113,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880007,
+      66103,
+      11803,
+      18801
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880007,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "米太亚得·破阵锐锋",
+      "descZh": "「马拉松决胜官」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59008,
+    "nameZh": "列奥尼达一世",
+    "titleZh": "温泉关守门狮",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400005,
+    "BattleAbility": 63,
+    "ExtendBattleAbility": 53,
+    "MuseumAbility": [
+      92,
+      85,
+      88,
+      99,
+      99
+    ],
+    "InitTitleLv": 15,
+    "MaxTitleLv": 26,
+    "InitMilitary": 6,
+    "CostMedals": 800,
+    "CostGold": 70000,
+    "ArenaHonor": 154,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880008,
+      11304,
+      291,
+      40062,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880008,
+      "archetype": "royal_cmd",
+      "templateSkillId": 40102,
+      "iconSource": "skill_royal_cry_256.png",
+      "nameZh": "列奥尼达一世·统帅号令",
+      "descZh": "「温泉关守门狮」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59009,
+    "nameZh": "地米斯托克利",
+    "titleZh": "木墙海权缔造者",
+    "Quality": 1,
+    "ArmyType": 4,
+    "FitArmyId": 400008,
+    "BattleAbility": 73,
+    "ExtendBattleAbility": 65,
+    "MuseumAbility": [
+      84,
+      81,
+      93,
+      83,
+      93
+    ],
+    "InitTitleLv": 16,
+    "MaxTitleLv": 27,
+    "InitMilitary": 7,
+    "CostMedals": 640,
+    "CostGold": 94000,
+    "ArenaHonor": 157,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880009,
+      218,
+      304,
+      17101,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880009,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "地米斯托克利·撞角制海",
+      "descZh": "「木墙海权缔造者」专属被动特质：强化海军作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59010,
+    "nameZh": "保萨尼亚斯",
+    "titleZh": "普拉提亚盟军统帅",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400005,
+    "BattleAbility": 37,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      69,
+      82,
+      70,
+      73,
+      66
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 3,
+    "CostMedals": 240,
+    "CostGold": 29000,
+    "ArenaHonor": 72,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880010,
+      16104,
+      257,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880010,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "保萨尼亚斯·破阵锐锋",
+      "descZh": "「普拉提亚盟军统帅」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59011,
+    "nameZh": "阿尔特米西亚一世",
+    "titleZh": "卡里亚女海督",
+    "Quality": 2,
+    "ArmyType": 4,
+    "FitArmyId": 400008,
+    "BattleAbility": 51,
+    "ExtendBattleAbility": 40,
+    "MuseumAbility": [
+      72,
+      76,
+      88,
+      75,
+      80
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 25,
+    "InitMilitary": 5,
+    "CostMedals": 430,
+    "CostGold": 53200,
+    "ArenaHonor": 127,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880011,
+      218,
+      226,
+      40064,
+      17401
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880011,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "阿尔特米西亚一世·撞角制海",
+      "descZh": "「卡里亚女海督」专属被动特质：强化海军作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59012,
+    "nameZh": "布拉西达斯",
+    "titleZh": "色雷斯疾风",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400005,
+    "BattleAbility": 51,
+    "ExtendBattleAbility": 49,
+    "MuseumAbility": [
+      76,
+      80,
+      80,
+      71,
+      76
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 6,
+    "CostMedals": 540,
+    "CostGold": 62200,
+    "ArenaHonor": 121,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880012,
+      66104,
+      11804,
+      40102,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880012,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "布拉西达斯·破阵锐锋",
+      "descZh": "「色雷斯疾风」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59013,
+    "nameZh": "亚西比德",
+    "titleZh": "爱琴海变局操盘手",
+    "Quality": 2,
+    "ArmyType": 4,
+    "FitArmyId": 400008,
+    "BattleAbility": 43,
+    "ExtendBattleAbility": 53,
+    "MuseumAbility": [
+      83,
+      85,
+      81,
+      83,
+      75
+    ],
+    "InitTitleLv": 10,
+    "MaxTitleLv": 23,
+    "InitMilitary": 4,
+    "CostMedals": 420,
+    "CostGold": 55000,
+    "ArenaHonor": 105,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880013,
+      13202,
+      212,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880013,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "亚西比德·撞角制海",
+      "descZh": "「爱琴海变局操盘手」专属被动特质：强化海军与骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59014,
+    "nameZh": "吕山德",
+    "titleZh": "羊河终结者",
+    "Quality": 2,
+    "ArmyType": 4,
+    "FitArmyId": 400008,
+    "BattleAbility": 39,
+    "ExtendBattleAbility": 37,
+    "MuseumAbility": [
+      73,
+      73,
+      86,
+      81,
+      74
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 5,
+    "CostMedals": 480,
+    "CostGold": 62200,
+    "ArenaHonor": 107,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880014,
+      220,
+      212,
+      17101,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880014,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "吕山德·撞角制海",
+      "descZh": "「羊河终结者」专属被动特质：强化海军作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59015,
+    "nameZh": "伊巴密浓达",
+    "titleZh": "斜线阵宗师",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400004,
+    "BattleAbility": 55,
+    "ExtendBattleAbility": 58,
+    "MuseumAbility": [
+      92,
+      95,
+      91,
+      99,
+      99
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 29,
+    "InitMilitary": 7,
+    "CostMedals": 900,
+    "CostGold": 88000,
+    "ArenaHonor": 174,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880015,
+      66104,
+      292,
+      17101,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880015,
+      "archetype": "royal_cmd",
+      "templateSkillId": 40102,
+      "iconSource": "skill_royal_cry_256.png",
+      "nameZh": "伊巴密浓达·统帅号令",
+      "descZh": "「斜线阵宗师」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59016,
+    "nameZh": "腓力二世",
+    "titleZh": "萨里莎改革君王",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 65,
+    "ExtendBattleAbility": 68,
+    "MuseumAbility": [
+      83,
+      91,
+      83,
+      88,
+      89
+    ],
+    "InitTitleLv": 13,
+    "MaxTitleLv": 26,
+    "InitMilitary": 5,
+    "CostMedals": 840,
+    "CostGold": 80000,
+    "ArenaHonor": 177,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880016,
+      66104,
+      291,
+      40071,
+      17002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880016,
+      "archetype": "royal_cmd",
+      "templateSkillId": 40102,
+      "iconSource": "skill_royal_cry_256.png",
+      "nameZh": "腓力二世·统帅号令",
+      "descZh": "「萨里莎改革君王」专属被动特质：强化步兵与骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59017,
+    "nameZh": "亚历山大三世",
+    "titleZh": "亚细亚征服者",
+    "Quality": 1,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 66,
+    "ExtendBattleAbility": 57,
+    "MuseumAbility": [
+      89,
+      85,
+      79,
+      85,
+      84
+    ],
+    "InitTitleLv": 14,
+    "MaxTitleLv": 27,
+    "InitMilitary": 6,
+    "CostMedals": 760,
+    "CostGold": 86000,
+    "ArenaHonor": 157,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880017,
+      232,
+      12302,
+      17101,
+      17002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880017,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "亚历山大三世·铁骑踏破",
+      "descZh": "「亚细亚征服者」专属被动特质：强化骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59018,
+    "nameZh": "帕曼纽",
+    "titleZh": "左翼铁砧老帅",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 54,
+    "ExtendBattleAbility": 42,
+    "MuseumAbility": [
+      86,
+      94,
+      78,
+      75,
+      76
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 6,
+    "CostMedals": 420,
+    "CostGold": 64000,
+    "ArenaHonor": 130,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880018,
+      11303,
+      11803,
+      40062,
+      18101
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880018,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "帕曼纽·破阵锐锋",
+      "descZh": "「左翼铁砧老帅」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59019,
+    "nameZh": "大流士三世",
+    "titleZh": "万王之王的末裔",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400002,
+    "BattleAbility": 36,
+    "ExtendBattleAbility": 37,
+    "MuseumAbility": [
+      72,
+      72,
+      64,
+      71,
+      69
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 3,
+    "CostMedals": 350,
+    "CostGold": 30600,
+    "ArenaHonor": 71,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880019,
+      14504,
+      15604,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880019,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "大流士三世·疾驱冲阵",
+      "descZh": "「万王之王的末裔」专属被动特质：强化骑兵与战车作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59020,
+    "nameZh": "波鲁斯",
+    "titleZh": "五河战象之王",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400012,
+    "BattleAbility": 45,
+    "ExtendBattleAbility": 51,
+    "MuseumAbility": [
+      77,
+      90,
+      81,
+      86,
+      82
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 5,
+    "CostMedals": 570,
+    "CostGold": 65800,
+    "ArenaHonor": 115,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880020,
+      232,
+      12104,
+      40088,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880020,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "波鲁斯·疾驱冲阵",
+      "descZh": "「五河战象之王」专属被动特质：强化战象与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59021,
+    "nameZh": "安提柯一世",
+    "titleZh": "独眼霸主",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 38,
+    "ExtendBattleAbility": 38,
+    "MuseumAbility": [
+      81,
+      79,
+      68,
+      72,
+      74
+    ],
+    "InitTitleLv": 10,
+    "MaxTitleLv": 23,
+    "InitMilitary": 6,
+    "CostMedals": 500,
+    "CostGold": 64000,
+    "ArenaHonor": 108,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880021,
+      16104,
+      11803,
+      40102,
+      18101
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880021,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "安提柯一世·破阵锐锋",
+      "descZh": "「独眼霸主」专属被动特质：强化步兵与骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59022,
+    "nameZh": "塞琉古一世",
+    "titleZh": "胜利者与百城之主",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400012,
+    "BattleAbility": 47,
+    "ExtendBattleAbility": 43,
+    "MuseumAbility": [
+      72,
+      78,
+      80,
+      71,
+      74
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 4,
+    "CostMedals": 480,
+    "CostGold": 58600,
+    "ArenaHonor": 123,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880022,
+      12403,
+      297,
+      17101
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880022,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "塞琉古一世·疾驱冲阵",
+      "descZh": "「胜利者与百城之主」专属被动特质：强化骑兵与战象作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59023,
+    "nameZh": "皮洛士",
+    "titleZh": "摩罗西亚雄鹰",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 54,
+    "ExtendBattleAbility": 58,
+    "MuseumAbility": [
+      83,
+      93,
+      80,
+      80,
+      92
+    ],
+    "InitTitleLv": 15,
+    "MaxTitleLv": 29,
+    "InitMilitary": 6,
+    "CostMedals": 920,
+    "CostGold": 92000,
+    "ArenaHonor": 166,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880023,
+      66104,
+      292,
+      40088,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880023,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "皮洛士·疾驱冲阵",
+      "descZh": "「摩罗西亚雄鹰」专属被动特质：强化步兵与战象作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59024,
+    "nameZh": "汉尼拔·巴卡",
+    "titleZh": "阿尔卑斯雷霆",
+    "Quality": 1,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 64,
+    "ExtendBattleAbility": 49,
+    "MuseumAbility": [
+      81,
+      77,
+      88,
+      76,
+      83
+    ],
+    "InitTitleLv": 16,
+    "MaxTitleLv": 26,
+    "InitMilitary": 7,
+    "CostMedals": 700,
+    "CostGold": 94000,
+    "ArenaHonor": 176,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880024,
+      12403,
+      298,
+      40064,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880024,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "汉尼拔·巴卡·铁骑踏破",
+      "descZh": "「阿尔卑斯雷霆」专属被动特质：强化骑兵与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59025,
+    "nameZh": "大西庇阿",
+    "titleZh": "阿非利加征服者",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400014,
+    "BattleAbility": 55,
+    "ExtendBattleAbility": 58,
+    "MuseumAbility": [
+      96,
+      86,
+      80,
+      87,
+      94
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 27,
+    "InitMilitary": 5,
+    "CostMedals": 800,
+    "CostGold": 68000,
+    "ArenaHonor": 167,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880025,
+      16104,
+      292,
+      40102,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880025,
+      "archetype": "royal_cmd",
+      "templateSkillId": 40102,
+      "iconSource": "skill_royal_cry_256.png",
+      "nameZh": "大西庇阿·统帅号令",
+      "descZh": "「阿非利加征服者」专属被动特质：强化步兵与骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59026,
+    "nameZh": "费边·马克西姆斯",
+    "titleZh": "罗马之盾（迁延者）",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400014,
+    "BattleAbility": 40,
+    "ExtendBattleAbility": 48,
+    "MuseumAbility": [
+      73,
+      78,
+      83,
+      75,
+      77
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 5,
+    "CostMedals": 500,
+    "CostGold": 60400,
+    "ArenaHonor": 110,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880026,
+      11304,
+      11804,
+      40102,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880026,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "费边·马克西姆斯·破阵锐锋",
+      "descZh": "「罗马之盾（迁延者）」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59027,
+    "nameZh": "马西尼萨",
+    "titleZh": "努米底亚雄主",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400015,
+    "BattleAbility": 53,
+    "ExtendBattleAbility": 51,
+    "MuseumAbility": [
+      78,
+      83,
+      73,
+      78,
+      74
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 25,
+    "InitMilitary": 6,
+    "CostMedals": 520,
+    "CostGold": 65800,
+    "ArenaHonor": 123,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880027,
+      231,
+      12302,
+      40056,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880027,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "马西尼萨·铁骑踏破",
+      "descZh": "「努米底亚雄主」专属被动特质：强化骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59028,
+    "nameZh": "小西庇阿",
+    "titleZh": "双城倾覆者",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400013,
+    "BattleAbility": 47,
+    "ExtendBattleAbility": 43,
+    "MuseumAbility": [
+      73,
+      71,
+      73,
+      70,
+      76
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 4,
+    "CostMedals": 550,
+    "CostGold": 51400,
+    "ArenaHonor": 123,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880028,
+      285,
+      11503,
+      40071
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880028,
+      "archetype": "siege",
+      "templateSkillId": 904,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "小西庇阿·破城重械",
+      "descZh": "「双城倾覆者」专属被动特质：强化攻城与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59029,
+    "nameZh": "尤利乌斯·凯撒",
+    "titleZh": "神速统帅",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 58,
+    "ExtendBattleAbility": 51,
+    "MuseumAbility": [
+      97,
+      89,
+      91,
+      88,
+      99
+    ],
+    "InitTitleLv": 16,
+    "MaxTitleLv": 27,
+    "InitMilitary": 6,
+    "CostMedals": 960,
+    "CostGold": 78000,
+    "ArenaHonor": 177,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880029,
+      11303,
+      291,
+      40062,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880029,
+      "archetype": "siege",
+      "templateSkillId": 904,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "尤利乌斯·凯撒·破城重械",
+      "descZh": "「神速统帅」专属被动特质：强化步兵与攻城作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59030,
+    "nameZh": "格奈乌斯·庞培",
+    "titleZh": "东方组织者（大庞培）",
+    "Quality": 1,
+    "ArmyType": 4,
+    "FitArmyId": 400016,
+    "BattleAbility": 56,
+    "ExtendBattleAbility": 54,
+    "MuseumAbility": [
+      83,
+      82,
+      88,
+      88,
+      93
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 28,
+    "InitMilitary": 7,
+    "CostMedals": 720,
+    "CostGold": 84000,
+    "ArenaHonor": 168,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880030,
+      13203,
+      212,
+      17101,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880030,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "格奈乌斯·庞培·撞角制海",
+      "descZh": "「东方组织者（大庞培）」专属被动特质：强化海军与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59031,
+    "nameZh": "维钦托利",
+    "titleZh": "全高卢抗罗盟主",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400015,
+    "BattleAbility": 54,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      75,
+      87,
+      84,
+      74,
+      85
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 25,
+    "InitMilitary": 4,
+    "CostMedals": 460,
+    "CostGold": 46000,
+    "ArenaHonor": 108,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880031,
+      12404,
+      12302,
+      17101
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880031,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "维钦托利·铁骑踏破",
+      "descZh": "「全高卢抗罗盟主」专属被动特质：强化骑兵与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59032,
+    "nameZh": "马库斯·阿格里帕",
+    "titleZh": "海冠元勋",
+    "Quality": 1,
+    "ArmyType": 4,
+    "FitArmyId": 400018,
+    "BattleAbility": 71,
+    "ExtendBattleAbility": 58,
+    "MuseumAbility": [
+      88,
+      93,
+      94,
+      93,
+      99
+    ],
+    "InitTitleLv": 14,
+    "MaxTitleLv": 26,
+    "InitMilitary": 6,
+    "CostMedals": 760,
+    "CostGold": 80000,
+    "ArenaHonor": 148,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880032,
+      220,
+      212,
+      40062,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880032,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "马库斯·阿格里帕·撞角制海",
+      "descZh": "「海冠元勋」专属被动特质：强化海军与攻城作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59033,
+    "nameZh": "阿米尼乌斯",
+    "titleZh": "日耳曼解放者",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 36,
+    "ExtendBattleAbility": 42,
+    "MuseumAbility": [
+      69,
+      73,
+      76,
+      67,
+      75
+    ],
+    "InitTitleLv": 10,
+    "MaxTitleLv": 23,
+    "InitMilitary": 6,
+    "CostMedals": 450,
+    "CostGold": 49600,
+    "ArenaHonor": 112,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880033,
+      66104,
+      11504,
+      40102,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880033,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "阿米尼乌斯·破阵锐锋",
+      "descZh": "「日耳曼解放者」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59034,
+    "nameZh": "图拉真",
+    "titleZh": "至善元首",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 78,
+    "ExtendBattleAbility": 49,
+    "MuseumAbility": [
+      91,
+      90,
+      99,
+      95,
+      95
+    ],
+    "InitTitleLv": 16,
+    "MaxTitleLv": 28,
+    "InitMilitary": 5,
+    "CostMedals": 820,
+    "CostGold": 70000,
+    "ArenaHonor": 162,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880034,
+      66104,
+      257,
+      40064,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880034,
+      "archetype": "siege",
+      "templateSkillId": 904,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "图拉真·破城重械",
+      "descZh": "「至善元首」专属被动特质：强化步兵与攻城作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59035,
+    "nameZh": "马可·奥勒留",
+    "titleZh": "戎幕哲人帝王",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 44,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      82,
+      94,
+      87,
+      77,
+      81
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 25,
+    "InitMilitary": 5,
+    "CostMedals": 420,
+    "CostGold": 46000,
+    "ArenaHonor": 128,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880035,
+      11304,
+      256,
+      40062,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880035,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "马可·奥勒留·破阵锐锋",
+      "descZh": "「戎幕哲人帝王」专属被动特质：强化步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59036,
+    "nameZh": "沙普尔一世",
+    "titleZh": "伊朗与非伊朗万王之王",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 42,
+    "ExtendBattleAbility": 54,
+    "MuseumAbility": [
+      84,
+      86,
+      76,
+      81,
+      75
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 6,
+    "CostMedals": 530,
+    "CostGold": 56800,
+    "ArenaHonor": 112,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880036,
+      232,
+      15604,
+      40088,
+      18801
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880036,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "沙普尔一世·铁骑踏破",
+      "descZh": "「伊朗与非伊朗万王之王」专属被动特质：强化骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59037,
+    "nameZh": "奥登纳图斯",
+    "titleZh": "全东方统制官",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 34,
+    "ExtendBattleAbility": 43,
+    "MuseumAbility": [
+      64,
+      71,
+      63,
+      62,
+      65
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 3,
+    "CostMedals": 350,
+    "CostGold": 40200,
+    "ArenaHonor": 81,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880037,
+      12403,
+      68006,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880037,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "奥登纳图斯·铁骑踏破",
+      "descZh": "「全东方统制官」专属被动特质：强化骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59038,
+    "nameZh": "芝诺比娅",
+    "titleZh": "帕尔米拉奥古斯塔",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 35,
+    "ExtendBattleAbility": 40,
+    "MuseumAbility": [
+      68,
+      67,
+      75,
+      74,
+      68
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 5,
+    "CostMedals": 430,
+    "CostGold": 46000,
+    "ArenaHonor": 111,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880038,
+      12403,
+      15604,
+      17101,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880038,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "芝诺比娅·铁骑踏破",
+      "descZh": "「帕尔米拉奥古斯塔」专属被动特质：强化骑兵与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59039,
+    "nameZh": "奥勒良",
+    "titleZh": "世界重建者",
+    "Quality": 1,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 58,
+    "ExtendBattleAbility": 54,
+    "MuseumAbility": [
+      91,
+      84,
+      80,
+      80,
+      90
+    ],
+    "InitTitleLv": 16,
+    "MaxTitleLv": 29,
+    "InitMilitary": 7,
+    "CostMedals": 840,
+    "CostGold": 96000,
+    "ArenaHonor": 170,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880039,
+      12503,
+      12302,
+      40056,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880039,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "奥勒良·铁骑踏破",
+      "descZh": "「世界重建者」专属被动特质：强化骑兵与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59040,
+    "nameZh": "君士坦丁一世",
+    "titleZh": "新罗马缔造者",
+    "Quality": 1,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 81,
+    "ExtendBattleAbility": 57,
+    "MuseumAbility": [
+      83,
+      79,
+      76,
+      88,
+      88
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 26,
+    "InitMilitary": 5,
+    "CostMedals": 800,
+    "CostGold": 86000,
+    "ArenaHonor": 165,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880040,
+      232,
+      12103,
+      40102,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880040,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "君士坦丁一世·铁骑踏破",
+      "descZh": "「新罗马缔造者」专属被动特质：强化骑兵与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59041,
+    "nameZh": "斯提里科",
+    "titleZh": "半蛮族的帝国护盾",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400020,
+    "BattleAbility": 73,
+    "ExtendBattleAbility": 52,
+    "MuseumAbility": [
+      95,
+      91,
+      87,
+      94,
+      87
+    ],
+    "InitTitleLv": 13,
+    "MaxTitleLv": 27,
+    "InitMilitary": 6,
+    "CostMedals": 840,
+    "CostGold": 68000,
+    "ArenaHonor": 157,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880041,
+      11304,
+      257,
+      40056,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880041,
+      "archetype": "royal_cmd",
+      "templateSkillId": 40102,
+      "iconSource": "skill_royal_cry_256.png",
+      "nameZh": "斯提里科·统帅号令",
+      "descZh": "「半蛮族的帝国护盾」专属被动特质：强化步兵与骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59042,
+    "nameZh": "亚拉里克一世",
+    "titleZh": "巴尔提破城王",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400020,
+    "BattleAbility": 44,
+    "ExtendBattleAbility": 42,
+    "MuseumAbility": [
+      82,
+      89,
+      82,
+      78,
+      88
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 6,
+    "CostMedals": 440,
+    "CostGold": 49600,
+    "ArenaHonor": 106,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880042,
+      11303,
+      11504,
+      17101,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880042,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "亚拉里克一世·破阵锐锋",
+      "descZh": "「巴尔提破城王」专属被动特质：强化步兵与骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59043,
+    "nameZh": "帕特洛克罗斯",
+    "titleZh": "阿喀琉斯挚友",
+    "Quality": 4,
+    "ArmyType": 2,
+    "FitArmyId": 400002,
+    "BattleAbility": 19,
+    "ExtendBattleAbility": 29,
+    "MuseumAbility": [
+      57,
+      66,
+      54,
+      66,
+      56
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 17,
+    "InitMilitary": 2,
+    "CostMedals": 130,
+    "CostGold": 26000,
+    "ArenaHonor": 46,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880043,
+      12404,
+      2833
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880043,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "帕特洛克罗斯·疾驱冲阵",
+      "descZh": "「阿喀琉斯挚友」专属被动特质：强化战车与重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59044,
+    "nameZh": "大埃阿斯",
+    "titleZh": "阿开亚壁垒",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 38,
+    "ExtendBattleAbility": 28,
+    "MuseumAbility": [
+      73,
+      84,
+      77,
+      75,
+      78
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 18,
+    "InitMilitary": 4,
+    "CostMedals": 300,
+    "CostGold": 32200,
+    "ArenaHonor": 67,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880044,
+      16103,
+      11504,
+      40064,
+      17401
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880044,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "大埃阿斯·破阵锐锋",
+      "descZh": "「阿开亚壁垒」专属被动特质：强化重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59045,
+    "nameZh": "墨涅拉奥斯",
+    "titleZh": "善啸战阵王",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 27,
+    "ExtendBattleAbility": 45,
+    "MuseumAbility": [
+      68,
+      83,
+      67,
+      67,
+      75
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 5,
+    "CostMedals": 230,
+    "CostGold": 43400,
+    "ArenaHonor": 84,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880045,
+      11304,
+      292,
+      40062
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880045,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "墨涅拉奥斯·疾驱冲阵",
+      "descZh": "「善啸战阵王」专属被动特质：强化重步兵与战车作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59046,
+    "nameZh": "狄奥墨得斯",
+    "titleZh": "破阵猛士",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400002,
+    "BattleAbility": 19,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      59,
+      63,
+      60,
+      56,
+      65
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 3,
+    "CostMedals": 290,
+    "CostGold": 29000,
+    "ArenaHonor": 76,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880046,
+      12404,
+      298,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880046,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "狄奥墨得斯·疾驱冲阵",
+      "descZh": "「破阵猛士」专属被动特质：强化战车与步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59047,
+    "nameZh": "涅斯托尔",
+    "titleZh": "格雷尼亚骑士长老",
+    "Quality": 4,
+    "ArmyType": 2,
+    "FitArmyId": 400002,
+    "BattleAbility": 16,
+    "ExtendBattleAbility": 28,
+    "MuseumAbility": [
+      57,
+      59,
+      54,
+      48,
+      53
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 17,
+    "InitMilitary": 3,
+    "CostMedals": 190,
+    "CostGold": 21500,
+    "ArenaHonor": 48,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880047,
+      16503,
+      40088
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880047,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "涅斯托尔·疾驱冲阵",
+      "descZh": "「格雷尼亚骑士长老」专属被动特质：强化战车与统帅辅佐作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59048,
+    "nameZh": "普罗忒西拉奥斯",
+    "titleZh": "踏岸第一人",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 18,
+    "ExtendBattleAbility": 20,
+    "MuseumAbility": [
+      63,
+      69,
+      62,
+      55,
+      52
+    ],
+    "InitTitleLv": 4,
+    "MaxTitleLv": 14,
+    "InitMilitary": 4,
+    "CostMedals": 170,
+    "CostGold": 24500,
+    "ArenaHonor": 50,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880048,
+      11303,
+      291,
+      19901
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880048,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "普罗忒西拉奥斯·破阵锐锋",
+      "descZh": "「踏岸第一人」专属被动特质：强化抢滩轻重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59049,
+    "nameZh": "普里阿摩斯",
+    "titleZh": "伊利昂老王",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 13,
+    "ExtendBattleAbility": 26,
+    "MuseumAbility": [
+      56,
+      51,
+      46,
+      56,
+      51
+    ],
+    "InitTitleLv": 5,
+    "MaxTitleLv": 15,
+    "InitMilitary": 2,
+    "CostMedals": 170,
+    "CostGold": 21500,
+    "ArenaHonor": 45,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880049,
+      16104,
+      291
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880049,
+      "archetype": "defense",
+      "templateSkillId": 16104,
+      "iconSource": "equip_tusk_helmet_256.png",
+      "nameZh": "普里阿摩斯·坚壁固守",
+      "descZh": "「伊利昂老王」专属被动特质：强化城防统帅作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59050,
+    "nameZh": "萨尔珀冬",
+    "titleZh": "吕基亚柱石",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 19,
+    "ExtendBattleAbility": 26,
+    "MuseumAbility": [
+      64,
+      67,
+      64,
+      65,
+      60
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 4,
+    "CostMedals": 270,
+    "CostGold": 29000,
+    "ArenaHonor": 70,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880050,
+      16104,
+      11703,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880050,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "萨尔珀冬·破阵锐锋",
+      "descZh": "「吕基亚柱石」专属被动特质：强化重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59051,
+    "nameZh": "格劳科斯",
+    "titleZh": "金甲重义者",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 10,
+    "ExtendBattleAbility": 18,
+    "MuseumAbility": [
+      58,
+      66,
+      54,
+      65,
+      57
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 17,
+    "InitMilitary": 4,
+    "CostMedals": 140,
+    "CostGold": 18500,
+    "ArenaHonor": 42,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880051,
+      11204,
+      19901
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880051,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "格劳科斯·破阵锐锋",
+      "descZh": "「金甲重义者」专属被动特质：强化重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59052,
+    "nameZh": "涅奥普托勒摩斯",
+    "titleZh": "红发破城嗣子",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400001,
+    "BattleAbility": 22,
+    "ExtendBattleAbility": 33,
+    "MuseumAbility": [
+      66,
+      67,
+      59,
+      58,
+      62
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 18,
+    "InitMilitary": 3,
+    "CostMedals": 270,
+    "CostGold": 40200,
+    "ArenaHonor": 91,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880052,
+      11303,
+      11702,
+      17301,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880052,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "涅奥普托勒摩斯·破阵锐锋",
+      "descZh": "「红发破城嗣子」专属被动特质：强化突击重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59053,
+    "nameZh": "忒勒玛科斯",
+    "titleZh": "守家少主",
+    "Quality": 4,
+    "ArmyType": 3,
+    "FitArmyId": 400006,
+    "BattleAbility": 15,
+    "ExtendBattleAbility": 19,
+    "MuseumAbility": [
+      55,
+      48,
+      54,
+      47,
+      53
+    ],
+    "InitTitleLv": 5,
+    "MaxTitleLv": 15,
+    "InitMilitary": 3,
+    "CostMedals": 160,
+    "CostGold": 29000,
+    "ArenaHonor": 49,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880053,
+      183,
+      67635
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880053,
+      "archetype": "ranged",
+      "templateSkillId": 67630,
+      "iconSource": "skill_spear_volley_256.png",
+      "nameZh": "忒勒玛科斯·齐射遏敌",
+      "descZh": "「守家少主」专属被动特质：强化轻步兵与弓手作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59054,
+    "nameZh": "大流士一世",
+    "titleZh": "万王之王",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 55,
+    "ExtendBattleAbility": 37,
+    "MuseumAbility": [
+      78,
+      89,
+      83,
+      77,
+      85
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 6,
+    "CostMedals": 510,
+    "CostGold": 62200,
+    "ArenaHonor": 117,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880054,
+      232,
+      15603,
+      40062,
+      17401
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880054,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "大流士一世·铁骑踏破",
+      "descZh": "「万王之王」专属被动特质：强化弓骑与大军团后勤作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59055,
+    "nameZh": "薛西斯一世",
+    "titleZh": "跨海征西王",
+    "Quality": 3,
+    "ArmyType": 4,
+    "FitArmyId": 400008,
+    "BattleAbility": 26,
+    "ExtendBattleAbility": 35,
+    "MuseumAbility": [
+      73,
+      77,
+      80,
+      70,
+      68
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 3,
+    "CostMedals": 250,
+    "CostGold": 43400,
+    "ArenaHonor": 83,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880055,
+      322,
+      225,
+      40064
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880055,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "薛西斯一世·撞角制海",
+      "descZh": "「跨海征西王」专属被动特质：强化不死军步兵与大舰队动员作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59056,
+    "nameZh": "马多尼乌斯",
+    "titleZh": "留守远征统帅",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 21,
+    "ExtendBattleAbility": 34,
+    "MuseumAbility": [
+      67,
+      69,
+      59,
+      71,
+      64
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 18,
+    "InitMilitary": 4,
+    "CostMedals": 250,
+    "CostGold": 41800,
+    "ArenaHonor": 72,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880056,
+      12404,
+      297,
+      17301,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880056,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "马多尼乌斯·铁骑踏破",
+      "descZh": "「留守远征统帅」专属被动特质：强化波斯精锐骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59057,
+    "nameZh": "阿里斯提德",
+    "titleZh": "公正者",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400004,
+    "BattleAbility": 23,
+    "ExtendBattleAbility": 30,
+    "MuseumAbility": [
+      67,
+      69,
+      61,
+      70,
+      74
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 5,
+    "CostMedals": 340,
+    "CostGold": 35400,
+    "ArenaHonor": 92,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880057,
+      286,
+      292,
+      40064
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880057,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "阿里斯提德·破阵锐锋",
+      "descZh": "「公正者」专属被动特质：强化重装步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59058,
+    "nameZh": "德摩斯梯尼（将军）",
+    "titleZh": "皮洛斯奇谋将",
+    "Quality": 3,
+    "ArmyType": 3,
+    "FitArmyId": 400006,
+    "BattleAbility": 38,
+    "ExtendBattleAbility": 45,
+    "MuseumAbility": [
+      76,
+      72,
+      80,
+      65,
+      78
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 3,
+    "CostMedals": 320,
+    "CostGold": 43400,
+    "ArenaHonor": 67,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880058,
+      2865,
+      67858,
+      40062
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880058,
+      "archetype": "ranged",
+      "templateSkillId": 67630,
+      "iconSource": "skill_spear_volley_256.png",
+      "nameZh": "德摩斯梯尼（将军）·齐射遏敌",
+      "descZh": "「皮洛斯奇谋将」专属被动特质：强化轻盾标枪兵与两栖奇袭作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59059,
+    "nameZh": "克里昂",
+    "titleZh": "主战鹰派",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400004,
+    "BattleAbility": 19,
+    "ExtendBattleAbility": 18,
+    "MuseumAbility": [
+      61,
+      71,
+      61,
+      66,
+      59
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 17,
+    "InitMilitary": 3,
+    "CostMedals": 140,
+    "CostGold": 24500,
+    "ArenaHonor": 44,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880059,
+      11304,
+      17002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880059,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "克里昂·破阵锐锋",
+      "descZh": "「主战鹰派」专属被动特质：强化步兵强攻作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59060,
+    "nameZh": "尼基阿斯",
+    "titleZh": "审慎缔和者",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400004,
+    "BattleAbility": 10,
+    "ExtendBattleAbility": 34,
+    "MuseumAbility": [
+      56,
+      64,
+      63,
+      73,
+      67
+    ],
+    "InitTitleLv": 4,
+    "MaxTitleLv": 14,
+    "InitMilitary": 4,
+    "CostMedals": 220,
+    "CostGold": 18500,
+    "ArenaHonor": 44,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880060,
+      286,
+      292,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880060,
+      "archetype": "defense",
+      "templateSkillId": 16104,
+      "iconSource": "equip_tusk_helmet_256.png",
+      "nameZh": "尼基阿斯·坚壁固守",
+      "descZh": "「审慎缔和者」专属被动特质：强化重步兵筑垒围城作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59061,
+    "nameZh": "古利普斯",
+    "titleZh": "叙拉古救星",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 18,
+    "ExtendBattleAbility": 39,
+    "MuseumAbility": [
+      59,
+      66,
+      61,
+      65,
+      61
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 3,
+    "CostMedals": 270,
+    "CostGold": 33800,
+    "ArenaHonor": 87,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880061,
+      16504,
+      12104,
+      18101
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880061,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "古利普斯·铁骑踏破",
+      "descZh": "「叙拉古救星」专属被动特质：强化筑墙反围困与步骑协同作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59062,
+    "nameZh": "佩洛皮达斯",
+    "titleZh": "圣队之锋",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400004,
+    "BattleAbility": 44,
+    "ExtendBattleAbility": 38,
+    "MuseumAbility": [
+      86,
+      89,
+      74,
+      76,
+      80
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 5,
+    "CostMedals": 520,
+    "CostGold": 49600,
+    "ArenaHonor": 112,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880062,
+      11303,
+      11804,
+      40102,
+      18801
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880062,
+      "archetype": "phalanx",
+      "templateSkillId": 66104,
+      "iconSource": "skill_shield_wall_256.png",
+      "nameZh": "佩洛皮达斯·方阵壁垒",
+      "descZh": "「圣队之锋」专属被动特质：强化圣队精锐重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59063,
+    "nameZh": "克拉特鲁斯",
+    "titleZh": "爱王者",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 29,
+    "ExtendBattleAbility": 35,
+    "MuseumAbility": [
+      68,
+      70,
+      57,
+      66,
+      58
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 5,
+    "CostMedals": 250,
+    "CostGold": 43400,
+    "ArenaHonor": 86,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880063,
+      11304,
+      249,
+      40064
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880063,
+      "archetype": "phalanx",
+      "templateSkillId": 66104,
+      "iconSource": "skill_shield_wall_256.png",
+      "nameZh": "克拉特鲁斯·方阵壁垒",
+      "descZh": "「爱王者」专属被动特质：强化马其顿方阵与持盾卫队作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59064,
+    "nameZh": "科伊诺斯",
+    "titleZh": "希达斯皮斯侧击名将",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 18,
+    "ExtendBattleAbility": 32,
+    "MuseumAbility": [
+      67,
+      60,
+      67,
+      57,
+      57
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 18,
+    "InitMilitary": 3,
+    "CostMedals": 290,
+    "CostGold": 38600,
+    "ArenaHonor": 75,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880064,
+      286,
+      11702,
+      40064,
+      17401
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880064,
+      "archetype": "phalanx",
+      "templateSkillId": 66104,
+      "iconSource": "skill_shield_wall_256.png",
+      "nameZh": "科伊诺斯·方阵壁垒",
+      "descZh": "「希达斯皮斯侧击名将」专属被动特质：强化方阵步兵与机动骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59065,
+    "nameZh": "欧迈尼斯",
+    "titleZh": "书生智帅",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 44,
+    "ExtendBattleAbility": 42,
+    "MuseumAbility": [
+      78,
+      82,
+      84,
+      87,
+      77
+    ],
+    "InitTitleLv": 10,
+    "MaxTitleLv": 23,
+    "InitMilitary": 5,
+    "CostMedals": 560,
+    "CostGold": 49600,
+    "ArenaHonor": 128,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880065,
+      12504,
+      15603,
+      40056,
+      18101
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880065,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "欧迈尼斯·铁骑踏破",
+      "descZh": "「书生智帅」专属被动特质：强化精锐骑兵与银盾老兵调遣作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59066,
+    "nameZh": "德米特里一世",
+    "titleZh": "攻城者",
+    "Quality": 2,
+    "ArmyType": 4,
+    "FitArmyId": 400008,
+    "BattleAbility": 53,
+    "ExtendBattleAbility": 37,
+    "MuseumAbility": [
+      74,
+      80,
+      85,
+      72,
+      80
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 6,
+    "CostMedals": 410,
+    "CostGold": 47800,
+    "ArenaHonor": 123,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880066,
+      13202,
+      224,
+      40102,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880066,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "德米特里一世·撞角制海",
+      "descZh": "「攻城者」专属被动特质：强化巨型攻城器械与重桨战舰作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59067,
+    "nameZh": "利西马科斯",
+    "titleZh": "色雷斯铁盾王",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400009,
+    "BattleAbility": 26,
+    "ExtendBattleAbility": 37,
+    "MuseumAbility": [
+      70,
+      66,
+      73,
+      71,
+      65
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 3,
+    "CostMedals": 240,
+    "CostGold": 30600,
+    "ArenaHonor": 77,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880067,
+      16103,
+      257,
+      40062
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880067,
+      "archetype": "defense",
+      "templateSkillId": 16104,
+      "iconSource": "equip_tusk_helmet_256.png",
+      "nameZh": "利西马科斯·坚壁固守",
+      "descZh": "「色雷斯铁盾王」专属被动特质：强化重步兵防线与战地财政作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59068,
+    "nameZh": "杜伊利乌斯",
+    "titleZh": "米莱海战凯旋者",
+    "Quality": 3,
+    "ArmyType": 4,
+    "FitArmyId": 400016,
+    "BattleAbility": 26,
+    "ExtendBattleAbility": 35,
+    "MuseumAbility": [
+      66,
+      71,
+      70,
+      64,
+      69
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 18,
+    "InitMilitary": 4,
+    "CostMedals": 270,
+    "CostGold": 43400,
+    "ArenaHonor": 89,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880068,
+      14702,
+      303,
+      40064,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880068,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "杜伊利乌斯·撞角制海",
+      "descZh": "「米莱海战凯旋者」专属被动特质：强化接舷乌鸦吊桥战舰作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59069,
+    "nameZh": "雷古鲁斯",
+    "titleZh": "赴死守信执政官",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400014,
+    "BattleAbility": 24,
+    "ExtendBattleAbility": 35,
+    "MuseumAbility": [
+      65,
+      79,
+      71,
+      70,
+      75
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 5,
+    "CostMedals": 320,
+    "CostGold": 43400,
+    "ArenaHonor": 65,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880069,
+      286,
+      11503,
+      17301
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880069,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "雷古鲁斯·破阵锐锋",
+      "descZh": "「赴死守信执政官」专属被动特质：强化军团登陆攻坚作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59070,
+    "nameZh": "哈斯德鲁巴（坎尼骑兵统帅）",
+    "titleZh": "坎尼左翼铁锤",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 24,
+    "ExtendBattleAbility": 45,
+    "MuseumAbility": [
+      64,
+      64,
+      69,
+      64,
+      72
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 3,
+    "CostMedals": 310,
+    "CostGold": 43400,
+    "ArenaHonor": 87,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880070,
+      16503,
+      68007,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880070,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "哈斯德鲁巴（坎尼骑兵统帅）·铁骑踏破",
+      "descZh": "「坎尼左翼铁锤」专属被动特质：强化西班牙与高卢重骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59071,
+    "nameZh": "马哈巴尔",
+    "titleZh": "疾风前锋",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400015,
+    "BattleAbility": 36,
+    "ExtendBattleAbility": 27,
+    "MuseumAbility": [
+      74,
+      71,
+      71,
+      68,
+      70
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 4,
+    "CostMedals": 290,
+    "CostGold": 30600,
+    "ArenaHonor": 65,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880071,
+      14503,
+      297,
+      19901
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880071,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "马哈巴尔·铁骑踏破",
+      "descZh": "「疾风前锋」专属被动特质：强化努米底亚轻骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59072,
+    "nameZh": "埃米利乌斯·保卢斯",
+    "titleZh": "血染坎尼的执政官",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400014,
+    "BattleAbility": 23,
+    "ExtendBattleAbility": 33,
+    "MuseumAbility": [
+      59,
+      58,
+      57,
+      54,
+      59
+    ],
+    "InitTitleLv": 4,
+    "MaxTitleLv": 14,
+    "InitMilitary": 4,
+    "CostMedals": 150,
+    "CostGold": 26000,
+    "ArenaHonor": 48,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880072,
+      285,
+      249,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880072,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "埃米利乌斯·保卢斯·破阵锐锋",
+      "descZh": "「血染坎尼的执政官」专属被动特质：强化军团重步兵与右翼骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59073,
+    "nameZh": "泰伦提乌斯·瓦罗",
+    "titleZh": "收拢残军者",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400014,
+    "BattleAbility": 21,
+    "ExtendBattleAbility": 18,
+    "MuseumAbility": [
+      66,
+      73,
+      57,
+      62,
+      56
+    ],
+    "InitTitleLv": 5,
+    "MaxTitleLv": 15,
+    "InitMilitary": 2,
+    "CostMedals": 210,
+    "CostGold": 27500,
+    "ArenaHonor": 53,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880073,
+      16403,
+      67203
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880073,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "泰伦提乌斯·瓦罗·破阵锐锋",
+      "descZh": "「收拢残军者」专属被动特质：强化大规模军团动员作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59074,
+    "nameZh": "盖乌斯·莱利乌斯",
+    "titleZh": "西庇阿左膀右臂",
+    "Quality": 3,
+    "ArmyType": 4,
+    "FitArmyId": 400018,
+    "BattleAbility": 38,
+    "ExtendBattleAbility": 40,
+    "MuseumAbility": [
+      66,
+      76,
+      76,
+      77,
+      73
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 4,
+    "CostMedals": 240,
+    "CostGold": 35400,
+    "ArenaHonor": 73,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880074,
+      321,
+      224,
+      40062
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880074,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "盖乌斯·莱利乌斯·撞角制海",
+      "descZh": "「西庇阿左膀右臂」专属被动特质：强化舰队协同与侧翼骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59075,
+    "nameZh": "提图斯·拉比努斯",
+    "titleZh": "高卢副帅宿敌",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 34,
+    "ExtendBattleAbility": 43,
+    "MuseumAbility": [
+      66,
+      67,
+      74,
+      61,
+      69
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 5,
+    "CostMedals": 260,
+    "CostGold": 40200,
+    "ArenaHonor": 91,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880075,
+      11303,
+      11503,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880075,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "提图斯·拉比努斯·破阵锐锋",
+      "descZh": "「高卢副帅宿敌」专属被动特质：强化老兵军团与高卢日耳曼骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59076,
+    "nameZh": "马克·安东尼",
+    "titleZh": "腓立比破阵统帅",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 46,
+    "ExtendBattleAbility": 55,
+    "MuseumAbility": [
+      69,
+      70,
+      74,
+      70,
+      68
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 4,
+    "CostMedals": 550,
+    "CostGold": 65800,
+    "ArenaHonor": 108,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880076,
+      16503,
+      12103,
+      18801
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880076,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "马克·安东尼·铁骑踏破",
+      "descZh": "「腓立比破阵统帅」专属被动特质：强化精锐老兵军团与重骑兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59077,
+    "nameZh": "屋大维（奥古斯都）",
+    "titleZh": "第一公民",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 75,
+    "ExtendBattleAbility": 49,
+    "MuseumAbility": [
+      84,
+      86,
+      87,
+      86,
+      97
+    ],
+    "InitTitleLv": 14,
+    "MaxTitleLv": 27,
+    "InitMilitary": 6,
+    "CostMedals": 640,
+    "CostGold": 82000,
+    "ArenaHonor": 159,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880077,
+      16104,
+      11804,
+      19901,
+      17002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880077,
+      "archetype": "logistics",
+      "templateSkillId": 40064,
+      "iconSource": "skill_supply_256.png",
+      "nameZh": "屋大维（奥古斯都）·整军调度",
+      "descZh": "「第一公民」专属被动特质：强化全局战略调度与后勤整合作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59078,
+    "nameZh": "克利奥帕特拉七世",
+    "titleZh": "尼罗河末代女王",
+    "Quality": 2,
+    "ArmyType": 4,
+    "FitArmyId": 400016,
+    "BattleAbility": 54,
+    "ExtendBattleAbility": 41,
+    "MuseumAbility": [
+      77,
+      88,
+      89,
+      81,
+      83
+    ],
+    "InitTitleLv": 11,
+    "MaxTitleLv": 24,
+    "InitMilitary": 6,
+    "CostMedals": 470,
+    "CostGold": 55000,
+    "ArenaHonor": 124,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880078,
+      220,
+      225,
+      40062,
+      18801
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880078,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "克利奥帕特拉七世·撞角制海",
+      "descZh": "「尼罗河末代女王」专属被动特质：强化巨型多桨旗舰舰队与国库补给作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59079,
+    "nameZh": "马库斯·布鲁图斯",
+    "titleZh": "最后共和护法",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 23,
+    "ExtendBattleAbility": 37,
+    "MuseumAbility": [
+      69,
+      70,
+      72,
+      68,
+      65
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 3,
+    "CostMedals": 340,
+    "CostGold": 30600,
+    "ArenaHonor": 92,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880079,
+      11304,
+      292,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880079,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "马库斯·布鲁图斯·破阵锐锋",
+      "descZh": "「最后共和护法」专属被动特质：强化东方军团重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59080,
+    "nameZh": "盖乌斯·卡西乌斯",
+    "titleZh": "老练宿将",
+    "Quality": 4,
+    "ArmyType": 3,
+    "FitArmyId": 400006,
+    "BattleAbility": 20,
+    "ExtendBattleAbility": 35,
+    "MuseumAbility": [
+      52,
+      61,
+      60,
+      47,
+      58
+    ],
+    "InitTitleLv": 4,
+    "MaxTitleLv": 14,
+    "InitMilitary": 3,
+    "CostMedals": 210,
+    "CostGold": 26000,
+    "ArenaHonor": 36,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880080,
+      182,
+      1103,
+      40064
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880080,
+      "archetype": "ranged",
+      "templateSkillId": 67630,
+      "iconSource": "skill_spear_volley_256.png",
+      "nameZh": "盖乌斯·卡西乌斯·齐射遏敌",
+      "descZh": "「老练宿将」专属被动特质：强化弓骑防御与筑垒后勤作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59081,
+    "nameZh": "日耳曼尼库斯",
+    "titleZh": "收复鹰旗者",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 54,
+    "ExtendBattleAbility": 42,
+    "MuseumAbility": [
+      78,
+      91,
+      80,
+      77,
+      84
+    ],
+    "InitTitleLv": 10,
+    "MaxTitleLv": 23,
+    "InitMilitary": 6,
+    "CostMedals": 460,
+    "CostGold": 49600,
+    "ArenaHonor": 130,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880081,
+      11303,
+      11804,
+      40056,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880081,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "日耳曼尼库斯·破阵锐锋",
+      "descZh": "「收复鹰旗者」专属被动特质：强化莱茵野战军团与河海两栖船队作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59082,
+    "nameZh": "瓦鲁斯",
+    "titleZh": "迷林折戟总督",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 8,
+    "ExtendBattleAbility": 31,
+    "MuseumAbility": [
+      56,
+      65,
+      51,
+      59,
+      62
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 16,
+    "InitMilitary": 2,
+    "CostMedals": 220,
+    "CostGold": 26000,
+    "ArenaHonor": 40,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880082,
+      16403,
+      291,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880082,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "瓦鲁斯·破阵锐锋",
+      "descZh": "「迷林折戟总督」专属被动特质：强化边疆驻屯军团作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59083,
+    "nameZh": "苏埃托尼乌斯·保利努斯",
+    "titleZh": "不列颠镇边名帅",
+    "Quality": 3,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 37,
+    "ExtendBattleAbility": 34,
+    "MuseumAbility": [
+      65,
+      77,
+      69,
+      75,
+      75
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 21,
+    "InitMilitary": 4,
+    "CostMedals": 290,
+    "CostGold": 41800,
+    "ArenaHonor": 66,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880083,
+      16403,
+      257,
+      19901
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880083,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "苏埃托尼乌斯·保利努斯·破阵锐锋",
+      "descZh": "「不列颠镇边名帅」专属被动特质：强化狭道楔形重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59084,
+    "nameZh": "布狄卡",
+    "titleZh": "复仇战车女王",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400002,
+    "BattleAbility": 49,
+    "ExtendBattleAbility": 38,
+    "MuseumAbility": [
+      79,
+      79,
+      78,
+      71,
+      77
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 6,
+    "CostMedals": 530,
+    "CostGold": 64000,
+    "ArenaHonor": 125,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880084,
+      232,
+      12103,
+      40056,
+      40058
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880084,
+      "archetype": "chariot",
+      "templateSkillId": 232,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "布狄卡·疾驱冲阵",
+      "descZh": "「复仇战车女王」专属被动特质：强化凯尔特双马战车与狂热步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59085,
+    "nameZh": "德凯巴鲁斯",
+    "titleZh": "喀尔巴阡雄狼",
+    "Quality": 2,
+    "ArmyType": 1,
+    "FitArmyId": 400017,
+    "BattleAbility": 52,
+    "ExtendBattleAbility": 49,
+    "MuseumAbility": [
+      82,
+      81,
+      81,
+      79,
+      84
+    ],
+    "InitTitleLv": 10,
+    "MaxTitleLv": 23,
+    "InitMilitary": 4,
+    "CostMedals": 490,
+    "CostGold": 55000,
+    "ArenaHonor": 106,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880085,
+      11304,
+      11703,
+      40062
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880085,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "德凯巴鲁斯·破阵锐锋",
+      "descZh": "「喀尔巴阡雄狼」专属被动特质：强化喀尔巴阡山地壁垒与双手镰刀剑士作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59086,
+    "nameZh": "克劳狄二世",
+    "titleZh": "哥特征服者",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 21,
+    "ExtendBattleAbility": 30,
+    "MuseumAbility": [
+      70,
+      67,
+      71,
+      61,
+      62
+    ],
+    "InitTitleLv": 8,
+    "MaxTitleLv": 20,
+    "InitMilitary": 4,
+    "CostMedals": 320,
+    "CostGold": 35400,
+    "ArenaHonor": 78,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880086,
+      12503,
+      15603,
+      18801
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880086,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "克劳狄二世·铁骑踏破",
+      "descZh": "「哥特征服者」专属被动特质：强化伊利里亚机动骑兵团作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59087,
+    "nameZh": "泰特里库斯一世",
+    "titleZh": "高卢末主",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400020,
+    "BattleAbility": 12,
+    "ExtendBattleAbility": 21,
+    "MuseumAbility": [
+      49,
+      61,
+      56,
+      49,
+      53
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 17,
+    "InitMilitary": 4,
+    "CostMedals": 210,
+    "CostGold": 26000,
+    "ArenaHonor": 37,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880087,
+      16104,
+      17002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880087,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "泰特里库斯一世·破阵锐锋",
+      "descZh": "「高卢末主」专属被动特质：强化莱茵—高卢叛离军团作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59088,
+    "nameZh": "扎布达斯",
+    "titleZh": "东方铁骑总帅",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 20,
+    "ExtendBattleAbility": 38,
+    "MuseumAbility": [
+      60,
+      72,
+      68,
+      57,
+      68
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 18,
+    "InitMilitary": 3,
+    "CostMedals": 230,
+    "CostGold": 32200,
+    "ArenaHonor": 77,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880088,
+      12503,
+      15604,
+      17301,
+      40127
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880088,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "扎布达斯·铁骑踏破",
+      "descZh": "「东方铁骑总帅」专属被动特质：强化具装铁甲骑兵（Clibanarii）作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59089,
+    "nameZh": "马克森提乌斯",
+    "titleZh": "永恒之城守御者",
+    "Quality": 3,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 21,
+    "ExtendBattleAbility": 30,
+    "MuseumAbility": [
+      66,
+      66,
+      70,
+      58,
+      66
+    ],
+    "InitTitleLv": 7,
+    "MaxTitleLv": 19,
+    "InitMilitary": 4,
+    "CostMedals": 230,
+    "CostGold": 35400,
+    "ArenaHonor": 68,
+    "RogueRecruitCost": 2,
+    "SkillId": [
+      880089,
+      12404,
+      298,
+      40062
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880089,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "马克森提乌斯·铁骑踏破",
+      "descZh": "「永恒之城守御者」专属被动特质：强化禁卫军重骑与罗马城垣防御作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 32
+    }
+  },
+  {
+    "generalId": 59090,
+    "nameZh": "瓦伦斯",
+    "titleZh": "阿德里安堡殉国帝",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400020,
+    "BattleAbility": 17,
+    "ExtendBattleAbility": 25,
+    "MuseumAbility": [
+      48,
+      51,
+      54,
+      52,
+      46
+    ],
+    "InitTitleLv": 6,
+    "MaxTitleLv": 16,
+    "InitMilitary": 4,
+    "CostMedals": 230,
+    "CostGold": 23000,
+    "ArenaHonor": 58,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880090,
+      11304,
+      11703,
+      19901
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880090,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "瓦伦斯·破阵锐锋",
+      "descZh": "「阿德里安堡殉国帝」专属被动特质：强化东部宫廷野战军团作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59091,
+    "nameZh": "弗里提根",
+    "titleZh": "破帝车阵王",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 42,
+    "ExtendBattleAbility": 45,
+    "MuseumAbility": [
+      84,
+      74,
+      85,
+      85,
+      79
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 25,
+    "InitMilitary": 4,
+    "CostMedals": 420,
+    "CostGold": 55000,
+    "ArenaHonor": 112,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880091,
+      12503,
+      12302,
+      40102
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880091,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "弗里提根·铁骑踏破",
+      "descZh": "「破帝车阵王」专属被动特质：强化环形车阵步兵与哥特—阿兰重骑作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59092,
+    "nameZh": "维克托尔",
+    "titleZh": "老成骑兵元帅",
+    "Quality": 4,
+    "ArmyType": 2,
+    "FitArmyId": 400019,
+    "BattleAbility": 19,
+    "ExtendBattleAbility": 25,
+    "MuseumAbility": [
+      58,
+      53,
+      63,
+      54,
+      62
+    ],
+    "InitTitleLv": 4,
+    "MaxTitleLv": 14,
+    "InitMilitary": 3,
+    "CostMedals": 170,
+    "CostGold": 20000,
+    "ArenaHonor": 51,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880092,
+      12504,
+      12104,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880092,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "维克托尔·铁骑踏破",
+      "descZh": "「老成骑兵元帅」专属被动特质：强化萨尔马提亚重骑与预备队调度作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59093,
+    "nameZh": "里科梅雷斯",
+    "titleZh": "忠勇家卫伯爵",
+    "Quality": 4,
+    "ArmyType": 1,
+    "FitArmyId": 400020,
+    "BattleAbility": 21,
+    "ExtendBattleAbility": 35,
+    "MuseumAbility": [
+      57,
+      53,
+      58,
+      54,
+      54
+    ],
+    "InitTitleLv": 5,
+    "MaxTitleLv": 15,
+    "InitMilitary": 4,
+    "CostMedals": 220,
+    "CostGold": 26000,
+    "ArenaHonor": 46,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880093,
+      286,
+      256
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880093,
+      "archetype": "hero_inf",
+      "templateSkillId": 286,
+      "iconSource": "equip_horned_sword_256.png",
+      "nameZh": "里科梅雷斯·破阵锐锋",
+      "descZh": "「忠勇家卫伯爵」专属被动特质：强化法兰克盟邦精兵与家卫禁军作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  },
+  {
+    "generalId": 59094,
+    "nameZh": "弗拉维乌斯·埃提乌斯",
+    "titleZh": "最后的罗马人",
+    "Quality": 1,
+    "ArmyType": 1,
+    "FitArmyId": 400020,
+    "BattleAbility": 80,
+    "ExtendBattleAbility": 69,
+    "MuseumAbility": [
+      93,
+      97,
+      98,
+      91,
+      99
+    ],
+    "InitTitleLv": 16,
+    "MaxTitleLv": 28,
+    "InitMilitary": 5,
+    "CostMedals": 820,
+    "CostGold": 78000,
+    "ArenaHonor": 164,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880094,
+      66103,
+      257,
+      40102,
+      16002
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880094,
+      "archetype": "royal_cmd",
+      "templateSkillId": 40102,
+      "iconSource": "skill_royal_cry_256.png",
+      "nameZh": "弗拉维乌斯·埃提乌斯·统帅号令",
+      "descZh": "「最后的罗马人」专属被动特质：强化晚期野战军与蛮族盟邦联军作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59095,
+    "nameZh": "盖萨里克",
+    "titleZh": "西海霸王",
+    "Quality": 1,
+    "ArmyType": 4,
+    "FitArmyId": 400018,
+    "BattleAbility": 76,
+    "ExtendBattleAbility": 68,
+    "MuseumAbility": [
+      78,
+      76,
+      83,
+      81,
+      88
+    ],
+    "InitTitleLv": 12,
+    "MaxTitleLv": 29,
+    "InitMilitary": 6,
+    "CostMedals": 700,
+    "CostGold": 88000,
+    "ArenaHonor": 167,
+    "RogueRecruitCost": 4,
+    "SkillId": [
+      880095,
+      13202,
+      212,
+      19901,
+      10803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880095,
+      "archetype": "navy",
+      "templateSkillId": 13204,
+      "iconSource": "skill_ram_256.png",
+      "nameZh": "盖萨里克·撞角制海",
+      "descZh": "「西海霸王」专属被动特质：强化劫掠快船舰队与重骑突袭作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 45
+    }
+  },
+  {
+    "generalId": 59096,
+    "nameZh": "马约里安",
+    "titleZh": "中兴烈帝",
+    "Quality": 2,
+    "ArmyType": 2,
+    "FitArmyId": 400010,
+    "BattleAbility": 50,
+    "ExtendBattleAbility": 36,
+    "MuseumAbility": [
+      79,
+      70,
+      75,
+      80,
+      82
+    ],
+    "InitTitleLv": 9,
+    "MaxTitleLv": 22,
+    "InitMilitary": 6,
+    "CostMedals": 550,
+    "CostGold": 60400,
+    "ArenaHonor": 134,
+    "RogueRecruitCost": 3,
+    "SkillId": [
+      880096,
+      12504,
+      15603,
+      40062,
+      17501
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880096,
+      "archetype": "heavy_cav",
+      "templateSkillId": 12404,
+      "iconSource": "skill_chariot_charge_256.png",
+      "nameZh": "马约里安·铁骑踏破",
+      "descZh": "「中兴烈帝」专属被动特质：强化高卢防线机动精骑作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 38
+    }
+  },
+  {
+    "generalId": 59097,
+    "nameZh": "库里乌斯·邓塔图斯",
+    "titleZh": "贝内文托胜者",
+    "Quality": 4,
+    "ArmyType": 3,
+    "FitArmyId": 400006,
+    "BattleAbility": 23,
+    "ExtendBattleAbility": 33,
+    "MuseumAbility": [
+      59,
+      59,
+      67,
+      56,
+      64
+    ],
+    "InitTitleLv": 5,
+    "MaxTitleLv": 15,
+    "InitMilitary": 2,
+    "CostMedals": 150,
+    "CostGold": 26000,
+    "ArenaHonor": 39,
+    "RogueRecruitCost": 1,
+    "SkillId": [
+      880097,
+      903,
+      803
+    ],
+    "SignatureSkillMeta": {
+      "skillId": 880097,
+      "archetype": "ranged",
+      "templateSkillId": 67630,
+      "iconSource": "skill_spear_volley_256.png",
+      "nameZh": "库里乌斯·邓塔图斯·齐射遏敌",
+      "descZh": "「贝内文托胜者」专属被动特质：强化标枪反战象重步兵作战效能与战场持久力（常驻被动，无主动冷却）。",
+      "score": 26
+    }
+  }
+]

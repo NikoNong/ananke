@@ -125,6 +125,12 @@ def upsert_by_id(base_rows: list[dict], new_rows: list[dict]) -> list[dict]:
     return kept + new_rows
 
 
+def prepend_by_id(base_rows: list[dict], new_rows: list[dict], drop_ids: set[int] | None = None) -> list[dict]:
+    drop = {int(r["Id"]) for r in new_rows} | (drop_ids or set())
+    kept = [r for r in base_rows if int(r["Id"]) not in drop]
+    return list(new_rows) + kept
+
+
 def patch_ini_text(stock_text: str, extra_kvs: list[tuple[str, str]], main_conquest_value: str) -> str:
     had_bom = stock_text.startswith("\ufeff")
     body = stock_text[1:] if had_bom else stock_text
@@ -174,6 +180,19 @@ def patch_layout_xml(stock_xml: str) -> str:
         if not matches:
             raise ValueError(f"Required native non-null node missing in layout.xml: {node_id}")
         patched = pat.sub(lambda m, n=node_id: add_hidden(m, n), patched)
+
+    # Fix form_generalshop lbl_name width/alignment/clipping to stop overflowing text onto adjacent cards
+    gs_idx = patched.find('id="form_generalshop"')
+    assert gs_idx != -1, "Missing form_generalshop in layout.xml"
+    gs_end = patched.find("</Form>", gs_idx)
+    assert gs_end != -1, "Missing </Form> for form_generalshop"
+    gs_block = patched[gs_idx:gs_end]
+    old_lbl = '<Label id="lbl_name" color="#FFFFFF" margin="0,5" />'
+    new_lbl = '<Label id="lbl_name" color="#FFFFFF" margin="0,5" width="224" height="36" htextalign="center" vtextalign="center" clipped="true" />'
+    assert gs_block.count(old_lbl) == 1, f"Unexpected lbl_name count in form_generalshop: {gs_block.count(old_lbl)}"
+    assert 'id="school_picker95" visible="false"' in gs_block, "school_picker95 must stay visible=false by default"
+    gs_block = gs_block.replace(old_lbl, new_lbl, 1)
+    patched = patched[:gs_idx] + gs_block + patched[gs_end:]
 
     # Ensure well-formed XML & nodes still exist with visible="false"
     ET.fromstring(patched.encode("utf-8"))
@@ -336,33 +355,39 @@ def build_sealed_assets(
         stock_countries = read_json("assets/json/CountrySettings.json")
         stock_conq_countries = read_json("assets/json/ConquerCountrySettings.json")
 
-        # 1. Build 97 Generals (59001..59097)
+        # Load verified balanced tables for 97 generals and 20 ancient units
+        bal_generals = json.loads((ROOT / "project/data/ananke_generals_balance.json").read_text(encoding="utf-8"))
+        bal_units = json.loads((ROOT / "project/data/ananke_units_balance.json").read_text(encoding="utf-8"))
+        bal_gen_by_id = {int(g["generalId"]): g for g in bal_generals}
+        bal_unit_by_id = {int(u["unitId"]): u for u in bal_units}
+
+        # 1. Build 97 Generals (59001..59097) with Name = EName = Simplified Chinese & differentiated tiers/skills
         gen_tmpl = deepcopy(next(r for r in stock_generals if int(r["Id"]) == 1001))
         polity_by_name = {p["nameZh"]: p["polityId"] for p in an_polities}
         ananke_gen_rows = []
         for idx, g in enumerate(an_generals):
             gid = int(g["generalId"])
-            # Match polity if possible, else map safely into 2001..2091
+            bg = bal_gen_by_id[gid]
             matched_pol = next((pid for pname, pid in polity_by_name.items() if pname in g["factionZh"]), 2001 + (idx % len(an_polities)))
             row = deepcopy(gen_tmpl)
             row["Id"] = gid
             row["SkinId"] = 0
             row["BaseId"] = 0
-            row["Sex"] = 2 if any(fn in g["nameZh"] for fn in ("布狄卡", "芝诺比娅", "帕拉", "克娄巴特拉", "阿尔特米西亚", "托米丽司", "奥林匹亚丝", "阿格里皮娜", "阿玛拉逊莎", "特乌塔", "卡图维考斯")) else 1
+            row["Sex"] = 2 if any(fn in bg["nameZh"] for fn in ("布狄卡", "芝诺比娅", "帕拉", "克娄巴特拉", "阿尔特米西亚", "托米丽司", "奥林匹亚丝", "阿格里皮娜", "阿玛拉逊莎", "特乌塔", "卡图维考斯")) else 1
             row["Nation"] = 0
-            row["Name"] = g["nameZh"]
-            row["EName"] = g["foreignName"].split("/")[0].split("（")[0].strip() or g["nameZh"]
+            row["Name"] = bg["nameZh"]
+            row["EName"] = bg["nameZh"]
             row["Country"] = [matched_pol]
-            row["ArmyType"] = general_army_type(g["troopSpecialtyZh"])
-            row["Quality"] = 4 if gid <= 59024 else 3
-            row["ArenaHonor"] = 85
-            row["InitTitleLv"] = 12
-            row["MaxTitleLv"] = 22
-            row["InitMilitary"] = 4
+            row["ArmyType"] = int(bg["ArmyType"])
+            row["Quality"] = int(bg["Quality"])
+            row["ArenaHonor"] = int(bg["ArenaHonor"])
+            row["InitTitleLv"] = int(bg["InitTitleLv"])
+            row["MaxTitleLv"] = int(bg["MaxTitleLv"])
+            row["InitMilitary"] = int(bg["InitMilitary"])
             row["Leader"] = 1
-            row["BattleAbility"] = 30
-            row["ExtendBattleAbility"] = 55
-            row["SkillId"] = [int(g["signatureSkillId"]), 17002, 17801, 12602]
+            row["BattleAbility"] = int(bg["BattleAbility"])
+            row["ExtendBattleAbility"] = int(bg["ExtendBattleAbility"])
+            row["SkillId"] = [int(x) for x in bg["SkillId"]]
             row["UnlockCampaignId"] = 0
             row["InShop"] = 1
             row["InMuseum"] = 1
@@ -370,54 +395,59 @@ def build_sealed_assets(
             row["MuseumItem"] = []
             row["MuseumPrize"] = []
             row["PrizeSkinId"] = []
-            row["MuseumAbility"] = [82, 78, 72, 76, 70]
-            row["CostMedals"] = 300
-            row["CostGold"] = 36000
+            row["MuseumAbility"] = [int(x) for x in bg["MuseumAbility"]]
+            row["CostMedals"] = int(bg["CostMedals"])
+            row["CostGold"] = int(bg["CostGold"])
             row["Photo"] = f"ananke_{gid}"
             row["EquipmentId1"] = int(g["signatureWeaponId"])
             row["EquipmentId2"] = 2000
             row["ArmyId"] = 0
-            row["FitArmyId"] = 300002
+            row["FitArmyId"] = int(bg["FitArmyId"])
             row["ArmyLv"] = 0
             row["CostMaterial"] = 0
             row["Relationship"] = []
             row["ChangeId"] = 0
             row["ChangeEquipment"] = [0, 0, 0]
-            row["RogueRecruitCost"] = 2
+            row["RogueRecruitCost"] = int(bg["RogueRecruitCost"])
             ananke_gen_rows.append(row)
 
-        # 2. Build 97 Weapons (26101..26197)
+        # 2. Build 97 Weapons (26101..26197) aligned with owner quality tier
         equip_tmpl = deepcopy(next(r for r in stock_equips if int(r["Id"]) == 1104))
         ananke_equip_rows = []
         for w in an_weapons:
+            owner_gid = int(w["ownerGeneralId"])
+            owner_q = int(bal_gen_by_id[owner_gid]["Quality"])
             row = deepcopy(equip_tmpl)
             row["Id"] = int(w["equipmentId"])
             row["Name"] = w["nameZh"]
-            row["Quality"] = 4
+            row["Quality"] = owner_q
             row["InShop"] = 1
             row["Only"] = 1
-            row["CostGold"] = 40000
-            row["BuyBackGold"] = 4000
-            row["Score"] = 110
+            row["CostGold"] = {1: 64000, 2: 48000, 3: 36000, 4: 24000}[owner_q]
+            row["BuyBackGold"] = row["CostGold"] // 10
+            row["Score"] = 145 - owner_q * 15
             ananke_equip_rows.append(row)
 
-        # 3. Build 97 Passive Signature Skills (880001..880097)
-        skill_tmpl = deepcopy(next(r for r in stock_skills if int(r["Id"]) == 10101))
+        # 3. Build 97 Passive Signature Skills (880001..880097) cloning verified passive archetypes
+        stock_skill_by_id = {int(r["Id"]): r for r in stock_skills}
         gen_by_id = {int(g["generalId"]): g for g in an_generals}
         ananke_skill_rows = []
         for sk in an_skills:
             sid = int(sk["skillId"])
-            owner = gen_by_id[int(sk["ownerGeneralId"])]
-            row = deepcopy(skill_tmpl)
+            owner_gid = int(sk["ownerGeneralId"])
+            bg = bal_gen_by_id[owner_gid]
+            sig_meta = bg["SignatureSkillMeta"]
+            tmpl = stock_skill_by_id[int(sig_meta["templateSkillId"])]
+            assert tmpl["IsActive"] is False and tmpl["CD"] == 0
+            row = deepcopy(tmpl)
             row["Id"] = sid
             row["UpgradeId"] = 0
-            row["Name"] = f"{owner['nameZh']}·专属秘技"
-            row["Type"] = 1
-            row["ArmyType"] = general_army_type(owner["troopSpecialtyZh"])
+            row["Name"] = sig_meta["nameZh"]
+            row["ArmyType"] = int(bg["ArmyType"])
             row["SkillGroup"] = 88
             row["Lv"] = 1
             row["CostGold"] = 0
-            row["Score"] = 30
+            row["Score"] = int(sig_meta["score"])
             row["NeedScenarioId"] = 0
             row["Points"] = 12
             row["SkillLevelMax"] = 5
@@ -429,7 +459,7 @@ def build_sealed_assets(
             row["CanReset"] = 0
             ananke_skill_rows.append(row)
 
-        # 4. Build 20 Units (400001..400020) preserving valid stock Model references
+        # 4. Build 20 Differentiated Ancient Units (400001..400020)
         army_tmpls = {
             1: deepcopy(next(r for r in stock_armies if int(r["Id"]) == 10001)),
             2: deepcopy(next(r for r in stock_armies if int(r["Type"]) == 2)),
@@ -438,18 +468,41 @@ def build_sealed_assets(
             7: deepcopy(next(r for r in stock_armies if int(r["Type"]) == 7)),
         }
         ananke_army_rows = []
-        for u in an_units:
-            t_code = unit_template_type(u["categoryZh"])
+        for bu in bal_units:
+            t_code = int(bu["Type"])
             row = deepcopy(army_tmpls[t_code])
-            row["Id"] = int(u["unitId"])
-            row["Name"] = u["nameZh"]
+            row["Id"] = int(bu["unitId"])
+            row["Name"] = bu["nameZh"]
+            row["Type"] = t_code
+            row["Quality"] = int(bu["Quality"])
+            row["Attack"] = int(bu["Attack"])
+            row["DamageInterval"] = int(bu["DamageInterval"])
+            row["Defense"] = int(bu["Defense"])
+            row["HP"] = int(bu["HP"])
+            row["Mobility"] = int(bu["Mobility"])
+            row["MinRange"] = int(bu["MinRange"])
+            row["MaxRange"] = int(bu["MaxRange"])
+            row["Population"] = int(bu["Population"])
+            row["StageCostMaterial"] = int(bu["StageCostMaterial"])
+            row["StageCostIndustry"] = int(bu["StageCostIndustry"])
+            row["ConquerCostMaterial"] = int(bu["ConquerCostMaterial"])
+            row["ConquerCostIndustry"] = int(bu["ConquerCostIndustry"])
+            row["Model"] = int(bu["Model"])
+            row["ArmyPic"] = int(bu["ArmyPic"])
+            row["AttackMode"] = int(bu["AttackMode"])
+            row["DefenseMode"] = int(bu["DefenseMode"])
+            row["Feature"] = list(bu["Feature"])
             row["Time"] = 1
-            row["Quality"] = 3
             row["CanReplaceArmy"] = 0
             ananke_army_rows.append(row)
 
-        # 5. Build CampaignMajorChapters (Id=22) + 12 Chapters (201..212) + Presentations + 48 Stages (28001..28048)
-        ananke_major_row = {"Id": 22, "NameId": 22, "ChapterId": [int(c["chapterId"]) for c in an_chapters]}
+        # 5. Build Chronicles Option B 4 Major Groups (201..204) + 12 Chapters (201..212) + Presentations + 48 Stages (28001..28048)
+        ananke_major_rows = [
+            {"Id": 201, "NameId": 201, "ChapterId": [201, 202, 203, 204, 205, 206]},
+            {"Id": 202, "NameId": 202, "ChapterId": [207, 208, 209]},
+            {"Id": 203, "NameId": 203, "ChapterId": [210]},
+            {"Id": 204, "NameId": 204, "ChapterId": [211, 212]},
+        ]
         camp_tmpl = deepcopy(next(r for r in stock_campaigns if int(r["Id"]) == 1))
         ananke_camp_rows = []
         ananke_pres_rows = []
@@ -489,14 +542,26 @@ def build_sealed_assets(
             srow["Y"] = (idx // 4) * 80
             ananke_stage_rows.append(srow)
 
-        # 6. Build 10 Conquest scenarios (101..110) + 91 Polities (2001..2091) + ConquerCountrySettings (Id >= 2000001)
+        # 6. Build 10 Conquest scenarios (101..110) PREPENDED before stock + 91 Polities + ConquerCountrySettings
+        conquest_labels = {
+            101: ("BC 1185 青铜落日", "BC 1185 Bronze Sunset"),
+            102: ("BC 550 城邦与四强", "BC 550 City-States & Powers"),
+            103: ("BC 480 希波大战", "BC 480 Greco-Persian Wars"),
+            104: ("BC 334 马其顿东征", "BC 334 Macedonian Campaign"),
+            105: ("BC 301 继业者列国", "BC 301 Wars of the Diadochi"),
+            106: ("BC 218 地中海争雄", "BC 218 Struggle for the Mediterranean"),
+            107: ("BC 49 卢比孔河", "BC 49 Crossing the Rubicon"),
+            108: ("AD 117 帝国极盛", "AD 117 Height of Empire"),
+            109: ("AD 270 三世纪裂变", "AD 270 Third Century Crisis"),
+            110: ("AD 395 东西分治", "AD 395 Division of Empire"),
+        }
         conq_tmpl = deepcopy(next(r for r in stock_conquers if int(r["Id"]) == 1))
         ananke_conq_rows = []
         for s in an_conquests:
             sid = int(s["scenarioId"])
             row = deepcopy(conq_tmpl)
             row["Id"] = sid
-            row["Name"] = s["baseYear"]
+            row["Name"] = conquest_labels[sid][0]
             row["ArmyExp"] = 5
             row["UnlockStage"] = []
             row["RoundScore"] = 110
@@ -535,20 +600,23 @@ def build_sealed_assets(
                 row["ReplaceCountry"] = []
                 ananke_cc_rows.append(row)
 
-        # Merge datasets (preserving every stock row while deduplicating any matching ANANKE IDs)
+        # Merge datasets: PREPEND ANANKE Chronicles groups/chapters/presentations/conquests BEFORE stock Id=1
         merged_generals = upsert_by_id(stock_generals, ananke_gen_rows)
         merged_equips = upsert_by_id(stock_equips, ananke_equip_rows)
         merged_skills = upsert_by_id(stock_skills, ananke_skill_rows)
         merged_armies = upsert_by_id(stock_armies, ananke_army_rows)
-        merged_majors = upsert_by_id(stock_majors, [ananke_major_row])
-        merged_campaigns = upsert_by_id(stock_campaigns, ananke_camp_rows)
-        merged_pres = upsert_by_id(stock_pres, ananke_pres_rows)
-        merged_stages = upsert_by_id(stock_stages, ananke_stage_rows)
-        merged_conquers = upsert_by_id(stock_conquers, ananke_conq_rows)
+        merged_majors = prepend_by_id(stock_majors, ananke_major_rows, drop_ids={22})
+        merged_campaigns = prepend_by_id(stock_campaigns, ananke_camp_rows)
+        merged_pres = prepend_by_id(stock_pres, ananke_pres_rows)
+        merged_stages = prepend_by_id(stock_stages, ananke_stage_rows)
+        merged_conquers = prepend_by_id(stock_conquers, ananke_conq_rows)
         merged_countries = upsert_by_id(stock_countries, ananke_country_rows)
         merged_cc = [r for r in stock_conq_countries if int(r["ConquestId"]) not in {int(s["scenarioId"]) for s in an_conquests}] + ananke_cc_rows
 
         assert len(stock_conquers) == 33 and len(merged_conquers) == 43, (len(stock_conquers), len(merged_conquers))
+        assert [int(r["Id"]) for r in merged_majors[:5]] == [201, 202, 203, 204, 1]
+        assert [int(r["Id"]) for r in merged_campaigns[:13]] == list(range(201, 213)) + [0]
+        assert [int(r["Id"]) for r in merged_conquers[:11]] == list(range(101, 111)) + [1]
         assert len(ananke_gen_rows) == 97 and len(ananke_equip_rows) == 97 and len(ananke_skill_rows) == 97
         assert len(ananke_army_rows) == 20 and len(ananke_camp_rows) == 12 and len(ananke_stage_rows) == 48
         assert len(ananke_country_rows) == 91
@@ -580,9 +648,16 @@ def build_sealed_assets(
         plain_targets["assets/json/CountrySettings.json"] = to_json_bytes(merged_countries)
         plain_targets["assets/json/ConquerCountrySettings.json"] = to_json_bytes(merged_cc)
 
-        # Build Simplified Chinese INI key/value extensions (starting from generated, superseded by Grok D_逐章短文本)
+        # Build Simplified Chinese INI key/value extensions
         zh_kv_map: dict[str, str] = dict(an_raven_zh)
-        zh_kv_map["campaign_major_22"] = "ANANKE 前传"
+        zh_kv_map.pop("campaign_major_22", None)
+        zh_kv_map.update({
+            "campaign_major_201": "英雄与城邦",
+            "campaign_major_202": "罗马崛起",
+            "campaign_major_203": "帝国盛世",
+            "campaign_major_204": "帝国黄昏",
+            "campaign_luck_toolbar": "征    召",
+        })
         for c in an_chapters:
             cid = int(c["chapterId"])
             first_m = next(m for m in an_missions if int(m["chapterId"]) == cid)
@@ -593,26 +668,21 @@ def build_sealed_assets(
             zh_kv_map[f"stage_name_{mid}"] = f"{(idx % 4) + 1:02d} {m['missionNameZh']}"
         for s in an_conquests:
             sid = int(s["scenarioId"])
-            zh_kv_map[f"conquest_{sid}"] = f"{s['baseYear']} {s['nameZh']}"
+            zh_lbl = conquest_labels[sid][0]
+            zh_kv_map[f"conquest_{sid}"] = zh_lbl
+            zh_kv_map[zh_lbl] = zh_lbl
         for p in an_polities:
             zh_kv_map[f"country_{int(p['polityId'])}"] = p["nameZh"]
         for g in an_generals:
-            zh_kv_map[g["nameZh"]] = g["nameZh"]
-            zh_kv_map[f"intro_{g['nameZh']}"] = g["bioZh"]
+            gid = int(g["generalId"])
+            bg = bal_gen_by_id[gid]
+            zh_kv_map[bg["nameZh"]] = bg["nameZh"]
+            zh_kv_map[f"intro_{bg['nameZh']}"] = g["bioZh"]
         for w in an_weapons:
             wid = int(w["equipmentId"])
             owner = gen_by_id[int(w["ownerGeneralId"])]
             zh_kv_map[f"equip_{wid}"] = w["nameZh"]
             zh_kv_map[f"equip_info_{wid}"] = f"{owner['nameZh']}专属兵器，联动专属秘技。"
-        for sk in an_skills:
-            sid = int(sk["skillId"])
-            owner = gen_by_id[int(sk["ownerGeneralId"])]
-            zh_kv_map[f"skill_{sid}"] = f"{owner['nameZh']}·专属秘技"
-            zh_kv_map[f"skill_desc_{sid}"] = f"{owner['nameZh']}被动专属强化，无主动战法冷却。"
-        for u in an_units:
-            uid = int(u["unitId"])
-            zh_kv_map[f"unit_name_{uid}"] = u["nameZh"]
-            zh_kv_map[f"unit_desc_{uid}"] = u["battlefieldRoleZh"]
 
         # Merge Grok formal short texts (12 chapters, 48 stages, 432 dialogues, 97 bios)
         grok_ini_path = GROK_TEXT_DIR / "ANANKE_stringtable_zh_片段.ini"
@@ -621,7 +691,10 @@ def build_sealed_assets(
             if "=" not in raw_line or raw_line.lstrip().startswith(("#", ";", "[")):
                 continue
             gk, gv = raw_line.split("=", 1)
-            zh_kv_map[gk.strip()] = gv.strip()
+            gk_s, gv_s = gk.strip(), gv.strip()
+            if gk_s == "campaign_major_22":
+                continue
+            zh_kv_map[gk_s] = gv_s
             grok_ini_count += 1
 
         with (GROK_TEXT_DIR / "ANANKE_章节文本_zh.csv").open("r", encoding="utf-8-sig", newline="") as f:
@@ -640,12 +713,29 @@ def build_sealed_assets(
                 intro_key = row["intro_键"].strip()
                 bio_text = row["图鉴短传"].strip()
                 title_text = row["称号"].strip()
-                zh_kv_map[display_name] = display_name
+                bg_name = bal_gen_by_id[gid]["nameZh"] if gid in bal_gen_by_id else display_name
+                zh_kv_map[bg_name] = bg_name
                 zh_kv_map[intro_key] = bio_text
-                if gid in gen_by_id:
-                    zh_kv_map[f"intro_{gen_by_id[gid]['nameZh']}"] = bio_text
+                zh_kv_map[f"intro_{bg_name}"] = bio_text
                 zh_kv_map[f"ananke_general_title_{gid}"] = title_text
                 grok_bio_count += 1
+
+        # Re-apply authoritative balanced signature skills & clean unit copy so old templates cannot override them
+        for gid, bg in bal_gen_by_id.items():
+            sig_meta = bg["SignatureSkillMeta"]
+            sid = int(sig_meta["skillId"])
+            zh_kv_map[f"skill_{sid}"] = sig_meta["nameZh"]
+            zh_kv_map[f"skill_desc_{sid}"] = sig_meta["descZh"]
+        for uid, bu in bal_unit_by_id.items():
+            zh_kv_map[f"unit_name_{uid}"] = bu["nameZh"]
+            zh_kv_map[f"unit_desc_{uid}"] = bu["descZh"]
+
+        # Sanitize any legacy "ANANKE 前传"/"前传" strings in ANANKE dictionary
+        for k in list(zh_kv_map.keys()):
+            v = zh_kv_map[k]
+            if "ANANKE 前传" in v or "前传" in v or "Prequel" in v:
+                v = v.replace("ANANKE 前传", "古代经典时代").replace("前传", "古典时代").replace("Prequel", "Classical Era")
+                zh_kv_map[k] = v
 
         # Save Management UI localization keys
         zh_kv_map.update({
@@ -658,10 +748,12 @@ def build_sealed_assets(
         })
         zh_kvs = list(zh_kv_map.items())
 
-        # Verify 0 Hangul / 0 forbidden branding across all ANANKE INI entries
+        # Verify 0 Hangul / 0 forbidden branding / 0 "前传" across all ANANKE INI entries
         for k, v in zh_kvs:
             if HANGUL_RE.search(k) or HANGUL_RE.search(v):
                 raise ValueError(f"Hangul leaked into INI entry {k}={v}")
+            if "前传" in v or "Prequel" in v or "Purgatory" in v:
+                raise ValueError(f"Forbidden label in INI entry {k}={v}")
             for bad in FORBIDDEN_BRAND_STRINGS:
                 if bad in v:
                     raise ValueError(f"Forbidden brand string {bad!r} in INI value {k}")
@@ -670,11 +762,25 @@ def build_sealed_assets(
             stock_ini = read_plain(ini_path).decode("utf-8-sig")
             plain_targets[ini_path] = patch_ini_text(stock_ini, zh_kvs, "王国会战").encode("utf-8")
 
-        en_kvs: list[tuple[str, str]] = [("campaign_major_22", "ANANKE Prequel")]
+        en_kvs: list[tuple[str, str]] = [
+            ("campaign_major_201", "Heroes & City-States"),
+            ("campaign_major_202", "Rise of Rome"),
+            ("campaign_major_203", "Pax Romana"),
+            ("campaign_major_204", "Twilight of Empire"),
+            ("campaign_luck_toolbar", "Recruit"),
+        ]
         for c in an_chapters:
             en_kvs.append((f"campaign_name_{int(c['chapterId'])}", c["chapterSlug"]))
         for s in an_conquests:
-            en_kvs.append((f"conquest_{int(s['scenarioId'])}", s["baseYear"]))
+            sid = int(s["scenarioId"])
+            zh_lbl, en_lbl = conquest_labels[sid]
+            en_kvs.append((f"conquest_{sid}", en_lbl))
+            en_kvs.append((zh_lbl, en_lbl))
+        for g in an_generals:
+            gid = int(g["generalId"])
+            zh_nm = bal_gen_by_id[gid]["nameZh"]
+            en_nm = g["foreignName"].split("/")[0].split("（")[0].strip() or zh_nm
+            en_kvs.append((zh_nm, en_nm))
         en_kvs.extend([
             ("ananke_local_save_title", "Local Saves"),
             ("ananke_local_save_extract", "Export Save"),
@@ -683,6 +789,8 @@ def build_sealed_assets(
             ("ananke_backup_and_continue", "Backup & Continue"),
             ("ananke_skip_backup_import", "Skip Backup & Import"),
         ])
+        for k, v in en_kvs:
+            assert "Prequel" not in v and "前传" not in v, (k, v)
         stock_en = read_plain("assets/stringtable_en.ini").decode("utf-8-sig")
         plain_targets["assets/stringtable_en.ini"] = patch_ini_text(stock_en, en_kvs, "Kingdoms at War").encode("utf-8")
 

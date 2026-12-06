@@ -1,1458 +1,834 @@
 {
-  "schema": 1,
-  "totalGenerated": 288,
+  "schema": 2,
+  "totalGenerated": 108,
   "countsByCategory": {
-    "chapter_cover": 12,
-    "mission_background": 48,
-    "general_portrait": 97,
-    "unit_card": 20,
-    "signature_skill_icon": 97,
-    "menu_era_backdrop": 14
+    "general_portrait_silhouette": 91,
+    "unit_card_stock_matched": 17
   },
   "records": [
     {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_201.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_202.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_203.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_204.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_205.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_206.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_207.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_208.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_209.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_210.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_211.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "chapter_cover",
-      "assetPath": "assets/image/ananke/chapters/ch_212.webp",
-      "size": [
-        1024,
-        576
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28001.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28002.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28003.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28004.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28005.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28006.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28007.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28008.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28009.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28010.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28011.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28012.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28013.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28014.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28015.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28016.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28017.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28018.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28019.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28020.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28021.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28022.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28023.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28024.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28025.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28026.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28027.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28028.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28029.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28030.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28031.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28032.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28033.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28034.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28035.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28036.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28037.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28038.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28039.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28040.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28041.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28042.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28043.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28044.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28045.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28046.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28047.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "mission_background",
-      "assetPath": "assets/image/ananke/stages/stage_28048.webp",
-      "size": [
-        1280,
-        720
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59001.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59002.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59003.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
-      "assetPath": "assets/image/generalphoto/ananke_59004.webp",
-      "size": [
-        256,
-        256
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59005.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59006.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59007.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59008.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59009.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59010.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59011.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59012.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59013.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59014.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59015.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59016.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59017.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59018.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59019.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59020.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59021.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59022.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59023.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59024.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59025.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59026.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59027.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59028.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59029.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59030.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59031.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59032.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59033.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59034.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59035.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59036.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59037.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59038.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59039.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59040.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59041.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59042.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59043.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
-      "assetPath": "assets/image/generalphoto/ananke_59044.webp",
-      "size": [
-        256,
-        256
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
-      "assetPath": "assets/image/generalphoto/ananke_59045.webp",
-      "size": [
-        256,
-        256
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
-      "assetPath": "assets/image/generalphoto/ananke_59046.webp",
-      "size": [
-        256,
-        256
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
-      "assetPath": "assets/image/generalphoto/ananke_59047.webp",
-      "size": [
-        256,
-        256
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
-      "assetPath": "assets/image/generalphoto/ananke_59048.webp",
-      "size": [
-        256,
-        256
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59049.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59050.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59051.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59052.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59053.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59054.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59055.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59056.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59057.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59058.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59059.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59060.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59061.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59062.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59063.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59064.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59065.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59066.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59067.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59068.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59069.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59070.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59071.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59072.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59073.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59074.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59075.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59076.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59077.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59078.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59079.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59080.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59081.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59082.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59083.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59084.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59085.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59086.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59087.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59088.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59089.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59090.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59091.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59092.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59093.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59094.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59095.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59096.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "general_portrait",
+      "category": "general_portrait_silhouette",
       "assetPath": "assets/image/generalphoto/ananke_59097.webp",
       "size": [
-        256,
-        256
+        512,
+        512
       ],
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
-      "assetPath": "assets/image/units/unit_400001.webp",
-      "size": [
-        458,
-        150
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "unit_card",
-      "assetPath": "assets/image/units/unit_400002.webp",
-      "size": [
-        458,
-        150
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "unit_card",
-      "assetPath": "assets/image/units/unit_400003.webp",
-      "size": [
-        458,
-        150
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400004.webp",
+      "stockModel": 1013,
       "size": [
         458,
         150
@@ -1460,8 +836,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400005.webp",
+      "stockModel": 1400,
       "size": [
         458,
         150
@@ -1469,8 +846,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400006.webp",
+      "stockModel": 1003,
       "size": [
         458,
         150
@@ -1478,8 +856,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400007.webp",
+      "stockModel": 1060,
       "size": [
         458,
         150
@@ -1487,8 +866,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400008.webp",
+      "stockModel": 1085,
       "size": [
         458,
         150
@@ -1496,8 +876,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400009.webp",
+      "stockModel": 1020,
       "size": [
         458,
         150
@@ -1505,8 +886,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400010.webp",
+      "stockModel": 1019,
       "size": [
         458,
         150
@@ -1514,8 +896,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400011.webp",
+      "stockModel": 1399,
       "size": [
         458,
         150
@@ -1523,8 +906,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400012.webp",
+      "stockModel": 1014,
       "size": [
         458,
         150
@@ -1532,8 +916,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400013.webp",
+      "stockModel": 1132,
       "size": [
         458,
         150
@@ -1541,8 +926,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400014.webp",
+      "stockModel": 1081,
       "size": [
         458,
         150
@@ -1550,8 +936,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400015.webp",
+      "stockModel": 1028,
       "size": [
         458,
         150
@@ -1559,8 +946,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400016.webp",
+      "stockModel": 1430,
       "size": [
         458,
         150
@@ -1568,8 +956,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400017.webp",
+      "stockModel": 1005,
       "size": [
         458,
         150
@@ -1577,8 +966,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400018.webp",
+      "stockModel": 80,
       "size": [
         458,
         150
@@ -1586,8 +976,9 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400019.webp",
+      "stockModel": 1062,
       "size": [
         458,
         150
@@ -1595,1010 +986,12 @@
       "format": "WEBP"
     },
     {
-      "category": "unit_card",
+      "category": "unit_card_stock_matched",
       "assetPath": "assets/image/units/unit_400020.webp",
+      "stockModel": 1009,
       "size": [
         458,
         150
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880001.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880002.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880003.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880004.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880005.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880006.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880007.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880008.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880009.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880010.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880011.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880012.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880013.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880014.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880015.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880016.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880017.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880018.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880019.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880020.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880021.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880022.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880023.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880024.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880025.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880026.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880027.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880028.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880029.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880030.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880031.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880032.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880033.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880034.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880035.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880036.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880037.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880038.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880039.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880040.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880041.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880042.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880043.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880044.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880045.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880046.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880047.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880048.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880049.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880050.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880051.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880052.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880053.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880054.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880055.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880056.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880057.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880058.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880059.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880060.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880061.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880062.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880063.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880064.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880065.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880066.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880067.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880068.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880069.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880070.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880071.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880072.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880073.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880074.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880075.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880076.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880077.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880078.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880079.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880080.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880081.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880082.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880083.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880084.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880085.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880086.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880087.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880088.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880089.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880090.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880091.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880092.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880093.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880094.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880095.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880096.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "signature_skill_icon",
-      "assetPath": "assets/image_ananke/signature_880097.png",
-      "size": [
-        120,
-        120
-      ],
-      "format": "PNG"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_epic.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_archaic.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_classical.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_hellenistic.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_republic.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_empire.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_crisis.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_late_roman.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_migration_justinian.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_carolingian_viking.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_norman_crusade.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_mongol_13c.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_hundred_years.webp",
-      "size": [
-        1920,
-        1080
-      ],
-      "format": "WEBP"
-    },
-    {
-      "category": "menu_era_backdrop",
-      "assetPath": "assets/image/ananke/menu/menu_renaissance_1453.webp",
-      "size": [
-        1920,
-        1080
       ],
       "format": "WEBP"
     }

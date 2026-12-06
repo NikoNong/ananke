@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "status": "PASS",
-  "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip",
-  "bytes": 22152911,
-  "sha256": "a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e",
-  "filesPackaged": 1098,
+  "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip",
+  "bytes": 22198862,
+  "sha256": "d0f9195381af6ce2edeb3b0dcf6f2b043aa62298b881f828eb9e1bf6e46fe061",
+  "filesPackaged": 1105,
   "passwordVerified": true,
   "wrongPasswordRejected": true,
   "secretsScannedZeroHits": true

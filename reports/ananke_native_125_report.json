@@ -4,7 +4,7 @@
   "sourceEngineSHA256": "6ca51cec0d6c15d48120d7edebe2f0e982e9975ad743c508d0d935454c4d4e02",
   "sourceProgramHeaders": 312,
   "outputPath": "build/native_ananke_125/libeuropean-war-6w.so",
-  "outputSHA256": "c7cf658573679ce61a5b20d0e789d97f8d71779818300e337ffca89ffe1ec282",
+  "outputSHA256": "535c69578aaf577d4dd105065b8a9f83cadbc6ef281b51cae1dc1eee749c63fc",
   "outputBytes": 36865480,
   "compiledSources": 197,
   "excludedSources": [
@@ -466,55 +466,55 @@
     {
       "va": "0x1f516c",
       "before": "ff8301d1",
-      "after": "2fb59715",
+      "after": "1bb59715",
       "purpose": "rv_ui_draw_entry2918"
     },
     {
       "va": "0x1f55e8",
       "before": "008c40f9",
-      "after": "98b49715",
+      "after": "84b49715",
       "purpose": "rv_ui_effect_entry2918"
     },
     {
       "va": "0x1f5458",
       "before": "007840f9",
-      "after": "84b59715",
+      "after": "70b59715",
       "purpose": "rv_ui_garrison_entry2918"
     },
     {
       "va": "0x1fc2c8",
       "before": "ff4302d1",
-      "after": "709a9715",
+      "after": "5c9a9715",
       "purpose": "rv_ui_city_entry2918"
     },
     {
       "va": "0x1d04ac",
       "before": "b2800094",
-      "after": "7f4a9895",
+      "after": "6b4a9895",
       "purpose": "rv_ui_getarmy_entry2918"
     },
     {
       "va": "0x1d05e8",
       "before": "95a240f9",
-      "after": "974a9815",
+      "after": "834a9815",
       "purpose": "rv_ui_moving_entry2918"
     },
     {
       "va": "0x1ce7a8",
       "before": "e80f19fc",
-      "after": "b0529815",
+      "after": "9c529815",
       "purpose": "rv_ui_panel_entry2918"
     },
     {
       "va": "0x1ea148",
       "before": "8698e915",
-      "after": "afe49715",
+      "after": "9be49715",
       "purpose": "rv_ui_click_entry2918"
     },
     {
       "va": "0x26fa1c",
       "before": "5603fe97",
-      "after": "23cd9595",
+      "after": "0fcd9595",
       "purpose": "rv_ui_getarmy_entry2918"
     },
     {
@@ -586,7 +586,7 @@
     {
       "va": "0x204b4c",
       "before": "a576e915",
-      "after": "9e7a9715",
+      "after": "8a7a9715",
       "purpose": "realism_orders_entry2918"
     },
     {
@@ -814,13 +814,13 @@
     {
       "va": "0x200718",
       "before": "f90f1bf8",
-      "after": "c38b9715",
+      "after": "af8b9715",
       "purpose": "conquest_population_entry2925"
     },
     {
       "va": "0x28e5bc",
       "before": "ff4301d1",
-      "after": "23549515",
+      "after": "0f549515",
       "purpose": "tech_reset_click_entry2925"
     },
     {
@@ -832,7 +832,7 @@
     {
       "va": "0x2000ee8",
       "before": "08050090",
-      "after": "e3891f15",
+      "after": "cf891f15",
       "purpose": "overview_frame_entry2925"
     },
     {
@@ -2818,7 +2818,7 @@
     {
       "va": "0xda1020",
       "before": "5cfeff97",
-      "after": "f1b66895",
+      "after": "ddb66895",
       "purpose": "gold_stock_offer2928"
     },
     {
@@ -3492,12 +3492,12 @@
   "repairCodeVA2936": "0x68c4000",
   "staticRelocationGateA": {
     "passed": true,
-    "relocations": 19434,
+    "relocations": 19489,
     "forbidden": 0,
     "kinds": {
-      "R_AARCH64_CALL26": 3057,
-      "R_AARCH64_ADR_PREL_PG_HI21": 7661,
-      "R_AARCH64_ADD_ABS_LO12_NC": 6733,
+      "R_AARCH64_CALL26": 3056,
+      "R_AARCH64_ADR_PREL_PG_HI21": 7689,
+      "R_AARCH64_ADD_ABS_LO12_NC": 6761,
       "R_AARCH64_JUMP26": 347,
       "R_AARCH64_LDST64_ABS_LO12_NC": 636,
       "299": 632,
@@ -3508,16 +3508,16 @@
   },
   "staticRelocationGateB": {
     "passed": true,
-    "wordsScanned": 101381,
+    "wordsScanned": 101408,
     "hits": 0,
     "ranges": [
       [
         "0x65c4000",
-        "0x66d061c"
+        "0x66d06f4"
       ],
       [
         "0x6704000",
-        "0x6793b93"
+        "0x6793fcc"
       ],
       [
         "0x6804000",
@@ -3525,7 +3525,7 @@
       ],
       [
         "0x67c4000",
-        "0x67f0dad"
+        "0x67f0d5d"
       ],
       [
         "0x68c4000",

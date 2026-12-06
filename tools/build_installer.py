@@ -398,7 +398,7 @@ def run_build(out_apk: Path) -> dict:
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--out', type=Path, default=DIST_DIR / 'ANANKE-Installer-1.0.0-alpha1.apk')
+    ap.add_argument('--out', type=Path, default=DIST_DIR / 'ANANKE-Installer-1.0.0-alpha2.apk')
     args = ap.parse_args()
     res = run_build(args.out)
     print(json.dumps(res, ensure_ascii=False, indent=2))

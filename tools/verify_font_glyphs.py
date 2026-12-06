@@ -45,7 +45,7 @@ def parse_ini_ananke_values(ini_text: str, marker: str = "rg_app_display_name") 
     lines = ini_text.splitlines()
     # Collect all ANANKE keys (after marker OR known ANANKE prefixes)
     prefixes = (
-        "campaign_major_22", "campaign_name_2", "campaign_chapter_desc_2", "title_victory_campaign_2",
+        "campaign_major_20", "campaign_name_2", "campaign_chapter_desc_2", "title_victory_campaign_2",
         "scenario_2", "stage_name_28", "stage_intro_28", "dialogue_28", "conquest_10",
         "country_20", "intro_", "equip_261", "equip_info_261", "skill_880", "skill_desc_880",
         "unit_name_400", "unit_desc_400", "rg_", "ananke_", "main_conquest",
@@ -168,7 +168,7 @@ def verify_fonts(
 
         en_texts: list[tuple[str, str]] = []
         en_ini = read_sealed("assets/stringtable_en.ini").decode("utf-8-sig")
-        en_texts.extend(parse_ini_ananke_values(en_ini, marker="campaign_major_22"))
+        en_texts.extend(parse_ini_ananke_values(en_ini, marker="campaign_major_20"))
         for src_p in (
             ROOT / "build/native_ananke_125/native/cw_menu_catalog.h",
             ROOT / "build/native_ananke_125/native/country_dossiers2925.h",

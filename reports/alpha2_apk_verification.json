@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "state": "host_executed",
+  "device_validated": false,
+  "gameApk": {
+    "path": "build/dist/ANANKE-Game-1.0.0-alpha2.apk",
+    "bytes": 3202075875,
+    "sha256": "34f87c7ad1776e185772e5860d3f293511e4158832e1684ec818c09dd07e3aaf",
+    "signerCertSHA256": "bf3ccdb52dfd62f084c82d55690aa3fac7f4712cf45f2690e2284432c8609729",
+    "libeuropeanWar6w": {
+      "sha256": "535c69578aaf577d4dd105065b8a9f83cadbc6ef281b51cae1dc1eee749c63fc",
+      "method": 0,
+      "size": 36865480,
+      "dataOffset": 16384,
+      "mod16384": 0,
+      "mod4": 0
+    },
+    "libew6guard": {
+      "size": 594080,
+      "method": 0,
+      "dataOffset": 314834944,
+      "mod16384": 0,
+      "mod4": 0
+    },
+    "resourcesArsc": {
+      "method": 0,
+      "size": 235148,
+      "dataOffset": 36889996,
+      "mod16384": 9612,
+      "mod4": 0
+    }
+  },
+  "installerApk": {
+    "path": "build/dist/ANANKE-Installer-1.0.0-alpha2.apk",
+    "bytes": 272209146,
+    "sha256": "d8eeaa95dd5acd5b176e5994df05b523a38484be53f07d88a86d2b57000f0545"
+  },
+  "gates": {
+    "gate1_signature_and_16kb_align": "PASS",
+    "gate2_package_label_providers": "PASS",
+    "gate3_native_engine_integrity": "PASS",
+    "gate4_guard_puf82_gidx_unit_while": "PASS (26628 gidx rows checked, 1476 BLAKE2b verified)",
+    "gate5_sealed_data_and_nonnull_xml": "PASS (81 EW6GRD1 files decrypted & schema-verified, 0 json_e mutated)",
+    "gate6_grok_fonts_dex7_and_no_test_save_leak": "PASS (22 res + 278 assets + 2 bold fonts + classes7.dex + 108 active placeholders + 974 retained covers, 0 test-save leak)"
+  }
+}

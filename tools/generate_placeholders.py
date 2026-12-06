@@ -1,178 +1,201 @@
 #!/usr/bin/env python3
-"""ANANKE 前传占位美术生成器：按规范尺寸与安全区生成 12 章封面、48 关背景、42 将头像、20 兵种卡、42 专属技能图标与 14 时代动态主菜单母版。"""
+"""ANANKE 无粗糙文字卡片的基底肖像与兵种图生成：
+1. 91 位待补全将领（59001..59097 排除 Ch1 Grok 已交付 6 将）：生成 512x512 RGBA 透明圆角/羽化圆形古典半身像剪影，按兵种与品质配框，绝不含任何文字/编号/方块色卡；
+2. 17 个待补全古代兵种（400004..400020）：直接复用 12.5 原包对应古风兵模卡图（458x150 WebP），绝不使用文字框卡片。
+章节封面、关卡缩略图、专属技能与时代主菜单已全部由 tools/integrate_grok_v2.py 从 Grok 高清母版渲染，本脚本不再生成任何章节/关卡/技能/主菜单占位图。
+"""
+from __future__ import annotations
+
 import argparse
 import json
+import math
+import shutil
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from zipfile import ZipFile
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / 'build' / 'generated' / 'data'
-OUT_ASSETS = ROOT / 'build' / 'placeholders' / 'assets'
-MANIFEST_OUT = ROOT / 'reports' / 'placeholder_assets_manifest.json'
+GEN_BAL_PATH = ROOT / "project" / "data" / "ananke_generals_balance.json"
+UNIT_BAL_PATH = ROOT / "project" / "data" / "ananke_units_balance.json"
+STOCK_APK = ROOT / "vendor" / "stock" / "ttzl12.5_sign.apk.1"
+OUT_ROOT = ROOT / "build" / "placeholders"
+OUT_ASSETS = OUT_ROOT / "assets"
+MANIFEST_OUT = ROOT / "reports" / "placeholder_assets_manifest.json"
 
-ERA_COLORS = {
-    'epic': ((122, 68, 32), (218, 165, 92)),
-    'archaic': ((102, 44, 38), (205, 146, 86)),
-    'classical': ((34, 72, 110), (192, 174, 128)),
-    'hellenistic': ((72, 44, 108), (216, 178, 96)),
-    'republic': ((124, 32, 32), (215, 184, 118)),
-    'empire': ((110, 22, 28), (228, 188, 96)),
-    'crisis': ((74, 52, 48), (190, 128, 84)),
-    'late_roman': ((60, 44, 74), (198, 168, 112)),
-    'migration_justinian': ((52, 62, 88), (210, 178, 104)),
-    'carolingian_viking': ((38, 62, 74), (178, 196, 206)),
-    'norman_crusade': ((88, 34, 34), (212, 192, 142)),
-    'mongol_13c': ((86, 62, 34), (216, 182, 110)),
-    'hundred_years': ((34, 56, 94), (208, 186, 116)),
-    'renaissance_1453': ((78, 32, 54), (224, 176, 98)),
+GROK_PORTRAIT_GIDS = {59004, 59044, 59045, 59046, 59047, 59048}
+GROK_UNIT_IDS = {400001, 400002, 400003}
+
+# Stock Quality colors: 1=Gold, 2=Purple, 3=Blue, 4=Green-Bronze
+QUALITY_PALETTES = {
+    1: ((54, 34, 24), (168, 122, 48), (242, 206, 114)),
+    2: ((46, 30, 56), (126, 76, 152), (212, 174, 232)),
+    3: ((24, 42, 68), (62, 110, 166), (166, 208, 244)),
+    4: ((30, 50, 38), (68, 118, 86), (168, 214, 176)),
 }
 
 
-def get_font(size: int):
-    for candidate in (
-        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
-        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
-    ):
-        p = Path(candidate)
-        if p.exists():
-            return ImageFont.truetype(str(p), size)
-    return ImageFont.load_default()
+def build_circular_mask(size: int = 512, r_inner: float = 228.0, r_outer: float = 248.0) -> Image.Image:
+    mask = Image.new("L", (size, size), 0)
+    cx = cy = (size - 1) / 2.0
+    px = mask.load()
+    span = max(1.0, r_outer - r_inner)
+    for y in range(size):
+        dy = y - cy
+        for x in range(size):
+            dx = x - cx
+            d = math.hypot(dx, dy)
+            if d <= r_inner:
+                px[x, y] = 255
+            elif d >= r_outer:
+                px[x, y] = 0
+            else:
+                t = (r_outer - d) / span
+                # Smoothstep feathering
+                s = t * t * (3.0 - 2.0 * t)
+                px[x, y] = int(round(s * 255))
+    return mask
 
 
-def draw_gradient_bg(w: int, h: int, top_rgb: tuple[int, int, int], bot_rgb: tuple[int, int, int]) -> Image.Image:
-    # 先绘制 1px 宽竖条再拉伸，速度极快
-    strip = Image.new('RGB', (1, h))
-    px = strip.load()
-    for y in range(h):
-        t = y / max(1, h - 1)
-        px[0, y] = (
-            int(top_rgb[0] * (1 - t) + bot_rgb[0] * t * 0.45),
-            int(top_rgb[1] * (1 - t) + bot_rgb[1] * t * 0.45),
-            int(top_rgb[2] * (1 - t) + bot_rgb[2] * t * 0.45),
-        )
-    return strip.resize((w, h), Image.Resampling.BILINEAR)
+CIRCLE_MASK_512 = build_circular_mask(512, 228.0, 248.0)
 
 
-def draw_frame(draw: ImageDraw.ImageDraw, w: int, h: int, accent: tuple[int, int, int]):
-    draw.rectangle([2, 2, w - 3, h - 3], outline=accent, width=3)
-    draw.rectangle([10, 10, w - 11, h - 11], outline=(235, 224, 196), width=1)
+def render_classical_bust(gid: int, army_type: int, quality: int) -> Image.Image:
+    bg_dark, mid_tone, rim_hi = QUALITY_PALETTES.get(quality, QUALITY_PALETTES[3])
+    # Radial parchment/medallion backdrop inside circle
+    img = Image.new("RGBA", (512, 512), (*bg_dark, 255))
+    glow = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([76, 56, 436, 416], fill=(*mid_tone, 145))
+    gd.ellipse([136, 98, 376, 338], fill=(*rim_hi, 85))
+    glow = glow.filter(ImageFilter.GaussianBlur(36))
+    img = Image.alpha_composite(img, glow)
+
+    d = ImageDraw.Draw(img, "RGBA")
+    # Decorative classical inner rings (gold/silver/bronze by quality)
+    d.ellipse([26, 26, 486, 486], outline=(*rim_hi, 225), width=7)
+    d.ellipse([40, 40, 472, 472], outline=(*mid_tone, 200), width=3)
+
+    # Subtle variation per general without any text
+    seed_var = ((gid * 37) % 13) - 6
+    bust_fill = (24, 20, 18, 238)
+    bust_edge = (*rim_hi, 195)
+    cloak_fill = (max(0, bg_dark[0] - 8), max(0, bg_dark[1] - 6), max(0, bg_dark[2] - 4), 240)
+
+    # Shoulders & draped chlamys / cuirass
+    d.polygon(
+        [
+            (72, 512),
+            (108, 370 + seed_var // 2),
+            (184, 336),
+            (256, 344),
+            (328, 336),
+            (404, 370 - seed_var // 2),
+            (440, 512),
+        ],
+        fill=bust_fill,
+        outline=bust_edge,
+    )
+    # Shoulder cloak clasp & bronze pteruges lines
+    d.chord([148, 332, 364, 486], start=15, end=165, fill=cloak_fill, outline=(*mid_tone, 175), width=2)
+    d.ellipse([186, 342, 204, 360], fill=(*rim_hi, 230))
+    d.ellipse([308, 342, 326, 360], fill=(*rim_hi, 230))
+
+    # Neck & Classical Bust Head
+    d.rectangle([226, 286, 286, 356], fill=bust_fill)
+    d.ellipse([198, 162, 314, 302], fill=bust_fill, outline=bust_edge, width=2)
+
+    if army_type == 1:
+        # Infantry: Crested Corinthian / Attic helmet + upright spear tip
+        d.chord([184, 110, 328, 240], start=180, end=360, fill=(38, 32, 26, 245), outline=(*rim_hi, 230), width=3)
+        d.polygon([(232, 114), (256, 72), (280, 114)], fill=(*mid_tone, 235), outline=(*rim_hi, 240))
+        d.line([(126, 468), (126, 126)], fill=(*rim_hi, 205), width=5)
+        d.polygon([(126, 96), (114, 134), (138, 134)], fill=(*rim_hi, 235))
+    elif army_type == 2:
+        # Cavalry: Swept Boeotian horsehair plume + diagonal lance & star
+        d.chord([186, 118, 326, 236], start=185, end=355, fill=(38, 28, 28, 245), outline=(*rim_hi, 230), width=3)
+        d.arc([168, 72, 352, 210], start=195, end=345, fill=(*rim_hi, 235), width=14)
+        d.line([(396, 126), (168, 480)], fill=(*rim_hi, 195), width=5)
+        d.polygon([(404, 112), (382, 136), (398, 146)], fill=(*rim_hi, 235))
+    elif army_type == 3:
+        # Ranged / Strategist: Phrygian hood/fillet + curved bow silhouette behind shoulder
+        d.arc([108, 144, 244, 444], start=110, end=250, fill=(*rim_hi, 210), width=5)
+        d.line([(132, 166), (132, 422)], fill=(*mid_tone, 150), width=2)
+        d.arc([188, 148, 324, 224], start=190, end=350, fill=(*rim_hi, 235), width=6)
+    else:
+        # Navy: Maritime laurel crown + trident crest
+        d.arc([182, 128, 330, 236], start=190, end=350, fill=(*rim_hi, 235), width=7)
+        d.line([(374, 468), (374, 138)], fill=(*rim_hi, 210), width=5)
+        d.line([(354, 168), (394, 168)], fill=(*rim_hi, 220), width=4)
+        d.line([(354, 168), (354, 132)], fill=(*rim_hi, 220), width=4)
+        d.line([(394, 168), (394, 132)], fill=(*rim_hi, 220), width=4)
+
+    # Apply feathered circular alpha mask cleanly with pure (0,0,0,0) outside
+    bg_zero = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    result = Image.composite(img, bg_zero, CIRCLE_MASK_512)
+    return result
 
 
 def generate_all(dry_run: bool = False) -> dict:
-    chapters = json.loads((DATA_DIR / 'ananke_chapters.json').read_text(encoding='utf-8'))
-    missions = json.loads((DATA_DIR / 'ananke_missions.json').read_text(encoding='utf-8'))
-    generals = json.loads((DATA_DIR / 'ananke_generals.json').read_text(encoding='utf-8'))
-    units = json.loads((DATA_DIR / 'ananke_units.json').read_text(encoding='utf-8'))
-    sig_skills = json.loads((DATA_DIR / 'ananke_signature_skills.json').read_text(encoding='utf-8'))
-    menu_pool = json.loads((DATA_DIR / 'ananke_menu_era_pool.json').read_text(encoding='utf-8'))
-
-    font_lg = get_font(34)
-    font_md = get_font(22)
-    font_sm = get_font(16)
-    records = []
+    generals = json.loads(GEN_BAL_PATH.read_text(encoding="utf-8"))
+    units = json.loads(UNIT_BAL_PATH.read_text(encoding="utf-8"))
 
     if not dry_run:
+        if OUT_ROOT.exists():
+            shutil.rmtree(OUT_ROOT)
         OUT_ASSETS.mkdir(parents=True, exist_ok=True)
 
-    def save_img(img: Image.Image, rel_path: str, fmt: str, category: str):
-        out = OUT_ASSETS.parent / rel_path if rel_path.startswith('assets/') else OUT_ASSETS / rel_path
-        if not dry_run:
-            out.parent.mkdir(parents=True, exist_ok=True)
-            if fmt == 'WEBP':
-                img.save(out, 'WEBP', quality=80, method=0)
-            else:
-                img.save(out, 'PNG')
-        records.append({
-            'category': category,
-            'assetPath': rel_path,
-            'size': [img.width, img.height],
-            'format': fmt,
-        })
+    records = []
 
-    # 1. 12 章封面 (1024x576)
-    for ch in chapters:
-        bg, fg = ERA_COLORS[ch['eraKey']]
-        img = draw_gradient_bg(1024, 576, bg, fg)
-        d = ImageDraw.Draw(img)
-        draw_frame(d, 1024, 576, fg)
-        d.text((48, 48), f"ANANKE CHAPTER {ch['chapterId']}", fill=fg, font=font_lg)
-        d.text((48, 108), f"{ch['chapterSlug']} | era={ch['eraKey']}", fill=(245, 240, 228), font=font_md)
-        d.text((48, 152), f"PLACEHOLDER COVER (Grok Final Pending) | Missions: {ch['missionIds'][0]}-{ch['missionIds'][-1]}", fill=(215, 210, 198), font=font_sm)
-        save_img(img, ch['coverAsset'], 'WEBP', 'chapter_cover')
-
-    # 2. 48 关背景 (1280x720)
-    for m in missions:
-        bg, fg = ERA_COLORS[m['eraKey']]
-        img = draw_gradient_bg(1280, 720, bg, fg)
-        d = ImageDraw.Draw(img)
-        draw_frame(d, 1280, 720, fg)
-        d.text((54, 54), f"ANANKE MISSION {m['missionId']} ({m['missionSlug']})", fill=fg, font=font_lg)
-        d.text((54, 116), f"Chapter {m['chapterId']} | era={m['eraKey']} | next={m['unlockNextMissionId']}", fill=(245, 240, 228), font=font_md)
-        d.text((54, 162), "PLACEHOLDER STAGE BACKGROUND (Grok Final Pending)", fill=(215, 210, 198), font=font_sm)
-        save_img(img, m['backgroundAsset'], 'WEBP', 'mission_background')
-
-    # 3. 42 将领头像 (256x256)
+    # 1. 91 classic circular RGBA portrait silhouettes (excluding Grok Ch1 6 generals)
     for g in generals:
-        img = draw_gradient_bg(256, 256, (58, 46, 38), (210, 175, 112))
-        d = ImageDraw.Draw(img)
-        draw_frame(d, 256, 256, (210, 175, 112))
-        d.ellipse([58, 34, 198, 174], outline=(235, 212, 160), width=3)
-        d.text((22, 188), f"ID {g['generalId']}", fill=(235, 212, 160), font=font_md)
-        d.text((22, 218), g['generalSlug'][:20], fill=(240, 236, 226), font=font_sm)
-        save_img(img, g['portraitAsset'], 'WEBP', 'general_portrait')
+        gid = int(g["generalId"])
+        if gid in GROK_PORTRAIT_GIDS:
+            continue
+        rel = f"assets/image/generalphoto/ananke_{gid}.webp"
+        out_path = OUT_ROOT / rel
+        if not dry_run:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            img = render_classical_bust(gid, int(g["ArmyType"]), int(g["Quality"]))
+            img.save(out_path, "WEBP", lossless=True, method=4)
+        records.append({"category": "general_portrait_silhouette", "assetPath": rel, "size": [512, 512], "format": "WEBP"})
 
-    # 4. 20 古代兵种卡图 (458x150)
-    for u in units:
-        bg, fg = ERA_COLORS[u['eraKey']]
-        img = draw_gradient_bg(458, 150, bg, fg)
-        d = ImageDraw.Draw(img)
-        draw_frame(d, 458, 150, fg)
-        d.text((20, 22), f"UNIT {u['unitId']} | {u['unitSlug']}", fill=fg, font=font_md)
-        d.text((20, 66), f"era={u['eraKey']} | BILE={u['bileResourceKey']}", fill=(245, 240, 228), font=font_sm)
-        d.text((20, 102), "458x150 PLACEHOLDER CARD", fill=(210, 205, 195), font=font_sm)
-        save_img(img, u['cardAsset'], 'WEBP', 'unit_card')
-
-    # 5. 42 专属技能透明底图标 (120x120 RGBA PNG)
-    for sk in sig_skills:
-        img = Image.new('RGBA', (120, 120), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.ellipse([8, 8, 111, 111], fill=(120, 38, 32, 230), outline=(228, 188, 96, 255), width=4)
-        d.text((16, 42), f"{sk['skillId']}", fill=(250, 240, 210, 255), font=font_sm)
-        d.text((18, 66), f"G{sk['ownerGeneralId']}", fill=(228, 188, 96, 255), font=font_sm)
-        save_img(img, sk['iconAsset'], 'PNG', 'signature_skill_icon')
-
-    # 6. 14 套时代动态主菜单母版 (1920x1080 + 4:3 与 21:9 安全区标线)
-    for ep in menu_pool:
-        bg, fg = ERA_COLORS[ep['eraKey']]
-        img = draw_gradient_bg(1920, 1080, bg, fg)
-        d = ImageDraw.Draw(img)
-        draw_frame(d, 1920, 1080, fg)
-        # 4:3 中心安全框 (1440x1080 -> x: 240..1680)
-        d.rectangle([240, 20, 1680, 1060], outline=(120, 220, 140), width=3)
-        # 21:9 上下安全线 (y: 128..952)
-        d.rectangle([20, 128, 1900, 952], outline=(110, 190, 245), width=2)
-        d.text((280, 160), f"MENU POOL #{ep['poolIndex']:02d} | {ep['eraKey']} | BGM={ep['bgmKey']}", fill=fg, font=font_lg)
-        d.text((280, 220), f"Era Window: {ep['years']} | Group: {ep['group']}", fill=(245, 240, 228), font=font_md)
-        d.text((280, 268), "Green=4:3 Safe Zone | Cyan=21:9 Safe Zone | No Baked Title/Version", fill=(205, 230, 215), font=font_sm)
-        save_img(img, f"assets/image/ananke/menu/menu_{ep['eraKey']}.webp", 'WEBP', 'menu_era_backdrop')
+    # 2. 17 stock-matched unit cards (400004..400020)
+    with ZipFile(STOCK_APK, "r") as zf:
+        for u in units:
+            uid = int(u["unitId"])
+            if uid in GROK_UNIT_IDS:
+                continue
+            model = int(u["Model"])
+            stock_entry = f"assets/image/units/unit_{model}.webp"
+            if stock_entry not in zf.namelist():
+                raise FileNotFoundError(f"Stock unit image missing for model {model}: {stock_entry}")
+            raw_bytes = zf.read(stock_entry)
+            rel = f"assets/image/units/unit_{uid}.webp"
+            out_path = OUT_ROOT / rel
+            if not dry_run:
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_bytes(raw_bytes)
+            records.append({"category": "unit_card_stock_matched", "assetPath": rel, "stockModel": model, "size": [458, 150], "format": "WEBP"})
 
     manifest = {
-        'schema': 1,
-        'totalGenerated': len(records),
-        'countsByCategory': {
-            cat: sum(1 for r in records if r['category'] == cat)
-            for cat in ('chapter_cover', 'mission_background', 'general_portrait', 'unit_card', 'signature_skill_icon', 'menu_era_backdrop')
+        "schema": 2,
+        "totalGenerated": len(records),
+        "countsByCategory": {
+            "general_portrait_silhouette": sum(1 for r in records if r["category"] == "general_portrait_silhouette"),
+            "unit_card_stock_matched": sum(1 for r in records if r["category"] == "unit_card_stock_matched"),
         },
-        'records': records,
+        "records": records,
     }
-    MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST_OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if not dry_run:
+        MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
+        MANIFEST_OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     res = generate_all(dry_run=args.dry_run)
-    print(json.dumps({'totalGenerated': res['totalGenerated'], 'countsByCategory': res['countsByCategory']}, ensure_ascii=False, indent=2))
+    print(json.dumps({"totalGenerated": res["totalGenerated"], "countsByCategory": res["countsByCategory"]}, ensure_ascii=False, indent=2))
