@@ -47,37 +47,43 @@ def compute_scene_widgets(scene: str, vw: int, vh: int) -> list[dict]:
             {'id': 'logo_ananke', 'label': '', 'rect': (pad + 18, pad + 14, 438, 133), 'kind': 'logo_texture'},
             {'id': 'btn_campaign', 'label': '战役', 'rect': (col_x, 210, col_w, 84), 'kind': 'btn_red'},
             {'id': 'btn_conquest', 'label': '王国会战', 'rect': (col_x, 312, col_w, 84), 'kind': 'btn_red'},
-            {'id': 'btn_generals', 'label': '名将', 'rect': (col_x, 414, col_w, 84), 'kind': 'btn_blue'},
-            {'id': 'btn_codex', 'label': '图鉴', 'rect': (col_x, 516, col_w, 84), 'kind': 'btn_blue'},
-            {'id': 'btn_era_theme', 'label': '03 · 罗马与地中海霸权 (14套时代)', 'rect': (pad + 18, vh - pad - 82, 430, 74), 'kind': 'btn_blue'},
+            {'id': 'btn_generals', 'label': '名将', 'rect': (col_x, 414, col_w, 84), 'kind': 'btn_red'},
+            {'id': 'btn_codex', 'label': '图鉴', 'rect': (col_x, 516, col_w, 84), 'kind': 'btn_red'},
+            {'id': 'btn_era_theme', 'label': '03 · 罗马与地中海霸权 (14套时代)', 'rect': (pad + 18, vh - pad - 82, 430, 74), 'kind': 'btn_red'},
             {'id': 'btn_option', 'label': '', 'rect': (vw - pad - 184, vh - pad - 84, 76, 76), 'kind': 'icon_gear'},
             {'id': 'btn_save_local', 'label': '', 'rect': (vw - pad - 92, vh - pad - 84, 76, 76), 'kind': 'icon_scroll'},
         ]
     if scene == 'save_local_modal':
-        mw = min(840, vw - pad * 2)
-        mh = 580
+        mw = min(880, vw - pad * 2)
+        mh = 540
         mx = (vw - mw) // 2
         my = (vh - mh) // 2
+        bw = 280
         return [
-            {'id': 'ananke_save_panel', 'label': '', 'rect': (mx, my, mw, mh), 'kind': 'panel_parchment'},
-            {'id': 'save_modal_title', 'label': '本地存档', 'rect': (mx + (mw - 420) // 2, my + 24, 420, 72), 'kind': 'title_bar'},
-            {'id': 'btn_save_close', 'label': '', 'rect': (mx + mw - 88, my + 22, 64, 64), 'kind': 'icon_close'},
-            {'id': 'save_summary_card', 'label': '时间：2026-12-06 18:20  |  战役进度：第1章 特洛伊与史诗归途\n资源：金币 9,999,999 · 勋章 99,999 · 秘银 999,999\n已拥有将领：97 名将 · 会战 10 / 手动槽 6 独立完整', 'rect': (mx + 48, my + 124, mw - 96, 260), 'kind': 'card_parchment'},
-            {'id': 'btn_save_export', 'label': '提取存档', 'rect': (mx + 72, my + mh - 134, 300, 88), 'kind': 'btn_blue'},
-            {'id': 'btn_save_import', 'label': '导入存档', 'rect': (mx + mw - 372, my + mh - 134, 300, 88), 'kind': 'btn_red'},
+            {'id': 'ananke_save_panel', 'label': '', 'rect': (mx, my, mw, mh), 'kind': 'stock_win_bg'},
+            {'id': 'save_modal_title', 'label': '本地存档', 'rect': (mx + 124, my + 20, mw - 248, 56), 'kind': 'stock_title_text'},
+            {'id': 'save_title_line', 'label': '', 'rect': (mx + 44, my + 82, mw - 88, 4), 'kind': 'stock_title_line'},
+            {'id': 'btn_save_close', 'label': '×', 'rect': (mx + mw - 112, my + 22, 76, 48), 'kind': 'stock_genbtn1'},
+            {'id': 'save_summary_card', 'label': '时间：2026-12-06 18:20  |  战役进度：第1章 特洛伊与史诗归途\n资源：金币 9,999,999 · 勋章 99,999 · 秘银 999,999\n已拥有将领：97 名将 · 会战 10 / 手动槽 6 独立完整', 'rect': (mx + 44, my + 100, mw - 88, 246), 'kind': 'stock_card_9s'},
+            {'id': 'save_modal_hint', 'label': '通过系统文件选择器导出或导入，不固定写死路径。', 'rect': (mx + 56, my + 358, mw - 112, 54), 'kind': 'hint_label'},
+            {'id': 'btn_save_export', 'label': '提取存档', 'rect': (mx + 116, my + 432, bw, 68), 'kind': 'stock_genbtn1'},
+            {'id': 'btn_save_import', 'label': '导入存档', 'rect': (mx + mw - 116 - bw, my + 432, bw, 68), 'kind': 'stock_genbtn1'},
         ]
     if scene == 'save_backup_prompt':
-        mw = min(860, vw - pad * 2)
-        mh = 520
+        mw = min(880, vw - pad * 2)
+        mh = 540
         mx = (vw - mw) // 2
         my = (vh - mh) // 2
         return [
-            {'id': 'ananke_save_backup_panel', 'label': '', 'rect': (mx, my, mw, mh), 'kind': 'panel_parchment'},
-            {'id': 'backup_modal_title', 'label': '导入前备份确认', 'rect': (mx + (mw - 440) // 2, my + 24, 440, 72), 'kind': 'title_bar'},
-            {'id': 'btn_backup_close', 'label': '', 'rect': (mx + mw - 88, my + 22, 64, 64), 'kind': 'icon_close'},
-            {'id': 'backup_warning_card', 'label': '导入将覆盖当前存档，请先选择路径备份当前存档\n备份完成后自动弹出文件选择器（支持 .zip / .json），异常时自动回滚', 'rect': (mx + 48, my + 126, mw - 96, 210), 'kind': 'card_parchment'},
-            {'id': 'btn_backup_and_import', 'label': '选择路径备份并继续', 'rect': (mx + 56, my + mh - 132, 340, 88), 'kind': 'btn_red'},
-            {'id': 'btn_skip_backup_import', 'label': '跳过备份直接导入', 'rect': (mx + mw - 396, my + mh - 132, 340, 88), 'kind': 'btn_blue'},
+            {'id': 'ananke_save_backup_panel', 'label': '', 'rect': (mx, my, mw, mh), 'kind': 'stock_win_bg'},
+            {'id': 'backup_modal_title', 'label': '导入前备份', 'rect': (mx + 124, my + 20, mw - 248, 56), 'kind': 'stock_title_text'},
+            {'id': 'backup_title_line', 'label': '', 'rect': (mx + 44, my + 82, mw - 88, 4), 'kind': 'stock_title_line'},
+            {'id': 'btn_backup_close', 'label': '×', 'rect': (mx + mw - 112, my + 22, 76, 48), 'kind': 'stock_genbtn1'},
+            {'id': 'backup_warning_card', 'label': '导入将覆盖当前存档，请先选择路径备份当前存档。\n\n支持格式：· 完整存档包 (.zip) · ANANKE 全解锁测试档 (.zip / .json)', 'rect': (mx + 44, my + 100, mw - 88, 246), 'kind': 'stock_card_9s'},
+            {'id': 'backup_modal_hint', 'label': '建议优先使用「选择路径备份并继续」，避免进度丢失。', 'rect': (mx + 56, my + 358, mw - 112, 54), 'kind': 'hint_label'},
+            {'id': 'btn_backup_back', 'label': '返回', 'rect': (mx + 52, my + 432, 160, 68), 'kind': 'stock_genbtn1'},
+            {'id': 'btn_skip_backup_import', 'label': '跳过备份直接导入', 'rect': (mx + 232, my + 432, 260, 68), 'kind': 'stock_genbtn1'},
+            {'id': 'btn_backup_and_import', 'label': '选择路径备份并继续', 'rect': (mx + 512, my + 432, 316, 68), 'kind': 'stock_genbtn1'},
         ]
     if scene == 'conquest_dual_saves':
         card_w = min(220, (center_w - 80) // 3)
@@ -136,8 +142,8 @@ def validate_scene_ratio(scene: str, vw: int, vh: int) -> dict:
     small_touch = []
     overlaps = []
 
-    touch_kinds = ('button', 'btn_red', 'btn_blue', 'icon_gear', 'icon_scroll', 'icon_close')
-    interactive_kinds = (*touch_kinds, 'card', 'card_parchment', 'banner', 'title_bar', 'logo_texture')
+    touch_kinds = ('button', 'btn_red', 'btn_blue', 'icon_gear', 'icon_scroll', 'icon_close', 'stock_genbtn1')
+    interactive_kinds = (*touch_kinds, 'card', 'card_parchment', 'stock_card_9s', 'banner', 'title_bar', 'stock_title_text', 'logo_texture', 'hint_label')
     interactive = []
     for w in widgets:
         x, y, ww, wh = w['rect']
@@ -166,6 +172,7 @@ def validate_scene_ratio(scene: str, vw: int, vh: int) -> dict:
 
 
 _TEX_CACHE: dict[str, Image.Image] = {}
+_STOCK_UI_CACHE: dict[str, Image.Image] | None = None
 
 
 def load_grok_tex(rel: str) -> Image.Image | None:
@@ -177,6 +184,53 @@ def load_grok_tex(rel: str) -> Image.Image | None:
     im = Image.open(p).convert('RGBA')
     _TEX_CACHE[rel] = im
     return im
+
+
+def load_stock_ui_slices() -> dict[str, Image.Image]:
+    global _STOCK_UI_CACHE
+    if _STOCK_UI_CACHE is not None:
+        return _STOCK_UI_CACHE
+    from zipfile import ZipFile
+    # Exact verified sprite rectangles in stock ttzl12.5 image_ui_hd*.png
+    specs = {
+        'win_background.png': ('assets/image/image_ui_hd.png', (1558, 1256, 1558 + 291, 1256 + 195)),
+        'gen_frame1.png': ('assets/image/image_ui_hd.png', (72, 1007, 72 + 12, 1007 + 12)),
+        'genbtn1.png': ('assets/image/image_ui_hd2.png', (1, 1, 1 + 72, 1 + 62)),
+        'tmp_window_title_line.png': ('assets/image/image_ui_hd3.png', (269, 623, 269 + 600, 623 + 2)),
+    }
+    res: dict[str, Image.Image] = {}
+    stock_apk = ROOT / 'vendor' / 'stock' / 'ttzl12.5_sign.apk.1'
+    if stock_apk.is_file():
+        import io
+        with ZipFile(stock_apk) as zf:
+            atlases: dict[str, Image.Image] = {}
+            for key, (atlas_path, box) in specs.items():
+                if atlas_path not in atlases:
+                    atlases[atlas_path] = Image.open(io.BytesIO(zf.read(atlas_path))).convert('RGBA')
+                res[key] = atlases[atlas_path].crop(box)
+    _STOCK_UI_CACHE = res
+    return res
+
+
+def render_9slice_box(src: Image.Image, tw: int, th: int, bx: int, by: int) -> Image.Image:
+    sw, sh = src.size
+    bx = min(bx, max(1, (sw - 2) // 2), max(1, (tw - 2) // 2))
+    by = min(by, max(1, (sh - 2) // 2), max(1, (th - 2) // 2))
+    out = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+    out.paste(src.crop((0, 0, bx, by)), (0, 0))
+    out.paste(src.crop((sw - bx, 0, sw, by)), (tw - bx, 0))
+    out.paste(src.crop((0, sh - by, bx, sh)), (0, th - by))
+    out.paste(src.crop((sw - bx, sh - by, sw, sh)), (tw - bx, th - by))
+    mw, mh = tw - 2 * bx, th - 2 * by
+    if mw > 0:
+        out.paste(src.crop((bx, 0, sw - bx, by)).resize((mw, by), Image.Resampling.BILINEAR), (bx, 0))
+        out.paste(src.crop((bx, sh - by, sw - bx, sh)).resize((mw, by), Image.Resampling.BILINEAR), (bx, th - by))
+    if mh > 0:
+        out.paste(src.crop((0, by, bx, sh - by)).resize((bx, mh), Image.Resampling.BILINEAR), (0, by))
+        out.paste(src.crop((sw - bx, by, sw, sh - by)).resize((bx, mh), Image.Resampling.BILINEAR), (tw - bx, by))
+    if mw > 0 and mh > 0:
+        out.paste(src.crop((bx, by, sw - bx, sh - by)).resize((mw, mh), Image.Resampling.BILINEAR), (bx, by))
+    return out
 
 
 def draw_centered_text(d: ImageDraw.ImageDraw, rect: tuple[int, int, int, int], text: str, font, fill: tuple[int, int, int, int]) -> None:
@@ -195,6 +249,8 @@ def render_single_viewport(res: dict, palette: dict, font_sm) -> Image.Image:
     vw, vh = res['viewport']
     scene = res['scene']
     font_btn = get_font(20)
+    font_title = get_font(28)
+    stock_slices = load_stock_ui_slices()
     if scene in ('main_menu_14_eras', 'save_local_modal', 'save_backup_prompt'):
         bg = load_grok_tex('themes/t02.png')
         if bg is not None:
@@ -208,30 +264,59 @@ def render_single_viewport(res: dict, palette: dict, font_sm) -> Image.Image:
         else:
             img = Image.new('RGBA', (vw, vh), tuple(palette['backdropRgba']))
         if scene in ('save_local_modal', 'save_backup_prompt'):
-            scrim = Image.new('RGBA', (vw, vh), (14, 11, 9, 168))
+            scrim = Image.new('RGBA', (vw, vh), (14, 11, 9, 175))
             img = Image.alpha_composite(img, scrim)
     else:
         img = Image.new('RGBA', (vw, vh), tuple(palette['backdropRgba']))
 
     d = ImageDraw.Draw(img)
     cream = tuple(palette['textPrimaryRgba'])
-    ink = tuple(palette.get('inkTextRgba', [58, 36, 22, 255]))
+    ink = (43, 27, 18, 255)
 
     tex_map = {
         'logo_texture': 'logo.png',
-        'panel_parchment': 'ui/panel_parchment_9s.png',
-        'title_bar': 'ui/title_bar_3s.png',
         'btn_red': 'ui/btn_red_normal.png',
-        'btn_blue': 'ui/btn_blue_normal.png',
         'icon_gear': 'ui/icon_gear.png',
         'icon_scroll': 'ui/icon_scroll.png',
-        'icon_close': 'ui/icon_close.png',
     }
 
     for w in res['widgets']:
         x, y, ww, wh = w['rect']
         kind = w['kind']
-        if kind in tex_map:
+        if kind == 'stock_win_bg':
+            src = stock_slices.get('win_background.png')
+            if src is not None:
+                img.alpha_composite(render_9slice_box(src, ww, wh, 36, 36), (x, y))
+            else:
+                d.rectangle([x, y, x + ww, y + wh], fill=(224, 212, 188, 255), outline=(120, 96, 68, 255), width=4)
+        elif kind == 'stock_title_text':
+            draw_centered_text(d, (x, y, ww, wh), w['label'], font_title, (74, 46, 27, 255))
+        elif kind == 'stock_title_line':
+            src = stock_slices.get('tmp_window_title_line.png')
+            if src is not None:
+                img.alpha_composite(src.resize((ww, wh), Image.Resampling.BILINEAR), (x, y))
+            else:
+                d.rectangle([x, y, x + ww, y + wh], fill=(90, 74, 58, 160))
+        elif kind == 'stock_genbtn1':
+            src = stock_slices.get('genbtn1.png')
+            if src is not None:
+                img.alpha_composite(render_9slice_box(src, ww, wh, 14, 14), (x, y))
+            else:
+                d.rectangle([x, y, x + ww, y + wh], fill=(168, 36, 18, 255), outline=(222, 184, 92, 255), width=2)
+            if w['label']:
+                draw_centered_text(d, (x, y, ww, wh), w['label'], font_btn, (246, 235, 212, 255))
+        elif kind == 'stock_card_9s':
+            fill_im = Image.new('RGBA', (ww, wh), (242, 233, 214, 230))
+            img.alpha_composite(fill_im, (x, y))
+            src = stock_slices.get('gen_frame1.png')
+            if src is not None:
+                img.alpha_composite(render_9slice_box(src, ww, wh, 4, 4), (x, y))
+            else:
+                d.rectangle([x, y, x + ww, y + wh], outline=(110, 95, 76, 220), width=2)
+            draw_centered_text(d, (x + 28, y + 20, ww - 56, wh - 40), w['label'], font_sm, ink)
+        elif kind == 'hint_label':
+            draw_centered_text(d, (x, y, ww, wh), w['label'], font_sm, (122, 38, 32, 255))
+        elif kind in tex_map:
             tex = load_grok_tex(tex_map[kind])
             if tex is not None:
                 scaled = tex.resize((ww, wh), Image.Resampling.LANCZOS)
@@ -240,9 +325,6 @@ def render_single_viewport(res: dict, palette: dict, font_sm) -> Image.Image:
                 d.rectangle([x, y, x + ww, y + wh], fill=tuple(palette['crimsonBannerRgba']), outline=tuple(palette['goldBorderRgba']), width=2)
             if w['label']:
                 draw_centered_text(d, (x, y, ww, wh), w['label'], font_btn, cream)
-        elif kind == 'card_parchment':
-            d.rectangle([x, y, x + ww, y + wh], fill=(228, 206, 164, 232), outline=tuple(palette['goldBorderRgba']), width=2)
-            draw_centered_text(d, (x + 12, y + 12, ww - 24, wh - 24), w['label'], font_sm, ink)
         elif kind == 'safe_box':
             d.rectangle([x, y, x + ww, y + wh], outline=(214, 172, 92, 110), width=2)
         elif kind == 'panel':

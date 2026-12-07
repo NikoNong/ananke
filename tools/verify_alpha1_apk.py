@@ -311,7 +311,11 @@ def verify_apk(
         for sid in range(28001, 28049):
             assert unseal(f"assets/stage/stage{sid}.btl") == expected_stage_btl
         for cid in range(101, 111):
-            assert unseal(f"assets/stage/conquest{cid}.btl") == expected_conq_btl
+            c_btl = unseal(f"assets/stage/conquest{cid}.btl")
+            assert len(c_btl) == len(expected_conq_btl) and c_btl != expected_conq_btl, cid
+            assert struct.unpack_from("<I", c_btl, 24)[0] == 41
+            c_cids = [struct.unpack_from("<I", c_btl, 136 + i * 276 + 4)[0] for i in range(41)]
+            assert len(set(c_cids)) == 41 and any(2001 <= x <= 2091 for x in c_cids), (cid, c_cids)
 
         # === Gate 6: Grok Runtime Assets, Bold Fonts, classes7.dex & No Test-Save Leakage ===
         assert gz.read("classes6.dex") == sz.read("classes6.dex"), "classes6.dex modified unexpectedly"
@@ -324,13 +328,20 @@ def verify_apk(
             assert gidx_rows[p][0] == 2, f"Font entry flags!=2: {p} got {gidx_rows[p][0]}"
             assert gz.read(p) == (fonts_dir / p).read_bytes(), f"Font mismatch: {p}"
 
+        tmap_xml = unseal("assets/config/def_tacticalmap.xml").decode("utf-8")
+        for cid in range(101, 111):
+            assert f'id="{cid}"' in tmap_xml, cid
+        assert "image_flags_ananke.xml" in unseal("assets/image_resource.xml").decode("utf-8")
+        flags_xml = unseal("assets/image/image_flags_ananke.xml").decode("utf-8")
+        assert "flag_2001.png" in flags_xml and "flag_2091.png" in flags_xml
+
         assert len(grok_res_paths) == 22, len(grok_res_paths)
         for p in grok_res_paths:
             assert gidx_rows[p][0] == 4, f"Res entry flags!=4: {p} got {gidx_rows[p][0]}"
             assert gz.read(p) == (grok_runtime_dir / p).read_bytes(), f"Grok res mismatch: {p}"
 
-        assert len(grok_asset_paths) == 278, len(grok_asset_paths)
-        assert {"assets/image/ananke/logo.png", "assets/image/ananke/themes/t13.png", "assets/image/ananke/ui/icon_scroll.png", "assets/image/image_ui_hd.png", "assets/ui/ad124/paper_large.png"}.issubset(grok_asset_set)
+        assert len(grok_asset_paths) == 270, len(grok_asset_paths)
+        assert {"assets/image/ananke/logo.png", "assets/image/ananke/themes/t13.png", "assets/image/ananke/ui/icon_scroll.png", "assets/image/image_flags_ananke.png", "assets/ui/ad124/paper_large.png"}.issubset(grok_asset_set)
         for p in grok_asset_paths:
             assert gidx_rows[p][0] == 2, f"Grok asset entry flags!=2: {p} got {gidx_rows[p][0]}"
             assert gz.read(p) == (grok_runtime_dir / p).read_bytes(), f"Grok asset mismatch: {p}"

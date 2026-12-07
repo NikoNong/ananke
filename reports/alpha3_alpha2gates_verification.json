@@ -6,7 +6,7 @@
   "gameApk": "build/dist/ANANKE-Game-1.0.0-alpha3.apk",
   "installerApk": "build/dist/ANANKE-Installer-1.0.0-alpha3.apk",
   "gates": {
-    "gate1_ui_reskin_modal_no_dead_ui": {
+    "gate1_untouched_stock_ui_9slice_modal_no_dead_ui": {
       "status": "PASS",
       "atlases": {
         "assets/image/image_ui_hd.png": {
@@ -14,52 +14,32 @@
             5306,
             2981
           ],
-          "diffBBox": [
-            0,
-            0,
-            291,
-            195
-          ]
+          "identicalToStock125": true
         },
         "assets/image/image_ui_hd2.png": {
           "size": [
             1510,
             1418
           ],
-          "diffBBox": [
-            0,
-            0,
-            90,
-            90
-          ]
+          "identicalToStock125": true
         },
         "assets/image/image_ui_hd3.png": {
           "size": [
             1808,
             1024
           ],
-          "diffBBox": [
-            0,
-            0,
-            900,
-            72
-          ]
+          "identicalToStock125": true
         },
         "assets/image/frame_general_photo.png": {
           "size": [
             256,
             256
           ],
-          "diffBBox": [
-            0,
-            0,
-            256,
-            256
-          ]
+          "identicalToStock125": false
         }
       },
       "ad124Count": 18,
-      "activeAnankeUiCount": 12
+      "activeAnankeUiCount": 6
     },
     "gate2_chronicles_option_b_and_conquest_order_no_prequel": {
       "status": "PASS",
@@ -101,6 +81,13 @@
     },
     "gate5_sign_16kb_nonnull_xml_and_zero_leak": {
       "status": "PASS"
+    },
+    "gate6_ancient_conquests_option_b": {
+      "status": "PASS",
+      "nativeHooksVerified": 7,
+      "flagsAtlas": 91,
+      "conquestsBtlRewritten": 10,
+      "conquerCountryCoverage": 410
     }
   }
 }

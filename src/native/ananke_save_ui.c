@@ -45,18 +45,6 @@ static P clean_ptr(P p) { return p & 0x00fffffffffffffful; }
 static P rd_ptr(P p, U off) { return p ? *(P *)(clean_ptr(p) + off) : 0; }
 static P child_node(P p, const char *id, P b) { return p ? ((P (*)(P, const char *))(b + 0x2e51c4))(p, id) : 0; }
 static void set_visible(P p, int yes, P b) { if (p) ((void (*)(P, int))(b + 0x2e5740))(p, yes); }
-static void set_img_tex(P w, const char *path, P b) {
-    if (!w || !path) return;
-    ((void (*)(P, const char *))(b + 0x2ea954))(w, "");
-    ((void (*)(P, const char *))(b + 0x2ea57c))(w, path);
-    ((void (*)(P, unsigned))(b + 0x2ea92c))(w, 7u);
-}
-static void set_btn_tex(P btn, const char *normal, const char *pressed, P b) {
-    if (!btn || !normal) return;
-    *(unsigned *)(clean_ptr(btn) + 0x198) = 7u;
-    ((void (*)(P, const char *, const char *, const char *))(b + 0x2e19d0))(
-        btn, normal, pressed ? pressed : normal, 0);
-}
 static void set_size_px(P p, float w, float h, P b) { if (p) ((void (*)(P, float, float))(b + 0x2e5ce8))(p, w, h); }
 static void set_margins4(P p, float l, float t, float r, float bo, P b) {
     if (!p) return;
@@ -230,17 +218,17 @@ static void layout_save_modal(AnankeSaveUiState *s, P form, float vw, float vh, 
     set_box(child_node(win, "ananke_save_win_bg", b), 0.f, 0.f, win_w, win_h, b);
     set_box(child_node(win, "ananke_save_win_block", b), 0.f, 0.f, win_w, win_h, b);
 
-    float bar_w = 420.f * sc, bar_h = 68.f * sc;
-    set_box(child_node(win, "ananke_save_title_bar", b), (win_w - bar_w) * 0.5f, 18.f * sc, bar_w, bar_h, b);
-    set_box(child_node(win, "ananke_save_title", b), (win_w - bar_w) * 0.5f, 18.f * sc, bar_w, bar_h, b);
-    set_box(child_node(win, "ananke_save_close", b), win_w - 76.f * sc, 20.f * sc, 56.f * sc, 56.f * sc, b);
+    set_box(child_node(win, "ananke_save_title", b), 124.f * sc, 20.f * sc, win_w - 248.f * sc, 56.f * sc, b);
+    set_box(child_node(win, "ananke_save_title_line", b), 44.f * sc, 82.f * sc, win_w - 88.f * sc, 4.f * sc, b);
+    set_box(child_node(win, "ananke_save_close", b), win_w - 112.f * sc, 22.f * sc, 76.f * sc, 48.f * sc, b);
 
-    set_box(child_node(win, "ananke_save_card_bg", b), 44.f * sc, 106.f * sc, win_w - 88.f * sc, 240.f * sc, b);
-    set_box(child_node(win, "ananke_save_body", b), 68.f * sc, 126.f * sc, win_w - 136.f * sc, 204.f * sc, b);
-    set_box(child_node(win, "ananke_save_hint", b), 56.f * sc, 360.f * sc, win_w - 112.f * sc, 54.f * sc, b);
+    set_box(child_node(win, "ananke_save_card_fill", b), 44.f * sc, 100.f * sc, win_w - 88.f * sc, 246.f * sc, b);
+    set_box(child_node(win, "ananke_save_card_bg", b), 44.f * sc, 100.f * sc, win_w - 88.f * sc, 246.f * sc, b);
+    set_box(child_node(win, "ananke_save_body", b), 72.f * sc, 120.f * sc, win_w - 144.f * sc, 206.f * sc, b);
+    set_box(child_node(win, "ananke_save_hint", b), 56.f * sc, 358.f * sc, win_w - 112.f * sc, 54.f * sc, b);
 
-    float btn_y = 434.f * sc;
-    float btn_h = 72.f * sc;
+    float btn_y = 432.f * sc;
+    float btn_h = 68.f * sc;
     if (s->view == ANANKE_SAVE_VIEW_MAIN) {
         float bw = 280.f * sc;
         set_box(child_node(win, "ananke_save_btn_export", b), 116.f * sc, btn_y, bw, btn_h, b);
@@ -312,40 +300,31 @@ static void ensure_modal_created(P form, P b) {
         "</Button>"
         "<GroupBox id='ananke_save_win' halign='left' valign='top'>"
         "<Button id='ananke_save_win_block' halign='left' valign='top' normalimage=''/>"
-        "<Image id='ananke_save_win_bg' texture='image/ananke/ui/panel_parchment_9s.png' drawmode='stretch' touch='false'/>"
-        "<Image id='ananke_save_title_bar' texture='image/ananke/ui/title_bar_3s.png' drawmode='stretch' touch='false'/>"
-        "<Label id='ananke_save_title' string='本地存档' font='font_heading135_3' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/>"
-        "<Button id='ananke_save_close' normaltexture='image/ananke/ui/icon_close.png' pressedtexture='image/ananke/ui/icon_close.png' drawmode='stretch' darkpressed='true'/>"
-        "<Image id='ananke_save_card_bg' texture='image/ananke/ui/slot_equip_9s.png' drawmode='stretch' touch='false'/>"
-        "<Label id='ananke_save_body' string='' font='font_text_2' color='#3A2416' multiline='true' htextalign='left' vtextalign='top' touch='false'/>"
+        "<Image id='ananke_save_win_bg' image='win_background.png' drawmode='extend' touch='false'/>"
+        "<Label id='ananke_save_title' string='本地存档' font='font_heading135_3' color='#4A2E1B' htextalign='center' vtextalign='center' touch='false'/>"
+        "<Image id='ananke_save_title_line' image='tmp_window_title_line.png' drawmode='hextend' touch='false'/>"
+        "<Button id='ananke_save_close' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='×' font='font_heading135_3' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Image id='ananke_save_card_fill' image='block.png' drawmode='stretch' color='242,233,214,230' touch='false'/>"
+        "<Image id='ananke_save_card_bg' image='gen_frame1.png' drawmode='extend' touch='false'/>"
+        "<Label id='ananke_save_body' string='' font='font_text_2' color='#2B1B12' multiline='true' htextalign='left' vtextalign='top' touch='false'/>"
         "<Label id='ananke_save_hint' string='' font='font_text_1' color='#7A2620' multiline='true' htextalign='center' vtextalign='center' touch='false'/>"
-        "<Button id='ananke_save_btn_export' normaltexture='image/ananke/ui/btn_blue_normal.png' pressedtexture='image/ananke/ui/btn_blue_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='提取存档' font='font_text_3' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
-        "<Button id='ananke_save_btn_import' normaltexture='image/ananke/ui/btn_red_normal.png' pressedtexture='image/ananke/ui/btn_red_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='导入存档' font='font_text_3' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
-        "<Button id='ananke_save_btn_back' normaltexture='image/ananke/ui/btn_blue_normal.png' pressedtexture='image/ananke/ui/btn_blue_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='返回' font='font_text_2' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
-        "<Button id='ananke_save_btn_skip_go' normaltexture='image/ananke/ui/btn_blue_normal.png' pressedtexture='image/ananke/ui/btn_blue_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='跳过备份直接导入' font='font_text_2' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
-        "<Button id='ananke_save_btn_backup_go' normaltexture='image/ananke/ui/btn_red_normal.png' pressedtexture='image/ananke/ui/btn_red_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='选择路径备份并继续' font='font_text_2' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
-        "<Button id='ananke_save_btn_reload' normaltexture='image/ananke/ui/btn_red_normal.png' pressedtexture='image/ananke/ui/btn_red_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='立即重载' font='font_text_3' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
-        "<Button id='ananke_save_btn_done' normaltexture='image/ananke/ui/btn_blue_normal.png' pressedtexture='image/ananke/ui/btn_blue_pressed.png' drawmode='stretch' darkpressed='true'>"
-        "<Label string='返回' font='font_text_3' color='#F4E8CE' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_export' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='提取存档' font='font_text_3' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_import' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='导入存档' font='font_text_3' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_back' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='返回' font='font_text_2' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_skip_go' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='跳过备份直接导入' font='font_text_2' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_backup_go' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='选择路径备份并继续' font='font_text_2' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_reload' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='立即重载' font='font_text_3' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
+        "<Button id='ananke_save_btn_done' normalimage='genbtn1.png' pressedimage='genbtn2.png' drawmode='extend'>"
+        "<Label string='返回' font='font_text_3' color='#F6EBD4' htextalign='center' vtextalign='center' touch='false'/></Button>"
         "</GroupBox></GroupBox>";
     create_menu_widget(form, b, xml, sizeof(xml), "GroupBox");
-    set_img_tex(child_node(form, "ananke_save_win_bg", b), "image/ananke/ui/panel_parchment_9s.png", b);
-    set_img_tex(child_node(form, "ananke_save_title_bar", b), "image/ananke/ui/title_bar_3s.png", b);
-    set_img_tex(child_node(form, "ananke_save_card_bg", b), "image/ananke/ui/slot_equip_9s.png", b);
-    set_btn_tex(child_node(form, "ananke_save_close", b), "image/ananke/ui/icon_close.png", "image/ananke/ui/icon_close.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_export", b), "image/ananke/ui/btn_blue_normal.png", "image/ananke/ui/btn_blue_pressed.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_import", b), "image/ananke/ui/btn_red_normal.png", "image/ananke/ui/btn_red_pressed.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_back", b), "image/ananke/ui/btn_blue_normal.png", "image/ananke/ui/btn_blue_pressed.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_skip_go", b), "image/ananke/ui/btn_blue_normal.png", "image/ananke/ui/btn_blue_pressed.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_backup_go", b), "image/ananke/ui/btn_red_normal.png", "image/ananke/ui/btn_red_pressed.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_reload", b), "image/ananke/ui/btn_red_normal.png", "image/ananke/ui/btn_red_pressed.png", b);
-    set_btn_tex(child_node(form, "ananke_save_btn_done", b), "image/ananke/ui/btn_blue_normal.png", "image/ananke/ui/btn_blue_pressed.png", b);
 }
 
 static void save_close(P k, P e, P scene) {

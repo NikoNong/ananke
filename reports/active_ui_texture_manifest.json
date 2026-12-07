@@ -1,611 +1,749 @@
 {
-  "schema": 1,
+  "schema": 2,
   "status": "PASS",
   "deadUiFiles": 0,
   "deadUiCleanupVerified": true,
-  "reskinnedAtlases": [
+  "reskinnedAtlases": [],
+  "stockSharedAtlasesUntouched": [
     "assets/image/image_ui_hd.png",
     "assets/image/image_ui_hd2.png",
     "assets/image/image_ui_hd3.png"
   ],
-  "atlasSpriteBindingsCount": 54,
-  "atlasSpriteBindings": [
+  "atlasSpriteBindingsCount": 0,
+  "atlasSpriteBindings": [],
+  "frameGeneralPhoto": "assets/image/frame_general_photo.png",
+  "ancientFlagAtlasPng": "assets/image/image_flags_ananke.png",
+  "ancientFlagsCount": 91,
+  "ancientFlags": [
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "win_background.png",
-      "rect": [
-        1558,
-        1256,
-        291,
-        195
-      ],
-      "grokSource": "panel_羊皮纸面板_9s_256.png"
+      "polityId": 2001,
+      "name": "flag_2001.png",
+      "x": 2,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "frame_operation.png",
-      "rect": [
-        252,
-        182,
-        240,
-        112
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2002,
+      "name": "flag_2002.png",
+      "x": 50,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "general_select.png",
-      "rect": [
-        213,
-        822,
-        72,
-        72
-      ],
-      "grokSource": "portrait_立绘框_9s_160.png"
+      "polityId": 2003,
+      "name": "flag_2003.png",
+      "x": 98,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "btn_luck_toolbar.png",
-      "rect": [
-        2592,
-        2776,
-        122,
-        79
-      ],
-      "grokSource": "btn_红_主操作_常态_normal.png"
+      "polityId": 2004,
+      "name": "flag_2004.png",
+      "x": 146,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_general_name_0.png",
-      "rect": [
-        188,
-        440,
-        7,
-        48
-      ],
-      "grokSource": "name_名牌条_3s_h80.png"
+      "polityId": 2005,
+      "name": "flag_2005.png",
+      "x": 194,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_general_name_1.png",
-      "rect": [
-        603,
-        239,
-        7,
-        48
-      ],
-      "grokSource": "name_名牌条_gold"
+      "polityId": 2006,
+      "name": "flag_2006.png",
+      "x": 242,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_general_name_2.png",
-      "rect": [
-        603,
-        288,
-        7,
-        48
-      ],
-      "grokSource": "name_名牌条_purple"
+      "polityId": 2007,
+      "name": "flag_2007.png",
+      "x": 290,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_general_name_3.png",
-      "rect": [
-        592,
-        350,
-        7,
-        48
-      ],
-      "grokSource": "name_名牌条_blue"
+      "polityId": 2008,
+      "name": "flag_2008.png",
+      "x": 338,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_general_name_4.png",
-      "rect": [
-        382,
-        578,
-        7,
-        48
-      ],
-      "grokSource": "name_名牌条_green"
+      "polityId": 2009,
+      "name": "flag_2009.png",
+      "x": 386,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame0.png",
-      "rect": [
-        182,
-        500,
-        6,
-        6
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_neutral)"
+      "polityId": 2010,
+      "name": "flag_2010.png",
+      "x": 434,
+      "y": 2,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame1.png",
-      "rect": [
-        72,
-        1007,
-        12,
-        12
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_gold)"
+      "polityId": 2011,
+      "name": "flag_2011.png",
+      "x": 2,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame2.png",
-      "rect": [
-        447,
-        342,
-        6,
-        6
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_purple)"
+      "polityId": 2012,
+      "name": "flag_2012.png",
+      "x": 50,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame3.png",
-      "rect": [
-        454,
-        342,
-        6,
-        6
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_blue)"
+      "polityId": 2013,
+      "name": "flag_2013.png",
+      "x": 98,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame4.png",
-      "rect": [
-        813,
-        231,
-        18,
-        18
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_green)"
+      "polityId": 2014,
+      "name": "flag_2014.png",
+      "x": 146,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame_t1.png",
-      "rect": [
-        461,
-        342,
-        6,
-        6
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_t1)"
+      "polityId": 2015,
+      "name": "flag_2015.png",
+      "x": 194,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame_t2.png",
-      "rect": [
-        468,
-        342,
-        6,
-        6
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_t2)"
+      "polityId": 2016,
+      "name": "flag_2016.png",
+      "x": 242,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "gen_frame_t3.png",
-      "rect": [
-        475,
-        342,
-        6,
-        6
-      ],
-      "grokSource": "slot_装备技能槽_9s_96 (slot_t3)"
+      "polityId": 2017,
+      "name": "flag_2017.png",
+      "x": 290,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_resnum.png",
-      "rect": [
-        422,
-        487,
-        12,
-        12
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2018,
+      "name": "flag_2018.png",
+      "x": 338,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_res_num.png",
-      "rect": [
-        435,
-        487,
-        12,
-        12
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2019,
+      "name": "flag_2019.png",
+      "x": 386,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_res_num2.png",
-      "rect": [
-        33,
-        1007,
-        12,
-        12
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2020,
+      "name": "flag_2020.png",
+      "x": 434,
+      "y": 50,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_army_lock.png",
-      "rect": [
-        472,
-        169,
-        12,
-        12
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2021,
+      "name": "flag_2021.png",
+      "x": 2,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "bg_loading_general.png",
-      "rect": [
-        723,
-        317,
-        24,
-        24
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2022,
+      "name": "flag_2022.png",
+      "x": 50,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "prog_bar.png",
-      "rect": [
-        632,
-        446,
-        12,
-        12
-      ],
-      "grokSource": "bar_编制条_友军_3s_120x14.png"
+      "polityId": 2023,
+      "name": "flag_2023.png",
+      "x": 98,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "prog_generalinfo_exp.png",
-      "rect": [
-        200,
-        391,
-        6,
-        18
-      ],
-      "grokSource": "bar_编制条_友军_3s_120x14.png"
+      "polityId": 2024,
+      "name": "flag_2024.png",
+      "x": 146,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "prog_bg2.png",
-      "rect": [
-        1008,
-        51,
-        12,
-        12
-      ],
-      "grokSource": "bar_编制条_底槽_3s_120x14.png"
+      "polityId": 2025,
+      "name": "flag_2025.png",
+      "x": 194,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "slider_thumb.png",
-      "rect": [
-        813,
-        250,
-        16,
-        30
-      ],
-      "grokSource": "slider_滑块_44.png"
+      "polityId": 2026,
+      "name": "flag_2026.png",
+      "x": 242,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd.png",
-      "sprite": "block.png",
-      "rect": [
-        485,
-        169,
-        6,
-        6
-      ],
-      "grokSource": "solid_white_block"
+      "polityId": 2027,
+      "name": "flag_2027.png",
+      "x": 290,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "genbtn1.png",
-      "rect": [
-        1,
-        1,
-        72,
-        62
-      ],
-      "grokSource": "btn_红_主操作_常态_normal.png"
+      "polityId": 2028,
+      "name": "flag_2028.png",
+      "x": 338,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "genbtn2.png",
-      "rect": [
-        1,
-        64,
-        72,
-        62
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2029,
+      "name": "flag_2029.png",
+      "x": 386,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "genbtn3.png",
-      "rect": [
-        74,
-        1,
-        72,
-        62
-      ],
-      "grokSource": "btn_红_主操作_选中_selected.png"
+      "polityId": 2030,
+      "name": "flag_2030.png",
+      "x": 434,
+      "y": 98,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "btn_back.png",
-      "rect": [
-        27,
-        1348,
-        169,
-        70
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2031,
+      "name": "flag_2031.png",
+      "x": 2,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "btn_close.png",
-      "rect": [
-        27,
-        1250,
-        146,
-        68
-      ],
-      "grokSource": "btn_红_主操作_常态_normal.png"
+      "polityId": 2032,
+      "name": "flag_2032.png",
+      "x": 50,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "btn_equip_shop.png",
-      "rect": [
-        495,
-        813,
-        240,
-        62
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2033,
+      "name": "flag_2033.png",
+      "x": 98,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "btn_equipments.png",
-      "rect": [
-        656,
-        675,
-        122,
-        79
-      ],
-      "grokSource": "btn_蓝_次操作_选中_selected.png"
+      "polityId": 2034,
+      "name": "flag_2034.png",
+      "x": 146,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "btn_endturn.png",
-      "rect": [
-        544,
-        1325,
-        90,
-        90
-      ],
-      "grokSource": "hud_end_turn_结束回合_128.png"
+      "polityId": 2035,
+      "name": "flag_2035.png",
+      "x": 194,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "btn_pause.png",
-      "rect": [
-        819,
-        1114,
-        78,
-        78
-      ],
-      "grokSource": "hud_pause_暂停_85.png"
+      "polityId": 2036,
+      "name": "flag_2036.png",
+      "x": 242,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "generalshop_tab1.png",
-      "rect": [
-        868,
-        364,
-        72,
-        58
-      ],
-      "grokSource": "era_tile_前传_常态_9s_261x131.png"
+      "polityId": 2037,
+      "name": "flag_2037.png",
+      "x": 290,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "generalshop_tab2.png",
-      "rect": [
-        495,
-        752,
-        72,
-        58
-      ],
-      "grokSource": "era_tile_原版_选中_9s_261x131.png"
+      "polityId": 2038,
+      "name": "flag_2038.png",
+      "x": 338,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "bg_load.png",
-      "rect": [
-        1,
-        753,
-        176,
-        66
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2039,
+      "name": "flag_2039.png",
+      "x": 386,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "bg_load1.png",
-      "rect": [
-        1,
-        887,
-        202,
-        69
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2040,
+      "name": "flag_2040.png",
+      "x": 434,
+      "y": 146,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "bg_load2.png",
-      "rect": [
-        219,
-        678,
-        202,
-        69
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2041,
+      "name": "flag_2041.png",
+      "x": 2,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "bg_load3.png",
-      "rect": [
-        178,
-        748,
-        202,
-        69
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2042,
+      "name": "flag_2042.png",
+      "x": 50,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "bg_conquest_top.png",
-      "rect": [
-        1,
-        957,
-        298,
-        58
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2043,
+      "name": "flag_2043.png",
+      "x": 98,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd2.png",
-      "sprite": "icon_load.png",
-      "rect": [
-        818,
-        988,
-        36,
-        34
-      ],
-      "grokSource": "icon_scroll_读档_140.png"
+      "polityId": 2044,
+      "name": "flag_2044.png",
+      "x": 146,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "genbtn4.png",
-      "rect": [
-        853,
-        250,
-        72,
-        62
-      ],
-      "grokSource": "btn_蓝_次操作_选中_selected.png"
+      "polityId": 2045,
+      "name": "flag_2045.png",
+      "x": 194,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_tmpform_title.png",
-      "rect": [
-        1,
-        372,
-        900,
-        72
-      ],
-      "grokSource": "title_标题条_3s_h90.png"
+      "polityId": 2046,
+      "name": "flag_2046.png",
+      "x": 242,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "lock.png",
-      "rect": [
-        780,
-        832,
-        44,
-        60
-      ],
-      "grokSource": "lock_章节锁_54x64.png"
+      "polityId": 2047,
+      "name": "flag_2047.png",
+      "x": 290,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "equip_lock.png",
-      "rect": [
-        382,
-        206,
-        36,
-        40
-      ],
-      "grokSource": "lock_章节锁_54x64.png"
+      "polityId": 2048,
+      "name": "flag_2048.png",
+      "x": 338,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_stage_1.png",
-      "rect": [
-        1,
-        110,
-        306,
-        72
-      ],
-      "grokSource": "btn_蓝_次操作_常态_normal.png"
+      "polityId": 2049,
+      "name": "flag_2049.png",
+      "x": 386,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_stage_2.png",
-      "rect": [
-        1,
-        183,
-        306,
-        72
-      ],
-      "grokSource": "btn_红_主操作_常态_normal.png"
+      "polityId": 2050,
+      "name": "flag_2050.png",
+      "x": 434,
+      "y": 194,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_stage_3.png",
-      "rect": [
-        1,
-        256,
-        306,
-        72
-      ],
-      "grokSource": "title_标题条_3s_h90.png"
+      "polityId": 2051,
+      "name": "flag_2051.png",
+      "x": 2,
+      "y": 242,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_stage_name.png",
-      "rect": [
-        50,
-        556,
-        306,
-        30
-      ],
-      "grokSource": "name_名牌条_3s_h80.png"
+      "polityId": 2052,
+      "name": "flag_2052.png",
+      "x": 50,
+      "y": 242,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_stage_desc.png",
-      "rect": [
-        50,
-        587,
-        330,
-        30
-      ],
-      "grokSource": "hud_resbar_资源条_深色_9s.png"
+      "polityId": 2053,
+      "name": "flag_2053.png",
+      "x": 98,
+      "y": 242,
+      "w": 46,
+      "h": 46
     },
     {
-      "atlas": "assets/image/image_ui_hd3.png",
-      "sprite": "bg_loading.png",
-      "rect": [
-        123,
-        725,
-        899,
-        12
-      ],
-      "grokSource": "loading_载入线_底_1000x24.png"
+      "polityId": 2054,
+      "name": "flag_2054.png",
+      "x": 146,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2055,
+      "name": "flag_2055.png",
+      "x": 194,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2056,
+      "name": "flag_2056.png",
+      "x": 242,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2057,
+      "name": "flag_2057.png",
+      "x": 290,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2058,
+      "name": "flag_2058.png",
+      "x": 338,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2059,
+      "name": "flag_2059.png",
+      "x": 386,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2060,
+      "name": "flag_2060.png",
+      "x": 434,
+      "y": 242,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2061,
+      "name": "flag_2061.png",
+      "x": 2,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2062,
+      "name": "flag_2062.png",
+      "x": 50,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2063,
+      "name": "flag_2063.png",
+      "x": 98,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2064,
+      "name": "flag_2064.png",
+      "x": 146,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2065,
+      "name": "flag_2065.png",
+      "x": 194,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2066,
+      "name": "flag_2066.png",
+      "x": 242,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2067,
+      "name": "flag_2067.png",
+      "x": 290,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2068,
+      "name": "flag_2068.png",
+      "x": 338,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2069,
+      "name": "flag_2069.png",
+      "x": 386,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2070,
+      "name": "flag_2070.png",
+      "x": 434,
+      "y": 290,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2071,
+      "name": "flag_2071.png",
+      "x": 2,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2072,
+      "name": "flag_2072.png",
+      "x": 50,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2073,
+      "name": "flag_2073.png",
+      "x": 98,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2074,
+      "name": "flag_2074.png",
+      "x": 146,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2075,
+      "name": "flag_2075.png",
+      "x": 194,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2076,
+      "name": "flag_2076.png",
+      "x": 242,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2077,
+      "name": "flag_2077.png",
+      "x": 290,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2078,
+      "name": "flag_2078.png",
+      "x": 338,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2079,
+      "name": "flag_2079.png",
+      "x": 386,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2080,
+      "name": "flag_2080.png",
+      "x": 434,
+      "y": 338,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2081,
+      "name": "flag_2081.png",
+      "x": 2,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2082,
+      "name": "flag_2082.png",
+      "x": 50,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2083,
+      "name": "flag_2083.png",
+      "x": 98,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2084,
+      "name": "flag_2084.png",
+      "x": 146,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2085,
+      "name": "flag_2085.png",
+      "x": 194,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2086,
+      "name": "flag_2086.png",
+      "x": 242,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2087,
+      "name": "flag_2087.png",
+      "x": 290,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2088,
+      "name": "flag_2088.png",
+      "x": 338,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2089,
+      "name": "flag_2089.png",
+      "x": 386,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2090,
+      "name": "flag_2090.png",
+      "x": 434,
+      "y": 386,
+      "w": 46,
+      "h": 46
+    },
+    {
+      "polityId": 2091,
+      "name": "flag_2091.png",
+      "x": 2,
+      "y": 434,
+      "w": 46,
+      "h": 46
     }
   ],
-  "frameGeneralPhoto": "assets/image/frame_general_photo.png",
   "ad124UiTextures": [
     "assets/ui/ad124/blue_left.png",
     "assets/ui/ad124/blue_middle.png",
@@ -627,18 +765,12 @@
     "assets/ui/ad124/title_right.png"
   ],
   "anankeUiActiveTextures": [
-    "assets/image/ananke/ui/btn_blue_normal.png",
-    "assets/image/ananke/ui/btn_blue_pressed.png",
     "assets/image/ananke/ui/btn_red_normal.png",
     "assets/image/ananke/ui/btn_red_pressed.png",
-    "assets/image/ananke/ui/icon_close.png",
     "assets/image/ananke/ui/icon_gear.png",
     "assets/image/ananke/ui/icon_gear_pressed.png",
     "assets/image/ananke/ui/icon_scroll.png",
-    "assets/image/ananke/ui/icon_scroll_pressed.png",
-    "assets/image/ananke/ui/panel_parchment_9s.png",
-    "assets/image/ananke/ui/slot_equip_9s.png",
-    "assets/image/ananke/ui/title_bar_3s.png"
+    "assets/image/ananke/ui/icon_scroll_pressed.png"
   ],
   "signatureSkillIconsCount": 97,
   "chapterPngCovers": [

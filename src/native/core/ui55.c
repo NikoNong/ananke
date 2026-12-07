@@ -16,6 +16,15 @@ void conquest_cards55(void *scene,int selected,qs_uptr b){
  if(selected<0||selected>=count)return;
  ((void (*)(void *))(b+0x2e7e00))(form);
  *(int *)((qs_uptr)scene+0x294)=selected;
+ void *sel_cell=((void **)first)[selected];
+ void *sel_enter=child55(sel_cell,"btn_enter",b);
+ if(sel_enter){
+  void *sel_def=*(void **)((qs_uptr)sel_enter+0x1a0);
+  if(sel_def){
+   int sel_id=*(int *)sel_def;
+   if(sel_id>0)*(int *)((qs_uptr)scene+0x280)=sel_id;
+  }
+ }
  void *animations=*(void **)((qs_uptr)scene+0x2a0);
  for(int i=0;i<count;i++){
   void *cell=((void **)first)[i];

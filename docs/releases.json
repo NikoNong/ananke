@@ -7,33 +7,32 @@
     {
       "tag": "v1.0.0-alpha3",
       "version": "1.0.0-alpha3",
-      "title": "ANANKE Alpha 3 — Dual-Tab Installer & SaveBridge",
-      "published_at_utc": "2026-12-06T22:03:55Z",
+      "title": "ANANKE Alpha 3 — Stock UI Restore, Crisp 9-Slice Save Modal, Option B 10 Ancient Conquests & Dual-Tab Installer",
+      "published_at_utc": "2026-12-07T04:30:11Z",
       "engine": "Purgatory 12.5 ARM64 + EW6GRD1 + Grok v2",
       "release_url": "https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha3",
       "highlights": [
-        "双Tab卡片Installer",
-        "SAF另存/恢复APK",
-        "跨应用SaveBridge+内容识别",
-        "导入前SAF备份+一键回滚",
-        "PBKDF2更新签名备份",
-        "11.5GB+Android11+queries"
+        "12.5原版高清UI零覆盖恢复",
+        "原版九宫格清晰本地存档弹窗",
+        "方案B十古国会战BTL+91旗+7项ARM64修复",
+        "双Tab卡片ANANKE Installer",
+        "SaveBridge内容识别+SAF备份回滚",
+        "8套门禁全PASS"
       ],
       "changelog": [
-        "全面重构 ANANKE Installer UI：采用深棕顶栏 (#381d16) + 暖羊皮纸底 (#f6f1e8) + 纯白圆角居中卡片 + 深红主钮/暖米色次钮 + 底部双 Tab「生成游戏 | 存档管理」，全界面及源码/DEX 严格 0 Crownless/TMZL 残留",
-        "重构「生成游戏」Tab 功能卡片：支持 Purgatory 12.5 精确指纹校验与 11.5 GB 可用空间预检、独立「安装游戏」与进度追踪、SAF 自由另存 ANANKE APK、一键「启动游戏」（补齐 Android 11+ queries）与「导出运行诊断」ZIP",
-        "实装跨应用「存档管理」与隔离桥接 (:ananke_savebridge)：游戏侧注入 AnankeSaveBridgeProvider 与 AnankeSaveBridgeActivity，支持按文件内容识别 ANANKE 与原版 Purgatory 存档（不依赖文件名）、导入前 SAF 自选路径备份与一键「恢复导入前的存档」",
-        "新增「更新签名」加解密备份恢复（PBKDF2 + AES-GCM .anankekey + 密码文本，兼容旧 p12 平滑迁移）与「安装包」直接验签恢复已保存 APK 免重复合成",
-        "保留并复验全部 Alpha 2 游戏产物与 8 项自动化门禁：主机合成 3,202,075,875 B 整包、v1+v2+v3 签名、16KB 对齐及全解锁测试存档全部 PASS"
+        "第1项根治：彻底回滚 54 处共享 UI 图集覆写，assets/image/image_ui_hd*.png 100% 逐字节恢复 Purgatory 12.5 原版高对比度清晰画面（设置界、LOADING 条、返回箭头、关闭 X 与物品按钮全恢复正常），保留 6 张主菜单专用切图与 18 张 ad124",
+        "第2项根治：重做 ananke_save_ui.c 本地存档与导入前备份弹窗为原版九宫格（win_background + gen_frame1 extend 模式 + #F2E9D6E6 浅底深墨字 + 对称 124px 标题与 X 键间距），彻底消灭 slot_equip_9s 模糊拉伸马赛克与压字，5 比例 40/40 检查 PASS",
+        "第3项（方案 B）全面落盘：7 项 ARM64 原生修复（0x2b3bf0 按 def->Id 载封面、0x19eb24 GetConquerDefByIndex 全 7 调用点按 ID 匹配、0x2b2d54 首开同步 Id=101、0x2b2c88 战后返回槽位与模式修复、0x2b2738 点击映射槽位、0x2b4120 越界钳制旁路、0x2bdba8 相机坐标防越界 + ui55.c scene+0x280 同步）、补齐 91 面古代国旗 (image_flags_ananke.png/.xml + image_resource.xml)、def_tacticalmap.xml 101..110、清洗 2072-2076 政权名并二分之一对照重写 conquest101..110.btl 与 410 条全覆盖 ConquerCountrySettings",
+        "第4项整合：重打最新双 Tab 卡片 ANANKE Installer (258,712,826 B) 与主机合成 Purgatory 12.5 基底 ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B)，全部 8 套主机自动化门禁（含 Alpha 2 Gate 6 与 Java/SaveValidator 单测）100% PASS"
       ],
       "assets": [
         {
           "filename": "ANANKE-Installer-1.0.0-alpha3.apk",
           "label": "① ANANKE Installer (Android 安装器 APK)",
           "description": "推荐安卓设备直接安装；双 Tab 卡片架构支持 Purgatory 12.5 离线合成、APK 另存/恢复、应用外存档互通与前备份回滚、更新签名加解密备份与诊断导出。",
-          "bytes": 272250106,
-          "human_size": "259.64 MiB",
-          "sha256": "2019d6435e62aff82ec4c8c1643b84e30dd7f5d432861d1bb5c353843c22b013",
+          "bytes": 258712826,
+          "human_size": "246.73 MiB",
+          "sha256": "768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Installer-1.0.0-alpha3.apk"
         },
@@ -41,9 +40,9 @@
           "filename": "ANANKE-Installer-1.0.0-alpha3.apk.zip",
           "label": "① 补充：ANANKE Installer (外层 ZIP)",
           "description": "推荐受浏览器限制无法直装 .apk 时下载；无压缩 ZIP 封装，解压即得 ANANKE-Installer APK。",
-          "bytes": 272250270,
-          "human_size": "259.64 MiB",
-          "sha256": "b2d8ceed2ce4d40115e4eaa232ad23006db3265648b2de4c5aa61f6b1ff42ad1",
+          "bytes": 258712990,
+          "human_size": "246.73 MiB",
+          "sha256": "75262daba684c1d8964aaac39533a9267c34627e99fa0b89f33009be210e2c94",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Installer-1.0.0-alpha3.apk.zip"
         },
@@ -61,9 +60,9 @@
           "filename": "ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip",
           "label": "④ 完整工程源码 + 签名密钥包",
           "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：***REMOVED***）。",
-          "bytes": 22248075,
-          "human_size": "21.22 MiB",
-          "sha256": "07a16aa193590aeda6ab38f14553888f48d5d27ed515aab7586e25df25edb2e1",
+          "bytes": 22187094,
+          "human_size": "21.16 MiB",
+          "sha256": "4d3ffa65a53661bc403e4fd05db9f01904a4580d5ff1a25ab5b8b5f0f4191a22",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip"
         },
@@ -73,7 +72,7 @@
           "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
           "bytes": 631,
           "human_size": "631 B",
-          "sha256": "5140ad9b817295d71ae39331dd5143f8d6fc727d8c54713b52f7a173b7898661",
+          "sha256": "6b1267241055a38769a323ec25df8ed778a262bb7891341f59a55856efcde876",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/SHA256SUMS.txt"
         },
@@ -81,9 +80,9 @@
           "filename": "ANANKE-Game-1.0.0-alpha3.apk",
           "label": "② ANANKE 预合成游戏整包 (Android arm64 APK)",
           "description": "基于 Purgatory 12.5 重链重封的预合成整包（2.98 GiB，超出 GitHub Releases 单文件 2 GiB 物理上限；通过 Installer 手机端本地合成可得逐字节一致产物）。",
-          "bytes": 3202075875,
+          "bytes": 3202272126,
           "human_size": "2.98 GiB",
-          "sha256": "1de76bbcbb9141db59e74fd29a2d0c2b99ecd921c7cde4dc0f1b60d3aa3ef546",
+          "sha256": "8227fe49b92a6db3a423cca85b88482d7b8151d2ed1070a6bd7b1380e3533fe0",
           "hosted_on": "external_pending",
           "download_url": ""
         },
@@ -91,9 +90,9 @@
           "filename": "ANANKE-Game-1.0.0-alpha3.apk.zip",
           "label": "② 补充：ANANKE 游戏整包 (外层 ZIP64)",
           "description": "游戏整包对应的外层 ZIP64 封装（2.98 GiB，超 GitHub 单文件 2 GiB 上限）。",
-          "bytes": 3202076145,
+          "bytes": 3202272396,
           "human_size": "2.98 GiB",
-          "sha256": "aa74d143f621f87b22b92ea99fb280257ffa939122a1b9452ef6192e7d9af16f",
+          "sha256": "f804dd6416e45c5da61e7cf5915f6b9f8218652639248ca705316e004b41c2ab",
           "hosted_on": "external_pending",
           "download_url": ""
         }
@@ -290,5 +289,5 @@
       ]
     }
   ],
-  "updated_at_utc": "2026-12-06T22:03:55Z"
+  "updated_at_utc": "2026-12-07T04:30:11Z"
 }

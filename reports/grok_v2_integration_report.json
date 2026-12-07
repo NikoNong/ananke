@@ -1,9 +1,9 @@
 {
-  "schema": 2,
+  "schema": 3,
   "status": "PASS",
   "outRoot": "build/grok_runtime_assets",
-  "totalFiles": 300,
-  "totalBytes": 110732818,
+  "totalFiles": 292,
+  "totalBytes": 96828198,
   "brandLogo": {
     "1x": {
       "path": "assets/image/ananke/logo.png",
@@ -675,9 +675,15 @@
       "fgBytes": 763970
     }
   ],
-  "uiSlicesActiveCount": 12,
+  "uiSlicesActiveCount": 6,
   "ad124UiCount": 18,
-  "atlasSpritesReskinned": 54,
+  "atlasSpritesReskinned": 0,
+  "stockSharedAtlasesUntouched": [
+    "assets/image/image_ui_hd.png",
+    "assets/image/image_ui_hd2.png",
+    "assets/image/image_ui_hd3.png"
+  ],
+  "ancientFlagsCount": 91,
   "signatureSkillIcons": 97,
   "formalPortraitsReplaced": [
     {

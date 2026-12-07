@@ -296,6 +296,94 @@ def patch_def_dialogues_xml(stock_xml: str, frag_xml_path: Path, dlg_csv_path: P
     return out_xml, added
 
 
+CLEAN_POLITY_NAMES: dict[int, str] = {
+    2072: "高卢帝国（高卢）",
+    2073: "高卢帝国（不列颠）",
+    2074: "高卢帝国（西班牙）",
+    2075: "帕尔米拉帝国（叙利亚）",
+    2076: "帕尔米拉帝国（埃及与小亚）",
+}
+
+# 1-to-1 geographically mapped slot indices (0..40) inside conquest1.btl
+ANCIENT_CONQUEST_SLOT_MAP: dict[int, dict[int, int]] = {
+    101: {10: 2001, 31: 2002, 36: 2003, 35: 2004, 11: 2005, 13: 2006, 25: 2007, 29: 2008},
+    102: {10: 2009, 31: 2010, 36: 2011, 35: 2012, 30: 2013, 24: 2014, 7: 2015, 11: 2016, 13: 2017, 25: 2018, 29: 2019},
+    103: {10: 2020, 36: 2021, 30: 2022, 35: 2023, 31: 2024, 25: 2025, 11: 2026, 17: 2027, 24: 2028},
+    104: {31: 2029, 10: 2030, 36: 2031, 7: 2032, 11: 2033, 13: 2034, 25: 2035},
+    105: {11: 2036, 13: 2037, 29: 2038, 35: 2039, 31: 2040, 36: 2031, 17: 2041, 7: 2042, 24: 2043, 25: 2044},
+    106: {7: 2045, 24: 2046, 18: 2047, 37: 2048, 9: 2049, 31: 2050, 10: 2051, 36: 2052, 13: 2053, 29: 2054, 11: 2055},
+    107: {6: 2056, 10: 2057, 24: 2058, 29: 2054, 11: 2059, 25: 2060, 34: 2061},
+    108: {7: 2062, 10: 2063, 11: 2064, 25: 2065, 13: 2066, 23: 2067, 2: 2068, 34: 2069, 29: 2070},
+    109: {7: 2071, 6: 2072, 23: 2073, 3: 2074, 13: 2075, 29: 2076, 25: 2077, 19: 2078, 16: 2079, 34: 2080},
+    110: {7: 2081, 10: 2082, 35: 2083, 8: 2084, 16: 2085, 34: 2086, 0: 2087, 38: 2088, 18: 2089, 25: 2090, 14: 2091},
+}
+
+
+def select_country_template_id(name_zh: str) -> int:
+    if any(k in name_zh for k in ("埃及", "努米底亚", "阿克苏姆", "毛里")):
+        return 76
+    if any(k in name_zh for k in ("波斯", "阿契美尼德", "巴比伦", "亚述", "帕提亚", "巴克特里亚", "孔雀", "波鲁斯", "米利都", "吕底亚", "吕基亚", "萨摩斯", "帕加马", "哈利卡纳苏斯", "美索不达米亚", "本都", "帕尔米拉", "赫梯", "萨珊")):
+        return 43
+    if any(k in name_zh for k in ("哥特", "法兰克", "阿勒曼尼", "汪达尔", "萨尔马提亚", "匈人", "日耳曼", "达契亚")):
+        return 57
+    if any(k in name_zh for k in ("撒克逊", "皮克特", "喀里多尼亚", "不列颠", "山南高卢")):
+        return 1
+    if any(k in name_zh for k in ("罗马", "元老院", "高卢帝国", "凯撒")):
+        return 62
+    return 69
+
+
+def patch_def_tacticalmap_xml(stock_xml: str) -> str:
+    eol = "\r\n" if "\r\n" in stock_xml else "\n"
+    bom = "\ufeff" if stock_xml.startswith("\ufeff") else ""
+    body = stock_xml.lstrip("\ufeff")
+    root = ET.fromstring(body.encode("utf-8"))
+    tmpl = root.find("./TacticalMap[@id='1']")
+    assert tmpl is not None, "Missing <TacticalMap id='1'> in stock def_tacticalmap.xml"
+    existing = {el.attrib.get("id", "") for el in root.findall("TacticalMap")}
+    add_lines: list[str] = []
+    for sid in range(101, 111):
+        if str(sid) in existing:
+            continue
+        attrs = dict(tmpl.attrib)
+        attrs["id"] = str(sid)
+        attr_str = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        add_lines.append(f"\t\t<TacticalMap {attr_str}>{eol}\t\t</TacticalMap>")
+    if not add_lines:
+        return stock_xml
+    close_tag = "</TacticalMaps>"
+    idx = body.rfind(close_tag)
+    assert idx != -1, "Missing </TacticalMaps> in def_tacticalmap.xml"
+    inserted = eol + eol.join(add_lines) + eol
+    patched = bom + body[:idx] + inserted + body[idx:]
+    ET.fromstring(patched.lstrip("\ufeff").encode("utf-8"))
+    return patched
+
+
+def build_image_flags_ananke_xml() -> str:
+    lines = ['<Texture name="image_flags_ananke.png" />', "<Images>"]
+    for pid in range(2001, 2092):
+        idx = pid - 2001
+        x = 2 + (idx % 10) * 48
+        y = 2 + (idx // 10) * 48
+        lines.append(f'<Image name="flag_{pid}.png" x="{x}" y="{y}" w="46" h="46" refx="0" refy="0" />')
+    lines.append("</Images>")
+    out = "\n".join(lines) + "\n"
+    ET.fromstring(f"<Root>{out}</Root>".encode("utf-8"))
+    return out
+
+
+def patch_image_resource_xml(stock_xml: str) -> str:
+    if 'name="image_flags_ananke.xml"' in stock_xml:
+        return stock_xml
+    eol = "\r\n" if "\r\n" in stock_xml else "\n"
+    anchor = '<file name="image_flags_hd.xml"/>'
+    assert anchor in stock_xml, f"Missing {anchor} in image_resource.xml"
+    patched = stock_xml.replace(anchor, f'{anchor}{eol}    <file name="image_flags_ananke.xml"/>', 1)
+    ET.fromstring(patched.lstrip("\ufeff").encode("utf-8"))
+    return patched
+
+
 def build_sealed_assets(
     stock_apk: Path,
     legacy_zip: Path,
@@ -574,30 +662,59 @@ def build_sealed_assets(
             row["DiplomacyMode"] = 1
             ananke_conq_rows.append(row)
 
-        country_tmpl = deepcopy(next(r for r in stock_countries if int(r["Id"]) == 1))
+        country_tmpls = {
+            cid: deepcopy(next(r for r in stock_countries if int(r["Id"]) == cid))
+            for cid in (1, 43, 57, 62, 69, 76)
+        }
         ananke_country_rows = []
         for p in an_polities:
-            row = deepcopy(country_tmpl)
-            row["Id"] = int(p["polityId"])
-            row["Name"] = p["nameZh"]
+            pid = int(p["polityId"])
+            clean_name = CLEAN_POLITY_NAMES.get(pid, p["nameZh"])
+            row = deepcopy(country_tmpls[select_country_template_id(clean_name)])
+            row["Id"] = pid
+            row["Name"] = clean_name
             ananke_country_rows.append(row)
 
+        base_conq_btl = read_plain("assets/stage/conquest1.btl")
+        assert struct.unpack_from("<I", base_conq_btl, 24)[0] == 41, "Unexpected conquest1.btl country count"
+        orig_slot_cids = [struct.unpack_from("<I", base_conq_btl, 136 + i * 276 + 4)[0] for i in range(41)]
+        cc1_by_cid = {int(r["CountryId"]): r for r in stock_conq_countries if int(r["ConquestId"]) == 1}
         cc_tmpl = deepcopy(next(r for r in stock_conq_countries if int(r["ConquestId"]) == 1))
+        rewritten_conq_btls: dict[int, bytes] = {}
         ananke_cc_rows = []
         next_cc_id = 2000001
         for s in an_conquests:
             sid = int(s["scenarioId"])
-            for seat_idx, pid in enumerate(s["polityIds"]):
-                row = deepcopy(cc_tmpl)
+            slot_map = ANCIENT_CONQUEST_SLOT_MAP[sid]
+            expected_pids = [int(x) for x in s["polityIds"]]
+            assert set(slot_map.values()) == set(expected_pids) and len(slot_map) == len(expected_pids), (sid, slot_map, expected_pids)
+            buf = bytearray(base_conq_btl)
+            for slot_idx, new_cid in slot_map.items():
+                struct.pack_into("<I", buf, 136 + slot_idx * 276 + 4, new_cid)
+            final_slot_cids = [struct.unpack_from("<I", buf, 136 + i * 276 + 4)[0] for i in range(41)]
+            assert len(set(final_slot_cids)) == 41, (sid, final_slot_cids)
+            rewritten_conq_btls[sid] = bytes(buf)
+
+            for slot_idx in range(41):
+                orig_cid = orig_slot_cids[slot_idx]
+                final_cid = final_slot_cids[slot_idx]
+                row = deepcopy(cc1_by_cid.get(orig_cid, cc_tmpl))
                 row["Id"] = next_cc_id
                 next_cc_id += 1
                 row["ConquestId"] = sid
-                row["CountryId"] = int(pid)
-                row["Camp"] = 1 if (seat_idx % 2 == 0) else 2
-                row["Star"] = 3 if seat_idx < 2 else 2
-                row["Difficulty"] = 2
-                row["MortalEnemyId"] = []
+                row["CountryId"] = final_cid
                 row["ReplaceCountry"] = []
+                row["CoupleId"] = None
+                row["Event"] = []
+                row["MortalEnemyId"] = []
+                if slot_idx in slot_map:
+                    seat_idx = expected_pids.index(final_cid)
+                    row["Camp"] = 1 if (seat_idx % 2 == 0) else 2
+                    row["Star"] = 3 if seat_idx < 2 else 2
+                    row["Difficulty"] = 2
+                    row["LeaderId"] = 59001 + ((final_cid - 2001) % 97)
+                else:
+                    row["Camp"] = 0
                 ananke_cc_rows.append(row)
 
         # Merge datasets: PREPEND ANANKE Chronicles groups/chapters/presentations/conquests BEFORE stock Id=1
@@ -802,6 +919,15 @@ def build_sealed_assets(
         stock_font_xml = read_plain("assets/font_resource.xml").decode("utf-8")
         plain_targets["assets/font_resource.xml"] = patch_font_resource_xml(stock_font_xml).encode("utf-8")
 
+        # Patch config/def_tacticalmap.xml (add TacticalMap id="101".."110" cloned from id="1")
+        stock_tmap_xml = read_plain("assets/config/def_tacticalmap.xml").decode("utf-8")
+        plain_targets["assets/config/def_tacticalmap.xml"] = patch_def_tacticalmap_xml(stock_tmap_xml).encode("utf-8")
+
+        # Build image_flags_ananke.xml (flag_2001..2091 -> image_flags_ananke.png) & register in image_resource.xml
+        plain_targets["assets/image/image_flags_ananke.xml"] = build_image_flags_ananke_xml().encode("utf-8")
+        stock_img_res_xml = read_plain("assets/image_resource.xml").decode("utf-8")
+        plain_targets["assets/image_resource.xml"] = patch_image_resource_xml(stock_img_res_xml).encode("utf-8")
+
         # Patch config/def_dialogues.xml (append 432 formal Grok dialogues)
         stock_dlg_xml = read_plain("assets/config/def_dialogues.xml").decode("utf-8")
         patched_dlg_xml, dialogues_added = patch_def_dialogues_xml(
@@ -811,13 +937,12 @@ def build_sealed_assets(
         )
         plain_targets["assets/config/def_dialogues.xml"] = patched_dlg_xml.encode("utf-8")
 
-        # Clone 48 prequel stages from stage10101.btl and 10 prequel conquests from conquest1.btl
+        # Clone 48 prequel stages from stage10101.btl and emit 1-to-1 rewritten conquest101..110.btl
         base_stage_btl = read_plain("assets/stage/stage10101.btl")
-        base_conq_btl = read_plain("assets/stage/conquest1.btl")
         for m in an_missions:
             plain_targets[f"assets/stage/stage{int(m['missionId'])}.btl"] = base_stage_btl
-        for s in an_conquests:
-            plain_targets[f"assets/stage/conquest{int(s['scenarioId'])}.btl"] = base_conq_btl
+        for sid, c_bytes in rewritten_conq_btls.items():
+            plain_targets[f"assets/stage/conquest{sid}.btl"] = c_bytes
 
         # Seal all modified/added assets with EW6GRD1 and round-trip verify 100% of them
         records = []

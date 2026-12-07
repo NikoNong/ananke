@@ -90,6 +90,7 @@ SOURCES = [
     "ananke_tbi_iterators2936.c",
     "ananke_tbi_iterators2936.S",
     "ananke_save_ui.c",
+    "ananke_conquest_fix.S",
 ]
 
 FORBIDDEN_SYMBOL_PREFIXES = (
@@ -576,6 +577,14 @@ def build(source: Path, destination_dir: Path, linked_path: Path | None, report_
         (0x2bdcb4, "country_layout_entry147"), (0x1eff050, "portrait_small_entry147"),
     ]:
         branch(va, symbol, raw[offset(va):offset(va) + 4].hex())
+
+    patch(0x2b3bf0, 0xb9400261, "01070011", "conquest poster load by def->Id instead of card index+1")
+    branch(0x19eb24, "ananke_get_conquer_by_idx_fix", "4101f837")
+    branch(0x2b2d54, "ananke_conquest_init_load_fix", "21050051")
+    branch(0x2b2c88, "ananke_conquest_return_fix", "688642b9")
+    branch(0x2b2738, "ananke_conquest_click_slot_fix", "01050051")
+    branch(0x2b4120, "ananke_conquest_clamp_fix", "2800086b")
+    branch(0x2bdba8, "ananke_conquest_cam_fix", "689682b9")
 
     branch(0x2be820, "kb2913_country_map_dispatch", "8d83fc97", True)
     for va, symbol, before in (

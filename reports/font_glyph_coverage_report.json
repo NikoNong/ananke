@@ -40,7 +40,7 @@
     "assets/font/noto_tw.otf"
   ],
   "zhUniqueCharsChecked": 3441,
-  "enUniqueCharsChecked": 104,
+  "enUniqueCharsChecked": 105,
   "fontChecks": {
     "assets/font/noto_cn.otf": {
       "role": "zh_regular",
@@ -91,7 +91,7 @@
       "source": "stock:assets/font/noto_en.otf",
       "glyphCount": 3244,
       "cmapCount": 2792,
-      "checkedChars": 104,
+      "checkedChars": 105,
       "missingCount": 0,
       "missingChars": "",
       "grok23Missing": [],
@@ -102,7 +102,7 @@
       "source": "stock:assets/font/noto_black_en.otf",
       "glyphCount": 3243,
       "cmapCount": 2793,
-      "checkedChars": 104,
+      "checkedChars": 105,
       "missingCount": 0,
       "missingChars": "",
       "grok23Missing": [],

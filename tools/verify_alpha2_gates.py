@@ -8,6 +8,7 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -27,24 +28,18 @@ from unseal_ew6grd1 import decrypt_ew6grd1, elf_va
 ANDROID_SDK = Path(os.environ.get("ANDROID_HOME", "/opt/android-sdk"))
 BUILD_TOOLS = ANDROID_SDK / "build-tools" / "35.0.0"
 
-DEFAULT_GAME_APK = ROOT / "build/dist/ANANKE-Game-1.0.0-alpha2.apk"
-DEFAULT_INSTALLER_APK = ROOT / "build/dist/ANANKE-Installer-1.0.0-alpha2.apk"
+DEFAULT_GAME_APK = ROOT / "build/dist/ANANKE-Game-1.0.0-alpha3.apk"
+DEFAULT_INSTALLER_APK = ROOT / "build/dist/ANANKE-Installer-1.0.0-alpha3.apk"
 DEFAULT_STOCK_APK = ROOT / "vendor/stock/ttzl12.5_sign.apk.1"
 DEFAULT_OUT_REPORT = ROOT / "reports/alpha2_gates_verification.json"
 
-ACTIVE_12_UI = {
+ACTIVE_6_UI = {
     "assets/image/ananke/ui/btn_red_normal.png",
     "assets/image/ananke/ui/btn_red_pressed.png",
-    "assets/image/ananke/ui/btn_blue_normal.png",
-    "assets/image/ananke/ui/btn_blue_pressed.png",
     "assets/image/ananke/ui/icon_gear.png",
     "assets/image/ananke/ui/icon_gear_pressed.png",
     "assets/image/ananke/ui/icon_scroll.png",
     "assets/image/ananke/ui/icon_scroll_pressed.png",
-    "assets/image/ananke/ui/icon_close.png",
-    "assets/image/ananke/ui/panel_parchment_9s.png",
-    "assets/image/ananke/ui/slot_equip_9s.png",
-    "assets/image/ananke/ui/title_bar_3s.png",
 }
 
 EXPECTED_18_AD124 = {
@@ -120,34 +115,26 @@ def verify_alpha2_gates(
             raw = gz.read(rel_path)
             return decrypt_ew6grd1(raw, rel_path.removeprefix("assets/"), chacha_key, issuer_pub)
 
-        # === GATE 1: UI Atlas Reskinning, Save Modal Binding, 0 Dead UI, Text Hygiene & Generalshop Clipping ===
-        # Check reskinned UI atlases & frame_general_photo differ from stock with matching geometry
+        # === GATE 1: Untouched Stock UI Atlases, Save Modal 9-Slice Binding, 0 Dead UI, Text Hygiene & Generalshop Clipping ===
+        # Stock UI atlases must remain 100% byte-identical to Purgatory 12.5 (reverted global reskin regression)
         atlas_checks = {}
-        for atlas, probe_rect in (
-            ("assets/image/image_ui_hd.png", (1558, 1256, 1558 + 291, 1256 + 195)),  # win_background.png
-            ("assets/image/image_ui_hd2.png", (544, 1325, 544 + 90, 1325 + 90)),     # btn_endturn.png
-            ("assets/image/image_ui_hd3.png", (1, 372, 1 + 900, 372 + 72)),          # bg_tmpform_title.png
-            ("assets/image/frame_general_photo.png", (0, 0, 256, 256)),
+        for atlas in (
+            "assets/image/image_ui_hd.png",
+            "assets/image/image_ui_hd2.png",
+            "assets/image/image_ui_hd3.png",
         ):
-            ga = Image.open(io.BytesIO(gz.read(atlas))).convert("RGBA")
-            sa = Image.open(io.BytesIO(sz.read(atlas))).convert("RGBA")
-            assert ga.size == sa.size, f"Size mismatch for {atlas}: {ga.size} != {sa.size}"
-            diff_box = ImageChops.difference(
-                ga.crop(probe_rect).convert("RGB"),
-                sa.crop(probe_rect).convert("RGB"),
-            ).getbbox()
-            assert diff_box is not None, f"{atlas} probe rect {probe_rect} unchanged from stock!"
-            atlas_checks[atlas] = {"size": list(ga.size), "diffBBox": list(diff_box)}
+            ga_bytes = gz.read(atlas)
+            sa_bytes = sz.read(atlas)
+            assert ga_bytes == sa_bytes, f"{atlas} was unexpectedly modified from stock 12.5!"
+            with Image.open(io.BytesIO(ga_bytes)) as ga:
+                atlas_checks[atlas] = {"size": list(ga.size), "identicalToStock125": True}
 
-        hd1 = Image.open(io.BytesIO(gz.read("assets/image/image_ui_hd.png"))).convert("RGBA")
-        # block.png rect (485,169,6,6) must remain pure solid white
-        for bx in range(485, 491):
-            for by in range(169, 175):
-                assert hd1.getpixel((bx, by)) == (255, 255, 255, 255), f"block.png tainted at {(bx, by)}"
-
-        # frame_general_photo must preserve center transparent circular cutout
+        # frame_general_photo.png retains bespoke ring frame + transparent center cutout
         fgp = Image.open(io.BytesIO(gz.read("assets/image/frame_general_photo.png"))).convert("RGBA")
+        sfgp = Image.open(io.BytesIO(sz.read("assets/image/frame_general_photo.png"))).convert("RGBA")
+        assert fgp.size == sfgp.size and ImageChops.difference(fgp.convert("RGB"), sfgp.convert("RGB")).getbbox() is not None
         assert fgp.getchannel("A").getpixel((128, 128)) == 0
+        atlas_checks["assets/image/frame_general_photo.png"] = {"size": list(fgp.size), "identicalToStock125": False}
 
         # 18 ui/ad124 PNGs present & readable
         ad124_present = {n for n in game_names if n.startswith("assets/ui/ad124/")}
@@ -156,20 +143,25 @@ def verify_alpha2_gates(
             with Image.open(io.BytesIO(gz.read(p))) as im:
                 assert im.width > 0 and im.height > 0
 
-        # Exactly 12 active image/ananke/ui/* files, 0 dead UI/portrait/unit/menu dirs
+        # Exactly 6 active image/ananke/ui/* files, 0 dead UI/portrait/unit/menu dirs
         ananke_ui_present = {n for n in game_names if n.startswith("assets/image/ananke/ui/")}
-        assert ananke_ui_present == ACTIVE_12_UI, (ananke_ui_present ^ ACTIVE_12_UI)
+        assert ananke_ui_present == ACTIVE_6_UI, (ananke_ui_present ^ ACTIVE_6_UI)
         assert not any(n.startswith("assets/image/ananke/portraits/") for n in game_names)
         assert not any(n.startswith("assets/image/ananke/units/") for n in game_names)
         assert not any(n.startswith("assets/image/ananke/menu/") for n in game_names)
 
-        # Save modal C source checks
+        # Save modal C source checks (crisp stock 9-slice, no mode-7 stretch mosaic overrides)
         save_c_src = (ROOT / "src/native/ananke_save_ui.c").read_text(encoding="utf-8")
         save_c_build = (ROOT / "build/native_ananke_125/native/ananke_save_ui.c").read_text(encoding="utf-8")
         assert save_c_src == save_c_build, "ananke_save_ui.c out of sync between src/native and build/native_ananke_125"
-        assert "image='block.png'" in save_c_src and "color='0,0,0,175'" in save_c_src
-        assert "0x2ea57c" in save_c_src and "0x2e19d0" in save_c_src and "0x2ea92c" in save_c_src
-        assert "z='400'" in save_c_src and "set_img_tex(" in save_c_src and "set_btn_tex(" in save_c_src
+        for required_tok in (
+            "win_background.png", "gen_frame1.png", "tmp_window_title_line.png",
+            "genbtn1.png", "drawmode='extend'", "z='400'", "create_menu_widget", "0x2eb868",
+            "color='0,0,0,175'", "color='242,233,214,230'",
+        ):
+            assert required_tok in save_c_src, f"Missing crisp 9-slice token in ananke_save_ui.c: {required_tok}"
+        for forbidden_tok in ("slot_equip_9s.png", "panel_parchment_9s.png", "0x2ea92c", "0x2ea57c", "0x2e19d0", "set_img_tex(", "set_btn_tex("):
+            assert forbidden_tok not in save_c_src, f"Forbidden blurry stretch token in ananke_save_ui.c: {forbidden_tok}"
 
         # INI & layout.xml toolbar + tavern clipping checks
         tw_ini = unseal("assets/stringtable_tw.ini").decode("utf-8-sig")
@@ -326,6 +318,51 @@ def verify_alpha2_gates(
             for tok in ("ananke_save_meta.json", "README_全解锁测试档使用说明.txt", "headquarter.sav", "headquarter.bak", "Full-Unlock"):
                 assert tok not in n, f"Test save leaked into Game APK: {n}"
 
+        # === GATE 6: Option B Ancient Conquests (Native Hooks, 91 Flags, TacticalMap, Rewritten BTLs, 100% CC Coverage) ===
+        engine_bytes = gz.read("lib/arm64-v8a/libeuropean-war-6w.so")
+        assert elf_va(engine_bytes, 0x2b3bf0, 4) == bytes.fromhex("610240b9"), "0x2b3bf0 not patched to LDR w1, [x19, #0]"
+        for hook_va in (0x19eb24, 0x2b2d54, 0x2b2c88, 0x2b2738, 0x2b4120, 0x2bdba8):
+            word = struct.unpack_from("<I", elf_va(engine_bytes, hook_va, 4))[0]
+            assert (word >> 26) == 0x05, f"Missing ARM64 B hook at {hex(hook_va)}: {hex(word)}"
+
+        with Image.open(io.BytesIO(gz.read("assets/image/image_flags_ananke.png"))) as flim:
+            assert flim.mode == "RGBA" and flim.size == (512, 512), (flim.mode, flim.size)
+            alpha_ch = flim.getchannel("A")
+            for pid in range(2001, 2092):
+                idx = pid - 2001
+                fx, fy = 2 + (idx % 10) * 48, 2 + (idx // 10) * 48
+                tile_a = alpha_ch.crop((fx, fy, fx + 46, fy + 46))
+                assert tile_a.getpixel((0, 0)) == 0 and tile_a.getbbox() is not None, f"Invalid flag tile {pid}"
+
+        flags_xml = unseal("assets/image/image_flags_ananke.xml").decode("utf-8")
+        for pid in range(2001, 2092):
+            assert f"flag_{pid}.png" in flags_xml, f"Missing flag_{pid}.png in image_flags_ananke.xml"
+        ires_xml = unseal("assets/image_resource.xml").decode("utf-8")
+        assert "image_flags_ananke.xml" in ires_xml, "image_flags_ananke.xml not registered in image_resource.xml"
+        tmap_xml = unseal("assets/config/def_tacticalmap.xml").decode("utf-8")
+        for cid in range(101, 111):
+            assert f'id="{cid}"' in tmap_xml, f"Missing TacticalMap id={cid}"
+
+        sc_defs = json.loads((ROOT / "build/generated/data/ananke_conquest_scenarios.json").read_text(encoding="utf-8"))
+        polities_req = {int(s["scenarioId"]): [int(x) for x in s["polityIds"]] for s in sc_defs}
+        countries_by_id = {int(r["Id"]): r for r in json.loads(unseal("assets/json/CountrySettings.json").decode("utf-8"))}
+        for pid in range(2072, 2077):
+            pnm = countries_by_id[pid]["Name"]
+            assert pnm.count("（") == pnm.count("）") == 1, f"Malformed polity name {pid}: {pnm}"
+        cc_rows = json.loads(unseal("assets/json/ConquerCountrySettings.json").decode("utf-8"))
+        cc_by_pair = {(int(r["ConquestId"]), int(r["CountryId"])): r for r in cc_rows}
+        for cid in range(101, 111):
+            c_btl = unseal(f"assets/stage/conquest{cid}.btl")
+            assert struct.unpack_from("<I", c_btl, 24)[0] == 41, cid
+            btl_cids = [struct.unpack_from("<I", c_btl, 136 + i * 276 + 4)[0] for i in range(41)]
+            assert len(set(btl_cids)) == 41, (cid, btl_cids)
+            for pid in polities_req[cid]:
+                assert pid in btl_cids, (cid, pid)
+                row = cc_by_pair[(cid, pid)]
+                assert row["Camp"] in (1, 2) and 59001 <= int(row["LeaderId"]) <= 59097, (cid, pid, row)
+            for any_cid in btl_cids:
+                assert (cid, any_cid) in cc_by_pair, f"Missing ConquerCountrySettings row for ({cid}, {any_cid})"
+
     report = {
         "schema": 1,
         "status": "PASS",
@@ -334,11 +371,12 @@ def verify_alpha2_gates(
         "gameApk": str(game_apk.resolve().relative_to(ROOT)),
         "installerApk": str(installer_apk.resolve().relative_to(ROOT)),
         "gates": {
-            "gate1_ui_reskin_modal_no_dead_ui": {"status": "PASS", "atlases": atlas_checks, "ad124Count": len(EXPECTED_18_AD124), "activeAnankeUiCount": len(ACTIVE_12_UI)},
+            "gate1_untouched_stock_ui_9slice_modal_no_dead_ui": {"status": "PASS", "atlases": atlas_checks, "ad124Count": len(EXPECTED_18_AD124), "activeAnankeUiCount": len(ACTIVE_6_UI)},
             "gate2_chronicles_option_b_and_conquest_order_no_prequel": {"status": "PASS", "majorPrefix": [201, 202, 203, 204, 1], "conquestPrefix": [*range(101, 111), 1]},
             "gate3_zh_names_quality_1_4_and_unique_units": {"status": "PASS", "generalsCount": 97, "unitsCount": 20, "uniqueUnitModels": 20},
             "gate4_circular_rgba_portraits_and_hd_era_art": {"status": "PASS", "portraits512RGBA": 97, "unitCards458x150": 20, "chapterPngs": 12, "conquestCards": 10, "stageWebps": 48, "signatureIcons": 97},
             "gate5_sign_16kb_nonnull_xml_and_zero_leak": {"status": "PASS"},
+            "gate6_ancient_conquests_option_b": {"status": "PASS", "nativeHooksVerified": 7, "flagsAtlas": 91, "conquestsBtlRewritten": 10, "conquerCountryCoverage": 410},
         },
     }
     out_report.parent.mkdir(parents=True, exist_ok=True)

@@ -36,12 +36,14 @@
       "package": "vendor/packages/ANANKE-Grok-Story-Art-UI-v2.zip",
       "packageBytes": 1302959057,
       "packageSHA256": "26bf3d65ae1d62955c3f55a339b75a01cde8a766d99e154587af8fd8486cd330",
-      "runtimeAssetCount": 300,
+      "runtimeAssetCount": 292,
       "supersededPlaceholders": 0,
       "placeholderRemainingCount": 108,
-      "reskinnedAtlasSprites": 54,
+      "reskinnedAtlasSprites": 0,
+      "stockUiAtlasesIdenticalTo125": true,
+      "ancientFlagAtlasCount": 91,
       "ad124UiTextures": 18,
-      "activeAnankeUiTextures": 12,
+      "activeAnankeUiTextures": 6,
       "deadUiFiles": 0,
       "themesCount": 14,
       "fontFix": {
@@ -49,8 +51,8 @@
         "notoBlackCnBytes": 4333036,
         "notoBlackTwPath": "build/fonts_125/assets/font/noto_black_tw.otf",
         "notoBlackTwBytes": 4331052,
-        "zhUniqueCharsChecked": 3442,
-        "enUniqueCharsChecked": 104,
+        "zhUniqueCharsChecked": 3441,
+        "enUniqueCharsChecked": 105,
         "missingCount": 0,
         "coverageReport": "reports/font_glyph_coverage_report.json"
       },
@@ -91,6 +93,8 @@
         "src/native/decoupled/",
         "src/native/generated/ananke_campaign_art_tables.h",
         "src/native/ananke_save_ui.c",
+        "src/native/ananke_conquest_fix.S",
+        "src/native/core/ui55.c",
         "src/game_bridge/",
         "src/java/cn/lucian/ananke/",
         "build/native_ananke_125/libeuropean-war-6w.so",
@@ -102,14 +106,14 @@
       "nativeEngine125": {
         "path": "build/native_ananke_125/libeuropean-war-6w.so",
         "bytes": 36865480,
-        "sha256": "535c69578aaf577d4dd105065b8a9f83cadbc6ef281b51cae1dc1eee749c63fc",
-        "compiledSources": 197,
+        "sha256": "de60ac587d68b03aa3a06eb608754c81a6028d06cea8b4013b7a7d93a5b0b736",
+        "compiledSources": 198,
         "excludedSources": 25,
-        "hooksPatched": 574,
+        "hooksPatched": 581,
         "gateARelocs": 19489,
         "gateBWordsScanned": 101408
       },
-      "summary": "ARM64 native engine + fixed SAF save modal texture bindings (SetTexture 0x2ea57c / CButton::SetTexture 0x2e19d0 / SetDrawMode 0x2ea92c + block.png dim + z=400 + classes7.dex 31,624 B) compiled & relinked into 12.5 libeuropean-war-6w.so (36,865,480 B, 574 hooks, Gate A/B PASS, 0 forbidden symbols); 52 chapters + 437 retained stages (974 files) CRC32-verified; device runtime validation pending."
+      "summary": "ARM64 native engine with crisp stock 9-slice SAF save/backup modals (win_background + gen_frame1 extend over #F2E9D6E6 parchment, 0x2ea92c stretch removed) and Option B 7 conquest fixes (0x2b3bf0 def->Id poster, 0x19eb24 GetConquerDefByIndex ID match, 0x2b2d54 init Id=101, 0x2b2c88 return slot, 0x2b2738 click slot, 0x2b4120 ID clamp bypass, 0x2bdba8 camera OOB guard, plus ui55.c scene+0x280 sync) compiled & relinked into 12.5 libeuropean-war-6w.so (36,865,480 B, 581 hooks, Gate A/B PASS, 0 forbidden symbols); real-phone validation pending."
     },
     "adUiUnificationAnd5Ratios": {
       "status": "host_executed",
@@ -122,7 +126,7 @@
         "reports/layout_gate_5ratios/gate_report.json",
         "reports/active_ui_texture_manifest.json"
       ],
-      "summary": "Reskinned stock UI atlases (image_ui_hd/2/3.png, frame_general_photo.png, 18 ui/ad124 PNGs, 12 active image/ananke/ui PNGs, 0 dead UI files); fixed blank campaign_luck_toolbar=征    召 & form_generalshop lbl_name width=224 clipped=true; verified btn_showAd/img_ad_switch/school_picker95 protection in sealed 12.5 layout.xml; 40/40 Grok-rendered layout checks PASS across 8 scenes x 5 ratios (16:9, 20:9, 4:3, 3:2, 16:10); device validation pending."
+      "summary": "Fully reverted the 54 shared stock UI atlas overwrites (image_ui_hd/2/3.png 100% byte-identical to Purgatory 12.5 for crisp Settings, loading bar, back arrow & close X), kept bespoke frame_general_photo.png, 18 ui/ad124 PNGs, and 6 active main-menu image/ananke/ui PNGs (0 dead UI files); converted local-save & backup modals to crisp stock 9-slice frames with high-contrast ink & symmetric 124px title/close clearance; fixed campaign_luck_toolbar=征    召 & form_generalshop lbl_name width=224 clipped=true; 40/40 5-ratio checks PASS (16:9, 20:9, 4:3, 3:2, 16:10); device validation pending."
     },
     "prequel48MissionsAnd10Conquests": {
       "status": "host_executed",
@@ -139,7 +143,7 @@
         "build/placeholders/",
         "reports/prequel_debug_hub.html"
       ],
-      "summary": "Chronicles Option B 4 major groups (201-204: 英雄与城邦/罗马崛起/帝国盛世/帝国黄昏) + 12 chapters (201-212, 48 stages 28001-28048) & 10 Conquests (101-110, BC 1185 青铜落日..AD 395 东西分治) PREPENDED before stock Id=1 with zero 前传/Prequel labels; all 97 generals use Name=EName=中文名 with Stock Quality 1-4 (22 Gold/30 Purple/28 Blue/17 Green), max <=1 shared passive combo; 20 units use 20 unique stock Models & clean Chinese copy; 97 circular 512x512 RGBA portraits + 20 458x150 unit cards + HD era/stage/conquest covers (0 text/green-triangle placeholders); 81 EW6GRD1-sealed files (0 json_e touched)."
+      "summary": "Chronicles Option B 4 major groups (201-204) + 12 chapters (201-212, 48 stages 28001-28048) & 10 Ancient Conquests (101-110, BC 1185 青铜落日..AD 395 东西分治) PREPENDED before stock Id=1; 10 binary-rewritten conquest101..110.btl mapping 1-to-1 ancient polities 2001-2091 onto conquest1.btl geographic slots with 410-row 100%-covering ConquerCountrySettings (Camp 1/2 + LeaderId 59001-59097 for featured polities, Camp=0 for background), 91 circular 46x46 ancient flags (image_flags_ananke.png + XML + image_resource.xml), def_tacticalmap.xml id=101..110, cleaned 2072-2076 polity names, and 84 EW6GRD1-sealed files (0 json_e touched, 0 Hangul)."
     },
     "installerAndSignedApk": {
       "status": "host_executed",
@@ -167,10 +171,10 @@
       ],
       "installerAlpha3Apk": {
         "path": "build/dist/ANANKE-Installer-1.0.0-alpha3.apk",
-        "bytes": 272250106,
-        "sha256": "2019d6435e62aff82ec4c8c1643b84e30dd7f5d432861d1bb5c353843c22b013",
-        "outerZipBytes": 272250270,
-        "outerZipSHA256": "b2d8ceed2ce4d40115e4eaa232ad23006db3265648b2de4c5aa61f6b1ff42ad1",
+        "bytes": 258712826,
+        "sha256": "768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73",
+        "outerZipBytes": 258712990,
+        "outerZipSHA256": "75262daba684c1d8964aaac39533a9267c34627e99fa0b89f33009be210e2c94",
         "applicationId": "cn.lucian.ananke.installer",
         "applicationLabel": "ANANKE Installer",
         "versionCode": 10003,
@@ -178,10 +182,10 @@
       },
       "gameAlpha3Apk": {
         "path": "build/dist/ANANKE-Game-1.0.0-alpha3.apk",
-        "bytes": 3202075875,
-        "sha256": "1de76bbcbb9141db59e74fd29a2d0c2b99ecd921c7cde4dc0f1b60d3aa3ef546",
-        "outerZipBytes": 3202076145,
-        "outerZipSHA256": "aa74d143f621f87b22b92ea99fb280257ffa939122a1b9452ef6192e7d9af16f",
+        "bytes": 3202272126,
+        "sha256": "8227fe49b92a6db3a423cca85b88482d7b8151d2ed1070a6bd7b1380e3533fe0",
+        "outerZipBytes": 3202272396,
+        "outerZipSHA256": "f804dd6416e45c5da61e7cf5915f6b9f8218652639248ca705316e004b41c2ab",
         "applicationId": "cn.lucian.ananke.game",
         "versionCode": 10003,
         "versionName": "1.0.0",
@@ -198,7 +202,7 @@
         "reportPath": "reports/complete_project_package_report.json",
         "passwordProtected": true
       },
-      "summary": "Dual-Tab warm-parchment ANANKE Installer (272,250,106 B, versionCode 10003, 0 Crownless/TMZL residue in source or DEX, 11.5 GB check, SAF export/restore APK, cross-app SaveBridge with content-based YSAE/CWS1 detection & SAF pre-import backup + one-click rollback, PBKDF2/AES-GCM signing identity backup/restore, runtime diagnostics ZIP export) and host-synthesized ANANKE-Game-1.0.0-alpha3.apk (3,202,075,875 B, v1+v2+v3 signed, 16KB aligned, :ananke_savebridge provider & activity registered in AndroidManifest.xml + classes7.dex) passed all Alpha 3, Alpha 2, Alpha 1, font, branding, layout-safety, native-decoupling, and 5-ratio gates on host; real-phone runtime testing pending user side-load validation."
+      "summary": "Dual-Tab warm-parchment ANANKE Installer (258,712,826 B, versionCode 10003, 0 Crownless/TMZL residue in source or DEX, 11.5 GB check, SAF export/restore APK, cross-app SaveBridge with content-based YSAE/CWS1 detection & SAF pre-import backup + one-click rollback, PBKDF2/AES-GCM signing identity backup/restore, runtime diagnostics ZIP export) and host-synthesized ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B, v1+v2+v3 signed, 16KB aligned, reverted stock UI atlases, crisp 9-slice save/backup modals, Option B 10 rewritten ancient conquests + 91 flags + 7 native ARM64 fixes) passed all 8 verification suites including Alpha 2 Gate 6 and Java unit tests on host; real-phone runtime testing pending user side-load validation."
     },
     "releasePortalAndGithubPages": {
       "status": "host_executed",
@@ -215,6 +219,12 @@
         "docs/releases.json",
         "tools/publish_release.py"
       ]
+    },
+    "campaign48BtlAuthenticRewrite": {
+      "status": "planned",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "summary": "Post-alpha3 milestone: rewrite all 48 campaign stage28001..28048.btl clones (currently cloned from stock stage10101.btl) into bespoke ancient battles matching ANANKE's 97 historical generals, 91 ancient polities, cities, terrain, and Grok 432 formal dialogues."
     }
   }
 }

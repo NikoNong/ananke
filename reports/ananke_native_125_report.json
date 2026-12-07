@@ -4,9 +4,9 @@
   "sourceEngineSHA256": "6ca51cec0d6c15d48120d7edebe2f0e982e9975ad743c508d0d935454c4d4e02",
   "sourceProgramHeaders": 312,
   "outputPath": "build/native_ananke_125/libeuropean-war-6w.so",
-  "outputSHA256": "535c69578aaf577d4dd105065b8a9f83cadbc6ef281b51cae1dc1eee749c63fc",
+  "outputSHA256": "de60ac587d68b03aa3a06eb608754c81a6028d06cea8b4013b7a7d93a5b0b736",
   "outputBytes": 36865480,
-  "compiledSources": 197,
+  "compiledSources": 198,
   "excludedSources": [
     "active92.S",
     "active92.c",
@@ -35,7 +35,7 @@
     "starter2922.c"
   ],
   "forbiddenSymbolsChecked": 0,
-  "patchesCount": 574,
+  "patchesCount": 581,
   "patches": [
     {
       "va": "0x1b5480",
@@ -52,7 +52,7 @@
     {
       "va": "0x16e9394",
       "before": "1f0001eb",
-      "after": "40ac4115",
+      "after": "f5ac4115",
       "purpose": "achievement_next2936"
     },
     {
@@ -124,13 +124,13 @@
     {
       "va": "0x22fe98",
       "before": "091c40f9",
-      "after": "ac919415",
+      "after": "61929415",
       "purpose": "achievement_visible2936"
     },
     {
       "va": "0x22ff1c",
       "before": "091c40f9",
-      "after": "89919415",
+      "after": "3e929415",
       "purpose": "achievement_ready2936"
     },
     {
@@ -388,7 +388,7 @@
     {
       "va": "0x1de71c",
       "before": "1ce5b415",
-      "after": "27c59515",
+      "after": "dcc59515",
       "purpose": "frontier_get_string2926"
     },
     {
@@ -466,55 +466,55 @@
     {
       "va": "0x1f516c",
       "before": "ff8301d1",
-      "after": "1bb59715",
+      "after": "2fb59715",
       "purpose": "rv_ui_draw_entry2918"
     },
     {
       "va": "0x1f55e8",
       "before": "008c40f9",
-      "after": "84b49715",
+      "after": "98b49715",
       "purpose": "rv_ui_effect_entry2918"
     },
     {
       "va": "0x1f5458",
       "before": "007840f9",
-      "after": "70b59715",
+      "after": "84b59715",
       "purpose": "rv_ui_garrison_entry2918"
     },
     {
       "va": "0x1fc2c8",
       "before": "ff4302d1",
-      "after": "5c9a9715",
+      "after": "709a9715",
       "purpose": "rv_ui_city_entry2918"
     },
     {
       "va": "0x1d04ac",
       "before": "b2800094",
-      "after": "6b4a9895",
+      "after": "7f4a9895",
       "purpose": "rv_ui_getarmy_entry2918"
     },
     {
       "va": "0x1d05e8",
       "before": "95a240f9",
-      "after": "834a9815",
+      "after": "974a9815",
       "purpose": "rv_ui_moving_entry2918"
     },
     {
       "va": "0x1ce7a8",
       "before": "e80f19fc",
-      "after": "9c529815",
+      "after": "b0529815",
       "purpose": "rv_ui_panel_entry2918"
     },
     {
       "va": "0x1ea148",
       "before": "8698e915",
-      "after": "9be49715",
+      "after": "afe49715",
       "purpose": "rv_ui_click_entry2918"
     },
     {
       "va": "0x26fa1c",
       "before": "5603fe97",
-      "after": "0fcd9595",
+      "after": "23cd9595",
       "purpose": "rv_ui_getarmy_entry2918"
     },
     {
@@ -586,7 +586,7 @@
     {
       "va": "0x204b4c",
       "before": "a576e915",
-      "after": "8a7a9715",
+      "after": "9e7a9715",
       "purpose": "realism_orders_entry2918"
     },
     {
@@ -622,31 +622,31 @@
     {
       "va": "0x16e4000",
       "before": "fd7bbba9",
-      "after": "14494115",
+      "after": "c9494115",
       "purpose": "music_play155"
     },
     {
       "va": "0x16e4be0",
       "before": "72ffff97",
-      "after": "b3434195",
+      "after": "68444195",
       "purpose": "music_init155"
     },
     {
       "va": "0x16e45dc",
       "before": "89feff97",
-      "after": "9d464195",
+      "after": "52474195",
       "purpose": "music_original155"
     },
     {
       "va": "0x16e60e0",
       "before": "6c020094",
-      "after": "5d424195",
+      "after": "12434195",
       "purpose": "music_player155"
     },
     {
       "va": "0x174a00c",
       "before": "00013fd6",
-      "after": "e2ad3f95",
+      "after": "97ae3f95",
       "purpose": "music_gallery_path155"
     },
     {
@@ -670,49 +670,49 @@
     {
       "va": "0x16e4bf0",
       "before": "e00c00b4",
-      "after": "4a484115",
+      "after": "ff484115",
       "purpose": "music_refresh165"
     },
     {
       "va": "0x16e573c",
       "before": "41030014",
-      "after": "e0424115",
+      "after": "95434115",
       "purpose": "music_pick165"
     },
     {
       "va": "0x16e454c",
       "before": "fd7bbea9",
-      "after": "00474115",
+      "after": "b5474115",
       "purpose": "music_original_pick165"
     },
     {
       "va": "0x17c64c",
       "before": "c0035fd6",
-      "after": "00eb9615",
+      "after": "b5eb9615",
       "purpose": "music_tick165"
     },
     {
       "va": "0x1e8ca8",
       "before": "d6ec5394",
-      "after": "38329595",
+      "after": "ed329595",
       "purpose": "music_battle156"
     },
     {
       "va": "0x77405c8",
       "before": "200600b4",
-      "after": "1b8bbb17",
+      "after": "2d8bbb17",
       "purpose": "hq_range157"
     },
     {
       "va": "0x774047c",
       "before": "200600b4",
-      "after": "cb8fbb17",
+      "after": "dd8fbb17",
       "purpose": "hq_bind159"
     },
     {
       "va": "0x7740788",
       "before": "251d0214",
-      "after": "548fbb17",
+      "after": "668fbb17",
       "purpose": "hq_tick159"
     },
     {
@@ -730,13 +730,13 @@
     {
       "va": "0x1f4a3d4",
       "before": "f79e8997",
-      "after": "a5c41f95",
+      "after": "5ac51f95",
       "purpose": "world_load161"
     },
     {
       "va": "0x1af4a0",
       "before": "6b06ff97",
-      "after": "492e9695",
+      "after": "fe2e9695",
       "purpose": "load_open177"
     },
     {
@@ -754,7 +754,7 @@
     {
       "va": "0xdb15d8",
       "before": "f353bca9",
-      "after": "fe7d6615",
+      "after": "b37e6615",
       "purpose": "manual_slot_open2925"
     },
     {
@@ -766,43 +766,43 @@
     {
       "va": "0xdb16e0",
       "before": "f353bca9",
-      "after": "ae7f6615",
+      "after": "63806615",
       "purpose": "manual_slot_restore2925"
     },
     {
       "va": "0xdb17c8",
       "before": "f353bea9",
-      "after": "6b7f6615",
+      "after": "20806615",
       "purpose": "manual_slot_probe2925"
     },
     {
       "va": "0xdb1878",
       "before": "f353bca9",
-      "after": "f37c6615",
+      "after": "a87d6615",
       "purpose": "manual_slot_meta2925"
     },
     {
       "va": "0x1f4a53c",
       "before": "00ffff97",
-      "after": "e8c11f95",
+      "after": "9dc21f95",
       "purpose": "load_header177"
     },
     {
       "va": "0x1af50c",
       "before": "bd6a7694",
-      "after": "482e9695",
+      "after": "fd2e9695",
       "purpose": "load_world177"
     },
     {
       "va": "0x1f4a5a0",
       "before": "9bffff97",
-      "after": "89c11f95",
+      "after": "3ec21f95",
       "purpose": "failed_scene161"
     },
     {
       "va": "0x1eaf6c",
       "before": "e80f1bfc",
-      "after": "eb3f9515",
+      "after": "a0409515",
       "purpose": "manager_tick161"
     },
     {
@@ -814,25 +814,25 @@
     {
       "va": "0x200718",
       "before": "f90f1bf8",
-      "after": "af8b9715",
+      "after": "c38b9715",
       "purpose": "conquest_population_entry2925"
     },
     {
       "va": "0x28e5bc",
       "before": "ff4301d1",
-      "after": "0f549515",
+      "after": "23549515",
       "purpose": "tech_reset_click_entry2925"
     },
     {
       "va": "0x28eba0",
       "before": "79010014",
-      "after": "c1c29215",
+      "after": "76c39215",
       "purpose": "tech_detail_reset2925"
     },
     {
       "va": "0x2000ee8",
       "before": "08050090",
-      "after": "cf891f15",
+      "after": "e3891f15",
       "purpose": "overview_frame_entry2925"
     },
     {
@@ -918,6 +918,48 @@
       "before": "aba6d414",
       "after": "52842015",
       "purpose": "portrait_small_entry147"
+    },
+    {
+      "va": "0x2b3bf0",
+      "before": "01070011",
+      "after": "610240b9",
+      "purpose": "conquest poster load by def->Id instead of card index+1"
+    },
+    {
+      "va": "0x19eb24",
+      "before": "4101f837",
+      "after": "290b9615",
+      "purpose": "ananke_get_conquer_by_idx_fix"
+    },
+    {
+      "va": "0x2b2d54",
+      "before": "21050051",
+      "after": "b4ba9115",
+      "purpose": "ananke_conquest_init_load_fix"
+    },
+    {
+      "va": "0x2b2c88",
+      "before": "688642b9",
+      "after": "01bb9115",
+      "purpose": "ananke_conquest_return_fix"
+    },
+    {
+      "va": "0x2b2738",
+      "before": "01050051",
+      "after": "82bc9115",
+      "purpose": "ananke_conquest_click_slot_fix"
+    },
+    {
+      "va": "0x2b4120",
+      "before": "2800086b",
+      "after": "2db69115",
+      "purpose": "ananke_conquest_clamp_fix"
+    },
+    {
+      "va": "0x2bdba8",
+      "before": "689682b9",
+      "after": "a28f9115",
+      "purpose": "ananke_conquest_cam_fix"
     },
     {
       "va": "0x2be820",
@@ -1012,7 +1054,7 @@
     {
       "va": "0x19bf6c",
       "before": "e8071d32",
-      "after": "43439615",
+      "after": "f8439615",
       "purpose": "skill_type_level151"
     },
     {
@@ -1300,13 +1342,13 @@
     {
       "va": "0x18452c8",
       "before": "59fbff97",
-      "after": "182e3c95",
+      "after": "cd2e3c95",
       "purpose": "kb4_text_entry"
     },
     {
       "va": "0x18452e8",
       "before": "51fbff97",
-      "after": "102e3c95",
+      "after": "c52e3c95",
       "purpose": "kb4_text_entry"
     },
     {
@@ -1342,7 +1384,7 @@
     {
       "va": "0x2c00fc",
       "before": "a996fc97",
-      "after": "7f3e9295",
+      "after": "343f9295",
       "purpose": "enterwar_bind177"
     },
     {
@@ -1384,7 +1426,7 @@
     {
       "va": "0x169ccc",
       "before": "c0035fd6",
-      "after": "184c9715",
+      "after": "cd4c9715",
       "purpose": "viewport_resize165"
     },
     {
@@ -1546,25 +1588,25 @@
     {
       "va": "0x16f4b40",
       "before": "ff4302d1",
-      "after": "8c4a4115",
+      "after": "414b4115",
       "purpose": "claims_fill176"
     },
     {
       "va": "0x16f52c0",
       "before": "ff0303d1",
-      "after": "94484115",
+      "after": "49494115",
       "purpose": "claims_detail176"
     },
     {
       "va": "0x16f46d0",
       "before": "fd7bbea9",
-      "after": "4b4f4115",
+      "after": "00504115",
       "purpose": "claims_open176"
     },
     {
       "va": "0x16f4988",
       "before": "ff4302d1",
-      "after": "69494115",
+      "after": "1e4a4115",
       "purpose": "claims_apply176"
     },
     {
@@ -1582,19 +1624,19 @@
     {
       "va": "0x1fb868",
       "before": "037d0094",
-      "after": "04369595",
+      "after": "b9369595",
       "purpose": "recruit_tech_has_J"
     },
     {
       "va": "0x1fb9cc",
       "before": "aa7c0094",
-      "after": "ab359595",
+      "after": "60369595",
       "purpose": "recruit_tech_has_J"
     },
     {
       "va": "0x2b78a4",
       "before": "f48cfd97",
-      "after": "f5459295",
+      "after": "aa469295",
       "purpose": "recruit_tech_has_J"
     },
     {
@@ -1606,19 +1648,19 @@
     {
       "va": "0x7c7c218",
       "before": "f7781696",
-      "after": "5e0aab97",
+      "after": "130bab97",
       "purpose": "tech_load_J"
     },
     {
       "va": "0x7c7c238",
       "before": "ef781696",
-      "after": "560aab97",
+      "after": "0b0bab97",
       "purpose": "tech_load_J"
     },
     {
       "va": "0x7c7c24c",
       "before": "ea781616",
-      "after": "510aab17",
+      "after": "060bab17",
       "purpose": "tech_load_J"
     },
     {
@@ -1630,25 +1672,25 @@
     {
       "va": "0x23918c",
       "before": "19250094",
-      "after": "18d89395",
+      "after": "cdd89395",
       "purpose": "ai_player_card_plan2922"
     },
     {
       "va": "0x203be0",
       "before": "5d880094",
-      "after": "22ac9495",
+      "after": "d7ac9495",
       "purpose": "ai_player_card_dispatch2922"
     },
     {
       "va": "0x204ae4",
       "before": "9c840014",
-      "after": "61a89415",
+      "after": "16a99415",
       "purpose": "ai_player_card_dispatch2922"
     },
     {
       "va": "0x225d2c",
       "before": "1378ff97",
-      "after": "07239495",
+      "after": "bc239495",
       "purpose": "ai_player_card_consume2922"
     },
     {
@@ -1696,7 +1738,7 @@
     {
       "va": "0x1e9c6a8",
       "before": "3fe1b494",
-      "after": "7e5b2295",
+      "after": "335c2295",
       "purpose": "map_art_surface_draw2922"
     },
     {
@@ -1720,79 +1762,79 @@
     {
       "va": "0x1fd094",
       "before": "ea740094",
-      "after": "4d0a9595",
+      "after": "020b9595",
       "purpose": "tech_save_J"
     },
     {
       "va": "0x28e7a8",
       "before": "0530fe97",
-      "after": "9bc49295",
+      "after": "50c59295",
       "purpose": "tech_status_J"
     },
     {
       "va": "0x28ebf8",
       "before": "f12efe97",
-      "after": "87c39295",
+      "after": "3cc49295",
       "purpose": "tech_status_J"
     },
     {
       "va": "0x28ec14",
       "before": "ea2efe97",
-      "after": "80c39295",
+      "after": "35c49295",
       "purpose": "tech_status_J"
     },
     {
       "va": "0x28ec2c",
       "before": "e42efe97",
-      "after": "7ac39295",
+      "after": "2fc49295",
       "purpose": "tech_status_J"
     },
     {
       "va": "0x28ec48",
       "before": "dd2efe97",
-      "after": "73c39295",
+      "after": "28c49295",
       "purpose": "tech_status_J"
     },
     {
       "va": "0x203818",
       "before": "7b5c0094",
-      "after": "40ef9495",
+      "after": "f5ef9495",
       "purpose": "tech_can_J"
     },
     {
       "va": "0x204a50",
       "before": "ed570094",
-      "after": "b2ea9495",
+      "after": "67eb9495",
       "purpose": "tech_can_J"
     },
     {
       "va": "0x21ab5c",
       "before": "aaffff97",
-      "after": "6f929495",
+      "after": "24939495",
       "purpose": "tech_can_J"
     },
     {
       "va": "0x28e604",
       "before": "0031fe97",
-      "after": "c5c39295",
+      "after": "7ac49295",
       "purpose": "tech_can_J"
     },
     {
       "va": "0x28f3cc",
       "before": "8e2dfe97",
-      "after": "53c09295",
+      "after": "08c19295",
       "purpose": "tech_can_J"
     },
     {
       "va": "0x28ed90",
       "before": "59000094",
-      "after": "f5c19295",
+      "after": "aac29295",
       "purpose": "tech_cell_render_J"
     },
     {
       "va": "0x28edc0",
       "before": "4d000094",
-      "after": "e9c19295",
+      "after": "9ec29295",
       "purpose": "tech_cell_render_J"
     },
     {
@@ -1864,19 +1906,19 @@
     {
       "va": "0x9f43d4",
       "before": "fddae597",
-      "after": "f3397595",
+      "after": "a83a7595",
       "purpose": "collection_progress_format176"
     },
     {
       "va": "0xa00038",
       "before": "da96df97",
-      "after": "ca0a7595",
+      "after": "7f0b7595",
       "purpose": "collection_close_bind176"
     },
     {
       "va": "0x2ac22c",
       "before": "ff8301d1",
-      "after": "99589215",
+      "after": "4e599215",
       "purpose": "reward_tooltip176"
     },
     {
@@ -2818,7 +2860,7 @@
     {
       "va": "0xda1020",
       "before": "5cfeff97",
-      "after": "ddb66895",
+      "after": "f1b66895",
       "purpose": "gold_stock_offer2928"
     },
     {
@@ -3492,14 +3534,14 @@
   "repairCodeVA2936": "0x68c4000",
   "staticRelocationGateA": {
     "passed": true,
-    "relocations": 19489,
+    "relocations": 19464,
     "forbidden": 0,
     "kinds": {
-      "R_AARCH64_CALL26": 3056,
-      "R_AARCH64_ADR_PREL_PG_HI21": 7689,
-      "R_AARCH64_ADD_ABS_LO12_NC": 6761,
+      "R_AARCH64_CALL26": 3057,
+      "R_AARCH64_ADR_PREL_PG_HI21": 7676,
+      "R_AARCH64_ADD_ABS_LO12_NC": 6747,
       "R_AARCH64_JUMP26": 347,
-      "R_AARCH64_LDST64_ABS_LO12_NC": 636,
+      "R_AARCH64_LDST64_ABS_LO12_NC": 637,
       "299": 632,
       "R_AARCH64_LDST32_ABS_LO12_NC": 6,
       "R_AARCH64_ADR_PREL_LO21": 356,
@@ -3508,16 +3550,16 @@
   },
   "staticRelocationGateB": {
     "passed": true,
-    "wordsScanned": 101408,
+    "wordsScanned": 101384,
     "hits": 0,
     "ranges": [
       [
         "0x65c4000",
-        "0x66d06f4"
+        "0x66d0684"
       ],
       [
         "0x6704000",
-        "0x6793fcc"
+        "0x6793d99"
       ],
       [
         "0x6804000",
@@ -3525,7 +3567,7 @@
       ],
       [
         "0x67c4000",
-        "0x67f0d5d"
+        "0x67f0dad"
       ],
       [
         "0x68c4000",

@@ -2,9 +2,9 @@
   "schema": 1,
   "status": "PASS",
   "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip",
-  "bytes": 22248075,
-  "sha256": "07a16aa193590aeda6ab38f14553888f48d5d27ed515aab7586e25df25edb2e1",
-  "filesPackaged": 1118,
+  "bytes": 22187094,
+  "sha256": "4d3ffa65a53661bc403e4fd05db9f01904a4580d5ff1a25ab5b8b5f0f4191a22",
+  "filesPackaged": 1119,
   "passwordVerified": true,
   "wrongPasswordRejected": true,
   "secretsScannedZeroHits": true

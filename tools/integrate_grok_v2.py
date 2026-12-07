@@ -66,20 +66,14 @@ ERA_TO_THEME_IDX = {
     "renaissance_1453": 13,
 }
 
-# Only the 12 UI slices actively referenced by src/native/menu104.c & src/native/ananke_save_ui.c (+ logo.png)
+# Only the 6 UI slices actively referenced by src/native/menu104.c & src/native/menu_theme2922.c (+ logo.png)
 ACTIVE_ANANKE_UI_MAP = {
     "按钮四态/btn_红_主操作_常态_normal.png": ("assets/image/ananke/ui/btn_red_normal.png", (20, 20, 336, 108)),
     "按钮四态/btn_红_主操作_按下_pressed.png": ("assets/image/ananke/ui/btn_red_pressed.png", (20, 20, 336, 108)),
-    "按钮四态/btn_蓝_次操作_常态_normal.png": ("assets/image/ananke/ui/btn_blue_normal.png", (20, 20, 336, 108)),
-    "按钮四态/btn_蓝_次操作_按下_pressed.png": ("assets/image/ananke/ui/btn_blue_pressed.png", (20, 20, 336, 108)),
     "图标/圆形功能钮/icon_gear_功能_140.png": ("assets/image/ananke/ui/icon_gear.png", None),
     "图标/圆形功能钮/icon_gear_功能_140_按下.png": ("assets/image/ananke/ui/icon_gear_pressed.png", None),
     "图标/圆形功能钮/icon_scroll_读档_140.png": ("assets/image/ananke/ui/icon_scroll.png", None),
     "图标/圆形功能钮/icon_scroll_读档_140_按下.png": ("assets/image/ananke/ui/icon_scroll_pressed.png", None),
-    "图标/圆形功能钮/icon_close_关闭_104.png": ("assets/image/ananke/ui/icon_close.png", None),
-    "九宫格/panel_羊皮纸面板_9s_256.png": ("assets/image/ananke/ui/panel_parchment_9s.png", None),
-    "九宫格/slot_装备技能槽_9s_96.png": ("assets/image/ananke/ui/slot_equip_9s.png", None),
-    "九宫格/title_标题条_3s_h90.png": ("assets/image/ananke/ui/title_bar_3s.png", None),
 }
 
 CONQUEST_TITLES_ZH = {
@@ -252,54 +246,12 @@ def generate_ad124_ui(f_root: Path) -> list[str]:
     return written
 
 
-def reskin_stock_atlases_and_frame(f_root: Path) -> tuple[list[dict], str]:
-    # Decrypt stock UI XMLs & load stock PNGs directly from STOCK_APK
-    rects_by_atlas: dict[str, dict[str, tuple[int, int, int, int]]] = {}
-    raw_images: dict[str, Image.Image] = {}
+def reskin_frame_general_photo(f_root: Path) -> str:
+    """Reskin only standalone frame_general_photo.png while keeping stock shared image_ui_hd*.png untouched."""
     with ZipFile(STOCK_APK, "r") as zf:
-        guard = zf.read("lib/arm64-v8a/libew6guard.so")
-        chacha_key = elf_va(guard, 0x12A0, 16) + elf_va(guard, 0x1310, 16)
-        stock_pub = Ed25519PublicKey.from_public_bytes(elf_va(guard, 0x13B0, 32))
-
-        for name in ("image_ui_hd", "image_ui_hd2", "image_ui_hd3"):
-            xml_rel = f"image/{name}.xml"
-            png_rel = f"assets/image/{name}.png"
-            xml_txt = decrypt_ew6grd1(zf.read("assets/" + xml_rel), xml_rel, chacha_key, stock_pub).decode("utf-8", errors="ignore")
-            rects_by_atlas[name] = {
-                n: (int(x), int(y), int(w), int(h))
-                for n, x, y, w, h in re.findall(r'<Image\s+name="([^"]+)"\s+x="(\d+)"\s+y="(\d+)"\s+w="(\d+)"\s+h="(\d+)"', xml_txt)
-            }
-            raw_images[name] = Image.open(io.BytesIO(zf.read(png_rel))).convert("RGBA")
-
         stock_frame = Image.open(io.BytesIO(zf.read("assets/image/frame_general_photo.png"))).convert("RGBA")
 
-    # Load Grok v2 formal slices
-    panel = Image.open(f_root / "九宫格/panel_羊皮纸面板_9s_256.png").convert("RGBA")
-    slot = Image.open(f_root / "九宫格/slot_装备技能槽_9s_96.png").convert("RGBA")
     pframe = Image.open(f_root / "九宫格/portrait_立绘框_9s_160.png").convert("RGBA")
-    title = Image.open(f_root / "九宫格/title_标题条_3s_h90.png").convert("RGBA")
-    namebar = Image.open(f_root / "九宫格/name_名牌条_3s_h80.png").convert("RGBA")
-    resbar = Image.open(f_root / "HUD/hud_resbar_资源条_深色_9s.png").convert("RGBA")
-    btn_red = Image.open(f_root / "按钮四态/btn_红_主操作_常态_normal.png").convert("RGBA").crop((28, 28, 328, 100))
-    btn_red_sel = Image.open(f_root / "按钮四态/btn_红_主操作_选中_selected.png").convert("RGBA").crop((28, 28, 328, 100))
-    btn_blue = Image.open(f_root / "按钮四态/btn_蓝_次操作_常态_normal.png").convert("RGBA").crop((28, 28, 328, 100))
-    btn_blue_sel = Image.open(f_root / "按钮四态/btn_蓝_次操作_选中_selected.png").convert("RGBA").crop((28, 28, 328, 100))
-    icon_close = Image.open(f_root / "图标/圆形功能钮/icon_close_关闭_104.png").convert("RGBA")
-    icon_back = Image.open(f_root / "图标/圆形功能钮/icon_back_返回_140.png").convert("RGBA")
-    icon_scroll = Image.open(f_root / "图标/圆形功能钮/icon_scroll_读档_140.png").convert("RGBA")
-    hud_endturn = Image.open(f_root / "HUD/hud_end_turn_结束回合_128.png").convert("RGBA")
-    hud_pause = Image.open(f_root / "HUD/hud_pause_暂停_85.png").convert("RGBA")
-    lock_img = Image.open(f_root / "控件/lock_章节锁_54x64.png").convert("RGBA")
-    lock_crop = lock_img.crop(lock_img.getbbox())
-    slider_knob = Image.open(f_root / "控件/slider_滑块_44.png").convert("RGBA")
-    slider_crop = slider_knob.crop(slider_knob.getbbox())
-    bar_track = Image.open(f_root / "HUD/bar_编制条_底槽_3s_120x14.png").convert("RGBA")
-    bar_ally = Image.open(f_root / "HUD/bar_编制条_友军_3s_120x14.png").convert("RGBA")
-    load_track = Image.open(f_root / "控件/loading_载入线_底_1000x24.png").convert("RGBA").crop((0, 9, 1000, 17))
-    era_stock_sel = Image.open(f_root / "HUD/era_tile_原版_选中_9s_261x131.png").convert("RGBA")
-    era_preq_norm = Image.open(f_root / "HUD/era_tile_前传_常态_9s_261x131.png").convert("RGBA")
-
-    # Reskin frame_general_photo.png preserving stock center circular cutout alpha
     reskinned_frame_rgb = render_9slice(pframe, (256, 256), border=36)
     _, _, _, stock_alpha = stock_frame.split()
     r, g, b, _ = reskinned_frame_rgb.split()
@@ -307,92 +259,127 @@ def reskin_stock_atlases_and_frame(f_root: Path) -> tuple[list[dict], str]:
     frame_dst = OUT_ROOT / "assets/image/frame_general_photo.png"
     frame_dst.parent.mkdir(parents=True, exist_ok=True)
     frame_out.save(frame_dst, "PNG", optimize=True)
+    return "assets/image/frame_general_photo.png"
 
-    manifest_entries: list[dict] = []
 
-    def apply(atlas_name: str, sprite_name: str, patch_fn, source_desc: str):
-        rect = rects_by_atlas[atlas_name].get(sprite_name)
-        assert rect is not None, f"Missing sprite {sprite_name} in {atlas_name}.xml"
-        _, _, w, h = rect
-        patch = patch_fn(w, h)
-        paste_atlas_sprite(raw_images[atlas_name], rect, patch)
-        manifest_entries.append({
-            "atlas": f"assets/image/{atlas_name}.png",
-            "sprite": sprite_name,
-            "rect": list(rect),
-            "grokSource": source_desc,
-        })
+def generate_ancient_flag_atlas() -> tuple[str, list[dict]]:
+    """Generate 512x512 RGBA image_flags_ananke.png with 91 circular 46x46 heraldic flags (2001..2091)."""
+    pol_path = GEN_DATA_DIR / "ananke_polities.json"
+    polities = json.loads(pol_path.read_text(encoding="utf-8"))
+    assert len(polities) == 91, f"Expected 91 polities, got {len(polities)}"
 
-    # --- Atlas 1: image_ui_hd.png ---
-    apply("image_ui_hd", "win_background.png", lambda w, h: render_9slice(panel, (w, h), 36), "panel_羊皮纸面板_9s_256.png")
-    apply("image_ui_hd", "frame_operation.png", lambda w, h: render_9slice(resbar, (w, h), 28), "hud_resbar_资源条_深色_9s.png")
-    apply("image_ui_hd", "general_select.png", lambda w, h: render_9slice(tint_image(pframe, (240, 198, 92, 255), 0.35), (w, h), 18), "portrait_立绘框_9s_160.png")
-    apply("image_ui_hd", "btn_luck_toolbar.png", lambda w, h: render_9slice(btn_red, (w, h), 18), "btn_红_主操作_常态_normal.png")
+    # Distinct historical palette + metallic trim pairs + emblem motif per ancient polity
+    palettes = {
+        "rome":     ((142, 24, 28, 255), (218, 178, 86, 255), (242, 212, 128, 255)),
+        "east_rome":((112, 26, 68, 255), (222, 184, 92, 255), (244, 218, 146, 255)),
+        "greece":   ((28, 78, 134, 255), (226, 220, 200, 255), (242, 204, 114, 255)),
+        "sparta":   ((134, 28, 28, 255), (224, 192, 116, 255), (244, 224, 172, 255)),
+        "macedon":  ((36, 46, 108, 255), (232, 188, 78, 255), (248, 216, 118, 255)),
+        "persia":   ((138, 72, 20, 255), (232, 186, 82, 255), (248, 222, 148, 255)),
+        "egypt":    ((194, 146, 42, 255), (34, 62, 108, 255), (248, 232, 172, 255)),
+        "carthage": ((88, 32, 114, 255), (228, 186, 88, 255), (246, 224, 152, 255)),
+        "hittite":  ((102, 56, 30, 255), (220, 172, 80, 255), (242, 214, 142, 255)),
+        "gaul":     ((36, 98, 56, 255), (218, 180, 88, 255), (244, 226, 174, 255)),
+        "german":   ((62, 68, 78, 255), (210, 168, 82, 255), (236, 228, 212, 255)),
+        "steppe":   ((86, 46, 42, 255), (220, 174, 78, 255), (244, 208, 128, 255)),
+    }
 
-    name_strip = namebar.crop((180, 0, 187, 80))
-    apply("image_ui_hd", "bg_general_name_0.png", lambda w, h: name_strip.resize((w, h), Image.Resampling.BILINEAR), "name_名牌条_3s_h80.png")
-    apply("image_ui_hd", "bg_general_name_1.png", lambda w, h: tint_image(name_strip, (230, 186, 76, 255), 0.32).resize((w, h), Image.Resampling.BILINEAR), "name_名牌条_gold")
-    apply("image_ui_hd", "bg_general_name_2.png", lambda w, h: tint_image(name_strip, (170, 102, 214, 255), 0.32).resize((w, h), Image.Resampling.BILINEAR), "name_名牌条_purple")
-    apply("image_ui_hd", "bg_general_name_3.png", lambda w, h: tint_image(name_strip, (76, 146, 216, 255), 0.32).resize((w, h), Image.Resampling.BILINEAR), "name_名牌条_blue")
-    apply("image_ui_hd", "bg_general_name_4.png", lambda w, h: tint_image(name_strip, (86, 174, 118, 255), 0.32).resize((w, h), Image.Resampling.BILINEAR), "name_名牌条_green")
+    def pick_style(pid: int, name: str):
+        if any(k in name for k in ("东罗马", "拜占庭", "巴尔干")):
+            return palettes["east_rome"]
+        if any(k in name for k in ("罗马", "元老院", "高卢帝国", "凯撒")):
+            return palettes["rome"]
+        if any(k in name for k in ("斯巴达", "迈锡尼", "特洛伊", "弗提亚")):
+            return palettes["sparta"]
+        if any(k in name for k in ("马其顿", "安提柯", "塞琉古", "伊庇鲁斯", "帕加马")):
+            return palettes["macedon"]
+        if any(k in name for k in ("雅典", "科林斯", "伊萨卡", "萨摩斯", "米利都", "底比斯", "叙拉古", "亚该亚", "埃托利亚")):
+            return palettes["greece"]
+        if any(k in name for k in ("波斯", "帕提亚", "萨珊", "亚述", "巴比伦", "帕尔米拉", "吕底亚")):
+            return palettes["persia"]
+        if any(k in name for k in ("埃及", "托勒密", "阿克苏姆")):
+            return palettes["egypt"]
+        if any(k in name for k in ("迦太基", "努米底亚", "毛里")):
+            return palettes["carthage"]
+        if any(k in name for k in ("赫梯", "吕基亚", "犹太", "美索不达米亚", "孔雀", "波鲁斯", "伊特鲁里亚")):
+            return palettes["hittite"]
+        if any(k in name for k in ("高卢", "布里吞", "不列颠", "喀里多尼亚", "皮克特", "达契亚")):
+            return palettes["gaul"]
+        if any(k in name for k in ("哥特", "日耳曼", "法兰克", "阿勒曼尼", "盎格鲁", "汪达尔")):
+            return palettes["german"]
+        if any(k in name for k in ("匈人", "萨尔马提亚", "巴克特里亚", "本都", "博斯普鲁斯")):
+            return palettes["steppe"]
+        return list(palettes.values())[pid % len(palettes)]
 
-    for sp, col, tag in [
-        ("gen_frame0.png", (128, 120, 110, 255), "slot_neutral"),
-        ("gen_frame1.png", (236, 192, 86, 255), "slot_gold"),
-        ("gen_frame2.png", (176, 110, 222, 255), "slot_purple"),
-        ("gen_frame3.png", (86, 154, 224, 255), "slot_blue"),
-        ("gen_frame4.png", (90, 182, 122, 255), "slot_green"),
-        ("gen_frame_t1.png", (236, 192, 86, 255), "slot_t1"),
-        ("gen_frame_t2.png", (176, 110, 222, 255), "slot_t2"),
-        ("gen_frame_t3.png", (86, 154, 224, 255), "slot_t3"),
-    ]:
-        apply("image_ui_hd", sp, lambda w, h, c=col: tint_image(slot, c, 0.38).resize((w, h), Image.Resampling.LANCZOS), f"slot_装备技能槽_9s_96 ({tag})")
+    atlas = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    # Precompute circular 46x46 feathered alpha mask matching stock circular shields
+    ss = 4  # 4x supersampled 184x184 -> 46x46 LANCZOS for razor-sharp anti-aliasing
+    sz = 46 * ss
+    sprites_meta: list[dict] = []
 
-    for sp in ("bg_resnum.png", "bg_res_num.png", "bg_res_num2.png", "bg_army_lock.png", "bg_loading_general.png"):
-        apply("image_ui_hd", sp, lambda w, h: resbar.crop((40, 10, resbar.width - 40, resbar.height - 10)).resize((w, h), Image.Resampling.BILINEAR), "hud_resbar_资源条_深色_9s.png")
+    for idx, pol in enumerate(sorted(polities, key=lambda r: int(r["polityId"]))):
+        pid = int(pol["polityId"])
+        col, y_row = idx % 10, idx // 10
+        gx, gy = 2 + col * 48, 2 + y_row * 48
+        assert gx + 46 <= 512 and gy + 46 <= 512
 
-    for sp in ("prog_bar.png", "prog_generalinfo_exp.png"):
-        apply("image_ui_hd", sp, lambda w, h: bar_ally.resize((w, h), Image.Resampling.BILINEAR), "bar_编制条_友军_3s_120x14.png")
-    apply("image_ui_hd", "prog_bg2.png", lambda w, h: bar_track.resize((w, h), Image.Resampling.BILINEAR), "bar_编制条_底槽_3s_120x14.png")
-    apply("image_ui_hd", "slider_thumb.png", lambda w, h: slider_crop.resize((w, h), Image.Resampling.LANCZOS), "slider_滑块_44.png")
-    # Ensure block.png stays pure opaque white (255,255,255,255)
-    apply("image_ui_hd", "block.png", lambda w, h: Image.new("RGBA", (w, h), (255, 255, 255, 255)), "solid_white_block")
+        bg_col, rim_col, fg_col = pick_style(pid, pol["nameZh"])
+        # Slight deterministic shade shift so multiple polities in same cultural family still stand apart
+        shift = ((pid * 19) % 25) - 12
+        bg = tuple(max(12, min(240, c + shift)) for c in bg_col[:3]) + (255,)
+        bg_dark = tuple(max(8, c - 26) for c in bg[:3]) + (255,)
 
-    # --- Atlas 2: image_ui_hd2.png ---
-    apply("image_ui_hd2", "genbtn1.png", lambda w, h: render_9slice(btn_red, (w, h), 14), "btn_红_主操作_常态_normal.png")
-    apply("image_ui_hd2", "genbtn2.png", lambda w, h: render_9slice(btn_blue, (w, h), 14), "btn_蓝_次操作_常态_normal.png")
-    apply("image_ui_hd2", "genbtn3.png", lambda w, h: render_9slice(btn_red_sel, (w, h), 14), "btn_红_主操作_选中_selected.png")
-    apply("image_ui_hd2", "btn_back.png", lambda w, h: render_9slice(btn_blue, (w, h), 18), "btn_蓝_次操作_常态_normal.png")
-    apply("image_ui_hd2", "btn_close.png", lambda w, h: render_9slice(btn_red, (w, h), 18), "btn_红_主操作_常态_normal.png")
-    apply("image_ui_hd2", "btn_equip_shop.png", lambda w, h: render_9slice(btn_blue, (w, h), 18), "btn_蓝_次操作_常态_normal.png")
-    apply("image_ui_hd2", "btn_equipments.png", lambda w, h: render_9slice(btn_blue_sel, (w, h), 18), "btn_蓝_次操作_选中_selected.png")
-    apply("image_ui_hd2", "btn_endturn.png", lambda w, h: hud_endturn.resize((w, h), Image.Resampling.LANCZOS), "hud_end_turn_结束回合_128.png")
-    apply("image_ui_hd2", "btn_pause.png", lambda w, h: hud_pause.resize((w, h), Image.Resampling.LANCZOS), "hud_pause_暂停_85.png")
-    apply("image_ui_hd2", "generalshop_tab1.png", lambda w, h: render_9slice(era_preq_norm, (w, h), 14), "era_tile_前传_常态_9s_261x131.png")
-    apply("image_ui_hd2", "generalshop_tab2.png", lambda w, h: render_9slice(era_stock_sel, (w, h), 14), "era_tile_原版_选中_9s_261x131.png")
-    for sp in ("bg_load.png", "bg_load1.png", "bg_load2.png", "bg_load3.png"):
-        apply("image_ui_hd2", sp, lambda w, h: render_9slice(btn_blue, (w, h), 18), "btn_蓝_次操作_常态_normal.png")
-    apply("image_ui_hd2", "bg_conquest_top.png", lambda w, h: render_9slice(resbar, (w, h), 18), "hud_resbar_资源条_深色_9s.png")
-    apply("image_ui_hd2", "icon_load.png", lambda w, h: icon_scroll.resize((w, h), Image.Resampling.LANCZOS), "icon_scroll_读档_140.png")
+        canvas = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+        d = ImageDraw.Draw(canvas, "RGBA")
+        # Outer metallic rim + inner recessed field
+        d.ellipse([4, 4, sz - 5, sz - 5], fill=bg, outline=(36, 24, 16, 255), width=6)
+        d.ellipse([10, 10, sz - 11, sz - 11], outline=rim_col, width=8)
+        d.pieslice([18, 18, sz - 19, sz - 19], start=45, end=225, fill=bg_dark)
 
-    # --- Atlas 3: image_ui_hd3.png ---
-    apply("image_ui_hd3", "genbtn4.png", lambda w, h: render_9slice(btn_blue_sel, (w, h), 14), "btn_蓝_次操作_选中_selected.png")
-    apply("image_ui_hd3", "bg_tmpform_title.png", lambda w, h: render_9slice(title, (w, h), 24), "title_标题条_3s_h90.png")
-    apply("image_ui_hd3", "lock.png", lambda w, h: lock_crop.resize((w, h), Image.Resampling.LANCZOS), "lock_章节锁_54x64.png")
-    apply("image_ui_hd3", "equip_lock.png", lambda w, h: lock_crop.resize((w, h), Image.Resampling.LANCZOS), "lock_章节锁_54x64.png")
-    apply("image_ui_hd3", "bg_stage_1.png", lambda w, h: render_9slice(btn_blue, (w, h), 18), "btn_蓝_次操作_常态_normal.png")
-    apply("image_ui_hd3", "bg_stage_2.png", lambda w, h: render_9slice(btn_red, (w, h), 18), "btn_红_主操作_常态_normal.png")
-    apply("image_ui_hd3", "bg_stage_3.png", lambda w, h: render_9slice(title, (w, h), 20), "title_标题条_3s_h90.png")
-    apply("image_ui_hd3", "bg_stage_name.png", lambda w, h: render_9slice(namebar, (w, h), 14), "name_名牌条_3s_h80.png")
-    apply("image_ui_hd3", "bg_stage_desc.png", lambda w, h: render_9slice(resbar, (w, h), 12), "hud_resbar_资源条_深色_9s.png")
-    apply("image_ui_hd3", "bg_loading.png", lambda w, h: load_track.resize((w, h), Image.Resampling.BILINEAR), "loading_载入线_底_1000x24.png")
+        # Crisp heraldic motif inside center (8 motifs rotated by pid)
+        cx, cy = sz // 2, sz // 2
+        motif = pid % 8
+        if motif == 0:  # Sunburst / Vergina star
+            for k in range(8):
+                ang = k * math.pi / 4.0
+                r2 = 46 if k % 2 == 0 else 34
+                x2, y2 = cx + math.cos(ang) * r2, cy + math.sin(ang) * r2
+                d.line([(cx, cy), (x2, y2)], fill=fg_col, width=7)
+            d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=rim_col, outline=fg_col, width=3)
+        elif motif == 1:  # Laurel diamond & spears
+            d.polygon([(cx, cy - 42), (cx + 28, cy), (cx, cy + 42), (cx - 28, cy)], fill=fg_col, outline=rim_col)
+            d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=bg)
+        elif motif == 2:  # Imperial Aquila-style chevron & crown bar
+            d.polygon([(cx - 38, cy + 18), (cx, cy - 34), (cx + 38, cy + 18), (cx + 22, cy + 28), (cx, cy - 6), (cx - 22, cy + 28)], fill=fg_col)
+            d.rectangle([cx - 26, cy - 40, cx + 26, cy - 30], fill=rim_col)
+        elif motif == 3:  # Crescent & star
+            d.ellipse([cx - 32, cy - 32, cx + 32, cy + 32], fill=fg_col)
+            d.ellipse([cx - 14, cy - 34, cx + 38, cy + 24], fill=bg)
+            d.ellipse([cx + 4, cy - 16, cx + 22, cy + 2], fill=rim_col)
+        elif motif == 4:  # Templar / Shield cross
+            d.rectangle([cx - 10, cy - 40, cx + 10, cy + 40], fill=fg_col)
+            d.rectangle([cx - 40, cy - 10, cx + 40, cy + 10], fill=fg_col)
+            d.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=rim_col, outline=bg, width=3)
+        elif motif == 5:  # Dual-band & central roundel
+            d.rectangle([20, cy - 10, sz - 20, cy + 10], fill=fg_col)
+            d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=rim_col, outline=bg, width=4)
+        elif motif == 6:  # Trident / Lambda triad
+            d.polygon([(cx, cy - 40), (cx + 34, cy + 30), (cx + 16, cy + 30), (cx, cy - 8), (cx - 16, cy + 30), (cx - 34, cy + 30)], fill=fg_col)
+            d.line([(cx, cy - 40), (cx, cy + 34)], fill=rim_col, width=7)
+        else:  # Triple-pillar / Fortress battlement
+            for dx in (-26, 0, 26):
+                d.rectangle([cx + dx - 8, cy - 28, cx + dx + 8, cy + 30], fill=fg_col)
+            d.rectangle([cx - 36, cy + 16, cx + 36, cy + 32], fill=rim_col)
 
-    for name, img in raw_images.items():
-        out_p = OUT_ROOT / f"assets/image/{name}.png"
-        out_p.parent.mkdir(parents=True, exist_ok=True)
-        img.save(out_p, "PNG", optimize=True)
+        d.ellipse([10, 10, sz - 11, sz - 11], outline=rim_col, width=7)
+        tile = canvas.resize((46, 46), Image.Resampling.LANCZOS)
+        atlas.paste(tile, (gx, gy), tile)
+        sprites_meta.append({"polityId": pid, "name": f"flag_{pid}.png", "x": gx, "y": gy, "w": 46, "h": 46})
 
-    return manifest_entries, "assets/image/frame_general_photo.png"
+    out_png = OUT_ROOT / "assets/image/image_flags_ananke.png"
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    atlas.save(out_png, "PNG", optimize=True)
+    return "assets/image/image_flags_ananke.png", sprites_meta
 
 
 def render_signature_icons(f_root: Path) -> list[str]:
@@ -673,9 +660,10 @@ def integrate() -> dict:
                 sim.convert("RGBA").crop(crop_box).save(dst, "PNG", optimize=True)
         ui_copied.append(dst_rel)
 
-    # 5. Generate ui/ad124/* + Reskin Stock UI Atlases & frame_general_photo.png
+    # 5. Generate ui/ad124/* + frame_general_photo.png (stock shared image_ui_hd*.png untouched) + 91 Ancient Flags
     ad124_files = generate_ad124_ui(f_root)
-    atlas_entries, frame_path = reskin_stock_atlases_and_frame(f_root)
+    frame_path = reskin_frame_general_photo(f_root)
+    flag_atlas_png, flags_meta = generate_ancient_flag_atlas()
 
     # 6. Render 97 Signature Skill Icons -> assets/image_ananke/signature_880001..880097.png
     sig_icons = render_signature_icons(f_root)
@@ -735,19 +723,29 @@ def integrate() -> dict:
     assert actual_ui_files == expected_ui_files, (actual_ui_files, expected_ui_files)
     assert not (OUT_ROOT / "assets/image/ananke/portraits").exists()
     assert not (OUT_ROOT / "assets/image/ananke/units").exists()
+    for untouched in ("image_ui_hd.png", "image_ui_hd2.png", "image_ui_hd3.png"):
+        assert not (OUT_ROOT / "assets/image" / untouched).exists(), f"Shared atlas overwrite must stay removed: {untouched}"
 
     total_bytes = sum(p.stat().st_size for p in OUT_ROOT.rglob("*") if p.is_file())
     total_files = sum(1 for p in OUT_ROOT.rglob("*") if p.is_file())
 
     active_manifest = {
-        "schema": 1,
+        "schema": 2,
         "status": "PASS",
         "deadUiFiles": 0,
         "deadUiCleanupVerified": True,
-        "reskinnedAtlases": ["assets/image/image_ui_hd.png", "assets/image/image_ui_hd2.png", "assets/image/image_ui_hd3.png"],
-        "atlasSpriteBindingsCount": len(atlas_entries),
-        "atlasSpriteBindings": atlas_entries,
+        "reskinnedAtlases": [],
+        "stockSharedAtlasesUntouched": [
+            "assets/image/image_ui_hd.png",
+            "assets/image/image_ui_hd2.png",
+            "assets/image/image_ui_hd3.png",
+        ],
+        "atlasSpriteBindingsCount": 0,
+        "atlasSpriteBindings": [],
         "frameGeneralPhoto": frame_path,
+        "ancientFlagAtlasPng": flag_atlas_png,
+        "ancientFlagsCount": len(flags_meta),
+        "ancientFlags": flags_meta,
         "ad124UiTextures": sorted(ad124_files),
         "anankeUiActiveTextures": sorted(ui_copied),
         "signatureSkillIconsCount": len(sig_icons),
@@ -761,7 +759,7 @@ def integrate() -> dict:
     ACTIVE_MANIFEST_OUT.write_text(json.dumps(active_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     report = {
-        "schema": 2,
+        "schema": 3,
         "status": "PASS",
         "outRoot": str(OUT_ROOT.relative_to(ROOT)),
         "totalFiles": total_files,
@@ -775,7 +773,13 @@ def integrate() -> dict:
         "themes14": themes_info,
         "uiSlicesActiveCount": len(ui_copied),
         "ad124UiCount": len(ad124_files),
-        "atlasSpritesReskinned": len(atlas_entries),
+        "atlasSpritesReskinned": 0,
+        "stockSharedAtlasesUntouched": [
+            "assets/image/image_ui_hd.png",
+            "assets/image/image_ui_hd2.png",
+            "assets/image/image_ui_hd3.png",
+        ],
+        "ancientFlagsCount": len(flags_meta),
         "signatureSkillIcons": len(sig_icons),
         "formalPortraitsReplaced": formal_portraits,
         "formalUnitsReplaced": formal_units,
@@ -789,7 +793,7 @@ def integrate() -> dict:
         "deadUiFiles": 0,
     }
     REPORT_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"PASS: Integrated Grok v2 runtime & reskinned assets ({total_files} files, {total_bytes / (1024*1024):.2f} MiB, 0 dead UI files) -> {OUT_ROOT}")
+    print(f"PASS: Integrated Grok v2 runtime, 91 ancient flags & untouched stock UI atlases ({total_files} files, {total_bytes / (1024*1024):.2f} MiB, 0 dead UI files) -> {OUT_ROOT}")
     return report
 
 
