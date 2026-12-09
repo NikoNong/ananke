@@ -1,0 +1,57 @@
+=== AG08 N1.4: UNICORN EXECUTION OF ew 0x0179c000 vs ew6_offline_env.lua DIRECTION TABLE ===
+Engine Binary  : so/libeuropean-war-6w.so (md5=4e44472909398fe43dc3e78858adcd5a)
+Stock APK      : ttzl12.9_stock.apk (sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+Emulated Range : vaddr 0x0179c000 -> exit vaddr 0x0179c124
+Lua Target     : tests/offline_harness/ew6_offline_env.lua (HEX_DIRS + linkHexGrid via lua5.3)
+
+[Map] assets/stage/stage10102.btl
+  btl_apk_entry_sha256      : 244e74b3c1223387c1804ee26ffb654036eb4ea0f40c749833d6b60b24a815c2
+  btl_unsealed_sha256       : f636f0e9c2d2793abfa1c8a432f9df3f78142c62284bb90149da33ca8c3c9e5f
+  world_bin_entry           : assets/world3.bin
+  world_apk_entry_sha256    : 1ef52b056e861b5293283f573d5ad6ebbe02af50d6adaa7a50fcfa300e00d5e5
+  world_unsealed_sha256     : 1ef52b056e861b5293283f573d5ad6ebbe02af50d6adaa7a50fcfa300e00d5e5
+  dimensions (width*height) : 46 * 41 = 1886 cells (crop=20*10)
+  unicorn_exit_vaddr        : 0x0179c124 (expected 0x0179c124)
+  compared_cells            : 1886
+  compared_direction_slots  : 11316
+  inconsistent_cells        : 0
+  inconsistent_dir_slots    : 0
+  sample_even_col (2,2)     : [[2, 1], [3, 1], [3, 2], [2, 3], [1, 2], [1, 1]]
+  sample_odd_col  (3,2)     : [[3, 1], [4, 2], [4, 3], [3, 3], [2, 3], [2, 2]]
+
+[Map] assets/biography/993001.btl
+  btl_apk_entry_sha256      : 8ca31b964197de5a01c4eed17252fd99d0f1e847740501d284960a60d888225a
+  btl_unsealed_sha256       : 616df32e572e31270fba0cb9b6c729d5434a453be5803be20bde9a99a3755b33
+  world_bin_entry           : assets/world1281.bin
+  world_apk_entry_sha256    : 91ced509954e5a27fd7b4f938ab763f566f60c16dbb522f8fc29a98769daad87
+  world_unsealed_sha256     : 91ced509954e5a27fd7b4f938ab763f566f60c16dbb522f8fc29a98769daad87
+  dimensions (width*height) : 148 * 54 = 7992 cells (crop=15*10)
+  unicorn_exit_vaddr        : 0x0179c124 (expected 0x0179c124)
+  compared_cells            : 7992
+  compared_direction_slots  : 47952
+  inconsistent_cells        : 0
+  inconsistent_dir_slots    : 0
+  sample_even_col (2,2)     : [[2, 1], [3, 1], [3, 2], [2, 3], [1, 2], [1, 1]]
+  sample_odd_col  (3,2)     : [[3, 1], [4, 2], [4, 3], [3, 3], [2, 3], [2, 2]]
+
+[Map] assets/stage/conquest6982.btl
+  btl_apk_entry_sha256      : 8859b0d14d581bf8d445bd04b03174181d90606e32eba6b99e3b693011d8ce59
+  btl_unsealed_sha256       : 42c33773390ac4acc0d02500d1aa91b121648070e16682d1a5cbc3392a6f0732
+  world_bin_entry           : assets/world41.bin
+  world_apk_entry_sha256    : e2063b31ebf9adf8fe8f448281d3faee27f31dd9aec97690de0259a590870fec
+  world_unsealed_sha256     : e2063b31ebf9adf8fe8f448281d3faee27f31dd9aec97690de0259a590870fec
+  dimensions (width*height) : 40 * 26 = 1040 cells (crop=40*26)
+  unicorn_exit_vaddr        : 0x0179c124 (expected 0x0179c124)
+  compared_cells            : 1040
+  compared_direction_slots  : 6240
+  inconsistent_cells        : 0
+  inconsistent_dir_slots    : 0
+  sample_even_col (2,2)     : [[2, 1], [3, 1], [3, 2], [2, 3], [1, 2], [1, 1]]
+  sample_odd_col  (3,2)     : [[3, 1], [4, 2], [4, 3], [3, 3], [2, 3], [2, 2]]
+
+=== SUMMARY ===
+MapsVerified           : 3
+TotalComparedCells     : 10918
+TotalComparedDirSlots  : 65508
+TotalInconsistentCells : 0
+Verdict                : 通过

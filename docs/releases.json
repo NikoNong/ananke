@@ -20,10 +20,10 @@
         "8套门禁全PASS"
       ],
       "changelog": [
-        "第1项根治：彻底回滚 54 处共享 UI 图集覆写，assets/image/image_ui_hd*.png 100% 逐字节恢复 Purgatory 12.5 原版高对比度清晰画面（设置界、LOADING 条、返回箭头、关闭 X 与物品按钮全恢复正常），保留 6 张主菜单专用切图与 18 张 ad124",
-        "第2项根治：重做 ananke_save_ui.c 本地存档与导入前备份弹窗为原版九宫格（win_background + gen_frame1 extend 模式 + #F2E9D6E6 浅底深墨字 + 对称 124px 标题与 X 键间距），彻底消灭 slot_equip_9s 模糊拉伸马赛克与压字，5 比例 40/40 检查 PASS",
+        "第1项根治：回滚 54 处共享 UI 图集覆写，assets/image/image_ui_hd*.png 逐字节恢复 Purgatory 12.5 原版高对比度清晰画面（设置界、LOADING 条、返回箭头、关闭 X 与物品按钮均恢复正常），保留 6 张主菜单专用切图与 18 张 ad124",
+        "第2项根治：重做 ananke_save_ui.c 本地存档与导入前备份弹窗为原版九宫格（win_background + gen_frame1 extend 模式 + #F2E9D6E6 浅底深墨字 + 对称 124px 标题与 X 键间距），消除 slot_equip_9s 模糊拉伸马赛克与压字，5 比例 40/40 检查 PASS",
         "第3项（方案 B）全面落盘：7 项 ARM64 原生修复（0x2b3bf0 按 def->Id 载封面、0x19eb24 GetConquerDefByIndex 全 7 调用点按 ID 匹配、0x2b2d54 首开同步 Id=101、0x2b2c88 战后返回槽位与模式修复、0x2b2738 点击映射槽位、0x2b4120 越界钳制旁路、0x2bdba8 相机坐标防越界 + ui55.c scene+0x280 同步）、补齐 91 面古代国旗 (image_flags_ananke.png/.xml + image_resource.xml)、def_tacticalmap.xml 101..110、清洗 2072-2076 政权名并二分之一对照重写 conquest101..110.btl 与 410 条全覆盖 ConquerCountrySettings",
-        "第4项整合：重打最新双 Tab 卡片 ANANKE Installer (258,712,826 B) 与主机合成 Purgatory 12.5 基底 ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B)，全部 8 套主机自动化门禁（含 Alpha 2 Gate 6 与 Java/SaveValidator 单测）100% PASS"
+        "第4项整合：重打最新双 Tab 卡片 ANANKE Installer (258,712,826 B) 与主机合成 Purgatory 12.5 基底 ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B)，全部 8 套主机自动化门禁（含 Alpha 2 Gate 6 与 Java/SaveValidator 单测）8/8 PASS"
       ],
       "assets": [
         {
@@ -68,11 +68,11 @@
         },
         {
           "filename": "SHA256SUMS.txt",
-          "label": "⑤ SHA-256 完整校验清单",
-          "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
-          "bytes": 518,
-          "human_size": "518 B",
-          "sha256": "0b4733cd101bca2580a64cc36e1d328073371c5ed6d47b77a5d4fe44e6686978",
+          "label": "⑤ SHA-256 校验清单",
+          "description": "本 Release 实际附带资产的 SHA-256 哈希核验文本。",
+          "bytes": 423,
+          "human_size": "423 B",
+          "sha256": "993a12d0d90f5f70220b9455c19a8a3f1bf8d1b754cb1427a65848c153729665",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/SHA256SUMS.txt"
         },
@@ -144,11 +144,11 @@
         },
         {
           "filename": "SHA256SUMS.txt",
-          "label": "⑤ SHA-256 完整校验清单",
-          "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
-          "bytes": 314,
-          "human_size": "314 B",
-          "sha256": "bec8b1c181ea991d6719585528d77bfc50ba827a0fc09957241fe5b1900cd394",
+          "label": "⑤ SHA-256 校验清单",
+          "description": "本 Release 实际附带资产的 SHA-256 哈希核验文本。",
+          "bytes": 219,
+          "human_size": "219 B",
+          "sha256": "7a9c12e2b397c348b599da6c2327fca69d402181e44351ba0d0865f5b4019d8e",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/SHA256SUMS.txt"
         },
@@ -218,11 +218,11 @@
         },
         {
           "filename": "SHA256SUMS.txt",
-          "label": "⑤ SHA-256 完整校验清单",
-          "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
-          "bytes": 314,
-          "human_size": "314 B",
-          "sha256": "c680cdefd280d71e3182f3d45b3159c5c5da8f1c69bd7b493fff7716059bd080",
+          "label": "⑤ SHA-256 校验清单",
+          "description": "本 Release 实际附带资产的 SHA-256 哈希核验文本。",
+          "bytes": 219,
+          "human_size": "219 B",
+          "sha256": "b139581eba32c8c1c5a2c3748735236aca90ac5afa6b54bc35150b1de4611df5",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/SHA256SUMS.txt"
         },

@@ -531,11 +531,52 @@
       <p class="btn-caption" id="save-caption">ZIP 存档包 · 游戏内直接导入</p>
     </section>
 
-    <!-- 7. Purgatory 12.9 工程核查报告（工单 05 批 1 补查包 & Phase 0） -->
+    <!-- 7. Purgatory 12.9 工程核查报告与工单 08 返工 / 获准三补丁交付 -->
     <section class="section" id="phase0-reports">
-      <h2 class="sec-heading">Purgatory 12.9 补查与安全整改（工单 05 批 1 / 06 / 07）</h2>
+      <h2 class="sec-heading">Purgatory 12.9 工单 08 返工包与获准三补丁交付（Release ag08-rework）</h2>
       <p class="sec-desc">
-        基于精确原版 <span class="mono-inline">Purgatory 12.9</span> 基底完成的工单 05 批 1 全量补查包（含工单 06 / 07 密钥安全处置、34 项五态自检表、<span class="mono-inline">N1–N15</span> 全部专题报告、反汇编与离线混合/渲染对比图及预上传零机密扫描日志；<span class="mono-inline">libeuropean-war-6w.so</span> 保持 100% 原版零改动等待拍板）。
+        按工单 08 完成批 1 审阅返工与 <span class="mono-inline">N0.A</span> 放行的三处原生补丁（补丁①击退 <span class="mono-inline">SwapArea</span> 模式 4/5 与方案 A 隧道、补丁②村镇簇 <span class="mono-inline">TownVisual</span> 512 条/2048px/8 套新风格、补丁③地图层朝向箭头与背后 3 格覆层钩子；<span class="mono-inline">libgreenbox.so</span> 与 <span class="mono-inline">libew6buff.so</span> 与原版 md5 相同，零字节改动；追击逻辑未实现，<span class="mono-inline">N11</span> 主菜单钩子仅交新审批单未改 <span class="mono-inline">so</span>）。
+      </p>
+      <div class="secondary-row" style="margin-top: 0;">
+        <a class="btn-secondary" href="https://github.com/NikoNong/ananke/releases/download/ag08-rework/ANANKE_AG_08_Rework.zip" target="_blank" rel="noopener">
+          下载工单 08 返工包 (GitHub Release)
+        </a>
+        <a class="btn-secondary" href="ag08_rework/ANANKE_AG_08_Rework.zip" download="ANANKE_AG_08_Rework.zip">
+          Pages 镜像 (.zip · 1.15 MB)
+        </a>
+      </div>
+      <p class="btn-caption">1.15 MB (1,201,510 B) · 136 份文件 · <a class="doc-link" href="https://github.com/NikoNong/ananke/releases/download/ag08-rework/SHA256SUMS.txt" target="_blank" rel="noopener">Release SHA256SUMS.txt</a> · <a class="doc-link" href="ag08_rework/SHA256SUMS.txt" download="SHA256SUMS.txt">Pages SHA256SUMS.txt</a> · <a class="doc-link" href="phase0/read.html?doc=ag08/N0_6_secret_scan_ag08_zip.log">零机密自扫日志</a></p>
+
+      <ul class="bullet-list" style="margin-top: 18px;">
+        <li>
+          <strong>工单 08 总自检表（40 项，精确行号引用、四态结论）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_自检表.csv">在线查阅 AG08_自检表.csv</a> ·
+          <a class="doc-link" href="phase0/ag08/AG08_自检表.csv" download="AG08_自检表.csv">下载 CSV</a>
+        </li>
+        <li>
+          <strong>返工核查与离线 Unicorn 补证（N1.3–N1.9）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N2_桩函数依据表.csv">N1.3 103桩依据表</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_4_六方向补证.md">N1.4 六方向Unicorn补证</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N3_2_补扫方案.md">N1.5 TurnEnd补扫方案</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N5_指针标记分析.md">N1.6 TBI/MTE指针标记</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N11_钩子审批单.md">N1.7 主菜单钩子重交审批单</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_8_layout覆盖路径.md">N1.8 layout覆盖路径</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_9_全解锁测试存档说明.md">N1.9 测试存档手机验证项</a>
+        </li>
+        <li>
+          <strong>获准三处原生 so 补丁文档与基线校验（N1.10 / 工单 05 N4）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag08/ANANKE88_SOPATCH_01.md">补丁①击退</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/ANANKE88_SOPATCH_02.md">补丁②村镇簇</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/ANANKE88_SOPATCH_03.md">补丁③朝向覆层</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_10_补丁字节对照表.md">前后字节对照表</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_10_51项基线校验表.csv">51项基线MD5表</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/CHANGES.md">CHANGES.md</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag08/KEYS.md">KEYS.md</a>
+        </li>
+      </ul>
+
+      <p class="sec-desc" style="margin-top: 22px;">
+        历史归档 — 工单 05 批 1 补查包（Release <span class="mono-inline">ag05-batch1-audit</span>，含工单 06 / 07 密钥安全处置与 <span class="mono-inline">N1–N15</span> 初版专题报告；该包内 <span class="mono-inline">libeuropean-war-6w.so</span> 与原版 md5 相同（<span class="mono-inline">4e44472909398fe43dc3e78858adcd5a</span>），零字节改动）：
       </p>
       <div class="secondary-row" style="margin-top: 0;">
         <a class="btn-secondary" href="ag05_batch1/ANANKE_AG_05_批1_补查包.zip" download="ANANKE_AG_05_批1_补查包.zip">
@@ -545,14 +586,9 @@
           GitHub Release 镜像 (.zip)
         </a>
       </div>
-      <p class="btn-caption">27.48 MB (28,813,046 B) · 108 份文件 · <a class="doc-link" href="ag05_batch1/SHA256SUMS.txt" download="SHA256SUMS.txt">SHA256SUMS.txt</a> · <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_batch1_preupload_scan.txt">零机密扫描日志</a></p>
+      <p class="btn-caption">27.48 MB (28,813,046 B) · 108 份文件 · <a class="doc-link" href="https://github.com/NikoNong/ananke/releases/download/ag05-batch1-audit/SHA256SUMS.txt" target="_blank" rel="noopener">Release SHA256SUMS.txt</a> · <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_batch1_preupload_scan.txt">零机密扫描日志</a></p>
 
       <ul class="bullet-list" style="margin-top: 18px;">
-        <li>
-          <strong>批 1 总自检表（34 项，严格执行 N0.B 五态规范）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_自检表_批1.csv">在线查阅表格</a> ·
-          <a class="doc-link" href="phase0/ag05/AG05_自检表_批1.csv" download="AG05_自检表_批1.csv">下载 AG05_自检表_批1.csv</a>
-        </li>
         <li>
           <strong>安全整改（N1 + 工单 06 / 07）</strong>：
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N1_安全整改.md">N1 安全整改</a> ·
@@ -562,36 +598,22 @@
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N1_script.diff">脚本 Diff</a>
         </li>
         <li>
-          <strong>工单 02 补查（N2.1–N2.3）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N2_安装说明.md">跨签名安装与存档迁移</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N2_桩函数依据表.csv">105 项桩函数依据表</a>
-        </li>
-        <li>
-          <strong>工单 03 机制核查（N3.1–N3.9）</strong>：
+          <strong>工单 02 / 03 / 04 批 1 补查归档（N2–N15）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N2_安装说明.md">N2.1 安装迁移</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_1_位移命令总线.md">N3.1 位移总线(不能)</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_2_回合结束钩子.md">N3.2 回合结束钩子</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_3_移动门控副作用.md">N3.3 移动门控</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_4_配置表内联与上限.md">N3.4 4MiB 上限</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_5_七位对白Id.md">N3.5 七位对白</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_6_op20一致性检查.md">N3.6 op20 追击</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_7_26149城防减伤.md">N3.7 26149 城防</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_8_中文飘字.md">N3.8 中文飘字</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_补充.md">N3.9 补充核查</a>
-        </li>
-        <li>
-          <strong>原生 .so 补丁预审（N5.3 / N6.3 / N7.2，零字节改动）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N5_so插入点.md">N5.3 SwapArea 插入点</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N6_覆层复用.md">N6.3 朝向覆层复用</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N7_补查.md">N7.2 村镇容量与双夹紧</a>
-        </li>
-        <li>
-          <strong>美术与工单 04 整改（N11–N15）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N11_不改so可行性.md">N11.2 不改so可行性(不能)</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N11_需要so钩子.md">N11.4 8字节钩子申请</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N12_标题加载.md">N12.2 标题图加载</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N13_格式补查.md">N13.2 44个mesh普查</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N14_横幅补查.md">N14.1 横幅%s来源</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N15_工单04整改.md">N15 原版layout与自检重做</a>
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N6_覆层复用.md">N6.3 覆层复用</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N7_补查.md">N7.2 村镇补查</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N11_不改so可行性.md">N11.2 不改so(不能)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N12_标题加载.md">N12.2 标题加载</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N13_格式补查.md">N13.2 动态头像</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N14_横幅补查.md">N14.1 战役横幅</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N15_工单04整改.md">N15 原版layout核对</a>
         </li>
         <li>
           <strong>首轮 Phase 0 原始报告归档（工单 02 / 03 / 04）</strong>：
@@ -603,11 +625,29 @@
       </ul>
 
       <details class="subtle-details" id="phase0-sha-details">
-        <summary>工单 05 批 1 与 Phase 0 归档 SHA-256 校验值</summary>
+        <summary>工单 08 返工包、工单 05 批 1 与 Phase 0 归档 SHA-256 校验值</summary>
         <div class="checksum-list">
           <div class="checksum-row">
             <div class="checksum-meta">
-              <span class="checksum-file">ANANKE_AG_05_批1_补查包.zip (同 Release 镜像 ANANKE_AG_05_Batch1_Audit.zip)</span>
+              <span class="checksum-file">ANANKE_AG_08_Rework.zip (Release ag08-rework)</span>
+              <span class="checksum-bytes">1.15 MB (1,201,510 B)</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">657ac9d3b7150b65dd90af81c4439b91a9c9c67b82915cbcd084fcabf95cc4d0</code>
+            </div>
+          </div>
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">SHA256SUMS.txt (Release ag08-rework)</span>
+              <span class="checksum-bytes">90 B</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">cc0bd29e05f18f56d3b3b9e62c154aefd471b0fd858d352b6db27c7325430143</code>
+            </div>
+          </div>
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">ANANKE_AG_05_Batch1_Audit.zip (Release ag05-batch1-audit)</span>
               <span class="checksum-bytes">27.48 MB (28,813,046 B)</span>
             </div>
             <div class="checksum-hash-line">
@@ -616,11 +656,11 @@
           </div>
           <div class="checksum-row">
             <div class="checksum-meta">
-              <span class="checksum-file">SHA256SUMS.txt (工单 05 批 1)</span>
-              <span class="checksum-bytes">194 B</span>
+              <span class="checksum-file">SHA256SUMS.txt (Release ag05-batch1-audit)</span>
+              <span class="checksum-bytes">96 B</span>
             </div>
             <div class="checksum-hash-line">
-              <code class="checksum-hash">232da38f3edec48c40b0160decca733deb4c875c996c75556b6eab2b5539d002</code>
+              <code class="checksum-hash">76f4b3e851f5877d24d4b8749b5a2bac3aab7bebe94e4aa11ffb967e1f28614d</code>
             </div>
           </div>
           <div class="checksum-row">
@@ -642,7 +682,7 @@
             </div>
           </div>
           <div class="checksum-actions">
-            <a class="inline-action" style="text-decoration: none;" href="ag05_batch1/SHA256SUMS.txt" download="SHA256SUMS_ag05_batch1.txt">下载批 1 SHA256SUMS.txt</a>
+            <a class="inline-action" style="text-decoration: none;" href="ag08_rework/SHA256SUMS.txt" download="SHA256SUMS_ag08_rework.txt">下载工单 08 SHA256SUMS.txt</a>
           </div>
         </div>
       </details>
@@ -890,7 +930,7 @@
             "btn-game-direct",
             gameZip && gameZip.download_url ? gameZip : null,
             gameLabel,
-            "GitHub Releases 单文件物理上限为 2 GiB，2.98 GB 整包请通过左侧 ANANKE Installer 搭配原版 12.5 手机端本地合成（SHA-256 完全一致）。"
+            "GitHub Releases 单文件物理上限为 2 GiB，2.98 GB 整包请通过左侧 ANANKE Installer 搭配原版 12.5 手机端本地合成（SHA-256 逐字节一致）。"
           );
         }
 

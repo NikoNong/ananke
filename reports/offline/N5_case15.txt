@@ -1,0 +1,16 @@
+=== N5 Case 15: 港口（BuildingType=3）作为目的格阻挡 ===
+Expected Return (Mode 4 / Mode 5): 0 / 0
+Actual Return   (Mode 4 / Mode 5): 0 / 0
+Before State:
+  srcArea (+0x128/+0x130): 0xb400000060001e80 / 1
+  dstArea (+0x128/+0x130): 0x0000000000000000 / 0
+  army+0xd0              : 0xb400000060001900
+  army+0xf8/+0xfc (float): (200.0, 200.0)
+  army+0x4c(mov)/+0xf0   : 14 / 1
+After Mode 5 State:
+  srcArea (+0x128/+0x130): 0xb400000060001e80 / 1
+  dstArea (+0x128/+0x130): 0x0000000000000000 / 0
+  army+0xd0              : 0xb400000060001900
+  army+0xf8/+0xfc (float): (200.0, 200.0)
+  army+0x4c(mov)/+0xf0   : 14 / 1
+判定: 通过

@@ -1,0 +1,40 @@
+=== AG08 N1.2 RELEASE ASSETS LIVE DOWNLOAD & SHA256SUMS COMPARISON ===
+Repository: NikoNong/ananke
+
+[v1.0.0-alpha1]
+  Attached non-SHA256SUMS assets (2): ['ANANKE-Complete-Project-1.0.0-alpha1.zip', 'ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip']
+  Listed in SHA256SUMS.txt       (2): ['ANANKE-Complete-Project-1.0.0-alpha1.zip', 'ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip']
+  Asset filename set exact match : 一致
+  - ANANKE-Complete-Project-1.0.0-alpha1.zip | bytes=22091725 | downloaded_sha256=f9e7cd5cd2c0768ace3f37e7d1b315dca954a48a500d00e459aef5cbe455b81d | listed_sha256=f9e7cd5cd2c0768ace3f37e7d1b315dca954a48a500d00e459aef5cbe455b81d | 比对结果=一致
+  - ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip | bytes=1823 | downloaded_sha256=45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e | listed_sha256=45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e | 比对结果=一致
+
+[v1.0.0-alpha2]
+  Attached non-SHA256SUMS assets (2): ['ANANKE-Complete-Project-1.0.0-alpha2.zip', 'ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip']
+  Listed in SHA256SUMS.txt       (2): ['ANANKE-Complete-Project-1.0.0-alpha2.zip', 'ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip']
+  Asset filename set exact match : 一致
+  - ANANKE-Complete-Project-1.0.0-alpha2.zip | bytes=22138717 | downloaded_sha256=0ab154196b4a2305a5dd04a609167e1295bc2482e006a079d49405b283122cec | listed_sha256=0ab154196b4a2305a5dd04a609167e1295bc2482e006a079d49405b283122cec | 比对结果=一致
+  - ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip | bytes=1822 | downloaded_sha256=177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b | listed_sha256=177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b | 比对结果=一致
+
+[v1.0.0-alpha3]
+  Attached non-SHA256SUMS assets (4): ['ANANKE-Complete-Project-1.0.0-alpha3.zip', 'ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip', 'ANANKE-Installer-1.0.0-alpha3.apk', 'ANANKE-Installer-1.0.0-alpha3.apk.zip']
+  Listed in SHA256SUMS.txt       (4): ['ANANKE-Complete-Project-1.0.0-alpha3.zip', 'ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip', 'ANANKE-Installer-1.0.0-alpha3.apk', 'ANANKE-Installer-1.0.0-alpha3.apk.zip']
+  Asset filename set exact match : 一致
+  - ANANKE-Complete-Project-1.0.0-alpha3.zip | bytes=22245972 | downloaded_sha256=f43fe974b0ac37febd8d262c539c11bd3a210a123b64f4fcdf5bcb05ae099126 | listed_sha256=f43fe974b0ac37febd8d262c539c11bd3a210a123b64f4fcdf5bcb05ae099126 | 比对结果=一致
+  - ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip | bytes=1944 | downloaded_sha256=3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002 | listed_sha256=3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002 | 比对结果=一致
+  - ANANKE-Installer-1.0.0-alpha3.apk | bytes=258712826 | downloaded_sha256=f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5 | listed_sha256=f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5 | 比对结果=一致
+  - ANANKE-Installer-1.0.0-alpha3.apk.zip | bytes=258712990 | downloaded_sha256=bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe | listed_sha256=bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe | 比对结果=一致
+
+[phase0-12.9-reports]
+  Attached non-SHA256SUMS assets (2): ['ANANKE-12.9-Phase0-Reports-And-Evidence.zip', 'ANANKE-12.9-Phase0-Reports-Only.zip']
+  Listed in SHA256SUMS.txt       (2): ['ANANKE-12.9-Phase0-Reports-And-Evidence.zip', 'ANANKE-12.9-Phase0-Reports-Only.zip']
+  Asset filename set exact match : 一致
+  - ANANKE-12.9-Phase0-Reports-And-Evidence.zip | bytes=711786 | downloaded_sha256=c4be45bd08031fb0afd84abf0107034c5e4d6569c2c9698b3c6153c457fe1398 | listed_sha256=c4be45bd08031fb0afd84abf0107034c5e4d6569c2c9698b3c6153c457fe1398 | 比对结果=一致
+  - ANANKE-12.9-Phase0-Reports-Only.zip | bytes=129747 | downloaded_sha256=5115eb1f60424bd746b379b5fefd93136b779ac22c35c80918f594bf94e47e9f | listed_sha256=5115eb1f60424bd746b379b5fefd93136b779ac22c35c80918f594bf94e47e9f | 比对结果=一致
+
+[ag05-batch1-audit]
+  Attached non-SHA256SUMS assets (1): ['ANANKE_AG_05_Batch1_Audit.zip']
+  Listed in SHA256SUMS.txt       (1): ['ANANKE_AG_05_Batch1_Audit.zip']
+  Asset filename set exact match : 一致
+  - ANANKE_AG_05_Batch1_Audit.zip | bytes=28813046 | downloaded_sha256=5b45581bdcf5971d8962ddeff5685eb53c967cf2c7509ed9435fe590ac17b42a | listed_sha256=5b45581bdcf5971d8962ddeff5685eb53c967cf2c7509ed9435fe590ac17b42a | 比对结果=一致
+
+OVERALL_VERDICT: 全部一致

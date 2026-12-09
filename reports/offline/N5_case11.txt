@@ -1,0 +1,16 @@
+=== N5 Case 11: 河流格（terrain=9，按陆地可通行且不扣行动力） ===
+Expected Return (Mode 4 / Mode 5): 1 / 1
+Actual Return   (Mode 4 / Mode 5): 1 / 1
+Before State:
+  srcArea (+0x128/+0x130): 0xb400000060001d00 / 1
+  dstArea (+0x128/+0x130): 0x0000000000000000 / 0
+  army+0xd0              : 0xb400000060001900
+  army+0xf8/+0xfc (float): (200.0, 200.0)
+  army+0x4c(mov)/+0xf0   : 10 / 1
+After Mode 5 State:
+  srcArea (+0x128/+0x130): 0x0000000000000000 / 0
+  dstArea (+0x128/+0x130): 0xb400000060001d00 / 1
+  army+0xd0              : 0xb400000060001b00
+  army+0xf8/+0xfc (float): (260.0, 200.0)
+  army+0x4c(mov)/+0xf0   : 10 / 1
+判定: 通过

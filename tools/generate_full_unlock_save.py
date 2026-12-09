@@ -79,20 +79,14 @@ def generate(out_zip: Path = OUT_ZIP, report_path: Path = REPORT_OUT) -> dict:
     }
     meta_bytes = (json.dumps(meta_obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
-    readme = (
-        "ANANKE v1.0.0-alpha3 独立全解锁测试存档使用说明\n"
-        "===================================================\n"
-        "注意：本测试存档严格独立分发，绝不内置于正式游戏 APK。\n\n"
-        "导入方法（以下任选其一）：\n"
-        "方法一（游戏内导入）：\n"
-        "  1. 打开 ANANKE 进入主界面，点击右下角圆形「本地存档」图标（设置按钮右侧）。\n"
-        "  2. 点击「导入存档」并可选先行备份当前存档。\n"
-        "  3. 选中 ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip，确认导入后点「立即重载」。\n\n"
-        "方法二（通过 ANANKE Installer 导入）：\n"
-        "  1. 打开 ANANKE Installer，切换到底部「存档管理」Tab。\n"
-        "  2. 点击「导入游戏存档」，选择本文件并按提示选择导入前备份路径后确认导入。\n"
-        "  3. 如需撤销测试存档，可随时点击「恢复导入前的存档」一键回滚。\n"
-    ).encode("utf-8")
+    readme_path = ROOT / "reports/AG08_N1_9_全解锁测试存档说明.md"
+    if readme_path.is_file():
+        readme = readme_path.read_bytes()
+    else:
+        readme = (
+            "ANANKE 独立全解锁测试存档使用说明\n"
+            "请参见随附 reports/AG08_N1_9_全解锁测试存档说明.md。\n"
+        ).encode("utf-8")
 
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out_zip, "w", compression=ZIP_DEFLATED, compresslevel=6) as zf:

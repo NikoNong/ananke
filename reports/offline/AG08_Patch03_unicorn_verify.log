@@ -1,0 +1,23 @@
+=== AG08 PATCH 03 (Map-Layer Facing Overlay Hook) UNICORN NATIVE VERIFICATION LOG ===
+Baseline .so MD5 : 4e44472909398fe43dc3e78858adcd5a
+Patch 03 .so MD5 : f7c98fc1ba42b0b96949ad5ed74e70d2
+Hook Site        : ew vaddr 0x001b9694 -> cave 0x01f18000 (shared R+W buffer 0x01f32000)
+
+[1] Unmodified-Path Differential Regression (>= 1,000 cases, stock .so vs Patch 03 .so):
+  - Empty / uninit / switches-off frames : 1100/1100 identical (0 draw calls, 0 memory writes, exact x0/callee regs) | 判定=通过
+
+[2] Unicorn 6-Direction Draw Sequence & Lua rear_cells(dir) Alignment:
+  - dir=0 | lua_rear_cells=[32, 31, 30] | rear_renders=[(336.0, 376.0), (282.0, 408.0), (228.0, 376.0)] | arrow_rot=0.0 | 判定=通过
+  - dir=1 | lua_rear_cells=[31, 30, 23] | rear_renders=[(282.0, 408.0), (228.0, 376.0), (228.0, 312.0)] | arrow_rot=1.0472 | 判定=通过
+  - dir=2 | lua_rear_cells=[30, 23, 17] | rear_renders=[(228.0, 376.0), (228.0, 312.0), (282.0, 280.0)] | arrow_rot=2.0944 | 判定=通过
+  - dir=3 | lua_rear_cells=[23, 17, 25] | rear_renders=[(228.0, 312.0), (282.0, 280.0), (336.0, 312.0)] | arrow_rot=3.14159 | 判定=通过
+  - dir=4 | lua_rear_cells=[17, 25, 32] | rear_renders=[(282.0, 280.0), (336.0, 312.0), (336.0, 376.0)] | arrow_rot=4.18879 | 判定=通过
+  - dir=5 | lua_rear_cells=[25, 32, 31] | rear_renders=[(336.0, 312.0), (336.0, 376.0), (282.0, 408.0)] | arrow_rot=5.23599 | 判定=通过
+
+[3] Switch Matrix & Invalid/OOB Tile Guards:
+  - facing.arrow=true, facing.rear_highlight=false (with OOB id=999 skipped)        : arrow_only_ok=True | 判定=通过
+  - facing.arrow=false, facing.rear_highlight=true (with invalid cell 0/-5 skipped) : rear_only_ok=True | 判定=通过
+
+[4] 6 Synthetic Battlefield Composites (using stock boundary_inner.png 122x126 ref 61,63 placeholder):
+  - Generated files : AG08_N6_5_facing_dir_0.png, AG08_N6_5_facing_dir_1.png, AG08_N6_5_facing_dir_2.png, AG08_N6_5_facing_dir_3.png, AG08_N6_5_facing_dir_4.png, AG08_N6_5_facing_dir_5.png
+OVERALL_PATCH_03_UNICORN_VERDICT: 通过

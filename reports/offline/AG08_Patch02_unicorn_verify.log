@@ -1,0 +1,25 @@
+=== AG08 PATCH 02 (TownVisual) UNICORN NATIVE VERIFICATION LOG ===
+Baseline .so MD5 : 4e44472909398fe43dc3e78858adcd5a
+Patch 02 .so MD5 : c9bfcc407891f3bc06059328481b8fc3
+
+[1] Unicorn TownVisual::LoadSettings (ew vaddr 0x01e9dcf0..0x01e9dea0):
+  - Stock 68 entries      : stock_cnt=68, patch_cnt=68, 3808B_table_equal=True | 判定=通过
+  - Expanded 188 entries  : stock_cnt=0 (rejected >128), patch_cnt=188 (10528B loaded, 0 OOB) | 判定=通过
+  - Overflow 513 entries  : patch_cnt=0, table_ptr=0x0 (matches stock 129-entry rejection) | 判定=通过
+  - X+W=2059 > 2048 entry : patch_cnt=0 (rejected at 0x01e9de28) | 判定=通过
+
+[2] Unicorn TownVisual::Render NEON Quad & UV Builder (ew vaddr 0x01e9d4dc..0x01e9d7e0):
+  - Stock 68 entries vertex (x,y,z,color) byte-identical : 68/68 | 判定=通过
+  - Stock 68 entries texel (u*1024 == u_new*2048, 0 ULP) : 68/68 | 判定=通过
+  - New 8 sets * 15 slots = 120 slots UV & center anchor : 120/120 (see AG08_Patch02_120slots_uv_anchor.log) | 判定=通过
+
+[3] Unmodified-Path Differential Regression (>= 1,000 cases, stock .so vs Patch 02 .so):
+  - RebuildStyleGrid clamp #1 unmodified styles : 700/700 identical (registers + [sp+0x58] write)
+  - Outer-ring clamp #2 unmodified bytes        : 500/500 identical
+  - Combined unmodified differential cases      : 1200/1200 | 判定=通过
+  - New styles 17..24 -> 6..13 & outer 6..13    : map_ok=True, outer_ok=True | 判定=通过
+
+[4] Companion Calibration Atlas & 8 Synthetic Side-by-Side Composites:
+  - Top-left 1024x1024 of 2048x2048 houses.png pixel-identical to stock : True
+  - 8 synthetic composites : AG08_N7_5_town_style_06_aegean.png, AG08_N7_5_town_style_07_polis.png, AG08_N7_5_town_style_08_rome.png, AG08_N7_5_town_style_09_neareast.png, AG08_N7_5_town_style_10_egypt.png, AG08_N7_5_town_style_11_punic.png, AG08_N7_5_town_style_12_tribal.png, AG08_N7_5_town_style_13_lateroman.png
+OVERALL_PATCH_02_UNICORN_VERDICT: 通过

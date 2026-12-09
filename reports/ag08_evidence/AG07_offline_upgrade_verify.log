@@ -1,0 +1,36 @@
+=== AG07 N1.5 OFFLINE OVERWRITE UPGRADE & SAVE PRESERVATION VERIFICATION ===
+Environment: Remote Linux VM without /dev/kvm (JVM data-directory simulation only; Android PackageManager was NOT invoked)
+
+[1] Static APK Metadata & apksigner Signature Checks (per AG07_installer_badging.txt & AG07_installer_apksigner.txt):
+  - Package Name Old : cn.lucian.ananke.installer
+  - Package Name New : cn.lucian.ananke.installer (MATCH)
+  - VersionCode Old  : 10003 (versionName 1.0.0-alpha3)
+  - VersionCode New  : 10004 (versionName 1.0.0-alpha3) (10004 >= 10003: PASS)
+  - Signer Cert Old  : bf3ccdb52dfd62f084c82d55690aa3fac7f4712cf45f2690e2284432c8609729
+  - Signer Cert New  : bf3ccdb52dfd62f084c82d55690aa3fac7f4712cf45f2690e2284432c8609729 (v1=false, v2=true, v3=true; cert SHA-256 MATCH)
+
+[2] Phase A — Pre-Upgrade State Initialized in JVM Data Dir by Old alpha3 (versionCode=10003):
+PHASE=OLD_INIT
+IDENTITY_CERT_SHA256=8c6b9c63ea7993332f4e986bca47b1e977de226c49251165c8ab2e254886eed2
+KEY_PKCS8_SHA256=efc87fad9a24cabeab36e18c281355c63596ee0f003938ca83d02b7407c07b6a
+CERT_DER_SHA256=8c6b9c63ea7993332f4e986bca47b1e977de226c49251165c8ab2e254886eed2
+SAVE_ZIP_SHA256=3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002
+NORMALIZED_SAVE_SHA256=3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002
+SAVE_ENTRY_COUNT=3
+
+[3] Phase B — Post-Overwrite State Opened in JVM Data Dir by New Clean alpha3 (versionCode=10004, allowCreate=false):
+PHASE=NEW_UPGRADE_OPEN
+IDENTITY_CERT_SHA256=8c6b9c63ea7993332f4e986bca47b1e977de226c49251165c8ab2e254886eed2
+KEY_PKCS8_SHA256=efc87fad9a24cabeab36e18c281355c63596ee0f003938ca83d02b7407c07b6a
+CERT_DER_SHA256=8c6b9c63ea7993332f4e986bca47b1e977de226c49251165c8ab2e254886eed2
+SAVE_ZIP_SHA256=3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002
+NORMALIZED_SAVE_SHA256=3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002
+SAVE_ENTRY_COUNT=3
+
+[4] Preserved Active Save Slot Files in Simulated Data Dir (SHA-256 before == after):
+  ef73b120c5b773ba370d2615cfdf782633e7b9efe7f498ece0602796314e4fc7  active_slots/README_全解锁测试档使用说明.txt
+  bfbe8c934a3007bc9569476fd03127b097dbf385b7c805f8deea1ec369bcfe1f  active_slots/ananke_save_meta.json
+  911ea179c6ca7b7fd76debde32f6b3d1a282be003a9274b05d8bab068ff51c3b  active_slots/headquarter.bak
+  911ea179c6ca7b7fd76debde32f6b3d1a282be003a9274b05d8bab068ff51c3b  active_slots/headquarter.sav
+
+RESULT: PASS (JVM data-directory simulation preserved signing identity keypair and save files; real Android PackageManager overwrite install awaits phone test per N1.9 #1)

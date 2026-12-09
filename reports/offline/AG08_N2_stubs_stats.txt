@@ -1,0 +1,19 @@
+=== AG08 N1.3 (N2.2 REWORK): 103 STUB FUNCTIONS BASIS CLASSIFICATION STATS ===
+CSV File                 : reports/AG08_N2_桩函数依据表.csv (104 lines including header)
+Source Harness           : tests/offline_harness/ew6_offline_env.lua (103 G.Lua_* stubs verified)
+so 地址实现一致          : 45
+so 地址 + 已知偏差       : 31
+简化桩                   : 27
+原版 Lua 用法推断        : 0
+合计                     : 103
+自检表 N2.2 标准计数格式 : 一致 45 / 有偏差 31 / 简化 27 / 推断 0，合计 103
+
+--- 明细抽检：工单 08 N1.3 点名核对的已知偏差与简化桩 ---
+  [ 41] Lua_CEntityCountryGetArmyAllGeneralNum -> so 地址 + 已知偏差 | 偏差说明: 真实 gb 0x10f2e0 第 1 参数接收 army_ptr（读 [[army+0xd0]+0x1e0] 取当前国并遍历 +0x50 领土链表），桩误按 country_ptr 查表
+  [ 49] Lua_CheckMyArmyByMyArea -> so 地址 + 已知偏差 | 偏差说明: 真实 gb 0x103bc0 -> 0x10ef4c 仅收 1 个参数 (army_ptr)，判 [[army+0xd0]+0x120] == [army+0x28]（本国领土）；桩误写成 (area,army) 判 a.army_ptr==army
+  [ 54] Lua_wai_CUnitAreaCheckPincer -> 简化桩 | 偏差说明: 真实 gb 0x104078 -> 0x11024c -> ew 0x1f25a4 检查对向邻格敌军夹击；离线桩未模拟夹击几何，恒返 0
+  [ 55] Lua_wai_CUnitAreaCheckEncirclement -> 简化桩 | 偏差说明: 真实 gb 0x104074 -> 0x110234 -> ew 0x1f26b0 检查周围敌军包围；离线桩未模拟包围判定，恒返 0
+  [ 71] Lua_CUnitArmyGetMoralePn -> so 地址 + 已知偏差 | 偏差说明: 真实 gb 0x103bbc -> 0x10ed10 对原生士气值 [army+0x64] (-3..+1) 执行 add w0, w8, #3 返回 0..4（正常=3）；当前桩直接返回 u.morale 少了 +3
+  [ 75] Lua_CUnitArmySetAttackEffect -> 简化桩 | 偏差说明: 真实 gb 0x105048 写原生攻击状态槽与回合数；离线框架无原生回合状态机消费该槽，简化为空桩
+  [ 95] Lua_EW6NormalDamage -> so 地址 + 已知偏差 | 偏差说明: 真实 gb 0x7dc000 接收 5 参数 (fight, atk, atk_area, def_area, def) 调原生公式（非法时返 -1）；当前桩仅收 2 参数 (atk, def) 用简化攻防比估算且非法返 0
+  [ 98] Lua_ChargeArmyGeneral -> so 地址 + 已知偏差 | 偏差说明: 真实 ew 0x6f10048..0x6f10078 要求 0x45364135 的 op 20/21/1000+ 第 3 参数必须是 uint32 地块下标 [area+8] 且 op 20 校验 [0x709d1f0]==attacker（ew 0x6f100fc）；当前桩宽容接受了 area_ptr 且未强校验 op 21 先置槽

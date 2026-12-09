@@ -1,0 +1,20 @@
+=== v1.0.0-alpha1 / SHA256SUMS.txt (219 B, sha256=b139581eba32c8c1c5a2c3748735236aca90ac5afa6b54bc35150b1de4611df5) ===
+f9e7cd5cd2c0768ace3f37e7d1b315dca954a48a500d00e459aef5cbe455b81d  ANANKE-Complete-Project-1.0.0-alpha1.zip
+45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e  ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip
+
+=== v1.0.0-alpha2 / SHA256SUMS.txt (219 B, sha256=7a9c12e2b397c348b599da6c2327fca69d402181e44351ba0d0865f5b4019d8e) ===
+0ab154196b4a2305a5dd04a609167e1295bc2482e006a079d49405b283122cec  ANANKE-Complete-Project-1.0.0-alpha2.zip
+177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b  ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip
+
+=== v1.0.0-alpha3 / SHA256SUMS.txt (423 B, sha256=993a12d0d90f5f70220b9455c19a8a3f1bf8d1b754cb1427a65848c153729665) ===
+f43fe974b0ac37febd8d262c539c11bd3a210a123b64f4fcdf5bcb05ae099126  ANANKE-Complete-Project-1.0.0-alpha3.zip
+3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002  ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip
+f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5  ANANKE-Installer-1.0.0-alpha3.apk
+bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe  ANANKE-Installer-1.0.0-alpha3.apk.zip
+
+=== phase0-12.9-reports / SHA256SUMS.txt (212 B, sha256=c18adf6046ce3a54435ebe12646c69fc39fb1a29cf2d6ca0a3fdbeb65d70bcb3) ===
+c4be45bd08031fb0afd84abf0107034c5e4d6569c2c9698b3c6153c457fe1398  ANANKE-12.9-Phase0-Reports-And-Evidence.zip
+5115eb1f60424bd746b379b5fefd93136b779ac22c35c80918f594bf94e47e9f  ANANKE-12.9-Phase0-Reports-Only.zip
+
+=== ag05-batch1-audit / SHA256SUMS.txt (96 B, sha256=76f4b3e851f5877d24d4b8749b5a2bac3aab7bebe94e4aa11ffb967e1f28614d) ===
+5b45581bdcf5971d8962ddeff5685eb53c967cf2c7509ed9435fe590ac17b42a  ANANKE_AG_05_Batch1_Audit.zip

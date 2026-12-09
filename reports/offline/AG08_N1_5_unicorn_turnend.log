@@ -1,0 +1,41 @@
+=== AG08 N1.5 (N3.2 REWORK): UNICORN REAL ew 0x01e9d108 + LUA OFF-TERRITORY SWEEP VERIFICATION ===
+Stock Binary     : vendor/engine_baseline_12.9/so/libeuropean-war-6w.so (Unicorn @ 0x10000000)
+Executed Code    : ew vaddr 0x01e9d108..0x01e9d258 (with stack alloca helper 0x00205868..0x002058bc)
+Raw Native Tiles : c_own=3 tiles (sea_own, knocked_dest_own, dead_tile_own); c_ally=1; c_enemy=2
+
+Case 1 [舰船]
+  预期值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1
+  实际值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1
+  判定  : 通过
+
+Case 2 [外国格未移动]
+  预期值: c_own TurnEnd 原生调用=0(漏调), 叠加补扫后在本国 TurnEnd 结算=1, c_enemy TurnEnd 误结算=0
+  实际值: c_own TurnEnd 原生调用=0, 本国 TurnEnd 结算=1, c_enemy TurnEnd 误结算=0
+  判定  : 通过
+
+Case 3 [盟友格未移动（本国 TurnEnd 当场结算，不等盟友回合）]
+  预期值: c_own TurnEnd 原生调用=0, 本国 TurnEnd 补扫当场结算=1, 随后 c_ally TurnEnd 原生扫到该格但误结算=0
+  实际值: c_own TurnEnd 原生调用=0, 本国 TurnEnd 当场结算=1, c_ally 原生扫格=1, c_ally TurnEnd 误结算=0
+  判定  : 通过
+
+Case 4 [被击退]
+  预期值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1, voluntary_retreat=False
+  实际值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1, voluntary_retreat=False
+  判定  : 通过
+
+Case 5 [阵亡]
+  预期值: c_own 原生扫过阵亡空置领土格=1, 阵亡单位结算次数=0
+  实际值: c_own 原生扫过阵亡格=1, 阵亡单位结算次数=0
+  判定  : 通过
+
+Case 6 [同一回合重复调用]
+  预期值: 同回合第 2 次调 ew 0x01e9d108(c_own) 新增结算数=0（累计保持 1）
+  实际值: 同回合第 2 次调新增结算数=0（各存活本方单位累计结算=[1, 1, 1, 1]）
+  判定  : 通过
+
+Case 7 [N3.3 门控 ew 0x06f17bc8 关闭退化]
+  预期值: 门控关闭时全图格子向量补扫仍在本国 TurnEnd 覆盖场外本方单位=1，但依赖 op 74 的位移轨迹退化为 trajectory_available=False
+  实际值: 本国 TurnEnd 补扫结算=1, trajectory_available=False
+  判定  : 通过
+
+OVERALL_N1_5_UNICORN_VERDICT: 通过

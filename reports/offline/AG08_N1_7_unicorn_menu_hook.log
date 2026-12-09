@@ -1,0 +1,18 @@
+=== AG08 N1.7 (N11.4 REWORK): UNICORN IN-MEMORY HOOK ENTRY/EXIT VERIFICATION LOG ===
+Disk Baseline .so MD5 (UNMODIFIED): 4e44472909398fe43dc3e78858adcd5a
+Code Cave Vaddr..End              : 0x01e61000..0x01e612c4 (708 bytes total; machine code 0x01e61000..0x01e61278 = 632 bytes, inline strings = 76 bytes)
+Hook 1 (0x001dd3ec)               : before 00013fd6 (blr x8) -> after 050f7294 (bl #0x1e61000)
+Hook 2 (0x0016e2e4)               : before f5b87414 (b #0x1e9c6b8) -> after abcb7314 (b #0x1e61190)
+
+[Path A1] Hook1 Non-Menu Scene (SceneGallery) : regs_restored=True | events=[('BeginFrame', 277897152), ('getStaticMethodInfo', 'com/easytech/lib/ecNative', 'onMainMenuVideoState', '(III)V'), ('CallStaticVoidMethod', 0, 2, 104), ('DeleteLocalRef', '0xcafe0001')] | 判定=通过
+[Path B1] Hook2 Off-Menu Mode 2               : regs_restored=True | events=[('glBlendFunc', '0x302', '0x303')] | 判定=通过
+[Path A2] Hook1 Enter Pure Main Menu          : regs_restored=True | events=[('BeginFrame', 277897152), ('glClearColor', (0.0, 0.0, 0.0, 0.0)), ('glClear', '0x4000'), ('getStaticMethodInfo', 'com/easytech/lib/ecNative', 'onMainMenuVideoState', '(III)V'), ('CallStaticVoidMethod', 1, 2, 104), ('DeleteLocalRef', '0xcafe0001')] | 判定=通过
+[Path A3] Hook1 Steady-State Main Menu (0 JNI): regs_restored=True | events=[('BeginFrame', 277897152), ('glClearColor', (0.0, 0.0, 0.0, 0.0)), ('glClear', '0x4000')] | 判定=通过
+[Path B2] Hook2 Main Menu Mode 2 (UI Alpha)   : regs_restored=True | events=[('dlsym', 0, 'glBlendFuncSeparate'), ('glBlendFuncSeparate', '0x302', '0x303', '0x1', '0x303')] | 判定=通过
+[Path B3] Hook2 Main Menu Mode 1 (Glow Add)   : regs_restored=True | events=[('glBlendFuncSeparate', '0x302', '0x1', '0x0', '0x1')] | 判定=通过
+[Path B4] Hook2 Main Menu Mode 5 (Stock Path) : regs_restored=True | events=[('glBlendFunc', '0x1', '0x303')] | 判定=通过
+[Path A4] Hook1 lg_panel Visible -> Exit Menu : regs_restored=True | events=[('BeginFrame', 277897152), ('getStaticMethodInfo', 'com/easytech/lib/ecNative', 'onMainMenuVideoState', '(III)V'), ('CallStaticVoidMethod', 0, 2, 104), ('DeleteLocalRef', '0xcafe0001')] | 判定=通过
+[Path B5] Hook2 dlsym+dlopen NULL Fallback    : regs_restored=True | events=[('dlsym', 0, 'glBlendFuncSeparate'), ('dlopen', 'libGLESv2.so', 2), ('glBlendFunc', '0x302', '0x303')] | 判定=通过
+
+Post-Run Disk Baseline .so MD5 Check: 4e44472909398fe43dc3e78858adcd5a (UNMODIFIED)
+OVERALL_N1_7_UNICORN_VERDICT: 通过

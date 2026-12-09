@@ -292,13 +292,12 @@
     </header>
 
     <nav class="doc-switcher" id="doc-switcher" aria-label="切换核查报告">
-      <a href="?doc=ag05/AG05_自检表_批1.csv" data-doc="ag05/AG05_自检表_批1.csv">工单 05 批 1 · 自检表</a>
+      <a href="?doc=ag08/AG08_自检表.csv" data-doc="ag08/AG08_自检表.csv">工单 08 · 自检表</a>
+      <a href="?doc=ag08/ANANKE88_SOPATCH_01.md" data-doc="ag08/ANANKE88_SOPATCH_01.md">补丁①②③ 文档</a>
+      <a href="?doc=ag08/AG08_N1_10_补丁字节对照表.md" data-doc="ag08/AG08_N1_10_补丁字节对照表.md">字节与基线校验</a>
+      <a href="?doc=ag08/AG08_N5_指针标记分析.md" data-doc="ag08/AG08_N5_指针标记分析.md">N1.4–N1.9 返工</a>
       <a href="?doc=ag05/AG05_N1_安全整改.md" data-doc="ag05/AG05_N1_安全整改.md">N1 / 工单 06 安全</a>
-      <a href="?doc=ag05/AG05_N5_so插入点.md" data-doc="ag05/AG05_N5_so插入点.md">N5–N7 .so 预审</a>
-      <a href="?doc=ag05/AG05_N11_不改so可行性.md" data-doc="ag05/AG05_N11_不改so可行性.md">N11–N15 美术补查</a>
-      <a href="?doc=AG04_N1_phase0.md" data-doc="AG04_N1_phase0.md">工单 04 (旧)</a>
-      <a href="?doc=AG03_N1_phase0.md" data-doc="AG03_N1_phase0.md">工单 03 (旧)</a>
-      <a href="?doc=N1_phase0.md" data-doc="N1_phase0.md">工单 02 (旧)</a>
+      <a href="?doc=AG04_N1_phase0.md" data-doc="AG04_N1_phase0.md">Phase 0 (旧)</a>
     </nav>
 
     <div class="meta-bar" id="meta-bar">正在加载文档...</div>
@@ -315,7 +314,27 @@
 
   <script>
     const ALLOWED_DOCS = {
-      "ag05/AG05_自检表_批1.csv": { title: "工单 05 批 1 · 34 项总自检表 (N0.B 五态规范)", mode: "csv" },
+      "ag08/AG08_自检表.csv": { title: "工单 08 · 40 项总自检表 (精确行号引用 / 四态结论)", mode: "csv" },
+      "ag08/AG08_N2_桩函数依据表.csv": { title: "工单 08 N1.3 · 103 项桩函数四分类依据表", mode: "csv" },
+      "ag08/AG08_N1_4_六方向补证.md": { title: "工单 08 N1.4 · ew 0x0179c000 六方向反汇编与 Unicorn 补证", mode: "md" },
+      "ag08/AG08_N3_2_补扫方案.md": { title: "工单 08 N1.5 · TurnEnd 回合结束补扫方案与 Unicorn 7 用例验证", mode: "md" },
+      "ag08/AG08_N5_指针标记分析.md": { title: "工单 08 N1.6 · SwapArea 方案 A TBI/MTE 指针标记分析", mode: "md" },
+      "ag08/AG08_N11_钩子审批单.md": { title: "工单 08 N1.7 · 主菜单循环视频最小 .so 钩子重交审批单（未改 so）", mode: "md" },
+      "ag08/AG08_N1_8_layout覆盖路径.md": { title: "工单 08 N1.8 · layout.xml / data/ui/layout.xml / data/layout.xml 覆盖路径核查", mode: "md" },
+      "ag08/AG08_N1_9_全解锁测试存档说明.md": { title: "工单 08 N1.9 · 全解锁测试存档说明与 5 项手机验证清单", mode: "md" },
+      "ag08/AG08_N1_10_补丁字节对照表.md": { title: "工单 08 N1.10.1 · 已放行补丁①②③前后字节对照表与代码洞证明", mode: "md" },
+      "ag08/AG08_N1_10_补丁字节对照表.csv": { title: "工单 08 N1.10.1 · 补丁①②③前后字节对照表 (CSV)", mode: "csv" },
+      "ag08/AG08_N1_10_51项基线校验表.csv": { title: "工单 08 N1.10.2 · 51 项 12.9 基线文件逐项 MD5 校验表", mode: "csv" },
+      "ag08/ANANKE88_SOPATCH_01.md": { title: "ANANKE88_SOPATCH_01 · 补丁① SwapArea 击退模式 4/5 与方案 A", mode: "md" },
+      "ag08/ANANKE88_SOPATCH_02.md": { title: "ANANKE88_SOPATCH_02 · 补丁② 村镇簇 TownVisual 512/2048/8 套新风格", mode: "md" },
+      "ag08/ANANKE88_SOPATCH_03.md": { title: "ANANKE88_SOPATCH_03 · 补丁③ 地图层朝向箭头与背后 3 格高亮覆层钩子", mode: "md" },
+      "ag08/CHANGES.md": { title: "CHANGES.md · Purgatory 12.9 原生获准补丁变更台账", mode: "md" },
+      "ag08/KEYS.md": { title: "KEYS.md · 新模式号、覆层缓冲区 ABI 与风格映射约定", mode: "md" },
+      "ag08/N0_6_secret_scan_ag08_zip.log": { title: "工单 08 N0.6 · 返工包上传前零机密自扫日志", mode: "pre" },
+      "ag08/N1_10_so_md5_and_revert_verify.txt": { title: "工单 08 N1.10 · 4 个 .so MD5、回退还原与全文件差异边界校验", mode: "pre" },
+      "ag08/N1_10_gidx_and_apk_resign.txt": { title: "工单 08 N1.10 · runtime.gidx 重生成验签与 12.9 APK 重签校验", mode: "pre" },
+      "ag08/N1_10_md5sum_c_raw.txt": { title: "工单 08 N1.10.2 · 51 项基线 md5sum -c 原始输出", mode: "pre" },
+      "ag05/AG05_自检表_批1.csv": { title: "工单 05 批 1 · 34 项总自检表 (历史归档)", mode: "csv" },
       "ag05/AG05_batch1_preupload_scan.txt": { title: "工单 05 批 1 · 上传前全量零机密扫描日志", mode: "pre" },
       "ag05/AG05_N1_安全整改.md": { title: "工单 05 N1 · 安全整改报告", mode: "md" },
       "ag05/AG05_N1_script.diff": { title: "工单 05 N1 · 安全整改脚本 Diff", mode: "pre" },
@@ -602,8 +621,8 @@
 
     async function main() {
       const params = new URLSearchParams(window.location.search);
-      const reqDoc = params.get("doc") || "ag05/AG05_自检表_批1.csv";
-      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "ag05/AG05_自检表_批1.csv";
+      const reqDoc = params.get("doc") || "ag08/AG08_自检表.csv";
+      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "ag08/AG08_自检表.csv";
       const meta = ALLOWED_DOCS[docKey];
 
       document.title = `ANANKE · ${meta.title}`;

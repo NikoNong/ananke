@@ -1,0 +1,371 @@
+=== AG08 N1.8: layout.xml / data/ui/layout.xml / data/layout.xml XREFS & LOOKUP ORDER (N0.2 FORMAT) ===
+libeuropean-war-6w.so md5=4e44472909398fe43dc3e78858adcd5a
+libgreenbox.so        md5=a4d433f6c08235c8616e95a50129ce55
+
+--- [1] Exact String Locations Across libeuropean-war-6w.so & libgreenbox.so ---
+  libeuropean-war-6w.so query 'data/ui/layout.xml': 1 raw byte matches
+    file_off 0x01cf3958 | vaddr 0x06f1f958 | prev_byte=b'\x00' | LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]
+  libeuropean-war-6w.so query 'data/layout.xml': 1 raw byte matches
+    file_off 0x01cf396b | vaddr 0x06f1f96b | prev_byte=b'\x00' | LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]
+  libeuropean-war-6w.so query 'ui/layout.xml': 1 raw byte matches
+    file_off 0x01cf395d | vaddr 0x06f1f95d | prev_byte=b'/' | LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]
+  libeuropean-war-6w.so query 'layout.xml': 3 raw byte matches
+    file_off 0x006e9ef8 | vaddr 0x006e9ef8 | prev_byte=b'\x00' | LOAD[vaddr 0x00000000..0x00897090, file_off 0x00000000..0x00897090, RX]
+    file_off 0x01cf3960 | vaddr 0x06f1f960 | prev_byte=b'/' | LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]
+    file_off 0x01cf3970 | vaddr 0x06f1f970 | prev_byte=b'/' | LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]
+  libgreenbox.so query 'data/ui/layout.xml': 0 raw byte matches
+  libgreenbox.so query 'data/layout.xml': 0 raw byte matches
+  libgreenbox.so query 'ui/layout.xml': 0 raw byte matches
+  libgreenbox.so query 'layout.xml': 0 raw byte matches
+
+--- [2] APK Presence & SHA-256 of Candidate layout.xml Paths in ttzl12.9_stock.apk ---
+  assets/layout.xml: PRESENT | sealed=True | plain_bytes=6006798 | sha256=23aa97900a26d9371da9c2377d38ce4db0a68e7f6f377ab477c5abf9fc92e56b
+  assets/ui/layout.xml: PRESENT | sealed=True | plain_bytes=5419464 | sha256=4cc64a54a26d72361a3c4e2af22a0e1161ed6d5a21dc2b656287c5445fe7e97e
+  assets/data/layout.xml: ABSENT in stock APK
+  assets/data/ui/layout.xml: ABSENT in stock APK
+  assets/assets/layout.xml: PRESENT | sealed=True | plain_bytes=5802482 | sha256=7ee9ac3bf2c9bf73669d28a844796d05f77eb52077410fd913f950ecb50bc8e9
+  assets/cg/layout.xml: PRESENT | sealed=True | plain_bytes=648 | sha256=8e8963c093059490d43efb0a1882f1d1acd7c68098b6e8d089705d9ae2544e0d
+
+--- [3] Engine UI Loader Passing 'layout.xml' (0x006e9ef8) at 0x001dcc48..0x001dcc90 (LOAD[vaddr 0x00000000..0x00897090, file_off 0x00000000..0x00897090, RX]) ---
+vaddr 0x001dcc48 | file_off 0x001dcc48 | raw_le 692800b0 | adrp x9, #0x6e9000
+vaddr 0x001dcc4c | file_off 0x001dcc4c | raw_le ea03182a | mov w10, w24
+vaddr 0x001dcc50 | file_off 0x001dcc50 | raw_le e8230091 | add x8, sp, #8
+vaddr 0x001dcc54 | file_off 0x001dcc54 | raw_le 29e13b91 | add x9, x9, #0xef8
+vaddr 0x001dcc58 | file_off 0x001dcc58 | raw_le 08150a8b | add x8, x8, x10, lsl #5
+vaddr 0x001dcc5c | file_off 0x001dcc5c | raw_le 0a2ca852 | mov w10, #0x41600000
+vaddr 0x001dcc60 | file_off 0x001dcc60 | raw_le ff7f01a9 | stp xzr, xzr, [sp, #0x10]
+vaddr 0x001dcc64 | file_off 0x001dcc64 | raw_le e91300f9 | str x9, [sp, #0x20]
+vaddr 0x001dcc68 | file_off 0x001dcc68 | raw_le e203833c | stur q2, [sp, #0x30]
+vaddr 0x001dcc6c | file_off 0x001dcc6c | raw_le e92300f9 | str x9, [sp, #0x40]
+vaddr 0x001dcc70 | file_off 0x001dcc70 | raw_le e02700fd | str d0, [sp, #0x48]
+vaddr 0x001dcc74 | file_off 0x001dcc74 | raw_le ff7f05a9 | stp xzr, xzr, [sp, #0x50]
+vaddr 0x001dcc78 | file_off 0x001dcc78 | raw_le e93300f9 | str x9, [sp, #0x60]
+vaddr 0x001dcc7c | file_off 0x001dcc7c | raw_le e13700fd | str d1, [sp, #0x68]
+vaddr 0x001dcc80 | file_off 0x001dcc80 | raw_le ff3b00f9 | str xzr, [sp, #0x70]
+vaddr 0x001dcc84 | file_off 0x001dcc84 | raw_le ff2b0f29 | stp wzr, w10, [sp, #0x78]
+vaddr 0x001dcc88 | file_off 0x001dcc88 | raw_le e94300f9 | str x9, [sp, #0x80]
+vaddr 0x001dcc8c | file_off 0x001dcc8c | raw_le 090140b9 | ldr w9, [x8]
+
+--- [4] AAssetManager_open PLT Intercept at 0x0015b2a0 (LOAD[vaddr 0x00000000..0x00897090, file_off 0x00000000..0x00897090, RX]) ---
+vaddr 0x0015b298 | file_off 0x0015b298 | raw_le 10c23691 | add x16, x16, #0xdb0
+vaddr 0x0015b29c | file_off 0x0015b29c | raw_le 20021fd6 | br x17
+vaddr 0x0015b2a0 | file_off 0x0015b2a0 | raw_le 5cc6b615 | b #0x6f0cc10
+vaddr 0x0015b2a4 | file_off 0x0015b2a4 | raw_le 11de46f9 | ldr x17, [x16, #0xdb8]
+vaddr 0x0015b2a8 | file_off 0x0015b2a8 | raw_le 10e23691 | add x16, x16, #0xdb8
+vaddr 0x0015b2ac | file_off 0x0015b2ac | raw_le 20021fd6 | br x17
+
+--- [5] Canonicalizer 0x06f0cb50..0x06f0cc0c (maps ui/layout.xml, data/layout.xml, data/ui/layout.xml -> layout.xml) (LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]) ---
+vaddr 0x06f0cb50 | file_off 0x01ce0b50 | raw_le fe0f1ef8 | str x30, [sp, #-0x20]!
+vaddr 0x06f0cb54 | file_off 0x01ce0b54 | raw_le f44f01a9 | stp x20, x19, [sp, #0x10]
+vaddr 0x06f0cb58 | file_off 0x01ce0b58 | raw_le c00400b4 | cbz x0, #0x6f0cbf0
+vaddr 0x06f0cb5c | file_off 0x01ce0b5c | raw_le 1f2003d5 | nop
+vaddr 0x06f0cb60 | file_off 0x01ce0b60 | raw_le e16f0930 | adr x1, #0x6f1f95d
+vaddr 0x06f0cb64 | file_off 0x01ce0b64 | raw_le f30300aa | mov x19, x0
+vaddr 0x06f0cb68 | file_off 0x01ce0b68 | raw_le fe474996 | bl #0x15eb60
+vaddr 0x06f0cb6c | file_off 0x01ce0b6c | raw_le c0030034 | cbz w0, #0x6f0cbe4
+vaddr 0x06f0cb70 | file_off 0x01ce0b70 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cb74 | file_off 0x01ce0b74 | raw_le 21ac2591 | add x1, x1, #0x96b
+vaddr 0x06f0cb78 | file_off 0x01ce0b78 | raw_le e00313aa | mov x0, x19
+vaddr 0x06f0cb7c | file_off 0x01ce0b7c | raw_le f9474996 | bl #0x15eb60
+vaddr 0x06f0cb80 | file_off 0x01ce0b80 | raw_le 20030034 | cbz w0, #0x6f0cbe4
+vaddr 0x06f0cb84 | file_off 0x01ce0b84 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cb88 | file_off 0x01ce0b88 | raw_le 21602591 | add x1, x1, #0x958
+vaddr 0x06f0cb8c | file_off 0x01ce0b8c | raw_le e00313aa | mov x0, x19
+vaddr 0x06f0cb90 | file_off 0x01ce0b90 | raw_le f4474996 | bl #0x15eb60
+vaddr 0x06f0cb94 | file_off 0x01ce0b94 | raw_le 80020034 | cbz w0, #0x6f0cbe4
+vaddr 0x06f0cb98 | file_off 0x01ce0b98 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cb9c | file_off 0x01ce0b9c | raw_le 210c2f91 | add x1, x1, #0xbc3
+vaddr 0x06f0cba0 | file_off 0x01ce0ba0 | raw_le e00313aa | mov x0, x19
+vaddr 0x06f0cba4 | file_off 0x01ce0ba4 | raw_le ef474996 | bl #0x15eb60
+vaddr 0x06f0cba8 | file_off 0x01ce0ba8 | raw_le e0020034 | cbz w0, #0x6f0cc04
+vaddr 0x06f0cbac | file_off 0x01ce0bac | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cbb0 | file_off 0x01ce0bb0 | raw_le 217c2f91 | add x1, x1, #0xbdf
+vaddr 0x06f0cbb4 | file_off 0x01ce0bb4 | raw_le e00313aa | mov x0, x19
+vaddr 0x06f0cbb8 | file_off 0x01ce0bb8 | raw_le ea474996 | bl #0x15eb60
+vaddr 0x06f0cbbc | file_off 0x01ce0bbc | raw_le 940000f0 | adrp x20, #0x6f1f000
+vaddr 0x06f0cbc0 | file_off 0x01ce0bc0 | raw_le 94922f91 | add x20, x20, #0xbe4
+vaddr 0x06f0cbc4 | file_off 0x01ce0bc4 | raw_le 80010034 | cbz w0, #0x6f0cbf4
+vaddr 0x06f0cbc8 | file_off 0x01ce0bc8 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cbcc | file_off 0x01ce0bcc | raw_le 21f82e91 | add x1, x1, #0xbbe
+vaddr 0x06f0cbd0 | file_off 0x01ce0bd0 | raw_le e00313aa | mov x0, x19
+vaddr 0x06f0cbd4 | file_off 0x01ce0bd4 | raw_le e3474996 | bl #0x15eb60
+vaddr 0x06f0cbd8 | file_off 0x01ce0bd8 | raw_le 1f000071 | cmp w0, #0
+vaddr 0x06f0cbdc | file_off 0x01ce0bdc | raw_le 9402939a | csel x20, x20, x19, eq
+vaddr 0x06f0cbe0 | file_off 0x01ce0be0 | raw_le 05000014 | b #0x6f0cbf4
+vaddr 0x06f0cbe4 | file_off 0x01ce0be4 | raw_le 940000f0 | adrp x20, #0x6f1f000
+vaddr 0x06f0cbe8 | file_off 0x01ce0be8 | raw_le 94c22591 | add x20, x20, #0x970
+vaddr 0x06f0cbec | file_off 0x01ce0bec | raw_le 02000014 | b #0x6f0cbf4
+vaddr 0x06f0cbf0 | file_off 0x01ce0bf0 | raw_le f4031faa | mov x20, xzr
+vaddr 0x06f0cbf4 | file_off 0x01ce0bf4 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0cbf8 | file_off 0x01ce0bf8 | raw_le f44f41a9 | ldp x20, x19, [sp, #0x10]
+vaddr 0x06f0cbfc | file_off 0x01ce0bfc | raw_le fe0742f8 | ldr x30, [sp], #0x20
+vaddr 0x06f0cc00 | file_off 0x01ce0c00 | raw_le c0035fd6 | ret
+vaddr 0x06f0cc04 | file_off 0x01ce0c04 | raw_le 940000f0 | adrp x20, #0x6f1f000
+vaddr 0x06f0cc08 | file_off 0x01ce0c08 | raw_le 94922f91 | add x20, x20, #0xbe4
+vaddr 0x06f0cc0c | file_off 0x01ce0c0c | raw_le faffff17 | b #0x6f0cbf4
+
+--- [6] Hooked AAssetManager_open Wrapper 0x06f0cc10..0x06f0cf44 (Lookup Order Proof) (LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]) ---
+vaddr 0x06f0cc10 | file_off 0x01ce0c10 | raw_le fd0f1bf8 | str x29, [sp, #-0x50]!
+vaddr 0x06f0cc14 | file_off 0x01ce0c14 | raw_le fe6701a9 | stp x30, x25, [sp, #0x10]
+vaddr 0x06f0cc18 | file_off 0x01ce0c18 | raw_le f85f02a9 | stp x24, x23, [sp, #0x20]
+vaddr 0x06f0cc1c | file_off 0x01ce0c1c | raw_le f65703a9 | stp x22, x21, [sp, #0x30]
+vaddr 0x06f0cc20 | file_off 0x01ce0c20 | raw_le f44f04a9 | stp x20, x19, [sp, #0x40]
+vaddr 0x06f0cc24 | file_off 0x01ce0c24 | raw_le ff0308d1 | sub sp, sp, #0x200
+vaddr 0x06f0cc28 | file_off 0x01ce0c28 | raw_le 08cffcb0 | adrp x8, #0x8ed000
+vaddr 0x06f0cc2c | file_off 0x01ce0c2c | raw_le f303022a | mov w19, w2
+vaddr 0x06f0cc30 | file_off 0x01ce0c30 | raw_le f50301aa | mov x21, x1
+vaddr 0x06f0cc34 | file_off 0x01ce0c34 | raw_le 19dd46f9 | ldr x25, [x8, #0xdb8]
+vaddr 0x06f0cc38 | file_off 0x01ce0c38 | raw_le f40300aa | mov x20, x0
+vaddr 0x06f0cc3c | file_off 0x01ce0c3c | raw_le 810100b4 | cbz x1, #0x6f0cc6c
+vaddr 0x06f0cc40 | file_off 0x01ce0c40 | raw_le e1030491 | add x1, sp, #0x100
+vaddr 0x06f0cc44 | file_off 0x01ce0c44 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0cc48 | file_off 0x01ce0c48 | raw_le 062f0094 | bl #0x6f18860
+vaddr 0x06f0cc4c | file_off 0x01ce0c4c | raw_le 1f0015eb | cmp x0, x21
+vaddr 0x06f0cc50 | file_off 0x01ce0c50 | raw_le a1000054 | b.ne #0x6f0cc64
+vaddr 0x06f0cc54 | file_off 0x01ce0c54 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0cc58 | file_off 0x01ce0c58 | raw_le beffff97 | bl #0x6f0cb50
+vaddr 0x06f0cc5c | file_off 0x01ce0c5c | raw_le 1f0015eb | cmp x0, x21
+vaddr 0x06f0cc60 | file_off 0x01ce0c60 | raw_le 200f0054 | b.eq #0x6f0ce44
+vaddr 0x06f0cc64 | file_off 0x01ce0c64 | raw_le f70300aa | mov x23, x0
+vaddr 0x06f0cc68 | file_off 0x01ce0c68 | raw_le 02000014 | b #0x6f0cc70
+vaddr 0x06f0cc6c | file_off 0x01ce0c6c | raw_le f7031faa | mov x23, xzr
+vaddr 0x06f0cc70 | file_off 0x01ce0c70 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0cc74 | file_off 0x01ce0c74 | raw_le e10317aa | mov x1, x23
+vaddr 0x06f0cc78 | file_off 0x01ce0c78 | raw_le e203132a | mov w2, w19
+vaddr 0x06f0cc7c | file_off 0x01ce0c7c | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cc80 | file_off 0x01ce0c80 | raw_le 550100b4 | cbz x21, #0x6f0cca8
+vaddr 0x06f0cc84 | file_off 0x01ce0c84 | raw_le 200100b5 | cbnz x0, #0x6f0cca8
+vaddr 0x06f0cc88 | file_off 0x01ce0c88 | raw_le e00317aa | mov x0, x23
+vaddr 0x06f0cc8c | file_off 0x01ce0c8c | raw_le e10315aa | mov x1, x21
+vaddr 0x06f0cc90 | file_off 0x01ce0c90 | raw_le b4474996 | bl #0x15eb60
+vaddr 0x06f0cc94 | file_off 0x01ce0c94 | raw_le 80010034 | cbz w0, #0x6f0ccc4
+vaddr 0x06f0cc98 | file_off 0x01ce0c98 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0cc9c | file_off 0x01ce0c9c | raw_le e10315aa | mov x1, x21
+vaddr 0x06f0cca0 | file_off 0x01ce0ca0 | raw_le e203132a | mov w2, w19
+vaddr 0x06f0cca4 | file_off 0x01ce0ca4 | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cca8 | file_off 0x01ce0ca8 | raw_le ff030891 | add sp, sp, #0x200
+vaddr 0x06f0ccac | file_off 0x01ce0cac | raw_le f44f44a9 | ldp x20, x19, [sp, #0x40]
+vaddr 0x06f0ccb0 | file_off 0x01ce0cb0 | raw_le f65743a9 | ldp x22, x21, [sp, #0x30]
+vaddr 0x06f0ccb4 | file_off 0x01ce0cb4 | raw_le f85f42a9 | ldp x24, x23, [sp, #0x20]
+vaddr 0x06f0ccb8 | file_off 0x01ce0cb8 | raw_le fe6741a9 | ldp x30, x25, [sp, #0x10]
+vaddr 0x06f0ccbc | file_off 0x01ce0cbc | raw_le fd0745f8 | ldr x29, [sp], #0x50
+vaddr 0x06f0ccc0 | file_off 0x01ce0cc0 | raw_le c0035fd6 | ret
+vaddr 0x06f0ccc4 | file_off 0x01ce0cc4 | raw_le e8031faa | mov x8, xzr
+vaddr 0x06f0ccc8 | file_off 0x01ce0cc8 | raw_le a9000090 | adrp x9, #0x6f20000
+vaddr 0x06f0cccc | file_off 0x01ce0ccc | raw_le 29f50b91 | add x9, x9, #0x2fd
+vaddr 0x06f0ccd0 | file_off 0x01ce0cd0 | raw_le 1f1500f1 | cmp x8, #5
+vaddr 0x06f0ccd4 | file_off 0x01ce0cd4 | raw_le e0000054 | b.eq #0x6f0ccf0
+vaddr 0x06f0ccd8 | file_off 0x01ce0cd8 | raw_le 2a696838 | ldrb w10, [x9, x8]
+vaddr 0x06f0ccdc | file_off 0x01ce0cdc | raw_le ab6a6838 | ldrb w11, [x21, x8]
+vaddr 0x06f0cce0 | file_off 0x01ce0ce0 | raw_le 08050091 | add x8, x8, #1
+vaddr 0x06f0cce4 | file_off 0x01ce0ce4 | raw_le 7f010a6b | cmp w11, w10
+vaddr 0x06f0cce8 | file_off 0x01ce0ce8 | raw_le 40ffff54 | b.eq #0x6f0ccd0
+vaddr 0x06f0ccec | file_off 0x01ce0cec | raw_le 14000014 | b #0x6f0cd3c
+vaddr 0x06f0ccf0 | file_off 0x01ce0cf0 | raw_le f60315aa | mov x22, x21
+vaddr 0x06f0ccf4 | file_off 0x01ce0cf4 | raw_le c95e4038 | ldrb w9, [x22, #5]!
+vaddr 0x06f0ccf8 | file_off 0x01ce0cf8 | raw_le 29020034 | cbz w9, #0x6f0cd3c
+vaddr 0x06f0ccfc | file_off 0x01ce0cfc | raw_le c8008052 | mov w8, #6
+vaddr 0x06f0cd00 | file_off 0x01ce0d00 | raw_le 09010034 | cbz w9, #0x6f0cd20
+vaddr 0x06f0cd04 | file_off 0x01ce0d04 | raw_le 3fbd0071 | cmp w9, #0x2f
+vaddr 0x06f0cd08 | file_off 0x01ce0d08 | raw_le a0010054 | b.eq #0x6f0cd3c
+vaddr 0x06f0cd0c | file_off 0x01ce0d0c | raw_le 3f710171 | cmp w9, #0x5c
+vaddr 0x06f0cd10 | file_off 0x01ce0d10 | raw_le 60010054 | b.eq #0x6f0cd3c
+vaddr 0x06f0cd14 | file_off 0x01ce0d14 | raw_le a96a6838 | ldrb w9, [x21, x8]
+vaddr 0x06f0cd18 | file_off 0x01ce0d18 | raw_le 08050091 | add x8, x8, #1
+vaddr 0x06f0cd1c | file_off 0x01ce0d1c | raw_le 49ffff35 | cbnz w9, #0x6f0cd04
+vaddr 0x06f0cd20 | file_off 0x01ce0d20 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cd24 | file_off 0x01ce0d24 | raw_le 216c2091 | add x1, x1, #0x81b
+vaddr 0x06f0cd28 | file_off 0x01ce0d28 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0cd2c | file_off 0x01ce0d2c | raw_le b8000094 | bl #0x6f0d00c
+vaddr 0x06f0cd30 | file_off 0x01ce0d30 | raw_le 1f000071 | cmp w0, #0
+vaddr 0x06f0cd34 | file_off 0x01ce0d34 | raw_le f703969a | csel x23, xzr, x22, eq
+vaddr 0x06f0cd38 | file_off 0x01ce0d38 | raw_le 02000014 | b #0x6f0cd40
+vaddr 0x06f0cd3c | file_off 0x01ce0d3c | raw_le f7031faa | mov x23, xzr
+vaddr 0x06f0cd40 | file_off 0x01ce0d40 | raw_le e8031faa | mov x8, xzr
+vaddr 0x06f0cd44 | file_off 0x01ce0d44 | raw_le a9000090 | adrp x9, #0x6f20000
+vaddr 0x06f0cd48 | file_off 0x01ce0d48 | raw_le 290d0c91 | add x9, x9, #0x303
+vaddr 0x06f0cd4c | file_off 0x01ce0d4c | raw_le 1f1100f1 | cmp x8, #4
+vaddr 0x06f0cd50 | file_off 0x01ce0d50 | raw_le e0000054 | b.eq #0x6f0cd6c
+vaddr 0x06f0cd54 | file_off 0x01ce0d54 | raw_le 2a696838 | ldrb w10, [x9, x8]
+vaddr 0x06f0cd58 | file_off 0x01ce0d58 | raw_le ab6a6838 | ldrb w11, [x21, x8]
+vaddr 0x06f0cd5c | file_off 0x01ce0d5c | raw_le 08050091 | add x8, x8, #1
+vaddr 0x06f0cd60 | file_off 0x01ce0d60 | raw_le 7f010a6b | cmp w11, w10
+vaddr 0x06f0cd64 | file_off 0x01ce0d64 | raw_le 40ffff54 | b.eq #0x6f0cd4c
+vaddr 0x06f0cd68 | file_off 0x01ce0d68 | raw_le 12000014 | b #0x6f0cdb0
+vaddr 0x06f0cd6c | file_off 0x01ce0d6c | raw_le f60315aa | mov x22, x21
+vaddr 0x06f0cd70 | file_off 0x01ce0d70 | raw_le c84e4038 | ldrb w8, [x22, #4]!
+vaddr 0x06f0cd74 | file_off 0x01ce0d74 | raw_le e8010034 | cbz w8, #0x6f0cdb0
+vaddr 0x06f0cd78 | file_off 0x01ce0d78 | raw_le a9008052 | mov w9, #5
+vaddr 0x06f0cd7c | file_off 0x01ce0d7c | raw_le 08010034 | cbz w8, #0x6f0cd9c
+vaddr 0x06f0cd80 | file_off 0x01ce0d80 | raw_le 1fbd0071 | cmp w8, #0x2f
+vaddr 0x06f0cd84 | file_off 0x01ce0d84 | raw_le 60010054 | b.eq #0x6f0cdb0
+vaddr 0x06f0cd88 | file_off 0x01ce0d88 | raw_le 1f710171 | cmp w8, #0x5c
+vaddr 0x06f0cd8c | file_off 0x01ce0d8c | raw_le 20010054 | b.eq #0x6f0cdb0
+vaddr 0x06f0cd90 | file_off 0x01ce0d90 | raw_le a86a6938 | ldrb w8, [x21, x9]
+vaddr 0x06f0cd94 | file_off 0x01ce0d94 | raw_le 29050091 | add x9, x9, #1
+vaddr 0x06f0cd98 | file_off 0x01ce0d98 | raw_le 48ffff35 | cbnz w8, #0x6f0cd80
+vaddr 0x06f0cd9c | file_off 0x01ce0d9c | raw_le a1000090 | adrp x1, #0x6f20000
+vaddr 0x06f0cda0 | file_off 0x01ce0da0 | raw_le 21000891 | add x1, x1, #0x200
+vaddr 0x06f0cda4 | file_off 0x01ce0da4 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0cda8 | file_off 0x01ce0da8 | raw_le 99000094 | bl #0x6f0d00c
+vaddr 0x06f0cdac | file_off 0x01ce0dac | raw_le 60000035 | cbnz w0, #0x6f0cdb8
+vaddr 0x06f0cdb0 | file_off 0x01ce0db0 | raw_le f60317aa | mov x22, x23
+vaddr 0x06f0cdb4 | file_off 0x01ce0db4 | raw_le 770200b4 | cbz x23, #0x6f0ce00
+vaddr 0x06f0cdb8 | file_off 0x01ce0db8 | raw_le e00316aa | mov x0, x22
+vaddr 0x06f0cdbc | file_off 0x01ce0dbc | raw_le d5394996 | bl #0x15b510
+vaddr 0x06f0cdc0 | file_off 0x01ce0dc0 | raw_le 1f1c03f1 | cmp x0, #0xc7
+vaddr 0x06f0cdc4 | file_off 0x01ce0dc4 | raw_le e8010054 | b.hi #0x6f0ce00
+vaddr 0x06f0cdc8 | file_off 0x01ce0dc8 | raw_le a1000090 | adrp x1, #0x6f20000
+vaddr 0x06f0cdcc | file_off 0x01ce0dcc | raw_le 21200c91 | add x1, x1, #0x308
+vaddr 0x06f0cdd0 | file_off 0x01ce0dd0 | raw_le e0030091 | mov x0, sp
+vaddr 0x06f0cdd4 | file_off 0x01ce0dd4 | raw_le a2008052 | mov w2, #5
+vaddr 0x06f0cdd8 | file_off 0x01ce0dd8 | raw_le f5030091 | mov x21, sp
+vaddr 0x06f0cddc | file_off 0x01ce0ddc | raw_le b1274996 | bl #0x156ca0
+vaddr 0x06f0cde0 | file_off 0x01ce0de0 | raw_le e00316aa | mov x0, x22
+vaddr 0x06f0cde4 | file_off 0x01ce0de4 | raw_le cb394996 | bl #0x15b510
+vaddr 0x06f0cde8 | file_off 0x01ce0de8 | raw_le e80300aa | mov x8, x0
+vaddr 0x06f0cdec | file_off 0x01ce0dec | raw_le a0160091 | add x0, x21, #5
+vaddr 0x06f0cdf0 | file_off 0x01ce0df0 | raw_le e10316aa | mov x1, x22
+vaddr 0x06f0cdf4 | file_off 0x01ce0df4 | raw_le 02050091 | add x2, x8, #1
+vaddr 0x06f0cdf8 | file_off 0x01ce0df8 | raw_le aa274996 | bl #0x156ca0
+vaddr 0x06f0cdfc | file_off 0x01ce0dfc | raw_le a7ffff17 | b #0x6f0cc98
+vaddr 0x06f0ce00 | file_off 0x01ce0e00 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0ce04 | file_off 0x01ce0e04 | raw_le 21942791 | add x1, x1, #0x9e5
+vaddr 0x06f0ce08 | file_off 0x01ce0e08 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0ce0c | file_off 0x01ce0e0c | raw_le 55474996 | bl #0x15eb60
+vaddr 0x06f0ce10 | file_off 0x01ce0e10 | raw_le c0040034 | cbz w0, #0x6f0cea8
+vaddr 0x06f0ce14 | file_off 0x01ce0e14 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0ce18 | file_off 0x01ce0e18 | raw_le 21c02591 | add x1, x1, #0x970
+vaddr 0x06f0ce1c | file_off 0x01ce0e1c | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0ce20 | file_off 0x01ce0e20 | raw_le 50474996 | bl #0x15eb60
+vaddr 0x06f0ce24 | file_off 0x01ce0e24 | raw_le 40050034 | cbz w0, #0x6f0cecc
+vaddr 0x06f0ce28 | file_off 0x01ce0e28 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0ce2c | file_off 0x01ce0e2c | raw_le 21902f91 | add x1, x1, #0xbe4
+vaddr 0x06f0ce30 | file_off 0x01ce0e30 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0ce34 | file_off 0x01ce0e34 | raw_le 4b474996 | bl #0x15eb60
+vaddr 0x06f0ce38 | file_off 0x01ce0e38 | raw_le 80060034 | cbz w0, #0x6f0cf08
+vaddr 0x06f0ce3c | file_off 0x01ce0e3c | raw_le e0031faa | mov x0, xzr
+vaddr 0x06f0ce40 | file_off 0x01ce0e40 | raw_le 9affff17 | b #0x6f0cca8
+vaddr 0x06f0ce44 | file_off 0x01ce0e44 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0ce48 | file_off 0x01ce0e48 | raw_le 21e42791 | add x1, x1, #0x9f9
+vaddr 0x06f0ce4c | file_off 0x01ce0e4c | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0ce50 | file_off 0x01ce0e50 | raw_le 44474996 | bl #0x15eb60
+vaddr 0x06f0ce54 | file_off 0x01ce0e54 | raw_le 40020034 | cbz w0, #0x6f0ce9c
+vaddr 0x06f0ce58 | file_off 0x01ce0e58 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0ce5c | file_off 0x01ce0e5c | raw_le 21282891 | add x1, x1, #0xa0a
+vaddr 0x06f0ce60 | file_off 0x01ce0e60 | raw_le e00315aa | mov x0, x21
+vaddr 0x06f0ce64 | file_off 0x01ce0e64 | raw_le 3f474996 | bl #0x15eb60
+vaddr 0x06f0ce68 | file_off 0x01ce0e68 | raw_le a0010034 | cbz w0, #0x6f0ce9c
+vaddr 0x06f0ce6c | file_off 0x01ce0e6c | raw_le e8031faa | mov x8, xzr
+vaddr 0x06f0ce70 | file_off 0x01ce0e70 | raw_le a9000090 | adrp x9, #0x6f20000
+vaddr 0x06f0ce74 | file_off 0x01ce0e74 | raw_le 29210c91 | add x9, x9, #0x308
+vaddr 0x06f0ce78 | file_off 0x01ce0e78 | raw_le 1f1500f1 | cmp x8, #5
+vaddr 0x06f0ce7c | file_off 0x01ce0e7c | raw_le 40060054 | b.eq #0x6f0cf44
+vaddr 0x06f0ce80 | file_off 0x01ce0e80 | raw_le 2a696838 | ldrb w10, [x9, x8]
+vaddr 0x06f0ce84 | file_off 0x01ce0e84 | raw_le ab6a6838 | ldrb w11, [x21, x8]
+vaddr 0x06f0ce88 | file_off 0x01ce0e88 | raw_le 08050091 | add x8, x8, #1
+vaddr 0x06f0ce8c | file_off 0x01ce0e8c | raw_le 7f010a6b | cmp w11, w10
+vaddr 0x06f0ce90 | file_off 0x01ce0e90 | raw_le 40ffff54 | b.eq #0x6f0ce78
+vaddr 0x06f0ce94 | file_off 0x01ce0e94 | raw_le f70315aa | mov x23, x21
+vaddr 0x06f0ce98 | file_off 0x01ce0e98 | raw_le 76ffff17 | b #0x6f0cc70
+vaddr 0x06f0ce9c | file_off 0x01ce0e9c | raw_le 970000f0 | adrp x23, #0x6f1f000
+vaddr 0x06f0cea0 | file_off 0x01ce0ea0 | raw_le f7962791 | add x23, x23, #0x9e5
+vaddr 0x06f0cea4 | file_off 0x01ce0ea4 | raw_le 73ffff17 | b #0x6f0cc70
+vaddr 0x06f0cea8 | file_off 0x01ce0ea8 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0ceac | file_off 0x01ce0eac | raw_le 21e42791 | add x1, x1, #0x9f9
+vaddr 0x06f0ceb0 | file_off 0x01ce0eb0 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0ceb4 | file_off 0x01ce0eb4 | raw_le e203132a | mov w2, w19
+vaddr 0x06f0ceb8 | file_off 0x01ce0eb8 | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cebc | file_off 0x01ce0ebc | raw_le 60efffb5 | cbnz x0, #0x6f0cca8
+vaddr 0x06f0cec0 | file_off 0x01ce0ec0 | raw_le 950000f0 | adrp x21, #0x6f1f000
+vaddr 0x06f0cec4 | file_off 0x01ce0ec4 | raw_le b52a2891 | add x21, x21, #0xa0a
+vaddr 0x06f0cec8 | file_off 0x01ce0ec8 | raw_le 74ffff17 | b #0x6f0cc98
+vaddr 0x06f0cecc | file_off 0x01ce0ecc | raw_le 1f2003d5 | nop
+vaddr 0x06f0ced0 | file_off 0x01ce0ed0 | raw_le 61540930 | adr x1, #0x6f1f95d
+vaddr 0x06f0ced4 | file_off 0x01ce0ed4 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0ced8 | file_off 0x01ce0ed8 | raw_le e203132a | mov w2, w19
+vaddr 0x06f0cedc | file_off 0x01ce0edc | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cee0 | file_off 0x01ce0ee0 | raw_le 40eeffb5 | cbnz x0, #0x6f0cca8
+vaddr 0x06f0cee4 | file_off 0x01ce0ee4 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cee8 | file_off 0x01ce0ee8 | raw_le 21ac2591 | add x1, x1, #0x96b
+vaddr 0x06f0ceec | file_off 0x01ce0eec | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0cef0 | file_off 0x01ce0ef0 | raw_le e203132a | mov w2, w19
+vaddr 0x06f0cef4 | file_off 0x01ce0ef4 | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cef8 | file_off 0x01ce0ef8 | raw_le 80edffb5 | cbnz x0, #0x6f0cca8
+vaddr 0x06f0cefc | file_off 0x01ce0efc | raw_le 950000f0 | adrp x21, #0x6f1f000
+vaddr 0x06f0cf00 | file_off 0x01ce0f00 | raw_le b5622591 | add x21, x21, #0x958
+vaddr 0x06f0cf04 | file_off 0x01ce0f04 | raw_le 65ffff17 | b #0x6f0cc98
+vaddr 0x06f0cf08 | file_off 0x01ce0f08 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cf0c | file_off 0x01ce0f0c | raw_le 210c2f91 | add x1, x1, #0xbc3
+vaddr 0x06f0cf10 | file_off 0x01ce0f10 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0cf14 | file_off 0x01ce0f14 | raw_le e203132a | mov w2, w19
+vaddr 0x06f0cf18 | file_off 0x01ce0f18 | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cf1c | file_off 0x01ce0f1c | raw_le 60ecffb5 | cbnz x0, #0x6f0cca8
+vaddr 0x06f0cf20 | file_off 0x01ce0f20 | raw_le 810000f0 | adrp x1, #0x6f1f000
+vaddr 0x06f0cf24 | file_off 0x01ce0f24 | raw_le 217c2f91 | add x1, x1, #0xbdf
+vaddr 0x06f0cf28 | file_off 0x01ce0f28 | raw_le e00314aa | mov x0, x20
+vaddr 0x06f0cf2c | file_off 0x01ce0f2c | raw_le e203132a | mov w2, w19
+vaddr 0x06f0cf30 | file_off 0x01ce0f30 | raw_le 20033fd6 | blr x25
+vaddr 0x06f0cf34 | file_off 0x01ce0f34 | raw_le a0ebffb5 | cbnz x0, #0x6f0cca8
+vaddr 0x06f0cf38 | file_off 0x01ce0f38 | raw_le 950000f0 | adrp x21, #0x6f1f000
+vaddr 0x06f0cf3c | file_off 0x01ce0f3c | raw_le b5fa2e91 | add x21, x21, #0xbbe
+vaddr 0x06f0cf40 | file_off 0x01ce0f40 | raw_le 56ffff17 | b #0x6f0cc98
+vaddr 0x06f0cf44 | file_off 0x01ce0f44 | raw_le f60315aa | mov x22, x21
+
+--- [7] Secondary Wrapper 0x06f0d060..0x06f0d078 & Trampoline 0x06f09bb4..0x06f09bbc (LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]) ---
+vaddr 0x06f0d060 | file_off 0x01ce1060 | raw_le fe4fbfa9 | stp x30, x19, [sp, #-0x10]!
+vaddr 0x06f0d064 | file_off 0x01ce1064 | raw_le f30301aa | mov x19, x1
+vaddr 0x06f0d068 | file_off 0x01ce1068 | raw_le bafeff97 | bl #0x6f0cb50
+vaddr 0x06f0d06c | file_off 0x01ce106c | raw_le e10313aa | mov x1, x19
+vaddr 0x06f0d070 | file_off 0x01ce1070 | raw_le fe4fc1a8 | ldp x30, x19, [sp], #0x10
+vaddr 0x06f0d074 | file_off 0x01ce1074 | raw_le d0f2ff17 | b #0x6f09bb4
+
+--- [8] Trampoline 0x06f09bb4..0x06f09bbc (LOAD[vaddr 0x06f00000..0x06f46187, file_off 0x01cd4000..0x01d1a187, RX]) ---
+vaddr 0x06f09bb4 | file_off 0x01cddbb4 | raw_le fd7bbfa9 | stp x29, x30, [sp, #-0x10]!
+vaddr 0x06f09bb8 | file_off 0x01cddbb8 | raw_le 8f725116 | b #0x3665f4
+
+--- [9] Asset File Reader 0x003665e8..0x00366660 & 0x017a3de8..0x017a3e18 (LOAD[vaddr 0x00000000..0x00897090, file_off 0x00000000..0x00897090, RX]) ---
+vaddr 0x003665e8 | file_off 0x003665e8 | raw_le 1f2003d5 | nop
+vaddr 0x003665ec | file_off 0x003665ec | raw_le 1f2003d5 | nop
+vaddr 0x003665f0 | file_off 0x003665f0 | raw_le 9c9aae15 | b #0x6f0d060
+vaddr 0x003665f4 | file_off 0x003665f4 | raw_le 09000094 | bl #0x366618
+vaddr 0x003665f8 | file_off 0x003665f8 | raw_le fd7bc1a8 | ldp x29, x30, [sp], #0x10
+vaddr 0x003665fc | file_off 0x003665fc | raw_le c0035fd6 | ret
+vaddr 0x00366600 | file_off 0x00366600 | raw_le 1f2003d5 | nop
+vaddr 0x00366604 | file_off 0x00366604 | raw_le 1f2003d5 | nop
+vaddr 0x00366608 | file_off 0x00366608 | raw_le 1f2003d5 | nop
+vaddr 0x0036660c | file_off 0x0036660c | raw_le 1f2003d5 | nop
+vaddr 0x00366610 | file_off 0x00366610 | raw_le 1f2003d5 | nop
+vaddr 0x00366614 | file_off 0x00366614 | raw_le 1f2003d5 | nop
+vaddr 0x00366618 | file_off 0x00366618 | raw_le 4c68d915 | b #0x79c0748
+vaddr 0x0036661c | file_off 0x0036661c | raw_le fd7b00a9 | stp x29, x30, [sp]
+vaddr 0x00366620 | file_off 0x00366620 | raw_le 470280d2 | mov x7, #0x12
+vaddr 0x00366624 | file_off 0x00366624 | raw_le 1f2003d5 | nop
+vaddr 0x00366628 | file_off 0x00366628 | raw_le 1f2003d5 | nop
+vaddr 0x0036662c | file_off 0x0036662c | raw_le 1f2003d5 | nop
+vaddr 0x00366630 | file_off 0x00366630 | raw_le 1f2003d5 | nop
+vaddr 0x00366634 | file_off 0x00366634 | raw_le 0001090b | add w0, w8, w9
+vaddr 0x00366638 | file_off 0x00366638 | raw_le f403002a | mov w20, w0
+vaddr 0x0036663c | file_off 0x0036663c | raw_le e00313aa | mov x0, x19
+vaddr 0x00366640 | file_off 0x00366640 | raw_le a70580d2 | mov x7, #0x2d
+vaddr 0x00366644 | file_off 0x00366644 | raw_le 9dbef897 | bl #0x1960b8
+vaddr 0x00366648 | file_off 0x00366648 | raw_le 1400140b | add w20, w0, w20
+vaddr 0x0036664c | file_off 0x0036664c | raw_le e003142a | mov w0, w20
+vaddr 0x00366650 | file_off 0x00366650 | raw_le b743fa17 | b #0x1f752c
+vaddr 0x00366654 | file_off 0x00366654 | raw_le 491c0090 | adrp x9, #0x6ee000
+vaddr 0x00366658 | file_off 0x00366658 | raw_le 294d1a91 | add x9, x9, #0x693
+vaddr 0x0036665c | file_off 0x0036665c | raw_le 1f0009eb | cmp x0, x9
+
+--- [10] Caller 0x017a3de8..0x017a3e18 (LOAD[vaddr 0x017a0000..0x017b0000, file_off 0x016c0000..0x016d0000, RX]) ---
+vaddr 0x017a3de8 | file_off 0x016c3de8 | raw_le e6fdff17 | b #0x17a3580
+vaddr 0x017a3dec | file_off 0x016c3dec | raw_le ffc302d1 | sub sp, sp, #0xb0
+vaddr 0x017a3df0 | file_off 0x016c3df0 | raw_le 5daca817 | b #0x1cef64
+vaddr 0x017a3df4 | file_off 0x016c3df4 | raw_le ff8303d1 | sub sp, sp, #0xe0
+vaddr 0x017a3df8 | file_off 0x016c3df8 | raw_le 4646aa17 | b #0x235710
+vaddr 0x017a3dfc | file_off 0x016c3dfc | raw_le 99a45d15 | b #0x6f0d060
+vaddr 0x017a3e00 | file_off 0x016c3e00 | raw_le aec8a717 | b #0x1960b8
+vaddr 0x017a3e04 | file_off 0x016c3e04 | raw_le fd7bbda9 | stp x29, x30, [sp, #-0x30]!
+vaddr 0x017a3e08 | file_off 0x016c3e08 | raw_le e00701a9 | stp x0, x1, [sp, #0x10]
+vaddr 0x017a3e0c | file_off 0x016c3e0c | raw_le e21300f9 | str x2, [sp, #0x20]
+vaddr 0x017a3e10 | file_off 0x016c3e10 | raw_le e10308aa | mov x1, x8
+vaddr 0x017a3e14 | file_off 0x016c3e14 | raw_le 1bfdff97 | bl #0x17a3280

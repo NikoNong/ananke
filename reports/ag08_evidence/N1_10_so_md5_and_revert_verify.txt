@@ -1,0 +1,27 @@
+=== AG08 N1.10 & 工单 05 N4.3/N4.4: 4 SO VARIANTS MD5, REVERT VERIFICATION & FULL-FILE BYTE DIFF AUDIT ===
+Baseline so/libeuropean-war-6w.so       : md5=4e44472909398fe43dc3e78858adcd5a | size=36404778 bytes
+Single Patch ① (SwapArea Modes 4 & 5)   : md5=31d1f7e026af5274aa3b20465a85ff76 | revert_01.py -> 4e44472909398fe43dc3e78858adcd5a (matches_baseline=True)
+Single Patch ② (TownVisual 512/2048/8)  : md5=c9bfcc407891f3bc06059328481b8fc3 | revert_02.py -> 4e44472909398fe43dc3e78858adcd5a (matches_baseline=True)
+Single Patch ③ (Map Facing Overlay)     : md5=f7c98fc1ba42b0b96949ad5ed74e70d2 | revert_03.py -> 4e44472909398fe43dc3e78858adcd5a (matches_baseline=True)
+Combined ①+②+③ (combined_123)           : md5=e4b1faa6f1215d165d278937d85bb929 | sha256=2d3bfce0e586c569d26890d763a72bc7ffaa5d5eae7857e90067c48e00b04a08
+Combined Revert (③ -> ② -> ①)           : md5=4e44472909398fe43dc3e78858adcd5a (matches_baseline=True)
+Combined Revert (① -> ② -> ③)           : md5=4e44472909398fe43dc3e78858adcd5a (matches_baseline=True)
+
+--- Registered Patch Address Intervals & Full-File 36,404,778-Byte Diff Audit ---
+Total registered chunks                 : 11 (pairwise disjoint=True)
+Total registered window span            : 1200 bytes (①=688 B, ②=88 B, ③=424 B)
+Actual changed bytes vs baseline        : 1040 bytes (①=590 B, ②=56 B, ③=394 B; zero bytes inside assembled instructions stay 0x00)
+Out-of-range changed bytes              : 0
+
+--- 5-Fold Code Cave Zero & Non-Occupancy Proof Summary ---
+Cave ① (0x08195400..0x081956ac, file_off 0x02299400..0x022996ac, 684 B):
+  segment=LOAD[vaddr 0x08180000..0x0819ec4d, file_off 0x02284000..0x022a2c4d, RX]
+  zero_bytes=684/684, reloc_hits=0, sym_overlaps=0, fde_overlaps=0 (checked 21709 FDEs, prev_fde=0x006e5c64..0x006e5cc4), branch_adr_hits=0 (scanned 5322534 RX insns)
+Cave ② (0x01e9e4c4..0x01e9e500, file_off 0x0191e4c4..0x0191e500, 60 B):
+  segment=LOAD[vaddr 0x01e90000..0x01ea0000, file_off 0x01910000..0x01920000, RX]
+  zero_bytes=60/60, reloc_hits=0, sym_overlaps=0, fde_overlaps=0 (checked 21709 FDEs, prev_fde=0x006e5c64..0x006e5cc4), branch_adr_hits=0 (scanned 5322534 RX insns)
+Cave ③ (0x01f18000..0x01f181a4, file_off 0x01990000..0x019901a4, 420 B):
+  segment=LOAD[vaddr 0x01f10000..0x01f30000, file_off 0x01988000..0x019a8000, RX]
+  zero_bytes=420/420, reloc_hits=0, sym_overlaps=0, fde_overlaps=0 (checked 21709 FDEs, prev_fde=0x006e5c64..0x006e5cc4), branch_adr_hits=0 (scanned 5322534 RX insns)
+Patch ③ R+W Buffer (0x01f32000..0x01f33000, 4096 B .bss tail): segment=LOAD[vaddr 0x01f30000..0x01f34000, file_off 0x019a8000..0x019ac000, RW]
+OVERALL_SO_REVERT_AND_DIFF_VERDICT      : 通过

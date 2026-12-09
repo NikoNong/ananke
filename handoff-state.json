@@ -126,7 +126,7 @@
         "reports/layout_gate_5ratios/gate_report.json",
         "reports/active_ui_texture_manifest.json"
       ],
-      "summary": "Fully reverted the 54 shared stock UI atlas overwrites (image_ui_hd/2/3.png 100% byte-identical to Purgatory 12.5 for crisp Settings, loading bar, back arrow & close X), kept bespoke frame_general_photo.png, 18 ui/ad124 PNGs, and 6 active main-menu image/ananke/ui PNGs (0 dead UI files); converted local-save & backup modals to crisp stock 9-slice frames with high-contrast ink & symmetric 124px title/close clearance; fixed campaign_luck_toolbar=征    召 & form_generalshop lbl_name width=224 clipped=true; 40/40 5-ratio checks PASS (16:9, 20:9, 4:3, 3:2, 16:10); device validation pending."
+      "summary": "Fully reverted the 54 shared stock UI atlas overwrites (image_ui_hd/2/3.png byte-identical to Purgatory 12.5 for crisp Settings, loading bar, back arrow & close X), kept bespoke frame_general_photo.png, 18 ui/ad124 PNGs, and 6 active main-menu image/ananke/ui PNGs (0 dead UI files); converted local-save & backup modals to crisp stock 9-slice frames with high-contrast ink & symmetric 124px title/close clearance; fixed campaign_luck_toolbar=征    召 & form_generalshop lbl_name width=224 clipped=true; 40/40 5-ratio checks PASS (16:9, 20:9, 4:3, 3:2, 16:10); device validation pending."
     },
     "prequel48MissionsAnd10Conquests": {
       "status": "host_executed",
@@ -143,7 +143,7 @@
         "build/placeholders/",
         "reports/prequel_debug_hub.html"
       ],
-      "summary": "Chronicles Option B 4 major groups (201-204) + 12 chapters (201-212, 48 stages 28001-28048) & 10 Ancient Conquests (101-110, BC 1185 青铜落日..AD 395 东西分治) PREPENDED before stock Id=1; 10 binary-rewritten conquest101..110.btl mapping 1-to-1 ancient polities 2001-2091 onto conquest1.btl geographic slots with 410-row 100%-covering ConquerCountrySettings (Camp 1/2 + LeaderId 59001-59097 for featured polities, Camp=0 for background), 91 circular 46x46 ancient flags (image_flags_ananke.png + XML + image_resource.xml), def_tacticalmap.xml id=101..110, cleaned 2072-2076 polity names, and 84 EW6GRD1-sealed files (0 json_e touched, 0 Hangul)."
+      "summary": "Chronicles Option B 4 major groups (201-204) + 12 chapters (201-212, 48 stages 28001-28048) & 10 Ancient Conquests (101-110, BC 1185 青铜落日..AD 395 东西分治) PREPENDED before stock Id=1; 10 binary-rewritten conquest101..110.btl mapping 1-to-1 ancient polities 2001-2091 onto conquest1.btl geographic slots with 410-row full-covering ConquerCountrySettings (Camp 1/2 + LeaderId 59001-59097 for featured polities, Camp=0 for background), 91 circular 46x46 ancient flags (image_flags_ananke.png + XML + image_resource.xml), def_tacticalmap.xml id=101..110, cleaned 2072-2076 polity names, and 84 EW6GRD1-sealed files (0 json_e touched, 0 Hangul)."
     },
     "installerAndSignedApk": {
       "status": "host_executed",
@@ -172,12 +172,12 @@
       "installerAlpha3Apk": {
         "path": "build/dist/ANANKE-Installer-1.0.0-alpha3.apk",
         "bytes": 258712826,
-        "sha256": "768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73",
+        "sha256": "f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5",
         "outerZipBytes": 258712990,
-        "outerZipSHA256": "75262daba684c1d8964aaac39533a9267c34627e99fa0b89f33009be210e2c94",
+        "outerZipSHA256": "bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe",
         "applicationId": "cn.lucian.ananke.installer",
         "applicationLabel": "ANANKE Installer",
-        "versionCode": 10003,
+        "versionCode": 10004,
         "versionName": "1.0.0-alpha3"
       },
       "gameAlpha3Apk": {
@@ -198,12 +198,12 @@
         "sha256": "3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002"
       },
       "completeProjectArchive": {
-        "path": "build/dist/ANANKE-Project-Source-1.0.0-alpha3.zip",
+        "path": "build/dist/ANANKE-Complete-Project-1.0.0-alpha3.zip",
         "reportPath": "reports/complete_project_package_report.json",
         "passwordProtected": false,
         "containsPrivateKeys": false
       },
-      "summary": "Dual-Tab warm-parchment ANANKE Installer (258,712,826 B, versionCode 10003, 0 Crownless/TMZL residue in source or DEX, 11.5 GB check, SAF export/restore APK, cross-app SaveBridge with content-based YSAE/CWS1 detection & SAF pre-import backup + one-click rollback, PBKDF2/AES-GCM signing identity backup/restore, runtime diagnostics ZIP export) and host-synthesized ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B, v1+v2+v3 signed, 16KB aligned, reverted stock UI atlases, crisp 9-slice save/backup modals, Option B 10 rewritten ancient conquests + 91 flags + 7 native ARM64 fixes) passed all 8 verification suites including Alpha 2 Gate 6 and Java unit tests on host; real-phone runtime testing pending user side-load validation."
+      "summary": "Dual-Tab warm-parchment ANANKE Installer (258,712,826 B, versionName 1.0.0-alpha3, versionCode 10004 rebuilt on rotated dev cert bf3ccdb5..., 0 Crownless/TMZL residue, 11.5 GB check, SAF export/restore APK, cross-app SaveBridge with content-based YSAE/CWS1 detection & SAF pre-import backup + one-click rollback, PBKDF2/AES-GCM signing identity backup/restore, runtime diagnostics ZIP export) and host-synthesized ANANKE-Game-1.0.0-alpha3.apk passed host verification suites; real-phone runtime testing pending user validation."
     },
     "releasePortalAndGithubPages": {
       "status": "host_executed",
@@ -223,8 +223,12 @@
         "docs/ag05_batch1/ANANKE_AG_05_批1_补查包.zip",
         "docs/ag05_batch1/SHA256SUMS.txt",
         "tools/publish_release.py",
-        "tools/scan_secrets.py"
-      ]
+        "tools/scan_secrets.py",
+        "docs/ag08_rework/ANANKE_AG_08_Rework.zip",
+        "docs/ag08_rework/SHA256SUMS.txt",
+        "tools/fix_and_verify_release_sha256sums.py"
+      ],
+      "reworkReleaseTag": "ag08-rework"
     },
     "ag05Batch1AndSecurityAudit_129": {
       "status": "host_executed",
@@ -247,6 +251,45 @@
       "device_validated": false,
       "assignedTo": "Google Antigravity",
       "summary": "Post-alpha3 milestone: rewrite all 48 campaign stage28001..28048.btl clones (currently cloned from stock stage10101.btl) into bespoke ancient battles matching ANANKE's 97 historical generals, 91 ancient polities, cities, terrain, and Grok 432 formal dialogues."
+    },
+    "ag08ReworkAndAuthorizedSoPatches_129": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "baseline129SoMd5": "4e44472909398fe43dc3e78858adcd5a",
+      "singlePatch01SoMd5": "31d1f7e026af5274aa3b20465a85ff76",
+      "singlePatch02SoMd5": "c9bfcc407891f3bc06059328481b8fc3",
+      "singlePatch03SoMd5": "f7c98fc1ba42b0b96949ad5ed74e70d2",
+      "combined123SoMd5": "e4b1faa6f1215d165d278937d85bb929",
+      "libgreenboxSoMd5": "a4d433f6c08235c8616e95a50129ce55",
+      "libew6buffSoMd5": "ccd5b49294dbf08b7b774d89382a983d",
+      "pursuitN8Implemented": false,
+      "n11MainMenuHookAppliedToSo": false,
+      "reworkPackage": {
+        "path": "build/dist/ANANKE_AG_08_Rework.zip",
+        "bytes": 1201510,
+        "sha256": "657ac9d3b7150b65dd90af81c4439b91a9c9c67b82915cbcd084fcabf95cc4d0",
+        "sha256SumsBytes": 90,
+        "sha256SumsDigest": "cc0bd29e05f18f56d3b3b9e62c154aefd471b0fd858d352b6db27c7325430143"
+      },
+      "artifacts": [
+        "reports/AG08_自检表.csv",
+        "reports/AG08_N2_桩函数依据表.csv",
+        "reports/AG08_N1_4_六方向补证.md",
+        "reports/AG08_N3_2_补扫方案.md",
+        "reports/AG08_N5_指针标记分析.md",
+        "reports/AG08_N11_钩子审批单.md",
+        "reports/AG08_N1_8_layout覆盖路径.md",
+        "reports/AG08_N1_9_全解锁测试存档说明.md",
+        "reports/AG08_N1_10_补丁字节对照表.md",
+        "reports/AG08_N1_10_51项基线校验表.csv",
+        "so_patch/ANANKE88_SOPATCH_01.md",
+        "so_patch/ANANKE88_SOPATCH_02.md",
+        "so_patch/ANANKE88_SOPATCH_03.md",
+        "CHANGES.md",
+        "KEYS.md"
+      ],
+      "summary": "Completed Work Order 08 rework (N1.1-N1.11) and implemented + Unicorn-verified the 3 authorized Purgatory 12.9 native patches (Patch 01 SwapArea knockback Modes 4/5 + Scheme A 4 conditions, Patch 02 TownVisual 512/2048/Style 17..24->6..13, Patch 03 map-layer facing overlay hook; libgreenbox.so & libew6buff.so untouched; pursuit N8 unimplemented; N11 hook delivered as approval proposal only without modifying .so; runtime.gidx & 12.9 APK re-sign verified; 0 whole-file citations, 0 secret scan hits); phone validation pending Lucian testing per N1.9."
     }
   }
 }

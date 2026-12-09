@@ -1,0 +1,135 @@
+=== AG08 PATCH 01 & N1.6: UNICORN REAL libgreenbox.so + libeuropean-war-6w.so VERIFICATION LOG ===
+Stock libeuropean-war-6w.so MD5  : 4e44472909398fe43dc3e78858adcd5a
+Patch 01 libeuropean-war-6w.so   : 31d1f7e026af5274aa3b20465a85ff76
+Stock libgreenbox.so MD5 (0-mod) : a4d433f6c08235c8616e95a50129ce55
+Patch 01 Hook & Cave             : vaddr 0x0817c000 -> cave vaddr 0x08195400 (684 bytes)
+
+--- [Part 1] Pointer Tagging & Scheme-A Security Cases (N0.A#3 & N1.6.4) ---
+[T1] 0xB4 标记指针 + ReadPointer 去标记 + bit56=1 执行推开
+  预期值: ReadPointer=0x0000000060001b00, check=1(未位移), exec=1, [army+0xd0]=0xb400000060001b00(保留邻接表原生 0xB4 标记，无 bit56 残留)
+  实际值: ReadPointer=0x0000000060001b00, check=1(d0=0xb400000060001900), exec=1, [army+0xd0]=0xb400000060001b00
+  判定  : 通过
+[T2] bit 56 = 1（Lua_EW6SwapArea 传 dest|(1<<56), mode=2/3）
+  预期值: mode=2 返回 1 且 0 处数据区内存写入；mode=3 返回 1 并完成 1 格位移
+  实际值: mode=2 返回 1 (data_writes=0)；mode=3 返回 1
+  判定  : 通过
+[T3] bit 56 = 0（Lua mode=2 单格保持原版返回 0、双格半回旋返回 1；原生直调 mode=4/5 返回 1）
+  预期值: lua_1hex_m2=0, lua_2hex_caracole_m2=1, direct_m4=1, direct_m5=1
+  实际值: lua_1hex_m2=0, lua_2hex_caracole_m2=1, direct_m4=1, direct_m5=1
+  判定  : 通过
+[T4] MTE 0xB1 未去标记指针（bit 56=1 但高 7 位!=0，非 ReadPointer 返回）防误入模式 4/5
+  预期值: 回落原版 mode=2（单格不满足 2 格直线，返回 0，不误触发击退）
+  实际值: ret=0
+  判定  : 通过
+[T5] 非相邻格（距离 2 格）及未映射伪造地址 0x01000000deadbee0（零解引用安全拦截）
+  预期值: non_adjacent=0, unmapped_bogus=0（无内存访问异常）
+  实际值: non_adjacent=0, unmapped_bogus=0
+  判定  : 通过
+[T6] 空指针（army=0 / dest=0 / dest=0|(1<<56)）
+  预期值: null_army=0, null_dest=0, tagged_zero_dest=0
+  实际值: null_army=0, null_dest=0, tagged_zero_dest=0
+  判定  : 通过
+
+--- [Part 2] 工单 05 N5.5 全地形/建筑/海陆/舰船/无将领 18 组状态核验（详见 reports/offline/N5_case01..18.txt） ---
+[N5_case01] 平原 dir=0
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(340.0, 240.0), mov=14
+  判定  : 通过
+[N5_case02] 平原 dir=1
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(380.0, 270.0), mov=14
+  判定  : 通过
+[N5_case03] 平原 dir=2
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(420.0, 300.0), mov=14
+  判定  : 通过
+[N5_case04] 平原 dir=3
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(460.0, 330.0), mov=14
+  判定  : 通过
+[N5_case05] 平原 dir=4
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(500.0, 360.0), mov=14
+  判定  : 通过
+[N5_case06] 平原 dir=5
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(540.0, 390.0), mov=14
+  判定  : 通过
+[N5_case07] 地图边缘出界阻挡
+  预期值: null_nb=0, sentinel_m4=0, sentinel_m5=0
+  实际值: null_nb=0, m4=0, m5=0
+  判定  : 通过
+[N5_case08] 目的格有单位阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case09] 陆军推向岸边海格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case10] 离岸海域战舰推入海格
+  预期值: m4=1, m5=1
+  实际值: m4=1, m5=1, pos=(480.0, 440.0)
+  判定  : 通过
+[N5_case11] 河流格按陆地可推开且不扣行动力
+  预期值: m4=1, m5=1, mov=10
+  实际值: m4=1, m5=1, mov=10
+  判定  : 通过
+[N5_case12] 礁石格阻挡舰船与陆军
+  预期值: ship_m4=0, ship_m5=0, land_m4=0
+  实际值: ship_m4=0, ship_m5=0, land_m4=0
+  判定  : 通过
+[N5_case13] 城市(type=9)作为目的格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case14] 要塞(type=6)作为目的格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case15] 港口(type=3)作为目的格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case16] 舰船被推向陆地阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case17] 无将领部队正常推开
+  预期值: m4=1, m5=1
+  实际值: m4=1, m5=1
+  判定  : 通过
+[N5_case18] 不可通行地形(MoveCost<0)阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+
+--- [Part 3] 原版 vs 补丁① 模式 0–3（含半回旋 canCaracole）1,200 例逐返回值+全内存写入差分回归（工单 05 N4.2 / N5.5#2-3） ---
+[R1] 模式 0–3 原版 vs 补丁① 1,200 例返回值+内存写入集合逐例对比
+  预期值: 1200 例不一致数 = 0（含 canCaracole 2 格半回旋正向命中与模式 0/1 换位正向命中）
+  实际值: 总例数=1200, 不一致数=0, canCaracole 正向通过例=92, 模式 0/1 换位正向通过例=85
+  判定  : 通过
+
+--- [Part 4] Lua 层击退/撞击边界规则与 knockback.enabled 开关验证（直连 Unicorn 补丁①桥接） ---
+[L1] 平原近战命中未受阻 -> 推开 1 格、不撞击、不改朝向、不触发追击
+  预期值: pushed=True, slammed=False, facing_dir=4, pursuit_triggered=False
+  实际值: {'pushed': True, 'slammed': False, 'slam_dmg': 0, 'morale_delta': 0, 'pursuit_triggered': False, 'facing_dir': 4}
+  判定  : 通过
+[L2] 被挡才撞 -> 触发额外伤害与扣士气，且撞击不触发追击
+  预期值: pushed=False, slammed=True, slam_dmg=20, morale_delta=-1, pursuit_triggered=False
+  实际值: {'pushed': False, 'slammed': True, 'slam_dmg': 20, 'morale_delta': -1, 'pursuit_triggered': False, 'facing_dir': 4}
+  判定  : 通过
+[L3] 目标站在城市(9)/要塞(6)/港口(3)上 -> 不推也不撞
+  预期值: city=(False,False), fort=(False,False), port=(False,False)
+  实际值: city=(False,False), fort=(False,False), port=(False,False)
+  判定  : 通过
+[L4] 免疫目标（即使背后被挡）-> 连撞击也不吃
+  预期值: pushed=False, slammed=False, slam_dmg=0
+  实际值: {'pushed': False, 'slammed': False, 'slam_dmg': 0, 'morale_delta': 0, 'pursuit_triggered': False, 'facing_dir': 4}
+  判定  : 通过
+[L5] 配置开关 knockback.enabled = false -> 既不推也不撞
+  预期值: pushed=False, slammed=False
+  实际值: {'pushed': False, 'slammed': False, 'slam_dmg': 0, 'morale_delta': 0, 'pursuit_triggered': False, 'facing_dir': 4}
+  判定  : 通过
+
+OVERALL_PATCH01_UNICORN_VERDICT: 通过
