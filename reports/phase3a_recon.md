@@ -60,7 +60,7 @@
 | `ANANKE-1.0.0-alpha1-placeholder.apk` | `3,098,128,211` B (`2.885 GiB`) | **超出 2 GiB 上限（无法作为单个未分卷资产直传 GitHub Releases）** |
 | `ANANKE-Installer-1.0.0-alpha1.apk`（当前 / 合入 Grok 资源后） | `148.3 MiB` -> 加入新 UI/主菜单图后约 `220–450 MiB`（视保留分辨率与压缩格式而定） | 可作为单包直传 GitHub Releases |
 | `ANANKE-Full-Unlock-Test-Save-<ver>.zip` | `< 1 MiB` | 可作为单包直传 GitHub Releases |
-| `ANANKE-Complete-Project-With-Keystore-<ver>.zip`（不含 `vendor/`/`build/` 缓存，含工程与密钥，`***REMOVED***` 加密） | 原始约 `35.4 MiB`（含精简工程资料约 `< 100 MiB`） | 可作为单包直传 GitHub Releases |
+| `ANANKE-Complete-Project-<ver>.zip`（不含 `vendor/`/`build/` 缓存与签名私钥，普通 ZIP 归档） | 原始约 `35.4 MiB`（含精简工程资料约 `< 100 MiB`） | 可作为单包直传 GitHub Releases |
 | `vendor/grok_v2/` 原始目录分项 | `C2_主菜单精修` `867 MiB`（含 ORA 与 MP4），`A_UI视觉规范` `331 MiB`，`F_UI切图` `21.3 MiB`，`E_品牌` `8.3 MiB` | 合入构建包仅取运行时所需 PNG/文本/数据（不把 `.ora` 与预览图打包进 APK） |
 
 > **需规划决策**：因 GitHub Releases API 强制单文件 `< 2.00 GiB`，`ANANKE-Game-<ver>.apk`（~3.0 GB）与 `.apk.zip` 在物理上无法作为单个未分卷文件托管至 `github.com/NikoNong/ananke/releases`；需在进入构建发布前与用户明确确认托管策略（例如：直传 Installer + TestSave + Project 到 GitHub Releases，同时决定 `ANANKE-Game` 整包走外链/网盘镜像还是拆分/分卷托管）。

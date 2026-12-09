@@ -57,14 +57,14 @@
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip"
         },
         {
-          "filename": "ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip",
-          "label": "④ 完整工程源码 + 签名密钥包",
-          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：***REMOVED***）。",
+          "filename": "ANANKE-Complete-Project-1.0.0-alpha3.zip",
+          "label": "④ 完整工程源码包",
+          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（普通 ZIP 归档，不含签名私钥）。",
           "bytes": 22187094,
           "human_size": "21.16 MiB",
           "sha256": "4d3ffa65a53661bc403e4fd05db9f01904a4580d5ff1a25ab5b8b5f0f4191a22",
           "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip"
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Complete-Project-1.0.0-alpha3.zip"
         },
         {
           "filename": "SHA256SUMS.txt",
@@ -153,14 +153,14 @@
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip"
         },
         {
-          "filename": "ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip",
-          "label": "④ 完整工程源码 + 签名密钥包",
-          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：***REMOVED***）。",
+          "filename": "ANANKE-Complete-Project-1.0.0-alpha2.zip",
+          "label": "④ 完整工程源码包",
+          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（普通 ZIP 归档，不含签名私钥）。",
           "bytes": 22198862,
           "human_size": "21.17 MiB",
           "sha256": "d0f9195381af6ce2edeb3b0dcf6f2b043aa62298b881f828eb9e1bf6e46fe061",
           "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip"
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/ANANKE-Complete-Project-1.0.0-alpha2.zip"
         },
         {
           "filename": "SHA256SUMS.txt",
@@ -213,7 +213,7 @@
         "完成 Purgatory 12.5 基底 ARM64 原生引擎重链（574 钩点、16KB 页对齐、v1+v2+v3 签名），严格剥离国策、active92 战法、快捷栏、手动 UI 缩放与 27401–27964 关卡。",
         "全面修复 12.5 内置粗体字库缺字问题：重建 noto_black_cn.otf 与 noto_black_tw.otf，自动化字形门禁实测 3,442 中文字形 + 104 英文字符 0 缺字。",
         "正式合入 Grok v2 首期美术与逐章短文本：纯英文透明底 Logo、14 套分层时代动态主菜单、99 张 UI 切图、首章 6 将立绘、3 枚迈锡尼兵种与 12 章 48 关 432 条对白 + 97 名将短传，同时完整保留原版 52 章 437 关与双轨王国会战读档（conquest<ID>.sav + mcs1–6.sav）。",
-        "新增 classes7.dex SAF 存档桥梁与主界面右下角纯图标双圆钮本地存档弹窗（自由选路径提取/导入、导入前自选路径备份确认与异常自动回滚），严禁测试存档内置正式包并独立提供全解锁测试档与加密完整工程包。"
+        "新增 classes7.dex SAF 存档桥梁与主界面右下角纯图标双圆钮本地存档弹窗（自由选路径提取/导入、导入前自选路径备份确认与异常自动回滚），严禁测试存档内置正式包并独立提供全解锁测试档与完整工程源码包。"
       ],
       "assets": [
         {
@@ -247,14 +247,14 @@
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip"
         },
         {
-          "filename": "ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip",
-          "label": "④ 完整工程源码 + 签名密钥包",
-          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：***REMOVED***）。",
+          "filename": "ANANKE-Complete-Project-1.0.0-alpha1.zip",
+          "label": "④ 完整工程源码包",
+          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（普通 ZIP 归档，不含签名私钥）。",
           "bytes": 22152911,
           "human_size": "21.13 MiB",
           "sha256": "a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e",
           "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip"
+          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Complete-Project-1.0.0-alpha1.zip"
         },
         {
           "filename": "SHA256SUMS.txt",

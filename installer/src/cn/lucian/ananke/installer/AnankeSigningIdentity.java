@@ -30,7 +30,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 /**
  * Local ANANKE signing keypair management + PBKDF2-HMAC-SHA256 + AES-256-GCM encrypted backup/restore.
- * Migrates seamlessly from legacy ananke-local-signer.p12 if present. Pure Java (zero android.* imports).
+ * Pure Java (zero android.* imports).
  */
 public final class AnankeSigningIdentity {
     static final byte[] BACKUP_MAGIC = "ANANKKEY".getBytes(StandardCharsets.US_ASCII);
@@ -82,13 +82,13 @@ public final class AnankeSigningIdentity {
             return buildValidatedIdentity(pkcs8, certDer);
         }
         if (legacyP12File != null && legacyP12File.isFile()) {
-            AnankeCertBinder.SignerIdentity legacy = AnankeCertBinder.loadFromKeystore(
-                    legacyP12File, "ananke_local", "***REMOVED***".toCharArray(), "***REMOVED***".toCharArray());
-            byte[] pkcs8 = legacy.privateKey.getEncoded();
-            byte[] certDer = legacy.certificate.getEncoded();
-            Restored migrated = buildRestored(pkcs8, certDer);
-            installBackup(identityDir, migrated);
-            return new AnankeSigningIdentity(migrated.privateKey, migrated.certificate, migrated.pkcs8Bytes, migrated.certDerBytes);
+            if (!allowCreate) {
+                throw new IOException(
+                        "检测到早期 alpha1/alpha2 遗留的旧版本地签名文件（已退役）。请先导出游戏存档备份，卸载旧版 ANANKE 游戏本体后重新生成并导回存档。");
+            }
+            // Retire obsolete alpha1/alpha2 sandbox p12 file without fixed password literal
+            //noinspection ResultOfMethodCallIgnored
+            legacyP12File.delete();
         }
         if (!allowCreate) {
             throw new IOException(

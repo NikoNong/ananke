@@ -47,8 +47,6 @@ public final class AnankeCertBinder {
     private static final byte[] SLOT = "PUF82_DEVICE_INDEX_PUBLIC_KEY___".getBytes(StandardCharsets.US_ASCII);
     private static final String ORIGINAL_CERT = "6bd00cb101c71c0287a64652dc8e1f53f0074e0c570368ea928060ac47cd9ab0";
     private static final String ENVELOPE_SHA = "b2ae7b09de1f44aefa1a6ef48bcb709326d3e8fefceba70654627d8bd42a8433";
-    private static final char[] LOCAL_PASS = "***REMOVED***".toCharArray();
-    private static final String LOCAL_ALIAS = "ananke_local";
 
     public static final class SignerIdentity {
         public final PrivateKey privateKey;
@@ -283,30 +281,6 @@ public final class AnankeCertBinder {
         return new SignerIdentity(key, cert);
     }
 
-    public static SignerIdentity loadOrCreateLocalSigner(File p12File) throws Exception {
-        if (p12File.isFile()) {
-            try {
-                return loadFromKeystore(p12File, LOCAL_ALIAS, LOCAL_PASS, LOCAL_PASS);
-            } catch (Exception ignored) {
-                p12File.delete();
-            }
-        }
-        KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
-        kpg.initialize(2048, new SecureRandom());
-        KeyPair pair = kpg.generateKeyPair();
-        X509Certificate cert = createSelfSignedRsaCert(pair);
-        KeyStore ks = KeyStore.getInstance("PKCS12");
-        ks.load(null, null);
-        ks.setKeyEntry(LOCAL_ALIAS, pair.getPrivate(), LOCAL_PASS, new Certificate[] {cert});
-        File parent = p12File.getParentFile();
-        if (parent != null && !parent.exists()) {
-            parent.mkdirs();
-        }
-        try (FileOutputStream out = new FileOutputStream(p12File)) {
-            ks.store(out, LOCAL_PASS);
-        }
-        return new SignerIdentity(pair.getPrivate(), cert);
-    }
 
     static X509Certificate createSelfSignedRsaCert(KeyPair pair) throws Exception {
         // sha256WithRSAEncryption OID: 1.2.840.113549.1.1.11 + NULL

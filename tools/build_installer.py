@@ -60,7 +60,13 @@ def ensure_launcher_icon() -> None:
     img.save(icon_path, 'PNG')
 
 
+def require_ks_pass_env() -> None:
+    if not os.environ.get('ANANKE_KS_PASS'):
+        raise SystemExit('ERROR: Environment variable ANANKE_KS_PASS is required for keystore signing.')
+
+
 def ensure_dev_keystore() -> None:
+    require_ks_pass_env()
     KEYSTORE_PATH.parent.mkdir(parents=True, exist_ok=True)
     if KEYSTORE_PATH.exists():
         return
@@ -71,8 +77,8 @@ def ensure_dev_keystore() -> None:
         '-keyalg', 'RSA',
         '-keysize', '2048',
         '-validity', '10000',
-        '-storepass', '***REMOVED***',
-        '-keypass', '***REMOVED***',
+        '-storepass:env', 'ANANKE_KS_PASS',
+        '-keypass:env', 'ANANKE_KS_PASS',
         '-dname', 'CN=ANANKE Dev, OU=Engineering, O=ANANKE, L=Unknown, ST=Unknown, C=XX',
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -345,8 +351,8 @@ def run_build(out_apk: Path) -> dict:
         '--min-sdk-version', '26',
         '--ks', str(KEYSTORE_PATH),
         '--ks-key-alias', 'ananke_dev',
-        '--ks-pass', 'pass:***REMOVED***',
-        '--key-pass', 'pass:***REMOVED***',
+        '--ks-pass', 'env:ANANKE_KS_PASS',
+        '--key-pass', 'env:ANANKE_KS_PASS',
         '--out', str(out_apk),
         str(aligned_apk),
     ])
@@ -364,7 +370,7 @@ def run_build(out_apk: Path) -> dict:
 
     assert "package: name='cn.lucian.ananke.installer'" in badging
     assert "application-label:'ANANKE Installer'" in badging
-    assert "versionCode='10003'" in badging
+    assert "versionCode='10004'" in badging
     assert "versionName='1.0.0-alpha3'" in badging
 
     apk_sha = sha256_file(out_apk)
@@ -384,7 +390,7 @@ def run_build(out_apk: Path) -> dict:
         'applicationId': 'cn.lucian.ananke.installer',
         'applicationLabel': 'ANANKE Installer',
         'versionName': '1.0.0-alpha3',
-        'versionCode': '10003',
+        'versionCode': '10004',
         'dexCount': len(dex_files),
         'dexFiles': [d.name for d in dex_files],
         'payload': payload_info,

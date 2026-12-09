@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="cn.lucian.ananke.installer"
-    android:versionCode="10003"
+    android:versionCode="10004"
     android:versionName="1.0.0-alpha3">
 
     <uses-sdk

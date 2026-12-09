@@ -43,8 +43,8 @@ ASSET_CATALOG = {
         "description": "含 12 章 48 关古典时代战役、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。",
     },
     "handoff_zip": {
-        "label": "④ 完整工程源码 + 签名密钥包",
-        "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：***REMOVED***）。",
+        "label": "④ 完整工程源码包",
+        "description": "含全量工程源码、原生模块、导表与构建脚本（普通 ZIP 归档，不含任何签名私钥文件）。",
     },
     "checksums": {
         "label": "⑤ SHA-256 完整校验清单",
@@ -88,7 +88,7 @@ def classify_asset(filename: str) -> dict:
         return ASSET_CATALOG["game_apk"]
     if "test-save" in low or "full-unlock" in low:
         return ASSET_CATALOG["save_zip"]
-    if "complete-project" in low or "keystore" in low:
+    if "complete-project" in low:
         return ASSET_CATALOG["handoff_zip"]
     return {"label": "Release Asset", "description": filename}
 
@@ -252,7 +252,7 @@ def build_release_body(entry: dict) -> str:
         "",
         "> **说明**：",
         f"> 1. 因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`{game_size_note}` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。",
-        "> 2. `ANANKE-Complete-Project-With-Keystore-*.zip` 解压密码为 `***REMOVED***`。",
+        "> 2. `ANANKE-Complete-Project-*.zip` 为普通 ZIP 工程源码归档（不含签名私钥）。",
         "> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。",
     ])
     return "\n".join(lines)

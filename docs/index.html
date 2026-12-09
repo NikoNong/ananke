@@ -511,12 +511,12 @@
     <section class="section">
       <h2 class="sec-heading">完整工程</h2>
       <p class="sec-desc">
-        包含 <span class="mono-inline">installer/</span>、ARM64 原生重链与解耦源码、史料导表管线、<span class="mono-inline">tools/</span> 构建与验证脚手架以及开发签名密钥库说明。
+        包含 <span class="mono-inline">installer/</span>、ARM64 原生重链与解耦源码、史料导表管线、<span class="mono-inline">tools/</span> 构建与验证脚手架（普通 ZIP 归档，不含任何签名私钥文件）。
       </p>
       <a class="btn-secondary" id="btn-project-dl" href="https://github.com/NikoNong/ananke/releases" target="_blank" rel="noopener">
-        下载完整工程与密钥
+        下载完整工程源码
       </a>
-      <p class="btn-caption" id="project-caption">加密 ZIP · 解压密码 ***REMOVED***</p>
+      <p class="btn-caption" id="project-caption">普通 ZIP 源码包 · 不含签名私钥</p>
     </section>
 
     <!-- 6. 个人全解锁存档 -->
@@ -747,7 +747,7 @@
       lines.push(
         "",
         `下载与版本归档：${pagesUrl || "https://nikonong.github.io/ananke/"}`,
-        "完整工程与密钥包解压密码：***REMOVED***（全解锁测试存档请在游戏主界面右下角本地存档图标直接导入）。"
+        "全解锁测试存档请在游戏主界面右下角本地存档图标直接导入。"
       );
       return lines.join("\n");
     }
@@ -877,9 +877,9 @@
           );
         }
 
-        setAnchor("btn-project-dl", projAsset, "下载完整工程与密钥");
+        setAnchor("btn-project-dl", projAsset, "下载完整工程源码");
         document.getElementById("project-caption").textContent = projAsset
-          ? `${fmtMB(projAsset.bytes)} · 加密 ZIP · 解压密码 ***REMOVED***`
+          ? `${fmtMB(projAsset.bytes)} · 普通 ZIP 源码包 · 不含签名私钥`
           : "完整工程交接包暂不可用";
 
         setAnchor("btn-save-dl", saveAsset, "下载全解锁测试存档");
