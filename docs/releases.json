@@ -32,7 +32,7 @@
           "description": "推荐安卓设备直接安装；双 Tab 卡片架构支持 Purgatory 12.5 离线合成、APK 另存/恢复、应用外存档互通与前备份回滚、更新签名加解密备份与诊断导出。",
           "bytes": 258712826,
           "human_size": "246.73 MiB",
-          "sha256": "768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73",
+          "sha256": "f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Installer-1.0.0-alpha3.apk"
         },
@@ -42,7 +42,7 @@
           "description": "推荐受浏览器限制无法直装 .apk 时下载；无压缩 ZIP 封装，解压即得 ANANKE-Installer APK。",
           "bytes": 258712990,
           "human_size": "246.73 MiB",
-          "sha256": "75262daba684c1d8964aaac39533a9267c34627e99fa0b89f33009be210e2c94",
+          "sha256": "bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Installer-1.0.0-alpha3.apk.zip"
         },
@@ -59,10 +59,10 @@
         {
           "filename": "ANANKE-Complete-Project-1.0.0-alpha3.zip",
           "label": "④ 完整工程源码包",
-          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（普通 ZIP 归档，不含签名私钥）。",
-          "bytes": 22187094,
-          "human_size": "21.16 MiB",
-          "sha256": "4d3ffa65a53661bc403e4fd05db9f01904a4580d5ff1a25ab5b8b5f0f4191a22",
+          "description": "含全量工程源码、原生模块、导表与构建脚本（普通 ZIP 归档，不含任何签名私钥文件）。",
+          "bytes": 22245972,
+          "human_size": "21.22 MiB",
+          "sha256": "f43fe974b0ac37febd8d262c539c11bd3a210a123b64f4fcdf5bcb05ae099126",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/ANANKE-Complete-Project-1.0.0-alpha3.zip"
         },
@@ -70,9 +70,9 @@
           "filename": "SHA256SUMS.txt",
           "label": "⑤ SHA-256 完整校验清单",
           "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
-          "bytes": 631,
-          "human_size": "631 B",
-          "sha256": "6b1267241055a38769a323ec25df8ed778a262bb7891341f59a55856efcde876",
+          "bytes": 518,
+          "human_size": "518 B",
+          "sha256": "0b4733cd101bca2580a64cc36e1d328073371c5ed6d47b77a5d4fe44e6686978",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha3/SHA256SUMS.txt"
         },
@@ -123,26 +123,6 @@
       ],
       "assets": [
         {
-          "filename": "ANANKE-Installer-1.0.0-alpha2.apk",
-          "label": "① ANANKE Installer (Android 安装器 APK)",
-          "description": "推荐安卓设备直接安装；选择原版 ttzl12.5_sign.apk.1 后于手机端本地合成并签发完整 16KB 页对齐 + v1/v2/v3 签名的 ANANKE 正式包。",
-          "bytes": 272209146,
-          "human_size": "259.60 MiB",
-          "sha256": "d8eeaa95dd5acd5b176e5994df05b523a38484be53f07d88a86d2b57000f0545",
-          "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/ANANKE-Installer-1.0.0-alpha2.apk"
-        },
-        {
-          "filename": "ANANKE-Installer-1.0.0-alpha2.apk.zip",
-          "label": "① 补充：ANANKE Installer (外层 ZIP)",
-          "description": "推荐受浏览器限制无法直装 .apk 时下载；无压缩 ZIP 封装，解压即得 ANANKE-Installer APK。",
-          "bytes": 272209310,
-          "human_size": "259.60 MiB",
-          "sha256": "255463c848dff884d9f55513b3547adf9a603ef34171cb8683a8e87a205216a8",
-          "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/ANANKE-Installer-1.0.0-alpha2.apk.zip"
-        },
-        {
           "filename": "ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
           "label": "③ 独立全解锁测试存档",
           "description": "含 12 章 48 关古典时代战役、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，请在游戏主界面右下角「本地存档」图标直接导入。",
@@ -155,10 +135,10 @@
         {
           "filename": "ANANKE-Complete-Project-1.0.0-alpha2.zip",
           "label": "④ 完整工程源码包",
-          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（普通 ZIP 归档，不含签名私钥）。",
-          "bytes": 22198862,
-          "human_size": "21.17 MiB",
-          "sha256": "d0f9195381af6ce2edeb3b0dcf6f2b043aa62298b881f828eb9e1bf6e46fe061",
+          "description": "含全量工程源码、原生模块、导表与构建脚本（普通 ZIP 归档，不含任何签名私钥文件）。",
+          "bytes": 22138717,
+          "human_size": "21.11 MiB",
+          "sha256": "0ab154196b4a2305a5dd04a609167e1295bc2482e006a079d49405b283122cec",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/ANANKE-Complete-Project-1.0.0-alpha2.zip"
         },
@@ -166,9 +146,9 @@
           "filename": "SHA256SUMS.txt",
           "label": "⑤ SHA-256 完整校验清单",
           "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
-          "bytes": 631,
-          "human_size": "631 B",
-          "sha256": "ac50ba8f8103fbf062f01932abd681c02bd8fd527cde6e0404503e67a767a48c",
+          "bytes": 314,
+          "human_size": "314 B",
+          "sha256": "bec8b1c181ea991d6719585528d77bfc50ba827a0fc09957241fe5b1900cd394",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha2/SHA256SUMS.txt"
         },
@@ -217,26 +197,6 @@
       ],
       "assets": [
         {
-          "filename": "ANANKE-Installer-1.0.0-alpha1.apk",
-          "label": "① ANANKE Installer (Android 安装器 APK)",
-          "description": "推荐安卓设备直接安装；选择原版 ttzl12.5_sign.apk.1 后于手机端本地合成并签发完整 16KB 页对齐 + v1/v2/v3 签名的 ANANKE 正式包。",
-          "bytes": 251131130,
-          "human_size": "239.50 MiB",
-          "sha256": "0f64412d0b751f9760b6894557ec9b7ec6c631d6940f926c679c395134b00af1",
-          "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Installer-1.0.0-alpha1.apk"
-        },
-        {
-          "filename": "ANANKE-Installer-1.0.0-alpha1.apk.zip",
-          "label": "① 补充：ANANKE Installer (外层 ZIP)",
-          "description": "推荐受浏览器限制无法直装 .apk 时下载；无压缩 ZIP 封装，解压即得 ANANKE-Installer APK。",
-          "bytes": 251131294,
-          "human_size": "239.50 MiB",
-          "sha256": "26c329a4e8ccde7f75be5ca56608e8b4a13dc35fa3930ee691ffa7cde1e8875a",
-          "hosted_on": "github_release",
-          "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Installer-1.0.0-alpha1.apk.zip"
-        },
-        {
           "filename": "ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
           "label": "③ 独立全解锁测试存档",
           "description": "含 12 章 48 关前传、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，请在游戏主界面右下角「本地存档」图标直接导入。",
@@ -249,10 +209,10 @@
         {
           "filename": "ANANKE-Complete-Project-1.0.0-alpha1.zip",
           "label": "④ 完整工程源码包",
-          "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（普通 ZIP 归档，不含签名私钥）。",
-          "bytes": 22152911,
-          "human_size": "21.13 MiB",
-          "sha256": "a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e",
+          "description": "含全量工程源码、原生模块、导表与构建脚本（普通 ZIP 归档，不含任何签名私钥文件）。",
+          "bytes": 22091725,
+          "human_size": "21.07 MiB",
+          "sha256": "f9e7cd5cd2c0768ace3f37e7d1b315dca954a48a500d00e459aef5cbe455b81d",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/ANANKE-Complete-Project-1.0.0-alpha1.zip"
         },
@@ -260,9 +220,9 @@
           "filename": "SHA256SUMS.txt",
           "label": "⑤ SHA-256 完整校验清单",
           "description": "包含全套构建产物（含 2.98 GiB 预合成游戏整包）的 SHA-256 哈希核验文本。",
-          "bytes": 631,
-          "human_size": "631 B",
-          "sha256": "bc45cf323049aa6c9556736cddb1e215ac01fbe3e0ce2b2cd613a8fd4d21a3ca",
+          "bytes": 314,
+          "human_size": "314 B",
+          "sha256": "c680cdefd280d71e3182f3d45b3159c5c5da8f1c69bd7b493fff7716059bd080",
           "hosted_on": "github_release",
           "download_url": "https://github.com/NikoNong/ananke/releases/download/v1.0.0-alpha1/SHA256SUMS.txt"
         },
