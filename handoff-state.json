@@ -6,7 +6,7 @@
     "Google Antigravity",
     "OpenAI Codex"
   ],
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-09",
   "statusScale": [
     "planned",
     "coded",
@@ -198,9 +198,10 @@
         "sha256": "3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002"
       },
       "completeProjectArchive": {
-        "path": "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip",
+        "path": "build/dist/ANANKE-Project-Source-1.0.0-alpha3.zip",
         "reportPath": "reports/complete_project_package_report.json",
-        "passwordProtected": true
+        "passwordProtected": false,
+        "containsPrivateKeys": false
       },
       "summary": "Dual-Tab warm-parchment ANANKE Installer (258,712,826 B, versionCode 10003, 0 Crownless/TMZL residue in source or DEX, 11.5 GB check, SAF export/restore APK, cross-app SaveBridge with content-based YSAE/CWS1 detection & SAF pre-import backup + one-click rollback, PBKDF2/AES-GCM signing identity backup/restore, runtime diagnostics ZIP export) and host-synthesized ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B, v1+v2+v3 signed, 16KB aligned, reverted stock UI atlases, crisp 9-slice save/backup modals, Option B 10 rewritten ancient conquests + 91 flags + 7 native ARM64 fixes) passed all 8 verification suites including Alpha 2 Gate 6 and Java unit tests on host; real-phone runtime testing pending user side-load validation."
     },
@@ -208,6 +209,7 @@
       "status": "host_executed",
       "repo": "NikoNong/ananke",
       "tag": "v1.0.0-alpha3",
+      "auditReleaseTag": "ag05-batch1-audit",
       "pagesUrl": "https://nikonong.github.io/ananke/",
       "githubSingleAssetCapBytes": 2147483648,
       "oversizedAssets": [
@@ -217,8 +219,28 @@
       "artifacts": [
         "docs/index.html",
         "docs/releases.json",
-        "tools/publish_release.py"
+        "docs/phase0/read.html",
+        "docs/ag05_batch1/ANANKE_AG_05_批1_补查包.zip",
+        "docs/ag05_batch1/SHA256SUMS.txt",
+        "tools/publish_release.py",
+        "tools/scan_secrets.py"
       ]
+    },
+    "ag05Batch1AndSecurityAudit_129": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "baseline129SoMd5": "4e44472909398fe43dc3e78858adcd5a",
+      "baseline129SoModified": false,
+      "batch1Package": {
+        "path": "build/dist/ANANKE_AG_05_批1_补查包.zip",
+        "releaseMirrorName": "ANANKE_AG_05_Batch1_Audit.zip",
+        "bytes": 28813046,
+        "sha256": "5b45581bdcf5971d8962ddeff5685eb53c967cf2c7509ed9435fe590ac17b42a",
+        "sha256SumsBytes": 194,
+        "sha256SumsDigest": "232da38f3edec48c40b0160decca733deb4c875c996c75556b6eab2b5539d002"
+      },
+      "summary": "Completed Work Order 05 Batch 1 forensic/offline audit + Work Orders 06 & 07 Option A security remediation on untouched Purgatory 12.9 baseline (51/51 MD5 OK, libeuropean-war-6w.so 0 bytes modified awaiting Lucian approval): rotated/externalized signing credentials, purged all exposed With-Keystore assets & rewrote git history, added recursive tools/scan_secrets.py (0 key/password/token hits), delivered 34-row N0.B self-check CSV, N1-N15 reports, 105-row stub proof CSV, 6-map hex direction verification, N3 offline Lua suites, N5/N6/N7 .so pre-audit reports, N11 offline blend MAD & 8B hook request, N12/N13/N14/N15 evidence, and published to GitHub Release ag05-batch1-audit & Pages."
     },
     "campaign48BtlAuthenticRewrite": {
       "status": "planned",

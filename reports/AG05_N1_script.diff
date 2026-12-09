@@ -1,0 +1,329 @@
+--- a/tests/offline_harness/pack_129_roundtrip_apk.py
++++ b/tests/offline_harness/pack_129_roundtrip_apk.py
+@@ -64,13 +64,19 @@
+     return hashlib.blake2b(data, digest_size=32).digest()
+ 
+ 
+-def extract_cert_der_from_keystore(ks_path: Path, alias: str, store_pass: str) -> tuple[bytes, bytes]:
+-    """用 keytool + openssl 提取证书 DER 与私钥 DER（仅用于派生本地 runtime.gidx 绑定密钥）。"""
++def require_ks_pass_env() -> None:
++    if not os.environ.get("ANANKE_KS_PASS"):
++        raise SystemExit("ERROR: Environment variable ANANKE_KS_PASS is required for keystore access.")
++
++
++def extract_cert_der_from_keystore(ks_path: Path, alias: str) -> tuple[bytes, bytes]:
++    """用 keytool (-storepass:env ANANKE_KS_PASS) 提取证书 DER（用于派生本地 runtime.gidx 绑定标识）。"""
++    require_ks_pass_env()
+     cert_der = subprocess.check_output([
+         "keytool", "-exportcert",
+         "-keystore", str(ks_path),
+         "-alias", alias,
+-        "-storepass", store_pass,
++        "-storepass:env", "ANANKE_KS_PASS",
+     ], stderr=subprocess.DEVNULL)
+     # Derive deterministic local Ed25519 seed for runtime.gidx (matches AnankeCertBinder structure)
+     seed = hashlib.sha256(b"PUF82 local index signing v1\x00" + cert_der).digest()
+@@ -192,7 +198,6 @@
+     ap.add_argument("--cert-envelope", type=Path, default=ROOT / "build/toolchain/guard/certificate-envelope.bin")
+     ap.add_argument("--keystore", type=Path, default=ROOT / "build/keystore/ananke-dev.jks")
+     ap.add_argument("--ks-alias", default="ananke_dev")
+-    ap.add_argument("--ks-pass", default="<REDACTED>")
+     ap.add_argument("--out-apk", type=Path, default=ROOT / "build/n1_roundtrip_129/ttzl12.9_roundtrip_signed.apk")
+     args = ap.parse_args()
+ 
+@@ -207,7 +212,8 @@
+             raise FileNotFoundError(f"Missing Step 1 round-tripped asset: {p}")
+         overrides[rel] = p.read_bytes()
+ 
+-    cert_der, local_ed_seed = extract_cert_der_from_keystore(args.keystore, args.ks_alias, args.ks_pass)
++    require_ks_pass_env()
++    cert_der, local_ed_seed = extract_cert_der_from_keystore(args.keystore, args.ks_alias)
+ 
+     print("=== N1 Step 2: Purgatory 12.9 Unmodified Round-Trip APK Build & Verify ===")
+     print(f"Stock APK      : {args.stock}")
+@@ -368,8 +374,8 @@
+         "--min-sdk-version", "26",
+         "--ks", str(args.keystore),
+         "--ks-key-alias", args.ks_alias,
+-        "--ks-pass", f"pass:{args.ks_pass}",
+-        "--key-pass", f"pass:{args.ks_pass}",
++        "--ks-pass", "env:ANANKE_KS_PASS",
++        "--key-pass", "env:ANANKE_KS_PASS",
+         "--out", str(args.out_apk),
+         str(aligned_apk),
+     ])
+
+--- a/tools/build_installer.py
++++ b/tools/build_installer.py
+@@ -60,7 +60,13 @@
+     img.save(icon_path, 'PNG')
+ 
+ 
++def require_ks_pass_env() -> None:
++    if not os.environ.get('ANANKE_KS_PASS'):
++        raise SystemExit('ERROR: Environment variable ANANKE_KS_PASS is required for keystore signing.')
++
++
+ def ensure_dev_keystore() -> None:
++    require_ks_pass_env()
+     KEYSTORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+     if KEYSTORE_PATH.exists():
+         return
+@@ -71,8 +77,8 @@
+         '-keyalg', 'RSA',
+         '-keysize', '2048',
+         '-validity', '10000',
+-        '-storepass', '<REDACTED>',
+-        '-keypass', '<REDACTED>',
++        '-storepass:env', 'ANANKE_KS_PASS',
++        '-keypass:env', 'ANANKE_KS_PASS',
+         '-dname', 'CN=ANANKE Dev, OU=Engineering, O=ANANKE, L=Unknown, ST=Unknown, C=XX',
+     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+ 
+@@ -345,8 +351,8 @@
+         '--min-sdk-version', '26',
+         '--ks', str(KEYSTORE_PATH),
+         '--ks-key-alias', 'ananke_dev',
+-        '--ks-pass', 'pass:<REDACTED>',
+-        '--key-pass', 'pass:<REDACTED>',
++        '--ks-pass', 'env:ANANKE_KS_PASS',
++        '--key-pass', 'env:ANANKE_KS_PASS',
+         '--out', str(out_apk),
+         str(aligned_apk),
+     ])
+@@ -364,7 +370,7 @@
+ 
+     assert "package: name='cn.lucian.ananke.installer'" in badging
+     assert "application-label:'ANANKE Installer'" in badging
+-    assert "versionCode='10003'" in badging
++    assert "versionCode='10004'" in badging
+     assert "versionName='1.0.0-alpha3'" in badging
+ 
+     apk_sha = sha256_file(out_apk)
+@@ -384,7 +390,7 @@
+         'applicationId': 'cn.lucian.ananke.installer',
+         'applicationLabel': 'ANANKE Installer',
+         'versionName': '1.0.0-alpha3',
+-        'versionCode': '10003',
++        'versionCode': '10004',
+         'dexCount': len(dex_files),
+         'dexFiles': [d.name for d in dex_files],
+         'payload': payload_info,
+
+--- a/tools/package_complete_project.py
++++ b/tools/package_complete_project.py
+@@ -1,128 +1,104 @@
+ #!/usr/bin/env python3
+-"""Package ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip encrypted with password '<REDACTED>'."""
++"""Package ANANKE-Complete-Project-<ver>.zip as an unencrypted archive with zero key files or secrets."""
+ from __future__ import annotations
+ 
++import argparse
+ import hashlib
+ import json
+-import os
+ import re
+ import shutil
+ import subprocess
++import zipfile
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-OUT_ZIP = ROOT / "build/dist/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip"
++DEFAULT_OUT_ZIP = ROOT / "build/dist/ANANKE-Complete-Project-1.0.0-alpha3.zip"
+ STAGE_DIR = ROOT / "build/project_package_stage"
+-KEYSTORE_SRC = ROOT / "build/keystore/ananke-dev.jks"
+ REPORT_OUT = ROOT / "reports/complete_project_package_report.json"
+ 
+-ZIP_PASSWORD = "<REDACTED>"
+-
+ EXCLUDE_TOP = {
+-    "vendor", "baselines", "build", ".git", ".gemini", ".cache", ".gradle", ".android",
++    "vendor", "baselines", "build", ".git", ".gemini", ".cache", ".gradle", ".android", "upload",
+     ".bashrc", ".profile", ".bash_logout", ".sudo_as_admin_successful", ".config", ".local", ".ssh",
+ }
++FORBIDDEN_KEY_EXTS = (".jks", ".p12", ".keystore", ".pem", ".seed", ".pk8", ".pfx")
+ SECRET_PATTERNS = (
+     re.compile(rb"ghp_[A-Za-z0-9]{20,}"),
++    re.compile(rb"github_pat_[A-Za-z0-9_]{20,}"),
+     re.compile(rb"resource_ed25519\.seed_raw_bytes"),
+ )
+ 
+ 
+-def scan_no_secrets(path: Path) -> None:
++def scan_no_secrets_or_keys(path: Path) -> None:
++    low = path.name.lower()
++    if low.endswith(FORBIDDEN_KEY_EXTS):
++        raise AssertionError(f"Forbidden key file staged: {path}")
+     raw = path.read_bytes()
++    if raw[:4] in (b"\xfe\xed\xfe\xed", b"\xce\xce\xce\xce"):
++        raise AssertionError(f"Forbidden keystore header detected: {path}")
+     for pat in SECRET_PATTERNS:
+         if pat.search(raw):
+-            raise AssertionError(f"Secret leakage detected in staged file: {path}")
+-    # Also verify raw seed hex or PAT token not present
+-    if b"ghp_" in raw:
+-        # Ensure we only permit documented redlines or never literal 36+ char token
+-        for m in re.finditer(rb"ghp_[A-Za-z0-9_]+", raw):
+-            if len(m.group(0)) >= 20:
+-                raise AssertionError(f"GitHub PAT token detected in {path}")
++            raise AssertionError(f"Secret token pattern detected in staged file: {path}")
+ 
+ 
+-def package_project(out_zip: Path = OUT_ZIP, report_path: Path = REPORT_OUT) -> dict:
+-    if not KEYSTORE_SRC.is_file():
+-        raise FileNotFoundError(f"Missing keystore: {KEYSTORE_SRC}")
++def package_project(out_zip: Path = DEFAULT_OUT_ZIP, report_path: Path = REPORT_OUT) -> dict:
+     if STAGE_DIR.exists():
+         shutil.rmtree(STAGE_DIR)
+     STAGE_DIR.mkdir(parents=True, exist_ok=True)
+ 
+     copied_files = 0
+     for item in sorted(ROOT.iterdir()):
+-        if item.name in EXCLUDE_TOP:
++        if item.name in EXCLUDE_TOP or item.is_symlink():
+             continue
+         dst = STAGE_DIR / item.name
+         if item.is_dir():
+-            for p in sorted(item.rglob("*")):
+-                if p.is_file():
+-                    rel_parts = p.relative_to(ROOT).parts
+-                    if any(x in ("__pycache__", ".cache") for x in rel_parts) or p.suffix in (".pyc", ".o", ".elf", ".so"):
+-                        continue
+-                    out_p = STAGE_DIR / p.relative_to(ROOT)
+-                    out_p.parent.mkdir(parents=True, exist_ok=True)
+-                    shutil.copy2(p, out_p)
+-                    scan_no_secrets(out_p)
+-                    copied_files += 1
++            for p_sub in sorted(item.rglob("*")):
++                if p_sub.is_symlink() or not p_sub.is_file():
++                    continue
++                rel_parts = p_sub.relative_to(ROOT).parts
++                if any(x in ("__pycache__", ".cache", "keystore") for x in rel_parts):
++                    continue
++                if p_sub.suffix.lower() in (".pyc", ".o", ".elf", ".so") + FORBIDDEN_KEY_EXTS:
++                    continue
++                out_p = STAGE_DIR / p_sub.relative_to(ROOT)
++                out_p.parent.mkdir(parents=True, exist_ok=True)
++                shutil.copy2(p_sub, out_p)
++                scan_no_secrets_or_keys(out_p)
++                copied_files += 1
+         elif item.is_file():
++            if item.suffix.lower() in FORBIDDEN_KEY_EXTS or item.name == "KEYSTORE_README.txt":
++                continue
+             shutil.copy2(item, dst)
+-            scan_no_secrets(dst)
++            scan_no_secrets_or_keys(dst)
+             copied_files += 1
+-
+-    # Add keystore & password instructions
+-    ks_dir = STAGE_DIR / "keystore"
+-    ks_dir.mkdir(parents=True, exist_ok=True)
+-    shutil.copy2(KEYSTORE_SRC, ks_dir / "ananke-dev.jks")
+-    copied_files += 1
+-
+-    readme_txt = (
+-        "ANANKE 完整工程源码与签名密钥说明\n"
+-        "========================================\n"
+-        "解压密码: <REDACTED>\n\n"
+-        "签名密钥信息:\n"
+-        "  - 密钥文件: keystore/ananke-dev.jks\n"
+-        "  - Keystore 密码 (storepass): <REDACTED>\n"
+-        "  - Key 别名 (alias): ananke_dev\n"
+-        "  - Key 密码 (keypass): <REDACTED>\n\n"
+-        "说明:\n"
+-        "  1. 本归档不含云盘原包 (vendor/)、运行时构建缓存 (build/) 与个人凭证。\n"
+-        "  2. 传入原版 Purgatory 12.5 APK 后即可调用 tools/ 下脚本全量复现构建。\n"
+-    )
+-    (STAGE_DIR / "KEYSTORE_README.txt").write_text(readme_txt, encoding="utf-8")
+-    copied_files += 1
+ 
+     out_zip.parent.mkdir(parents=True, exist_ok=True)
+     if out_zip.exists():
+         out_zip.unlink()
+ 
+     subprocess.check_call(
+-        ["/usr/bin/zip", "-q", "-r", "-P", ZIP_PASSWORD, str(out_zip), "."],
++        ["/usr/bin/zip", "-q", "-r", str(out_zip), "."],
+         cwd=str(STAGE_DIR),
+     )
++    subprocess.check_call(["unzip", "-q", "-t", str(out_zip)], stdout=subprocess.DEVNULL)
+ 
+-    # Verify password works and wrong password fails
+-    subprocess.check_call(
+-        ["unzip", "-q", "-t", "-P", ZIP_PASSWORD, str(out_zip)],
+-        stdout=subprocess.DEVNULL,
+-    )
+-    wrong = subprocess.run(
+-        ["unzip", "-q", "-t", "-P", "wrongpassword_xyz", str(out_zip)],
+-        stdout=subprocess.DEVNULL,
+-        stderr=subprocess.DEVNULL,
+-    )
+-    assert wrong.returncode != 0, "Expected unzip to fail with wrong password!"
++    with zipfile.ZipFile(out_zip, "r") as zf:
++        for info in zf.infolist():
++            assert not (info.flag_bits & 0x1), f"Unexpected encrypted entry: {info.filename}"
++            assert not info.filename.startswith("keystore/"), f"Forbidden keystore dir: {info.filename}"
++            assert info.filename != "KEYSTORE_README.txt", "Forbidden KEYSTORE_README.txt"
++            assert not info.filename.lower().endswith(FORBIDDEN_KEY_EXTS), f"Forbidden key ext: {info.filename}"
+ 
+     shutil.rmtree(STAGE_DIR)
+ 
+     rep = {
+-        "schema": 1,
++        "schema": 2,
+         "status": "PASS",
+-        "path": str(out_zip.relative_to(ROOT)),
++        "path": str(out_zip.relative_to(ROOT)) if out_zip.is_relative_to(ROOT) else str(out_zip),
+         "bytes": out_zip.stat().st_size,
+         "sha256": hashlib.sha256(out_zip.read_bytes()).hexdigest(),
+         "filesPackaged": copied_files,
+-        "passwordVerified": True,
+-        "wrongPasswordRejected": True,
++        "encrypted": False,
++        "containsKeystore": False,
+         "secretsScannedZeroHits": True,
+     }
+     report_path.parent.mkdir(parents=True, exist_ok=True)
+@@ -132,4 +108,8 @@
+ 
+ 
+ if __name__ == "__main__":
+-    package_project()
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("--out", type=Path, default=DEFAULT_OUT_ZIP)
++    ap.add_argument("--report", type=Path, default=REPORT_OUT)
++    ns = ap.parse_args()
++    package_project(out_zip=ns.out, report_path=ns.report)
+
+--- a/tools/publish_release.py
++++ b/tools/publish_release.py
+@@ -43,8 +43,8 @@
+         "description": "含 12 章 48 关古典时代战役、10 大王国会战与 97 名将全解锁档案；严禁内置进正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。",
+     },
+     "handoff_zip": {
+-        "label": "④ 完整工程源码 + 签名密钥包",
+-        "description": "含全量工程源码、原生模块、导表与构建脚本及签名密钥（加密解压密码：<REDACTED>）。",
++        "label": "④ 完整工程源码包",
++        "description": "含全量工程源码、原生模块、导表与构建脚本（普通 ZIP 归档，不含任何签名私钥文件）。",
+     },
+     "checksums": {
+         "label": "⑤ SHA-256 完整校验清单",
+@@ -88,7 +88,7 @@
+         return ASSET_CATALOG["game_apk"]
+     if "test-save" in low or "full-unlock" in low:
+         return ASSET_CATALOG["save_zip"]
+-    if "complete-project" in low or "keystore" in low:
++    if "complete-project" in low:
+         return ASSET_CATALOG["handoff_zip"]
+     return {"label": "Release Asset", "description": filename}
+ 
+@@ -252,7 +252,7 @@
+         "",
+         "> **说明**：",
+         f"> 1. 因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`{game_size_note}` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。",
+-        "> 2. `ANANKE-Complete-Project-With-Keystore-*.zip` 解压密码为 `<REDACTED>`。",
++        "> 2. `ANANKE-Complete-Project-*.zip` 为普通 ZIP 工程源码归档（不含签名私钥）。",
+         "> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。",
+     ])
+     return "\n".join(lines)

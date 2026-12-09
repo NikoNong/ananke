@@ -531,54 +531,98 @@
       <p class="btn-caption" id="save-caption">ZIP 存档包 · 游戏内直接导入</p>
     </section>
 
-    <!-- 7. Purgatory 12.9 工程核查报告（Phase 0） -->
+    <!-- 7. Purgatory 12.9 工程核查报告（工单 05 批 1 补查包 & Phase 0） -->
     <section class="section" id="phase0-reports">
-      <h2 class="sec-heading">Purgatory 12.9 工程核查报告（Phase 0）</h2>
+      <h2 class="sec-heading">Purgatory 12.9 补查与安全整改（工单 05 批 1 / 06 / 07）</h2>
       <p class="sec-desc">
-        基于精确原版 <span class="mono-inline">Purgatory 12.9</span> 基底完成的工单 02 / 03 / 04 只读核查报告、三份兵种清单 CSV、离线验证脚手架与 29 项反汇编/XML 原始取证归档（零源码改动，等待拍板启动 Phase 1）。
+        基于精确原版 <span class="mono-inline">Purgatory 12.9</span> 基底完成的工单 05 批 1 全量补查包（含工单 06 / 07 密钥安全处置、34 项五态自检表、<span class="mono-inline">N1–N15</span> 全部专题报告、反汇编与离线混合/渲染对比图及预上传零机密扫描日志；<span class="mono-inline">libeuropean-war-6w.so</span> 保持 100% 原版零改动等待拍板）。
       </p>
       <div class="secondary-row" style="margin-top: 0;">
-        <a class="btn-secondary" href="https://github.com/NikoNong/ananke/releases/download/phase0-12.9-reports/ANANKE-12.9-Phase0-Reports-And-Evidence.zip" target="_blank" rel="noopener">
-          下载完整报告 + 取证归档 (.zip)
+        <a class="btn-secondary" href="ag05_batch1/ANANKE_AG_05_批1_补查包.zip" download="ANANKE_AG_05_批1_补查包.zip">
+          下载工单 05 批 1 补查包 (.zip)
         </a>
-        <a class="btn-secondary" href="https://github.com/NikoNong/ananke/releases/download/phase0-12.9-reports/ANANKE-12.9-Phase0-Reports-Only.zip" target="_blank" rel="noopener">
-          仅下载报告 + CSV + 脚本 (.zip)
+        <a class="btn-secondary" href="https://github.com/NikoNong/ananke/releases/download/ag05-batch1-audit/ANANKE_AG_05_Batch1_Audit.zip" target="_blank" rel="noopener">
+          GitHub Release 镜像 (.zip)
         </a>
       </div>
-      <p class="btn-caption">完整取证包 695.1 KB（含 29 份 .so/DEX/XML 原始 dump）· 轻量报告包 126.7 KB</p>
+      <p class="btn-caption">27.48 MB (28,813,046 B) · 108 份文件 · <a class="doc-link" href="ag05_batch1/SHA256SUMS.txt" download="SHA256SUMS.txt">SHA256SUMS.txt</a> · <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_batch1_preupload_scan.txt">零机密扫描日志</a></p>
 
       <ul class="bullet-list" style="margin-top: 18px;">
         <li>
-          <strong>工单 04 · 美术接入核查（N1.1–N1.18 + D1–D5 拍板项）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=AG04_N1_phase0.md">在线阅读</a> ·
-          <a class="doc-link" href="phase0/AG04_N1_phase0.md" download="AG04_N1_phase0.md">下载 AG04_N1_phase0.md</a>
-          <span class="doc-meta">（92.6 KB）</span>
+          <strong>批 1 总自检表（34 项，严格执行 N0.B 五态规范）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_自检表_批1.csv">在线查阅表格</a> ·
+          <a class="doc-link" href="phase0/ag05/AG05_自检表_批1.csv" download="AG05_自检表_批1.csv">下载 AG05_自检表_批1.csv</a>
         </li>
         <li>
-          <strong>工单 03 · 新机制核查（N1.1–N1.18）与三份兵种清单</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=AG03_N1_phase0.md">在线阅读</a> ·
-          <a class="doc-link" href="phase0/AG03_N1_phase0.md" download="AG03_N1_phase0.md">下载 AG03_N1_phase0.md</a>
-          <span class="doc-meta">（41.8 KB）</span><br />
-          <span class="doc-meta">清单 CSV：</span>
-          <a class="doc-link" href="phase0/lists/large_units.csv" download="large_units.csv">large_units.csv</a> ·
-          <a class="doc-link" href="phase0/lists/pursuit_units.csv" download="pursuit_units.csv">pursuit_units.csv</a> ·
-          <a class="doc-link" href="phase0/lists/knockback_units.csv" download="knockback_units.csv">knockback_units.csv</a>
+          <strong>安全整改（N1 + 工单 06 / 07）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N1_安全整改.md">N1 安全整改</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG06_安全处置.md">工单 06/07 处置</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG06_N2_p12迁移口令.md">p12 口令退役</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG06_N4_GitHub_Support申请.md">Support 草稿</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N1_script.diff">脚本 Diff</a>
         </li>
         <li>
-          <strong>工单 02 · 12.9 往返打包与离线验证（N1）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=N1_phase0.md">在线阅读</a> ·
-          <a class="doc-link" href="phase0/N1_phase0.md" download="N1_phase0.md">下载 N1_phase0.md</a>
-          <span class="doc-meta">（29.4 KB）</span><br />
-          <span class="doc-meta">实跑日志：</span>
-          <a class="doc-link" href="phase0/read.html?doc=logs/N1_roundtrip.log">N1_roundtrip.log</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=logs/N1_apk_roundtrip.log">N1_apk_roundtrip.log</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=logs/N1_lua_compile.log">N1_lua_compile.log</a>
+          <strong>工单 02 补查（N2.1–N2.3）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N2_安装说明.md">跨签名安装与存档迁移</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N2_桩函数依据表.csv">105 项桩函数依据表</a>
+        </li>
+        <li>
+          <strong>工单 03 机制核查（N3.1–N3.9）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_1_位移命令总线.md">N3.1 位移总线(不能)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_2_回合结束钩子.md">N3.2 回合结束钩子</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_3_移动门控副作用.md">N3.3 移动门控</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_4_配置表内联与上限.md">N3.4 4MiB 上限</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_5_七位对白Id.md">N3.5 七位对白</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_6_op20一致性检查.md">N3.6 op20 追击</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_7_26149城防减伤.md">N3.7 26149 城防</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_8_中文飘字.md">N3.8 中文飘字</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N3_补充.md">N3.9 补充核查</a>
+        </li>
+        <li>
+          <strong>原生 .so 补丁预审（N5.3 / N6.3 / N7.2，零字节改动）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N5_so插入点.md">N5.3 SwapArea 插入点</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N6_覆层复用.md">N6.3 朝向覆层复用</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N7_补查.md">N7.2 村镇容量与双夹紧</a>
+        </li>
+        <li>
+          <strong>美术与工单 04 整改（N11–N15）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N11_不改so可行性.md">N11.2 不改so可行性(不能)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N11_需要so钩子.md">N11.4 8字节钩子申请</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N12_标题加载.md">N12.2 标题图加载</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N13_格式补查.md">N13.2 44个mesh普查</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N14_横幅补查.md">N14.1 横幅%s来源</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N15_工单04整改.md">N15 原版layout与自检重做</a>
+        </li>
+        <li>
+          <strong>首轮 Phase 0 原始报告归档（工单 02 / 03 / 04）</strong>：
+          <a class="doc-link" href="https://github.com/NikoNong/ananke/releases/download/phase0-12.9-reports/ANANKE-12.9-Phase0-Reports-And-Evidence.zip" target="_blank" rel="noopener">完整取证包 (.zip)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=AG04_N1_phase0.md">工单 04</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=AG03_N1_phase0.md">工单 03</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=N1_phase0.md">工单 02</a>
         </li>
       </ul>
 
       <details class="subtle-details" id="phase0-sha-details">
-        <summary>Phase 0 报告与归档 SHA-256 校验值</summary>
+        <summary>工单 05 批 1 与 Phase 0 归档 SHA-256 校验值</summary>
         <div class="checksum-list">
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">ANANKE_AG_05_批1_补查包.zip (同 Release 镜像 ANANKE_AG_05_Batch1_Audit.zip)</span>
+              <span class="checksum-bytes">27.48 MB (28,813,046 B)</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">5b45581bdcf5971d8962ddeff5685eb53c967cf2c7509ed9435fe590ac17b42a</code>
+            </div>
+          </div>
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">SHA256SUMS.txt (工单 05 批 1)</span>
+              <span class="checksum-bytes">194 B</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">232da38f3edec48c40b0160decca733deb4c875c996c75556b6eab2b5539d002</code>
+            </div>
+          </div>
           <div class="checksum-row">
             <div class="checksum-meta">
               <span class="checksum-file">ANANKE-12.9-Phase0-Reports-And-Evidence.zip</span>
@@ -597,35 +641,8 @@
               <code class="checksum-hash">5115eb1f60424bd746b379b5fefd93136b779ac22c35c80918f594bf94e47e9f</code>
             </div>
           </div>
-          <div class="checksum-row">
-            <div class="checksum-meta">
-              <span class="checksum-file">AG04_N1_phase0.md</span>
-              <span class="checksum-bytes">92.6 KB (94,799 B)</span>
-            </div>
-            <div class="checksum-hash-line">
-              <code class="checksum-hash">951ba1f0f20ae8609857f2f8246b4bed8f01c5eb90f1b32979853fa30a6f3689</code>
-            </div>
-          </div>
-          <div class="checksum-row">
-            <div class="checksum-meta">
-              <span class="checksum-file">AG03_N1_phase0.md</span>
-              <span class="checksum-bytes">41.8 KB (42,819 B)</span>
-            </div>
-            <div class="checksum-hash-line">
-              <code class="checksum-hash">02cb7873c3a56d3f37c92cfb28f8a0f335f9b9dab25617fd7978c1d3a41d9cfa</code>
-            </div>
-          </div>
-          <div class="checksum-row">
-            <div class="checksum-meta">
-              <span class="checksum-file">N1_phase0.md</span>
-              <span class="checksum-bytes">29.4 KB (30,094 B)</span>
-            </div>
-            <div class="checksum-hash-line">
-              <code class="checksum-hash">86215e7d55fefdbd6aaeb1ee628112145b77e435899242eff6cc6297d526e783</code>
-            </div>
-          </div>
           <div class="checksum-actions">
-            <a class="inline-action" style="text-decoration: none;" href="phase0/SHA256SUMS.txt" download="SHA256SUMS_phase0.txt">下载完整 SHA256SUMS.txt</a>
+            <a class="inline-action" style="text-decoration: none;" href="ag05_batch1/SHA256SUMS.txt" download="SHA256SUMS_ag05_batch1.txt">下载批 1 SHA256SUMS.txt</a>
           </div>
         </div>
       </details>

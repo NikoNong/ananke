@@ -291,11 +291,14 @@
       </div>
     </header>
 
-    <nav class="doc-switcher" id="doc-switcher" aria-label="切换 Phase 0 报告">
-      <a href="?doc=AG04_N1_phase0.md" data-doc="AG04_N1_phase0.md">工单 04 · 美术接入</a>
-      <a href="?doc=AG03_N1_phase0.md" data-doc="AG03_N1_phase0.md">工单 03 · 新机制</a>
-      <a href="?doc=N1_phase0.md" data-doc="N1_phase0.md">工单 02 · 12.9 往返与离线测试</a>
-      <a href="?doc=SHA256SUMS.txt" data-doc="SHA256SUMS.txt">SHA-256 校验清单</a>
+    <nav class="doc-switcher" id="doc-switcher" aria-label="切换核查报告">
+      <a href="?doc=ag05/AG05_自检表_批1.csv" data-doc="ag05/AG05_自检表_批1.csv">工单 05 批 1 · 自检表</a>
+      <a href="?doc=ag05/AG05_N1_安全整改.md" data-doc="ag05/AG05_N1_安全整改.md">N1 / 工单 06 安全</a>
+      <a href="?doc=ag05/AG05_N5_so插入点.md" data-doc="ag05/AG05_N5_so插入点.md">N5–N7 .so 预审</a>
+      <a href="?doc=ag05/AG05_N11_不改so可行性.md" data-doc="ag05/AG05_N11_不改so可行性.md">N11–N15 美术补查</a>
+      <a href="?doc=AG04_N1_phase0.md" data-doc="AG04_N1_phase0.md">工单 04 (旧)</a>
+      <a href="?doc=AG03_N1_phase0.md" data-doc="AG03_N1_phase0.md">工单 03 (旧)</a>
+      <a href="?doc=N1_phase0.md" data-doc="N1_phase0.md">工单 02 (旧)</a>
     </nav>
 
     <div class="meta-bar" id="meta-bar">正在加载文档...</div>
@@ -312,6 +315,33 @@
 
   <script>
     const ALLOWED_DOCS = {
+      "ag05/AG05_自检表_批1.csv": { title: "工单 05 批 1 · 34 项总自检表 (N0.B 五态规范)", mode: "csv" },
+      "ag05/AG05_batch1_preupload_scan.txt": { title: "工单 05 批 1 · 上传前全量零机密扫描日志", mode: "pre" },
+      "ag05/AG05_N1_安全整改.md": { title: "工单 05 N1 · 安全整改报告", mode: "md" },
+      "ag05/AG05_N1_script.diff": { title: "工单 05 N1 · 安全整改脚本 Diff", mode: "pre" },
+      "ag05/AG06_安全处置.md": { title: "工单 06 / 07 · 密钥与口令安全处置报告", mode: "md" },
+      "ag05/AG06_N2_p12迁移口令.md": { title: "工单 06 N2 · p12 迁移口令退役核查", mode: "md" },
+      "ag05/AG06_N4_GitHub_Support申请.md": { title: "工单 06 N4 · GitHub Support 缓存清理申请草稿（未发送）", mode: "md" },
+      "ag05/AG05_N2_安装说明.md": { title: "工单 05 N2.1 · 安装与跨签名存档迁移实证", mode: "md" },
+      "ag05/AG05_N2_桩函数依据表.csv": { title: "工单 05 N2.2 · 105 项离线桩函数反汇编依据表", mode: "csv" },
+      "ag05/AG05_N3_1_位移命令总线.md": { title: "工单 05 N3.1 · 位移命令总线穷举核查（结论：不能）", mode: "md" },
+      "ag05/AG05_N3_2_回合结束钩子.md": { title: "工单 05 N3.2 · 回合结束钩子与 op 74 补齐核查", mode: "md" },
+      "ag05/AG05_N3_3_移动门控副作用.md": { title: "工单 05 N3.3 · 移动门控 791 放开副作用核查", mode: "md" },
+      "ag05/AG05_N3_4_配置表内联与上限.md": { title: "工单 05 N3.4 · 配置表内联与 4 MiB 体积上限核查", mode: "md" },
+      "ag05/AG05_N3_5_七位对白Id.md": { title: "工单 05 N3.5 · 七位对白 Id 兼容性核查", mode: "md" },
+      "ag05/AG05_N3_6_op20一致性检查.md": { title: "工单 05 N3.6 · op 20 追击一致性检查核查", mode: "md" },
+      "ag05/AG05_N3_7_26149城防减伤.md": { title: "工单 05 N3.7 · 26149 城防减伤 range=0 光环核查", mode: "md" },
+      "ag05/AG05_N3_8_中文飘字.md": { title: "工单 05 N3.8 · AddRanTextAnim 中文飘字与 ABGR 颜色核查", mode: "md" },
+      "ag05/AG05_N3_补充.md": { title: "工单 05 N3.9 · 补充核查（追击上限、击退地形、渡海存档）", mode: "md" },
+      "ag05/AG05_N5_so插入点.md": { title: "工单 05 N5.3 · 补丁① EW6SwapArea mode 4/5 插入点与代码洞预审", mode: "md" },
+      "ag05/AG05_N6_覆层复用.md": { title: "工单 05 N6.3 · 补丁③ 战场朝向箭头与高亮覆层复用预审", mode: "md" },
+      "ag05/AG05_N7_补查.md": { title: "工单 05 N7.2 · 补丁② 村镇视觉容量与 Style 17–24 双处夹紧预审", mode: "md" },
+      "ag05/AG05_N11_不改so可行性.md": { title: "工单 05 N11.2 · 主菜单视频不改 .so 八步可行性核查（结论：不能）", mode: "md" },
+      "ag05/AG05_N11_需要so钩子.md": { title: "工单 05 N11.4 · 主菜单视频 8 字节最小钩子审批申请", mode: "md" },
+      "ag05/AG05_N12_标题加载.md": { title: "工单 05 N12.2 · Language=tw 与 tex_title_hd_tw.png 标题加载实证", mode: "md" },
+      "ag05/AG05_N13_格式补查.md": { title: "工单 05 N13.2 · 44 个 .mesh 四魔数普查与 22 个 EW7MESH1 往返验证", mode: "md" },
+      "ag05/AG05_N14_横幅补查.md": { title: "工单 05 N14.1 · 战役横幅 %s 来源与双路后缀差异核查", mode: "md" },
+      "ag05/AG05_N15_工单04整改.md": { title: "工单 05 N15.1–N15.2 · 原版双 layout.xml 溯源与工单 04 自检表重做", mode: "md" },
       "AG04_N1_phase0.md": { title: "工单 04 Phase 0 · 美术接入核查报告 (N1.1–N1.18)", mode: "md" },
       "AG03_N1_phase0.md": { title: "工单 03 Phase 0 · 新机制核查报告 (N1.1–N1.18)", mode: "md" },
       "N1_phase0.md": { title: "工单 02 Phase 0 · 12.9 往返与离线测试报告", mode: "md" },
@@ -320,6 +350,58 @@
       "logs/N1_lua_compile.log": { title: "工单 02 日志 · N1_lua_compile.log", mode: "pre" },
       "SHA256SUMS.txt": { title: "Phase 0 完整 SHA-256 校验清单", mode: "pre" },
     };
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      const src = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (inQuotes) {
+          if (ch === '"' && src[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cur);
+            cur = "";
+          } else if (ch === "\n") {
+            row.push(cur);
+            if (row.length > 1 || row[0] !== "") rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur !== "" || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function renderCsvTable(text) {
+      const rows = parseCsv(text);
+      if (!rows.length) return "<p class=\"status-note\">空 CSV 文件</p>";
+      const headers = rows[0];
+      const bodyRows = rows.slice(1);
+      const thead = "<thead><tr>" + headers.map(h => `<th>${esc(h)}</th>`).join("") + "</tr></thead>";
+      const tbody = "<tbody>" + bodyRows.map(r =>
+        "<tr>" + headers.map((_, idx) => `<td>${esc(r[idx] ?? "")}</td>`).join("") + "</tr>"
+      ).join("") + "</tbody>";
+      return `<div class="table-wrap"><table>${thead}${tbody}</table></div>`;
+    }
 
     function esc(s) {
       return String(s ?? "")
@@ -520,8 +602,8 @@
 
     async function main() {
       const params = new URLSearchParams(window.location.search);
-      const reqDoc = params.get("doc") || "AG04_N1_phase0.md";
-      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "AG04_N1_phase0.md";
+      const reqDoc = params.get("doc") || "ag05/AG05_自检表_批1.csv";
+      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "ag05/AG05_自检表_批1.csv";
       const meta = ALLOWED_DOCS[docKey];
 
       document.title = `ANANKE · ${meta.title}`;
@@ -549,6 +631,10 @@
         const bodyEl = document.getElementById("md-body");
         if (meta.mode === "pre") {
           bodyEl.innerHTML = `<pre><code>${esc(text)}</code></pre>`;
+          return;
+        }
+        if (meta.mode === "csv") {
+          bodyEl.innerHTML = renderCsvTable(text);
           return;
         }
 

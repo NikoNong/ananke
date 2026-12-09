@@ -1,0 +1,14 @@
+=== ANANKE SECRET & KEY-FILE SCAN REPORT ===
+Scopes: target(/home/antigravity/reports/ag05_evidence), target(/home/antigravity/reports/offline), target(/home/antigravity/tools), target(/home/antigravity/tests/offline_harness), target(/home/antigravity/reports/AG05_N11_不改so可行性.md), target(/home/antigravity/reports/AG05_N11_需要so钩子.md), target(/home/antigravity/reports/AG05_N12_标题加载.md), target(/home/antigravity/reports/AG05_N13_格式补查.md), target(/home/antigravity/reports/AG05_N14_横幅补查.md), target(/home/antigravity/reports/AG05_N15_工单04整改.md), target(/home/antigravity/reports/AG05_N1_script.diff), target(/home/antigravity/reports/AG05_N1_安全整改.md), target(/home/antigravity/reports/AG05_N2_安装说明.md), target(/home/antigravity/reports/AG05_N2_桩函数依据表.csv), target(/home/antigravity/reports/AG05_N3_1_位移命令总线.md), target(/home/antigravity/reports/AG05_N3_2_回合结束钩子.md), target(/home/antigravity/reports/AG05_N3_3_移动门控副作用.md), target(/home/antigravity/reports/AG05_N3_4_配置表内联与上限.md), target(/home/antigravity/reports/AG05_N3_5_七位对白Id.md), target(/home/antigravity/reports/AG05_N3_6_op20一致性检查.md), target(/home/antigravity/reports/AG05_N3_7_26149城防减伤.md), target(/home/antigravity/reports/AG05_N3_8_中文飘字.md), target(/home/antigravity/reports/AG05_N3_补充.md), target(/home/antigravity/reports/AG05_N5_so插入点.md), target(/home/antigravity/reports/AG05_N6_覆层复用.md), target(/home/antigravity/reports/AG05_N7_补查.md), target(/home/antigravity/reports/AG05_自检表_批1.csv), target(/home/antigravity/reports/AG06_N2_p12迁移口令.md), target(/home/antigravity/reports/AG06_N4_GitHub_Support申请.md), target(/home/antigravity/reports/AG06_安全处置.md)
+PasswordCategoriesLoaded: CLASS1_OLD_KS_PASS, CLASS1_NEW_KS_PASS, CLASS2_OLD_ZIP_PASS, CLASS3_OLD_P12_PASS, ANANKE_SCAN_SECRET_GH_NEW, ANANKE_SCAN_SECRET_GH_OLD
+FilesOrBlobsScanned: 144
+ArchivesUnpacked: 0
+KeyFileHitsCount: 0
+PasswordHitLocationsCount: 0
+PasswordTotalOccurrences: 0
+
+--- Key File Hits ---
+(none)
+
+--- Password Hits (scope | path_or_commit | category | count) ---
+(none)
