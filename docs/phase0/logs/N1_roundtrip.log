@@ -1,0 +1,60 @@
+=== N1 Step 1: Purgatory 12.9 EW6GRD1 Unmodified Round-Trip Verification ===
+Stock APK   : /home/antigravity/vendor/stock/ttzl12.9_stock.apk
+Baseline Dir: /home/antigravity/vendor/engine_baseline_12.9
+Total MD5SUMS.txt entries: 51
+12.9 libew6guard.so size=560112, sha256=d2e54eea2817eca95dd30307600c151ce715d8fa8985f8b838694f5da33175cc
+
+STATUS   MD5(baseline)                      MD5(stock_unseal)                  MD5(roundtrip)                      PLAIN_B SEALED_B  PATH
+OK       53e68dc791417965d45d284c5ca83b19   53e68dc791417965d45d284c5ca83b19   53e68dc791417965d45d284c5ca83b19      78430    78622  assets/config/def_effectsanim.xml
+OK       b4950773477a6b14eab5ebc434a9c683   b4950773477a6b14eab5ebc434a9c683   b4950773477a6b14eab5ebc434a9c683       2227     2419  assets/config/def_terraintype.xml
+OK       c8525ad0004c4ea0f1af025ab10ff14a   c8525ad0004c4ea0f1af025ab10ff14a   c8525ad0004c4ea0f1af025ab10ff14a    1048718  1048910  assets/config/ew6_buff.xml
+OK       d221901a932fad706f37e9c14bad0bbb   d221901a932fad706f37e9c14bad0bbb   d221901a932fad706f37e9c14bad0bbb      22651    22843  assets/data/ActiveSkillSettings.json
+OK       8c7cdd5d9cd664926ebfb09842617534   8c7cdd5d9cd664926ebfb09842617534   8c7cdd5d9cd664926ebfb09842617534     806037   806229  assets/data/ArmySettings.json
+OK       02cc7dd616a70c8ed50816c9f308c168   02cc7dd616a70c8ed50816c9f308c168   02cc7dd616a70c8ed50816c9f308c168       1623     1815  assets/data/BuffAdditions58.json
+OK       b50b4037e4183e1900a39606565f11e9   b50b4037e4183e1900a39606565f11e9   b50b4037e4183e1900a39606565f11e9       2115     2307  assets/data/BuffDisplayAdditions58.json
+OK       6e615c2b87deecd649d40e5ed5024f23   6e615c2b87deecd649d40e5ed5024f23   6e615c2b87deecd649d40e5ed5024f23     555716   555908  assets/data/BuffDisplaySettings.json
+OK       23a74bd016d533d6403560f06162425c   23a74bd016d533d6403560f06162425c   23a74bd016d533d6403560f06162425c     621484   621676  assets/data/BuffSettings.json
+OK       c73c9324f2a19f1798ee7c29f6933682   c73c9324f2a19f1798ee7c29f6933682   c73c9324f2a19f1798ee7c29f6933682       7081     7273  assets/data/BuildingSettings.json
+OK       fda15d18be9de155f3aaca06a73d4224   fda15d18be9de155f3aaca06a73d4224   fda15d18be9de155f3aaca06a73d4224     184662   184854  assets/data/EquipmentSettings.json
+OK       790819bea288349be73ff1c8acd922ff   790819bea288349be73ff1c8acd922ff   790819bea288349be73ff1c8acd922ff    3497214  3497406  assets/data/GeneralSettings.json
+OK       f513586114a76f2ec8eb58bacd0338bb   f513586114a76f2ec8eb58bacd0338bb   f513586114a76f2ec8eb58bacd0338bb       1874     2066  assets/data/SkillAdditions58.json
+OK       006662be4a2f35bf1acf629fd5fc07ad   006662be4a2f35bf1acf629fd5fc07ad   006662be4a2f35bf1acf629fd5fc07ad     684300   684492  assets/data/SkillSettings.json
+OK       c8525ad0004c4ea0f1af025ab10ff14a   c8525ad0004c4ea0f1af025ab10ff14a   c8525ad0004c4ea0f1af025ab10ff14a    1048718  1048910  assets/data/ew6_buff.xml
+OK       116ade4168a5994675c04dad338d2a0d   116ade4168a5994675c04dad338d2a0d   116ade4168a5994675c04dad338d2a0d      15170    15362  assets/data/ew6_common_rules.json
+OK       9d478d40f681eb55e7b374ac2bfb28da   9d478d40f681eb55e7b374ac2bfb28da   9d478d40f681eb55e7b374ac2bfb28da      15020    15212  assets/data/ew6_common_rules.lua
+OK       2c10a64ee45c83c03fa6d0bccfac5794   2c10a64ee45c83c03fa6d0bccfac5794   2c10a64ee45c83c03fa6d0bccfac5794     106802   106994  assets/data/ew6_ws_engine.lua
+OK       aa390b0ec46daf68081a7da1acbebe23   aa390b0ec46daf68081a7da1acbebe23   aa390b0ec46daf68081a7da1acbebe23     608757   608949  assets/data/gs_greenbox.lua
+OK       ff7532d3eb00c22d4c6c458deaf36ddf   ff7532d3eb00c22d4c6c458deaf36ddf   ff7532d3eb00c22d4c6c458deaf36ddf    7127711  7127903  assets/data/stringtable_tw.ini
+OK       42516ee15e72143398475f34b0361ca2   42516ee15e72143398475f34b0361ca2   42516ee15e72143398475f34b0361ca2        490      682  assets/json/ArmyMoraleSettings.json
+OK       2dfb7ac1740e99e6d89fc00b02809597   2dfb7ac1740e99e6d89fc00b02809597   2dfb7ac1740e99e6d89fc00b02809597     848343   848535  assets/json/ArmySettings.json
+OK       0ab188725f4dec8102c454fbc6cf4c81   0ab188725f4dec8102c454fbc6cf4c81   0ab188725f4dec8102c454fbc6cf4c81       7427     7619  assets/json/BuildingSettings.json
+OK       a78374643d03fc02538e81e54cf2a211   a78374643d03fc02538e81e54cf2a211   a78374643d03fc02538e81e54cf2a211        950     1142  assets/json/CampaignMajorChapters.json
+OK       80ac9a66391ed5a8540b1b0a800d7520   80ac9a66391ed5a8540b1b0a800d7520   80ac9a66391ed5a8540b1b0a800d7520      22970    23162  assets/json/CampaignSettings.json
+OK       f3e518e5a9a179112826aa3ddcdbc7db   f3e518e5a9a179112826aa3ddcdbc7db   f3e518e5a9a179112826aa3ddcdbc7db    1283690  1283882  assets/json/ConquerCountrySettings.json
+OK       7356470bb8bfee020b91027093815bfd   7356470bb8bfee020b91027093815bfd   7356470bb8bfee020b91027093815bfd    1316418  1316610  assets/json/EquipmentSettings.json
+OK       1240da23589e9fb8e3784624a51563d2   1240da23589e9fb8e3784624a51563d2   1240da23589e9fb8e3784624a51563d2    3501801  3501993  assets/json/GeneralSettings.json
+OK       3f2179384aa4c001aa64c7855f73ca4f   3f2179384aa4c001aa64c7855f73ca4f   3f2179384aa4c001aa64c7855f73ca4f     684293   684485  assets/json/SkillSettings.json
+OK       83e7715f8badab6c14fb4073a69d9241   83e7715f8badab6c14fb4073a69d9241   83e7715f8badab6c14fb4073a69d9241     288004   288196  assets/json/StageSettings.json
+OK       e323c4fa7df672591bad8249ee36606e   e323c4fa7df672591bad8249ee36606e   e323c4fa7df672591bad8249ee36606e    7900578  7900770  assets/language/stringtable_tw.ini
+OK       5bc995f1f5d9e26b56f3066f3a386753   5bc995f1f5d9e26b56f3066f3a386753   5bc995f1f5d9e26b56f3066f3a386753        257      449  assets/lua/conquer_trade.lua
+OK       18f29edb3789eafbc881c24bc1f2a69e   18f29edb3789eafbc881c24bc1f2a69e   18f29edb3789eafbc881c24bc1f2a69e      12237    12429  assets/lua/ew6_common_rules.json
+OK       9d478d40f681eb55e7b374ac2bfb28da   9d478d40f681eb55e7b374ac2bfb28da   9d478d40f681eb55e7b374ac2bfb28da      15020    15212  assets/lua/ew6_common_rules.lua
+OK       f12420db989a572141d224faaaf63561   f12420db989a572141d224faaaf63561   f12420db989a572141d224faaaf63561     291586   291778  assets/lua/ew6_greenbox.lua
+OK       ebb4cab62384b07bbaf3d2d15d7caec8   ebb4cab62384b07bbaf3d2d15d7caec8   ebb4cab62384b07bbaf3d2d15d7caec8      11836    12028  assets/lua/ew6_queries.lua
+OK       346e099ffe6f37916bc359dc5cb4ef1d   346e099ffe6f37916bc359dc5cb4ef1d   346e099ffe6f37916bc359dc5cb4ef1d      20920    21112  assets/lua/ew6_state.lua
+OK       9f0d17fd2ae3e0e9356cbf2bf7781e4f   9f0d17fd2ae3e0e9356cbf2bf7781e4f   9f0d17fd2ae3e0e9356cbf2bf7781e4f     120762   120954  assets/lua/ew6_ws_engine.lua
+OK       0a7fe1d77e07ba1d91602367358bfc78   0a7fe1d77e07ba1d91602367358bfc78   0a7fe1d77e07ba1d91602367358bfc78        335      527  assets/lua/general_info.lua
+OK       9814680a9e268d978fddb465bfc65bcd   9814680a9e268d978fddb465bfc65bcd   9814680a9e268d978fddb465bfc65bcd       2583     2775  assets/lua/gs_Initdata.json
+OK       c63c36b5025a705d8c7ba201cb0e89ac   c63c36b5025a705d8c7ba201cb0e89ac   c63c36b5025a705d8c7ba201cb0e89ac       1606     1798  assets/lua/gs_Luafuntion.json
+OK       aa390b0ec46daf68081a7da1acbebe23   aa390b0ec46daf68081a7da1acbebe23   aa390b0ec46daf68081a7da1acbebe23     608757   608949  assets/lua/gs_greenbox.lua
+OK       889e6905beffa2b24f01cc7f6ed11a04   889e6905beffa2b24f01cc7f6ed11a04   889e6905beffa2b24f01cc7f6ed11a04        142      334  assets/lua/gs_initcorps.json
+OK       c92614c06924e5ad53d5a62b177777c0   c92614c06924e5ad53d5a62b177777c0   c92614c06924e5ad53d5a62b177777c0       1103     1295  assets/lua/scenario.lua
+OK       428bae0800b7f85f65976c8f1954a6a4   428bae0800b7f85f65976c8f1954a6a4   428bae0800b7f85f65976c8f1954a6a4        137      329  assets/lua/test.lua
+OK       4ee4d856e3d3d275a4ee149acdce3a4a   4ee4d856e3d3d275a4ee149acdce3a4a   4ee4d856e3d3d275a4ee149acdce3a4a         84      276  assets/lua/util.lua
+OK(SO)   4e44472909398fe43dc3e78858adcd5a   4e44472909398fe43dc3e78858adcd5a   (unmodified SO)                    36404778        -  so/libeuropean-war-6w.so
+OK(SO)   ccd5b49294dbf08b7b774d89382a983d   ccd5b49294dbf08b7b774d89382a983d   (unmodified SO)                       59264        -  so/libew6buff.so
+OK(SO)   a4d433f6c08235c8616e95a50129ce55   a4d433f6c08235c8616e95a50129ce55   (unmodified SO)                     9257680        -  so/libgreenbox.so
+DOC      190f8ba0a50cc9c7fc7a39257ed5db32   (analysis doc, not in APK)         -                                     31367        -  ANANKE_新效果类型引擎核查.md
+DOC      ec1f2f13c5bc8d3ebdd83258d2eefe4f   (analysis doc, not in APK)         -                                     13488        -  actions.json
+
+SUMMARY: assets_roundtrip=46/46 OK, so_match=3/3 OK, docs_not_in_apk=2

@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANANKE · Phase 0 核查报告阅读器</title>
+  <style>
+    :root {
+      --bg: #14120F;
+      --surface: #1B1712;
+      --gold: #E4C78D;
+      --gold-muted: #C9AE79;
+      --gold-dim: #6B5B3E;
+      --text: #ECE5D8;
+      --text-soft: #CFC7B8;
+      --muted: #8F8575;
+      --hairline: rgba(214, 188, 134, 0.18);
+      --gold-rule: rgba(214, 188, 134, 0.36);
+      --code-bg: #1A1611;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 22px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gold-rule);
+    }
+
+    .back-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      border-radius: 5px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #231E17;
+      border-color: #9A8257;
+    }
+
+    .doc-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+    }
+
+    .doc-switcher a {
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 2px;
+    }
+
+    .doc-switcher a:hover { color: var(--gold-muted); }
+
+    .doc-switcher a.active {
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .meta-bar {
+      margin: 14px 0 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .toc-details {
+      margin: 12px 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .toc-details > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--gold-muted);
+      user-select: none;
+    }
+
+    .toc-details > summary::-webkit-details-marker { display: none; }
+    .toc-details > summary::before { content: "▸ "; color: var(--gold-muted); }
+    .toc-details[open] > summary::before { content: "▾ "; }
+
+    .toc-list {
+      margin: 10px 0 0;
+      padding-left: 16px;
+      border-left: 2px solid rgba(214, 188, 134, 0.22);
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .toc-list li { margin: 4px 0; }
+    .toc-list li.lvl-3 { padding-left: 14px; font-size: 12.5px; }
+    .toc-list a { color: var(--text-soft); text-decoration: none; }
+    .toc-list a:hover { color: var(--gold); text-decoration: underline; }
+
+    .md-body h1 {
+      font-size: clamp(22px, 4.5vw, 28px);
+      color: #FFFFFF;
+      margin: 26px 0 14px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .md-body h2 {
+      font-size: 19px;
+      color: var(--gold);
+      margin: 34px 0 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .md-body h3 {
+      font-size: 16px;
+      color: #F2E2BE;
+      margin: 24px 0 10px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .md-body h4 {
+      font-size: 14.5px;
+      color: var(--gold-muted);
+      margin: 18px 0 8px;
+      font-weight: 600;
+    }
+
+    .md-body p {
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: var(--text-soft);
+    }
+
+    .md-body ul, .md-body ol {
+      margin: 10px 0;
+      padding-left: 22px;
+      font-size: 14.5px;
+      color: var(--text-soft);
+    }
+
+    .md-body li { margin: 5px 0; }
+
+    .md-body blockquote {
+      margin: 14px 0;
+      padding: 6px 0 6px 14px;
+      border-left: 2px solid var(--gold-dim);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .md-body hr {
+      border: none;
+      border-top: 1px solid var(--hairline);
+      margin: 24px 0;
+    }
+
+    .md-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      color: #EFE2C6;
+      padding: 1px 5px;
+      border-radius: 3px;
+      word-break: break-word;
+    }
+
+    .md-body pre {
+      margin: 14px 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid rgba(214, 188, 134, 0.14);
+      border-radius: 5px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .md-body pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      word-break: normal;
+      white-space: pre;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid rgba(214, 188, 134, 0.16);
+      border-radius: 5px;
+    }
+
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+
+    .md-body th, .md-body td {
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(214, 188, 134, 0.12);
+    }
+
+    .md-body th {
+      color: var(--gold);
+      background: var(--surface);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .md-body tr:last-child td { border-bottom: none; }
+
+    .md-body a {
+      color: var(--gold-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .md-body a:hover { color: var(--gold); }
+
+    .md-body strong { color: #F5EFE2; }
+
+    .status-note {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="back-link" href="../index.html#phase0-reports">← 返回 ANANKE 下载页</a>
+      <div class="actions">
+        <button class="action-btn" id="btn-copy-raw" type="button">复制全文</button>
+        <a class="action-btn" id="btn-download-raw" href="AG04_N1_phase0.md" download>下载原文件</a>
+      </div>
+    </header>
+
+    <nav class="doc-switcher" id="doc-switcher" aria-label="切换 Phase 0 报告">
+      <a href="?doc=AG04_N1_phase0.md" data-doc="AG04_N1_phase0.md">工单 04 · 美术接入</a>
+      <a href="?doc=AG03_N1_phase0.md" data-doc="AG03_N1_phase0.md">工单 03 · 新机制</a>
+      <a href="?doc=N1_phase0.md" data-doc="N1_phase0.md">工单 02 · 12.9 往返与离线测试</a>
+      <a href="?doc=SHA256SUMS.txt" data-doc="SHA256SUMS.txt">SHA-256 校验清单</a>
+    </nav>
+
+    <div class="meta-bar" id="meta-bar">正在加载文档...</div>
+
+    <details class="toc-details" id="toc-details" hidden>
+      <summary>目录跳转</summary>
+      <ul class="toc-list" id="toc-list"></ul>
+    </details>
+
+    <article class="md-body" id="md-body">
+      <p class="status-note">正在读取文件...</p>
+    </article>
+  </main>
+
+  <script>
+    const ALLOWED_DOCS = {
+      "AG04_N1_phase0.md": { title: "工单 04 Phase 0 · 美术接入核查报告 (N1.1–N1.18)", mode: "md" },
+      "AG03_N1_phase0.md": { title: "工单 03 Phase 0 · 新机制核查报告 (N1.1–N1.18)", mode: "md" },
+      "N1_phase0.md": { title: "工单 02 Phase 0 · 12.9 往返与离线测试报告", mode: "md" },
+      "logs/N1_roundtrip.log": { title: "工单 02 日志 · N1_roundtrip.log", mode: "pre" },
+      "logs/N1_apk_roundtrip.log": { title: "工单 02 日志 · N1_apk_roundtrip.log", mode: "pre" },
+      "logs/N1_lua_compile.log": { title: "工单 02 日志 · N1_lua_compile.log", mode: "pre" },
+      "SHA256SUMS.txt": { title: "Phase 0 完整 SHA-256 校验清单", mode: "pre" },
+    };
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderInline(raw) {
+      const codeSlots = [];
+      let s = esc(raw).replace(/`([^`\n]+)`/g, (_, code) => {
+        const idx = codeSlots.length;
+        codeSlots.push(`<code>${code}</code>`);
+        return `\u0000CODE${idx}\u0000`;
+      });
+
+      s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+        const safe = /^(https?:\/\/|\.\.?\/|#|lists\/|logs\/|[A-Za-z0-9._-]+\.(md|csv|log|txt))/.test(href);
+        if (!safe) return `${label} (${href})`;
+        const target = /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener"' : "";
+        return `<a href="${href}"${target}>${label}</a>`;
+      });
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codeSlots[Number(i)]);
+      return s;
+    }
+
+    function splitTableRow(line) {
+      const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+      const cells = [];
+      let cur = "";
+      let escaped = false;
+      for (let i = 0; i < trimmed.length; i++) {
+        const ch = trimmed[i];
+        if (escaped) { cur += ch; escaped = false; continue; }
+        if (ch === "\\") { escaped = true; continue; }
+        if (ch === "|") { cells.push(cur.trim()); cur = ""; continue; }
+        cur += ch;
+      }
+      cells.push(cur.trim());
+      return cells;
+    }
+
+    function isTableSep(line) {
+      return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      const toc = [];
+      let i = 0;
+      let hid = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // Fenced code block
+        const fence = line.match(/^```(\S*)\s*$/);
+        if (fence) {
+          i++;
+          const buf = [];
+          while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+            buf.push(lines[i]);
+            i++;
+          }
+          if (i < lines.length) i++;
+          out.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`);
+          continue;
+        }
+
+        // Blank line
+        if (/^\s*$/.test(line)) {
+          i++;
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+          out.push("<hr />");
+          i++;
+          continue;
+        }
+
+        // Heading
+        const hm = line.match(/^(#{1,4})\s+(.+?)\s*#*\s*$/);
+        if (hm) {
+          const lvl = hm[1].length;
+          const text = hm[2];
+          hid++;
+          const id = `sec-${hid}`;
+          if (lvl === 2 || lvl === 3) {
+            toc.push({ lvl, id, text });
+          }
+          out.push(`<h${lvl} id="${id}">${renderInline(text)}</h${lvl}>`);
+          i++;
+          continue;
+        }
+
+        // GFM Table
+        if (line.includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+          const headers = splitTableRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes("|") && !/^\s*$/.test(lines[i])) {
+            rows.push(splitTableRow(lines[i]));
+            i++;
+          }
+          const thead = "<thead><tr>" + headers.map(c => `<th>${renderInline(c)}</th>`).join("") + "</tr></thead>";
+          const tbody = "<tbody>" + rows.map(r =>
+            "<tr>" + headers.map((_, idx) => `<td>${renderInline(r[idx] ?? "")}</td>`).join("") + "</tr>"
+          ).join("") + "</tbody>";
+          out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+          continue;
+        }
+
+        // Blockquote
+        if (/^\s*>\s?/.test(line)) {
+          const q = [];
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+            q.push(lines[i].replace(/^\s*>\s?/, ""));
+            i++;
+          }
+          out.push(`<blockquote>${q.map(renderInline).join("<br />")}</blockquote>`);
+          continue;
+        }
+
+        // Unordered list
+        if (/^\s*[-*+]\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+            items.push(lines[i].replace(/^\s*[-*+]\s+/, ""));
+            i++;
+          }
+          out.push("<ul>" + items.map(it => `<li>${renderInline(it)}</li>`).join("") + "</ul>");
+          continue;
+        }
+
+        // Ordered list
+        if (/^\s*\d+\.\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
+            i++;
+          }
+          out.push("<ol>" + items.map(it => `<li>${renderInline(it)}</li>`).join("") + "</ol>");
+          continue;
+        }
+
+        // Paragraph
+        const p = [];
+        while (
+          i < lines.length &&
+          !/^\s*$/.test(lines[i]) &&
+          !/^```/.test(lines[i]) &&
+          !/^#{1,4}\s+/.test(lines[i]) &&
+          !/^\s*[-*+]\s+/.test(lines[i]) &&
+          !/^\s*\d+\.\s+/.test(lines[i]) &&
+          !/^\s*>\s?/.test(lines[i]) &&
+          !/^\s*([-*_])\1{2,}\s*$/.test(lines[i]) &&
+          !(lines[i].includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1]))
+        ) {
+          p.push(lines[i]);
+          i++;
+        }
+        out.push(`<p>${p.map(renderInline).join("<br />")}</p>`);
+      }
+
+      return { html: out.join("\n"), toc };
+    }
+
+    async function copyText(text, btn) {
+      const old = btn.textContent;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+      btn.textContent = ok ? "已复制" : "请手动复制";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+
+    async function main() {
+      const params = new URLSearchParams(window.location.search);
+      const reqDoc = params.get("doc") || "AG04_N1_phase0.md";
+      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "AG04_N1_phase0.md";
+      const meta = ALLOWED_DOCS[docKey];
+
+      document.title = `ANANKE · ${meta.title}`;
+      document.querySelectorAll("#doc-switcher a").forEach(a => {
+        if (a.getAttribute("data-doc") === docKey) a.classList.add("active");
+      });
+
+      const dlBtn = document.getElementById("btn-download-raw");
+      dlBtn.href = docKey;
+      dlBtn.setAttribute("download", docKey.split("/").pop());
+
+      try {
+        const res = await fetch(`./${docKey}?ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const bytes = new TextEncoder().encode(text).length;
+        const lines = text.split("\n").length;
+        document.getElementById("meta-bar").textContent =
+          `${docKey} · ${(bytes / 1024).toFixed(1)} KB · ${lines} 行`;
+
+        document.getElementById("btn-copy-raw").addEventListener("click", (e) => {
+          copyText(text, e.currentTarget);
+        });
+
+        const bodyEl = document.getElementById("md-body");
+        if (meta.mode === "pre") {
+          bodyEl.innerHTML = `<pre><code>${esc(text)}</code></pre>`;
+          return;
+        }
+
+        const { html, toc } = renderMarkdown(text);
+        bodyEl.innerHTML = html;
+
+        if (toc.length > 0) {
+          const tocBox = document.getElementById("toc-details");
+          const tocList = document.getElementById("toc-list");
+          tocList.innerHTML = toc.map(item =>
+            `<li class="lvl-${item.lvl}"><a href="#${item.id}">${esc(item.text)}</a></li>`
+          ).join("");
+          tocBox.hidden = false;
+        }
+      } catch (err) {
+        document.getElementById("meta-bar").textContent = `加载失败：${err.message}`;
+        document.getElementById("md-body").innerHTML =
+          `<p class="status-note">无法读取 ${esc(docKey)}：${esc(err.message)}</p>`;
+      }
+    }
+
+    main();
+  </script>
+</body>
+</html>
