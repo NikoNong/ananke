@@ -4,7 +4,7 @@
 下载页 docs/ 零改动核验: git diff origin/main..HEAD -- docs/ 输出为空 (0 行改动)
 
 --- [1] git log -p origin/main..HEAD 新增提交补丁流扫描结果 ---
-扫描补丁流总字节数: 22,824,947 B
+扫描补丁流总字节数: 22,836,914 B
 新增/修改文件数: 420
 已加载内存口令/令牌特征项数: 5 项（含签名库新旧口令、历史压缩口令、历史 p12 口令及当前会话令牌，值不落盘）
 密钥文件扩展名 (.jks/.p12/.keystore/.pem/.pk8/.pfx/.seed) 命中数: 0
@@ -12,12 +12,13 @@ PEM 私钥头 (-----BEGIN * PRIVATE KEY-----) 命中数: 0
 GitHub PAT 令牌正则 (ghp_* / github_pat_*) 命中数: 0
 全部口令与敏感字面量命中数: 0
 新增提交列表 (origin/main..HEAD):
-a559b14 Handover Order 01 (N2.3-N2.5): record Pre-Release handover-20261210 manifest, N2_交接包SHA256.csv, and N2.4 git log/Release self-check
+0fe46c0 Handover Order 01 (N2.5): include all 168 UTF-8 Chinese tracked paths via git ls-files -z in N2_交接包SHA256.csv
+b1f70a9 Handover Order 01 (N2.3-N2.5): record Pre-Release handover-20261210 manifest, N2_交接包SHA256.csv, and N2.4 git log/Release self-check
 774f909 Handover Order 01 (N1.1-N1.8): full as-is engineering code, scripts, tests, reports, and manifests for Codex
 
 --- [2] 分支全量受管文件 (git ls-files) 扫描与单文件 <100MB 核验 ---
 分支受管文件总数: 1820
-最大单文件: docs/ag09_rework/ANANKE_AG_09_Rework.zip (9,382,269 B < 100,000,000 B)
+最大单文件: docs/ag05_batch1/ANANKE_AG_05_批1_补查包.zip (28,813,046 B < 100,000,000 B)
 密钥扩展名与 JKS (0xFEEDFEED) 文件头命中数: 0
 PEM 私钥头命中数: 0
 GitHub PAT 令牌正则命中数: 0
@@ -66,7 +67,7 @@ prerelease 标记: True (draft=False)
  ...255\230\346\241\243\350\257\264\346\230\216.md" |    51 +
  ...00\274\346\240\270\345\257\271\350\241\250.csv" |   460 +
  ...235\241\347\233\256\350\257\264\346\230\216.md" |   123 +
- ...344\270\216Release\346\270\205\345\215\225.txt" |   473 +
+ ...344\270\216Release\346\270\205\345\215\225.txt" |   477 +
  handover/README_HANDOVER.md                        |    18 +
  handover/release_handover_20261210_manifest.json   |   510 +
  ...ity_\344\272\244\346\216\245\345\215\225_01.md" |    43 +
@@ -457,7 +458,7 @@ prerelease 标记: True (draft=False)
  tools/generate_ag10_sopatch_docs.py                |   460 +
  tools/generate_guard_rebind_report.py              |   226 +
  tools/generate_map_ext_plan.py                     |   348 +
- tools/handover_finalize_n2_sha256_and_selfcheck.py |   237 +
+ tools/handover_finalize_n2_sha256_and_selfcheck.py |   235 +
  tools/handover_gen_n1_1_and_n1_2.py                |   878 +
  tools/handover_gen_n1_4_5_6_8.py                   |   880 +
  tools/handover_pack_and_upload_release.py          |   674 +
@@ -472,6 +473,6 @@ prerelease 标记: True (draft=False)
  tools/unicorn_ag09_n1_5_overlay_nonempty.py        |  1198 +-
  tools/unicorn_ew6_helper.py                        |  2744 +-
  tools/verify_129_bile_roundtrip.py                 |   404 +
- 420 files changed, 159320 insertions(+), 5124 deletions(-)
+ 420 files changed, 159322 insertions(+), 5124 deletions(-)
 
 自查最终结论: PASS（密钥文件 0、私钥头 0、口令 0、GitHub Token 0、main 分支与 docs/ 下载页 0 改动）。

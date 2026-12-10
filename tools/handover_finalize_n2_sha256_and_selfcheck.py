@@ -50,8 +50,8 @@ def load_vault_secrets() -> list[tuple[str, str]]:
 
 def build_n2_sha256_csv() -> tuple[int, int]:
     """Write N2_交接包SHA256.csv covering every git-tracked file on the branch + every Release asset."""
-    tracked = subprocess.check_output(["git", "ls-files"], cwd=str(ROOT)).decode("utf-8").splitlines()
-    tracked = [t for t in sorted(tracked) if t != "N2_交接包SHA256.csv"]
+    raw_tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=str(ROOT)).decode("utf-8").split("\x00")
+    tracked = [t for t in sorted(x for x in raw_tracked if x) if t != "N2_交接包SHA256.csv"]
 
     rel_data = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
     uploaded_assets = rel_data["uploaded_assets"]
@@ -60,8 +60,7 @@ def build_n2_sha256_csv() -> tuple[int, int]:
     rows: list[list[str]] = []
     for rel in tracked:
         fp = ROOT / rel
-        if not fp.is_file():
-            continue
+        assert fp.is_file(), f"Tracked git file missing on disk: {rel}"
         sz, md5_h, sha_h = hash_file(fp)
         if sz >= 100_000_000:
             raise RuntimeError(f"Git-tracked file exceeds 100 MB limit: {rel} ({sz} B)")
@@ -124,12 +123,12 @@ def run_n2_4_selfcheck() -> None:
     for _label, val in secrets:
         secret_hits_git += patch_text.count(val)
 
-    # Check added files in git diff --name-only origin/main..HEAD
-    changed_files = subprocess.check_output(["git", "diff", "--name-only", "origin/main..HEAD"], cwd=str(ROOT)).decode().splitlines()
+    # Check added files in git diff -z --name-only origin/main..HEAD
+    changed_files = [x for x in subprocess.check_output(["git", "diff", "-z", "--name-only", "origin/main..HEAD"], cwd=str(ROOT)).decode("utf-8").split("\x00") if x]
     keyfile_hits_git = sum(1 for p in changed_files if p.lower().endswith(FORBIDDEN_EXTS))
 
     # 2. All tracked files scan for PAT / PEM / keyfile extensions / secrets
-    tracked = subprocess.check_output(["git", "ls-files"], cwd=str(ROOT)).decode().splitlines()
+    tracked = [x for x in subprocess.check_output(["git", "ls-files", "-z"], cwd=str(ROOT)).decode("utf-8").split("\x00") if x]
     tracked_keyfile_hits = 0
     tracked_pat_hits = 0
     tracked_pem_hits = 0
@@ -140,8 +139,7 @@ def run_n2_4_selfcheck() -> None:
         if rel.lower().endswith(FORBIDDEN_EXTS):
             tracked_keyfile_hits += 1
         fp = ROOT / rel
-        if not fp.is_file():
-            continue
+        assert fp.is_file(), f"Tracked file missing: {rel}"
         sz = fp.stat().st_size
         if sz > max_tracked_size:
             max_tracked_size = sz
