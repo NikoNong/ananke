@@ -1,0 +1,365 @@
+=== AG05 N12.2: LANGUAGE PROVENANCE, SIMPLIFIED CHINESE 'tw' MAPPING & TITLE LOADER DISASSEMBLY ===
+libeuropean-war-6w.so md5=4e44472909398fe43dc3e78858adcd5a
+
+=== [ew] 1. ecNativeLib.nativeSetPaths -> ResolveLocaleProj (0x16a018..0x16a050) [PT_LOAD#1 flags=0x5, VA 0x0016a018..0x0016a050, file_off=0x0016a018] ===
+  0x0016a018 (foff 0x0016a018): ffc30491  add      sp, sp, #0x130
+  0x0016a01c (foff 0x0016a01c): c0035fd6  ret      
+  0x0016a020 (foff 0x0016a020): 9a380694  bl       #0x2f8288
+  0x0016a024 (foff 0x0016a024): e8e30091  add      x8, sp, #0x38
+  0x0016a028 (foff 0x0016a028): e10314aa  mov      x1, x20
+  0x0016a02c (foff 0x0016a02c): f6e30091  add      x22, sp, #0x38
+  0x0016a030 (foff 0x0016a030): 84430694  bl       #0x2fae40
+  0x0016a034 (foff 0x0016a034): e8e34039  ldrb     w8, [sp, #0x38]
+  0x0016a038 (foff 0x0016a038): e92740f9  ldr      x9, [sp, #0x48]
+  0x0016a03c (foff 0x0016a03c): ca0240b2  orr      x10, x22, #1
+  0x0016a040 (foff 0x0016a040): 1f010072  tst      w8, #1
+  0x0016a044 (foff 0x0016a044): 4001899a  csel     x0, x10, x9, eq
+  0x0016a048 (foff 0x0016a048): e9460694  bl       #0x2fbbec
+  0x0016a04c (foff 0x0016a04c): e00315aa  mov      x0, x21
+
+=== [ew] 2. ResolveLocaleProj: 'CN' (0x4e43) -> 'zh_TW.lproj' @ 0x6f7117 (0x2faf38..0x2fb0e0) [PT_LOAD#1 flags=0x5, VA 0x002faf38..0x002fb0e0, file_off=0x002faf38] ===
+  0x002faf38 (foff 0x002faf38): ea830091  add      x10, sp, #0x20
+  0x002faf3c (foff 0x002faf3c): 4a0140b2  orr      x10, x10, #1
+  0x002faf40 (foff 0x002faf40): 1f010072  tst      w8, #1
+  0x002faf44 (foff 0x002faf44): 4801899a  csel     x8, x10, x9, eq
+  0x002faf48 (foff 0x002faf48): 09014079  ldrh     w9, [x8]
+  0x002faf4c (foff 0x002faf4c): 6ac88952  mov      w10, #0x4e43
+  0x002faf50 (foff 0x002faf50): 3f010a6b  cmp      w9, w10
+  0x002faf54 (foff 0x002faf54): 800a0054  b.eq     #0x2fb0a4
+  0x002faf58 (foff 0x002faf58): 09014079  ldrh     w9, [x8]
+  0x002faf5c (foff 0x002faf5c): 8aea8a52  mov      w10, #0x5754
+  0x002faf60 (foff 0x002faf60): 3f010a6b  cmp      w9, w10
+  0x002faf64 (foff 0x002faf64): c0060054  b.eq     #0x2fb03c
+  0x002faf68 (foff 0x002faf68): 09014079  ldrh     w9, [x8]
+  0x002faf6c (foff 0x002faf6c): 0a698952  mov      w10, #0x4b48
+  0x002faf70 (foff 0x002faf70): 3f010a6b  cmp      w9, w10
+  0x002faf74 (foff 0x002faf74): 40060054  b.eq     #0x2fb03c
+  0x002faf78 (foff 0x002faf78): 09014079  ldrh     w9, [x8]
+  0x002faf7c (foff 0x002faf7c): 4a298852  mov      w10, #0x414a
+  0x002faf80 (foff 0x002faf80): 3f010a6b  cmp      w9, w10
+  0x002faf84 (foff 0x002faf84): a00a0054  b.eq     #0x2fb0d8
+  0x002faf88 (foff 0x002faf88): 09014079  ldrh     w9, [x8]
+  0x002faf8c (foff 0x002faf8c): 4a098a52  mov      w10, #0x504a
+  0x002faf90 (foff 0x002faf90): 3f010a6b  cmp      w9, w10
+  0x002faf94 (foff 0x002faf94): 200a0054  b.eq     #0x2fb0d8
+  0x002faf98 (foff 0x002faf98): 09014079  ldrh     w9, [x8]
+  0x002faf9c (foff 0x002faf9c): 6ae98952  mov      w10, #0x4f4b
+  0x002fafa0 (foff 0x002fafa0): 3f010a6b  cmp      w9, w10
+  0x002fafa4 (foff 0x002fafa4): 800f0054  b.eq     #0x2fb194
+  0x002fafa8 (foff 0x002fafa8): 09014079  ldrh     w9, [x8]
+  0x002fafac (foff 0x002fafac): 6a498a52  mov      w10, #0x524b
+  0x002fafb0 (foff 0x002fafb0): 3f010a6b  cmp      w9, w10
+  0x002fafb4 (foff 0x002fafb4): 000f0054  b.eq     #0x2fb194
+  0x002fafb8 (foff 0x002fafb8): 09014079  ldrh     w9, [x8]
+  0x002fafbc (foff 0x002fafbc): 6a098a52  mov      w10, #0x504b
+  0x002fafc0 (foff 0x002fafc0): 3f010a6b  cmp      w9, w10
+  0x002fafc4 (foff 0x002fafc4): 800e0054  b.eq     #0x2fb194
+  0x002fafc8 (foff 0x002fafc8): 09014079  ldrh     w9, [x8]
+  0x002fafcc (foff 0x002fafcc): 8a4a8a52  mov      w10, #0x5254
+  0x002fafd0 (foff 0x002fafd0): 3f010a6b  cmp      w9, w10
+  0x002fafd4 (foff 0x002fafd4): a0000054  b.eq     #0x2fafe8
+  0x002fafd8 (foff 0x002fafd8): 08014079  ldrh     w8, [x8]
+  0x002fafdc (foff 0x002fafdc): 69288b52  mov      w9, #0x5943
+  0x002fafe0 (foff 0x002fafe0): 1f01096b  cmp      w8, w9
+  0x002fafe4 (foff 0x002fafe4): a10b0054  b.ne     #0x2fb158
+  0x002fafe8 (foff 0x002fafe8): c82f0090  adrp     x8, #0x8f2000
+  0x002fafec (foff 0x002fafec): 08b944f9  ldr      x8, [x8, #0x970]
+  0x002faff0 (foff 0x002faff0): 000140f9  ldr      x0, [x8]
+  0x002faff4 (foff 0x002faff4): e11f00b0  adrp     x1, #0x6f7000
+  0x002faff8 (foff 0x002faff8): 21d40491  add      x1, x1, #0x135
+  0x002faffc (foff 0x002faffc): 517df997  bl       #0x15a540
+  0x002fb000 (foff 0x002fb000): f40300aa  mov      x20, x0
+  0x002fb004 (foff 0x002fb004): b37bf997  bl       #0x159ed0
+  0x002fb008 (foff 0x002fb008): f50300aa  mov      x21, x0
+  0x002fb00c (foff 0x002fb00c): e00314aa  mov      x0, x20
+  0x002fb010 (foff 0x002fb010): 607df997  bl       #0x15a590
+  0x002fb014 (foff 0x002fb014): 350a00b4  cbz      x21, #0x2fb158
+  0x002fb018 (foff 0x002fb018): e8031c32  mov      w8, #0x10
+  0x002fb01c (foff 0x002fb01c): ffff00a9  stp      xzr, xzr, [sp, #8]
+  0x002fb020 (foff 0x002fb020): 69024039  ldrb     w9, [x19]
+  0x002fb024 (foff 0x002fb024): e8230039  strb     w8, [sp, #8]
+  0x002fb028 (foff 0x002fb028): 884e8ed2  mov      x8, #0x7274
+  0x002fb02c (foff 0x002fb02c): c885adf2  movk     x8, #0x6c2e, lsl #16
+  0x002fb030 (foff 0x002fb030): 084ecef2  movk     x8, #0x7270, lsl #32
+  0x002fb034 (foff 0x002fb034): e84dedf2  movk     x8, #0x6a6f, lsl #48
+  0x002fb038 (foff 0x002fb038): 68000014  b        #0x2fb1d8
+  0x002fb03c (foff 0x002fb03c): a82f00f0  adrp     x8, #0x8f2000
+  0x002fb040 (foff 0x002fb040): 08b944f9  ldr      x8, [x8, #0x970]
+  0x002fb044 (foff 0x002fb044): 000140f9  ldr      x0, [x8]
+  0x002fb048 (foff 0x002fb048): f41f0090  adrp     x20, #0x6f7000
+  0x002fb04c (foff 0x002fb04c): 945e0491  add      x20, x20, #0x117
+  0x002fb050 (foff 0x002fb050): e10314aa  mov      x1, x20
+  0x002fb054 (foff 0x002fb054): 3b7df997  bl       #0x15a540
+  0x002fb058 (foff 0x002fb058): f50300aa  mov      x21, x0
+  0x002fb05c (foff 0x002fb05c): 9d7bf997  bl       #0x159ed0
+  0x002fb060 (foff 0x002fb060): f60300aa  mov      x22, x0
+  0x002fb064 (foff 0x002fb064): e00315aa  mov      x0, x21
+  0x002fb068 (foff 0x002fb068): 4a7df997  bl       #0x15a590
+  0x002fb06c (foff 0x002fb06c): 760700b4  cbz      x22, #0x2fb158
+  0x002fb070 (foff 0x002fb070): 890240f9  ldr      x9, [x20]
+  0x002fb074 (foff 0x002fb074): 6a024039  ldrb     w10, [x19]
+  0x002fb078 (foff 0x002fb078): 4bee8d52  mov      w11, #0x6f72
+  0x002fb07c (foff 0x002fb07c): c8028052  mov      w8, #0x16
+  0x002fb080 (foff 0x002fb080): 4b0da072  movk     w11, #0x6a, lsl #16
+  0x002fb084 (foff 0x002fb084): ffff00a9  stp      xzr, xzr, [sp, #8]
+  0x002fb088 (foff 0x002fb088): ff0f00f9  str      xzr, [sp, #0x18]
+  0x002fb08c (foff 0x002fb08c): e8230039  strb     w8, [sp, #8]
+  0x002fb090 (foff 0x002fb090): e99300f8  stur     x9, [sp, #9]
+  0x002fb094 (foff 0x002fb094): eb1301b8  stur     w11, [sp, #0x11]
+  0x002fb098 (foff 0x002fb098): 8a040037  tbnz     w10, #0, #0x2fb128
+  0x002fb09c (foff 0x002fb09c): 7f020079  strh     wzr, [x19]
+  0x002fb0a0 (foff 0x002fb0a0): 2a000014  b        #0x2fb148
+  0x002fb0a4 (foff 0x002fb0a4): a82f00f0  adrp     x8, #0x8f2000
+  0x002fb0a8 (foff 0x002fb0a8): 08b944f9  ldr      x8, [x8, #0x970]
+  0x002fb0ac (foff 0x002fb0ac): 000140f9  ldr      x0, [x8]
+  0x002fb0b0 (foff 0x002fb0b0): f41f0090  adrp     x20, #0x6f7000
+  0x002fb0b4 (foff 0x002fb0b4): 945e0491  add      x20, x20, #0x117
+  0x002fb0b8 (foff 0x002fb0b8): e10314aa  mov      x1, x20
+  0x002fb0bc (foff 0x002fb0bc): 217df997  bl       #0x15a540
+  0x002fb0c0 (foff 0x002fb0c0): f50300aa  mov      x21, x0
+  0x002fb0c4 (foff 0x002fb0c4): 837bf997  bl       #0x159ed0
+  0x002fb0c8 (foff 0x002fb0c8): f60300aa  mov      x22, x0
+  0x002fb0cc (foff 0x002fb0cc): e00315aa  mov      x0, x21
+  0x002fb0d0 (foff 0x002fb0d0): 307df997  bl       #0x15a590
+  0x002fb0d4 (foff 0x002fb0d4): e6ffff17  b        #0x2fb06c
+  0x002fb0d8 (foff 0x002fb0d8): a82f00f0  adrp     x8, #0x8f2000
+  0x002fb0dc (foff 0x002fb0dc): 08b944f9  ldr      x8, [x8, #0x970]
+
+=== [ew] 3. CTextSystem::Init Reading locstrings.xml & Saving 'Language'='tw' (0x1ec338..0x1ec450) [PT_LOAD#1 flags=0x5, VA 0x001ec338..0x001ec450, file_off=0x001ec338] ===
+  0x001ec338 (foff 0x001ec338): e8834039  ldrb     w8, [sp, #0x20]
+  0x001ec33c (foff 0x001ec33c): e91740f9  ldr      x9, [sp, #0x28]
+  0x001ec340 (foff 0x001ec340): 0afd41d3  lsr      x10, x8, #1
+  0x001ec344 (foff 0x001ec344): 1f010072  tst      w8, #1
+  0x001ec348 (foff 0x001ec348): 4901899a  csel     x9, x10, x9, eq
+  0x001ec34c (foff 0x001ec34c): a90000b4  cbz      x9, #0x1ec360
+  0x001ec350 (foff 0x001ec350): e9830091  add      x9, sp, #0x20
+  0x001ec354 (foff 0x001ec354): 08010012  and      w8, w8, #1
+  0x001ec358 (foff 0x001ec358): 370140b2  orr      x23, x9, #1
+  0x001ec35c (foff 0x001ec35c): 48000014  b        #0x1ec47c
+  0x001ec360 (foff 0x001ec360): e0e30091  add      x0, sp, #0x38
+  0x001ec364 (foff 0x001ec364): a1a30794  bl       #0x3d51e8
+  0x001ec368 (foff 0x001ec368): e12700d0  adrp     x1, #0x6ea000
+  0x001ec36c (foff 0x001ec36c): 21200f91  add      x1, x1, #0x3c8
+  0x001ec370 (foff 0x001ec370): e0e30091  add      x0, sp, #0x38
+  0x001ec374 (foff 0x001ec374): e2031f2a  mov      w2, wzr
+  0x001ec378 (foff 0x001ec378): ffa30794  bl       #0x3d5374
+  0x001ec37c (foff 0x001ec37c): 80010036  tbz      w0, #0, #0x1ec3ac
+  0x001ec380 (foff 0x001ec380): 412800b0  adrp     x1, #0x6f5000
+  0x001ec384 (foff 0x001ec384): 21c43a91  add      x1, x1, #0xeb1
+  0x001ec388 (foff 0x001ec388): e0e30091  add      x0, sp, #0x38
+  0x001ec38c (foff 0x001ec38c): 6aa60794  bl       #0x3d5d34
+  0x001ec390 (foff 0x001ec390): f50300aa  mov      x21, x0
+  0x001ec394 (foff 0x001ec394): 5fbcfd97  bl       #0x15b510
+  0x001ec398 (foff 0x001ec398): e20300aa  mov      x2, x0
+  0x001ec39c (foff 0x001ec39c): e0830091  add      x0, sp, #0x20
+  0x001ec3a0 (foff 0x001ec3a0): e10315aa  mov      x1, x21
+  0x001ec3a4 (foff 0x001ec3a4): 3601fe97  bl       #0x16c87c
+  0x001ec3a8 (foff 0x001ec3a8): 06000014  b        #0x1ec3c0
+  0x001ec3ac (foff 0x001ec3ac): 412800b0  adrp     x1, #0x6f5000
+  0x001ec3b0 (foff 0x001ec3b0): 21882b91  add      x1, x1, #0xae2
+  0x001ec3b4 (foff 0x001ec3b4): e0830091  add      x0, sp, #0x20
+  0x001ec3b8 (foff 0x001ec3b8): e2031f32  mov      w2, #2
+  0x001ec3bc (foff 0x001ec3bc): 3001fe97  bl       #0x16c87c
+  0x001ec3c0 (foff 0x001ec3c0): e83f0032  mov      w8, #0xffff
+  0x001ec3c4 (foff 0x001ec3c4): e9834039  ldrb     w9, [sp, #0x20]
+  0x001ec3c8 (foff 0x001ec3c8): 75b640f9  ldr      x21, [x19, #0x168]
+  0x001ec3cc (foff 0x001ec3cc): e80b00b9  str      w8, [sp, #8]
+  0x001ec3d0 (foff 0x001ec3d0): e81b40f9  ldr      x8, [sp, #0x30]
+  0x001ec3d4 (foff 0x001ec3d4): ea830091  add      x10, sp, #0x20
+  0x001ec3d8 (foff 0x001ec3d8): 570140b2  orr      x23, x10, #1
+  0x001ec3dc (foff 0x001ec3dc): 3f010072  tst      w9, #1
+  0x001ec3e0 (foff 0x001ec3e0): f602889a  csel     x22, x23, x8, eq
+  0x001ec3e4 (foff 0x001ec3e4): e00316aa  mov      x0, x22
+  0x001ec3e8 (foff 0x001ec3e8): ff0b00f9  str      xzr, [sp, #0x10]
+  0x001ec3ec (foff 0x001ec3ec): 49bcfd97  bl       #0x15b510
+  0x001ec3f0 (foff 0x001ec3f0): 187c60d3  lsl      x24, x0, #0x20
+  0x001ec3f4 (foff 0x001ec3f4): e80360b2  mov      x8, #0x100000000
+  0x001ec3f8 (foff 0x001ec3f8): 0803088b  add      x8, x24, x8
+  0x001ec3fc (foff 0x001ec3fc): 08fd6093  asr      x8, x8, #0x20
+  0x001ec400 (foff 0x001ec400): 1f0100f1  cmp      x8, #0
+  0x001ec404 (foff 0x001ec404): 00a19fda  csinv    x0, x8, xzr, ge
+  0x001ec408 (foff 0x001ec408): 02d5fd97  bl       #0x161810
+  0x001ec40c (foff 0x001ec40c): e10316aa  mov      x1, x22
+  0x001ec410 (foff 0x001ec410): e00b00f9  str      x0, [sp, #0x10]
+  0x001ec414 (foff 0x001ec414): 43d1fd97  bl       #0x160920
+  0x001ec418 (foff 0x001ec418): e80b40f9  ldr      x8, [sp, #0x10]
+  0x001ec41c (foff 0x001ec41c): 09ff6093  asr      x9, x24, #0x20
+  0x001ec420 (foff 0x001ec420): ea070032  mov      w10, #3
+  0x001ec424 (foff 0x001ec424): 1f692938  strb     wzr, [x8, x9]
+  0x001ec428 (foff 0x001ec428): ea130079  strh     w10, [sp, #8]
+  0x001ec42c (foff 0x001ec42c): 01280090  adrp     x1, #0x6ec000
+  0x001ec430 (foff 0x001ec430): 21d00091  add      x1, x1, #0x34
+  0x001ec434 (foff 0x001ec434): e2230091  add      x2, sp, #8
+  0x001ec438 (foff 0x001ec438): e00315aa  mov      x0, x21
+  0x001ec43c (foff 0x001ec43c): faa9fe97  bl       #0x196c24
+  0x001ec440 (foff 0x001ec440): e8134079  ldrh     w8, [sp, #8]
+  0x001ec444 (foff 0x001ec444): 1f110071  cmp      w8, #4
+  0x001ec448 (foff 0x001ec448): 60000054  b.eq     #0x1ec454
+  0x001ec44c (foff 0x001ec44c): 1f0d0071  cmp      w8, #3
+
+=== [ew] 4. form_language 5-Language Selector (en/ja/ko/tw/tr) (0x2daee8..0x2db010) [PT_LOAD#1 flags=0x5, VA 0x002daee8..0x002db010, file_off=0x002daee8] ===
+  0x002daee8 (foff 0x002daee8): f30f1ef8  str      x19, [sp, #-0x20]!
+  0x002daeec (foff 0x002daeec): fd7b01a9  stp      x29, x30, [sp, #0x10]
+  0x002daef0 (foff 0x002daef0): fd430091  add      x29, sp, #0x10
+  0x002daef4 (foff 0x002daef4): c12000f0  adrp     x1, #0x6f5000
+  0x002daef8 (foff 0x002daef8): 21b03a91  add      x1, x1, #0xeac
+  0x002daefc (foff 0x002daefc): e2030032  mov      w2, #1
+  0x002daf00 (foff 0x002daf00): f30300aa  mov      x19, x0
+  0x002daf04 (foff 0x002daf04): a52efc97  bl       #0x1e6998
+  0x002daf08 (foff 0x002daf08): c0030036  tbz      w0, #0, #0x2daf80
+  0x002daf0c (foff 0x002daf0c): 603240f9  ldr      x0, [x19, #0x60]
+  0x002daf10 (foff 0x002daf10): c12000f0  adrp     x1, #0x6f5000
+  0x002daf14 (foff 0x002daf14): 21e83a91  add      x1, x1, #0xeba
+  0x002daf18 (foff 0x002daf18): ab280094  bl       #0x2e51c4
+  0x002daf1c (foff 0x002daf1c): a1008052  mov      w1, #5
+  0x002daf20 (foff 0x002daf20): 603a01f9  str      x0, [x19, #0x270]
+  0x002daf24 (foff 0x002daf24): 9a480094  bl       #0x2ed18c
+  0x002daf28 (foff 0x002daf28): 623a41f9  ldr      x2, [x19, #0x270]
+  0x002daf2c (foff 0x002daf2c): e00313aa  mov      x0, x19
+  0x002daf30 (foff 0x002daf30): e3031f2a  mov      w3, wzr
+  0x002daf34 (foff 0x002daf34): 16000094  bl       #0x2daf8c
+  0x002daf38 (foff 0x002daf38): 623a41f9  ldr      x2, [x19, #0x270]
+  0x002daf3c (foff 0x002daf3c): e3030032  mov      w3, #1
+  0x002daf40 (foff 0x002daf40): e00313aa  mov      x0, x19
+  0x002daf44 (foff 0x002daf44): 12000094  bl       #0x2daf8c
+  0x002daf48 (foff 0x002daf48): 623a41f9  ldr      x2, [x19, #0x270]
+  0x002daf4c (foff 0x002daf4c): e3031f32  mov      w3, #2
+  0x002daf50 (foff 0x002daf50): e00313aa  mov      x0, x19
+  0x002daf54 (foff 0x002daf54): 0e000094  bl       #0x2daf8c
+  0x002daf58 (foff 0x002daf58): 623a41f9  ldr      x2, [x19, #0x270]
+  0x002daf5c (foff 0x002daf5c): e3070032  mov      w3, #3
+  0x002daf60 (foff 0x002daf60): e00313aa  mov      x0, x19
+  0x002daf64 (foff 0x002daf64): 0a000094  bl       #0x2daf8c
+  0x002daf68 (foff 0x002daf68): 623a41f9  ldr      x2, [x19, #0x270]
+  0x002daf6c (foff 0x002daf6c): fd7b41a9  ldp      x29, x30, [sp, #0x10]
+  0x002daf70 (foff 0x002daf70): e3031e32  mov      w3, #4
+  0x002daf74 (foff 0x002daf74): e00313aa  mov      x0, x19
+  0x002daf78 (foff 0x002daf78): f30742f8  ldr      x19, [sp], #0x20
+  0x002daf7c (foff 0x002daf7c): 04000014  b        #0x2daf8c
+  0x002daf80 (foff 0x002daf80): fd7b41a9  ldp      x29, x30, [sp, #0x10]
+  0x002daf84 (foff 0x002daf84): f30742f8  ldr      x19, [sp], #0x20
+  0x002daf88 (foff 0x002daf88): c0035fd6  ret      
+  0x002daf8c (foff 0x002daf8c): ff8301d1  sub      sp, sp, #0x60
+  0x002daf90 (foff 0x002daf90): f90b00f9  str      x25, [sp, #0x10]
+  0x002daf94 (foff 0x002daf94): f85f02a9  stp      x24, x23, [sp, #0x20]
+  0x002daf98 (foff 0x002daf98): f65703a9  stp      x22, x21, [sp, #0x30]
+  0x002daf9c (foff 0x002daf9c): f44f04a9  stp      x20, x19, [sp, #0x40]
+  0x002dafa0 (foff 0x002dafa0): fd7b05a9  stp      x29, x30, [sp, #0x50]
+  0x002dafa4 (foff 0x002dafa4): fd430191  add      x29, sp, #0x50
+  0x002dafa8 (foff 0x002dafa8): 59d03bd5  mrs      x25, tpidr_el0
+  0x002dafac (foff 0x002dafac): 281740f9  ldr      x8, [x25, #0x28]
+  0x002dafb0 (foff 0x002dafb0): f70300aa  mov      x23, x0
+  0x002dafb4 (foff 0x002dafb4): e00302aa  mov      x0, x2
+  0x002dafb8 (foff 0x002dafb8): e103032a  mov      w1, w3
+  0x002dafbc (foff 0x002dafbc): f403032a  mov      w20, w3
+  0x002dafc0 (foff 0x002dafc0): e80700f9  str      x8, [sp, #8]
+  0x002dafc4 (foff 0x002dafc4): 0b480094  bl       #0x2ecff0
+  0x002dafc8 (foff 0x002dafc8): c12000f0  adrp     x1, #0x6f5000
+  0x002dafcc (foff 0x002dafcc): 218c3a91  add      x1, x1, #0xea3
+  0x002dafd0 (foff 0x002dafd0): f30300aa  mov      x19, x0
+  0x002dafd4 (foff 0x002dafd4): 51280094  bl       #0x2e5118
+  0x002dafd8 (foff 0x002dafd8): c12000f0  adrp     x1, #0x6f5000
+  0x002dafdc (foff 0x002dafdc): 211c3b91  add      x1, x1, #0xec7
+  0x002dafe0 (foff 0x002dafe0): f80300aa  mov      x24, x0
+  0x002dafe4 (foff 0x002dafe4): 4d280094  bl       #0x2e5118
+  0x002dafe8 (foff 0x002dafe8): a12000b0  adrp     x1, #0x6ef000
+  0x002dafec (foff 0x002dafec): f60300aa  mov      x22, x0
+  0x002daff0 (foff 0x002daff0): 21d83091  add      x1, x1, #0xc36
+  0x002daff4 (foff 0x002daff4): e00318aa  mov      x0, x24
+  0x002daff8 (foff 0x002daff8): 48280094  bl       #0x2e5118
+  0x002daffc (foff 0x002daffc): 812000f0  adrp     x1, #0x6ed000
+  0x002db000 (foff 0x002db000): f50300aa  mov      x21, x0
+  0x002db004 (foff 0x002db004): 21b02791  add      x1, x1, #0x9ec
+  0x002db008 (foff 0x002db008): e00318aa  mov      x0, x24
+  0x002db00c (foff 0x002db00c): 43280094  bl       #0x2e5118
+
+=== [ew] 5. form_main img_title Texture Loader (0x254324..0x254398) [PT_LOAD#1 flags=0x5, VA 0x00254324..0x00254398, file_off=0x00254324] ===
+  0x00254324 (foff 0x00254324): 603240f9  ldr      x0, [x19, #0x60]
+  0x00254328 (foff 0x00254328): a12400f0  adrp     x1, #0x6eb000
+  0x0025432c (foff 0x0025432c): 21c83d91  add      x1, x1, #0xf72
+  0x00254330 (foff 0x00254330): 7a430294  bl       #0x2e5118
+  0x00254334 (foff 0x00254334): 680640f9  ldr      x8, [x19, #8]
+  0x00254338 (foff 0x00254338): c1240090  adrp     x1, #0x6ec000
+  0x0025433c (foff 0x0025433c): f40300aa  mov      x20, x0
+  0x00254340 (foff 0x00254340): 21d00091  add      x1, x1, #0x34
+  0x00254344 (foff 0x00254344): e00308aa  mov      x0, x8
+  0x00254348 (foff 0x00254348): 1427fe97  bl       #0x1ddf98
+  0x0025434c (foff 0x0025434c): e12800f0  adrp     x1, #0x773000
+  0x00254350 (foff 0x00254350): 216c3091  add      x1, x1, #0xc1b
+  0x00254354 (foff 0x00254354): f50300aa  mov      x21, x0
+  0x00254358 (foff 0x00254358): 022afc97  bl       #0x15eb60
+  0x0025435c (foff 0x0025435c): a22400f0  adrp     x2, #0x6eb000
+  0x00254360 (foff 0x00254360): 42f03d91  add      x2, x2, #0xf7c
+  0x00254364 (foff 0x00254364): a0000034  cbz      w0, #0x254378
+  0x00254368 (foff 0x00254368): a06303d1  sub      x0, x29, #0xd8
+  0x0025436c (foff 0x0025436c): e1031932  mov      w1, #0x80
+  0x00254370 (foff 0x00254370): e30315aa  mov      x3, x21
+  0x00254374 (foff 0x00254374): 05000014  b        #0x254388
+  0x00254378 (foff 0x00254378): 032500b0  adrp     x3, #0x6f5000
+  0x0025437c (foff 0x0025437c): 63882b91  add      x3, x3, #0xae2
+  0x00254380 (foff 0x00254380): a06303d1  sub      x0, x29, #0xd8
+  0x00254384 (foff 0x00254384): e1031932  mov      w1, #0x80
+  0x00254388 (foff 0x00254388): 525e0494  bl       #0x36bcd0
+  0x0025438c (foff 0x0025438c): a16303d1  sub      x1, x29, #0xd8
+  0x00254390 (foff 0x00254390): e00314aa  mov      x0, x20
+  0x00254394 (foff 0x00254394): 7a580294  bl       #0x2ea57c
+
+=== [ew] 6. form_loading img_title Texture Loader (0x278dd8..0x278e74) [PT_LOAD#1 flags=0x5, VA 0x00278dd8..0x00278e74, file_off=0x00278dd8] ===
+  0x00278dd8 (foff 0x00278dd8): a12300f0  adrp     x1, #0x6ef000
+  0x00278ddc (foff 0x00278ddc): 21e02b91  add      x1, x1, #0xaf8
+  0x00278de0 (foff 0x00278de0): e2030032  mov      w2, #1
+  0x00278de4 (foff 0x00278de4): f30300aa  mov      x19, x0
+  0x00278de8 (foff 0x00278de8): ecb6fd97  bl       #0x1e6998
+  0x00278dec (foff 0x00278dec): 603240f9  ldr      x0, [x19, #0x60]
+  0x00278df0 (foff 0x00278df0): 812300f0  adrp     x1, #0x6eb000
+  0x00278df4 (foff 0x00278df4): 21c83d91  add      x1, x1, #0xf72
+  0x00278df8 (foff 0x00278df8): c8b00194  bl       #0x2e5118
+  0x00278dfc (foff 0x00278dfc): 680640f9  ldr      x8, [x19, #8]
+  0x00278e00 (foff 0x00278e00): a1230090  adrp     x1, #0x6ec000
+  0x00278e04 (foff 0x00278e04): f40300aa  mov      x20, x0
+  0x00278e08 (foff 0x00278e08): 21d00091  add      x1, x1, #0x34
+  0x00278e0c (foff 0x00278e0c): e00308aa  mov      x0, x8
+  0x00278e10 (foff 0x00278e10): 6294fd97  bl       #0x1ddf98
+  0x00278e14 (foff 0x00278e14): c12700f0  adrp     x1, #0x773000
+  0x00278e18 (foff 0x00278e18): 216c3091  add      x1, x1, #0xc1b
+  0x00278e1c (foff 0x00278e1c): f50300aa  mov      x21, x0
+  0x00278e20 (foff 0x00278e20): 5097fb97  bl       #0x15eb60
+  0x00278e24 (foff 0x00278e24): 822300f0  adrp     x2, #0x6eb000
+  0x00278e28 (foff 0x00278e28): 42f03d91  add      x2, x2, #0xf7c
+  0x00278e2c (foff 0x00278e2c): 40010034  cbz      w0, #0x278e54
+  0x00278e30 (foff 0x00278e30): e0630091  add      x0, sp, #0x18
+  0x00278e34 (foff 0x00278e34): e1031932  mov      w1, #0x80
+  0x00278e38 (foff 0x00278e38): e30315aa  mov      x3, x21
+  0x00278e3c (foff 0x00278e3c): 0a000014  b        #0x278e64
+  0x00278e40 (foff 0x00278e40): 2dc00194  bl       #0x2e8ef4
+  0x00278e44 (foff 0x00278e44): 41e28452  mov      w1, #0x2712
+  0x00278e48 (foff 0x00278e48): e2031faa  mov      x2, xzr
+  0x00278e4c (foff 0x00278e4c): 7fc20194  bl       #0x2e9848
+  0x00278e50 (foff 0x00278e50): 92000014  b        #0x279098
+  0x00278e54 (foff 0x00278e54): e32300b0  adrp     x3, #0x6f5000
+  0x00278e58 (foff 0x00278e58): 63882b91  add      x3, x3, #0xae2
+  0x00278e5c (foff 0x00278e5c): e0630091  add      x0, sp, #0x18
+  0x00278e60 (foff 0x00278e60): e1031932  mov      w1, #0x80
+  0x00278e64 (foff 0x00278e64): 9bcb0394  bl       #0x36bcd0
+  0x00278e68 (foff 0x00278e68): e1630091  add      x1, sp, #0x18
+  0x00278e6c (foff 0x00278e6c): e00314aa  mov      x0, x20
+  0x00278e70 (foff 0x00278e70): c3c50194  bl       #0x2ea57c
+
+=== 7. Unsealed assets/zh_TW.lproj/locstrings.xml ===
+  zh_TW.lproj/locstrings.xml:1: ﻿<?xml version="1.0" encoding="UTF-8"?>
+  zh_TW.lproj/locstrings.xml:2: <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+  zh_TW.lproj/locstrings.xml:3: <plist version="1.0">
+  zh_TW.lproj/locstrings.xml:4: 	<dict>
+  zh_TW.lproj/locstrings.xml:5: 		<key>language</key>
+  zh_TW.lproj/locstrings.xml:6: 		<string>tw</string>
+  zh_TW.lproj/locstrings.xml:7: 		
+  zh_TW.lproj/locstrings.xml:8: 		<key>stringtable</key>
+  zh_TW.lproj/locstrings.xml:9: 		<string>stringtable_tw.ini</string>
+  zh_TW.lproj/locstrings.xml:10: 	</dict>
+  zh_TW.lproj/locstrings.xml:11: </plist>
+
+=== 8. Stock 4 Title Texture Files Binary Container & Codec Header Audit ===
+  assets/image/tex_title_hd_tw.png: zip_method=0, bytes=153111, sha256=bd26001f163fb2e23bf2e1e2f636a796c0bf5da1ac89658a9ecd415c49375cd4, PNG IHDR 763x351 bit_depth=8 color_type=6 (8-bit RGBA straight alpha)
+  assets/image/tex_title_hd_en.webp: zip_method=8, bytes=58126, sha256=dd14523170a1be42b7cb4e78d2854b7ca25d3620befd32b6e4385a74b1ab0ef6, WebP (VP8X) 763x351 chunks=VP8X(10B) + ALPH(40072B) + VP8 (18008B)
+  assets/image/tex_title_hd_ja.webp: zip_method=8, bytes=58126, sha256=dd14523170a1be42b7cb4e78d2854b7ca25d3620befd32b6e4385a74b1ab0ef6, WebP (VP8X) 763x351 chunks=VP8X(10B) + ALPH(40072B) + VP8 (18008B)
+  assets/image/tex_title_hd_ko.webp: zip_method=8, bytes=58126, sha256=dd14523170a1be42b7cb4e78d2854b7ca25d3620befd32b6e4385a74b1ab0ef6, WebP (VP8X) 763x351 chunks=VP8X(10B) + ALPH(40072B) + VP8 (18008B)

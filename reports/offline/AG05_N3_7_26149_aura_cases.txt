@@ -1,0 +1,10 @@
+=== AG05 N3.7: 26149 CITY/FORTRESS DURABILITY RESIST (distance=0 AURA) OFFLINE LOG ===
+Lua_EW6CollectAreas(a_city, 0): len=16 B (1x16B record), ptr=0x10012000 (==a_city:true), dist=0
+
+[Case 1] Garrisoned City wall (Type=6) w/ 26149 general     : resist=25% (expected=25%) -> PASS
+[Case 2] Garrisoned Fortress wall (Type=5) w/ 26149 general : resist=25% (expected=25%) -> PASS
+[Case 3] Garrison troop itself (Type=1) on same City tile   : resist=0% (expected=0%)  -> PASS
+[Case 4] Ungarrisoned City (even w/ 26149 ally 1 hex away!) : resist=0% (expected=0%)  -> PASS
+[Case 5] Ordinary field troop w/ 26149 on open plain        : resist=0% (expected=0%)  -> PASS
+
+N3.7 OFFLINE VERIFICATION: PASS (5/5)

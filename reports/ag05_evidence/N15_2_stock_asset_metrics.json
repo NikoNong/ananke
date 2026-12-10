@@ -1,0 +1,117 @@
+{
+  "stock_129_apk_bytes": 2662805461,
+  "stock_129_apk_mib": 2539.45,
+  "zip32_limit_mib": 4096.0,
+  "headroom_mib": 1556.55,
+  "delta_typical_mib": 151.82,
+  "delta_upper_mib": 442.51,
+  "projected_apk_typical_mib": 2691.27,
+  "projected_apk_upper_mib": 2981.96,
+  "breakdown": [
+    {
+      "category": "主菜单循环视频 (14×MP4, ≤6MB/个, 总≤70MB)",
+      "count": 14,
+      "typical_mib": 56.0,
+      "upper_mib": 70.0,
+      "note": "MP4 已压缩(STORE/DEFLATE几乎不可再压)，规格硬限≤70MB"
+    },
+    {
+      "category": "主菜单首帧静图 (14×1920×1080)",
+      "count": 14,
+      "typical_mib": 4.9,
+      "upper_mib": 35.0,
+      "note": "转WebP q85约0.35MB/张(4.9MB)；原PNG约2.5MB/张(35MB)"
+    },
+    {
+      "category": "副标题与标志替换图 (1×763×351 实装，另2张留存源包)",
+      "count": 1,
+      "typical_mib": 0.08,
+      "upper_mib": 0.25,
+      "note": "替换 tex_title_hd_tw/en/ja/ko，净增量≈0（甚至可复用/覆盖）"
+    },
+    {
+      "category": "将领静图头像 (57纯静图 + 21说话人, 560×560 RGBA)",
+      "count": 78,
+      "typical_mib": 6.4,
+      "upper_mib": 14.04,
+      "note": "12.9原版 generalphoto WebP均82KB / PNG均117KB"
+    },
+    {
+      "category": "动态头像 (40人: .mesh + spine图集 + 静图560 + @2x 1120)",
+      "count": 40,
+      "typical_mib": 69.6,
+      "upper_mib": 267.2,
+      "note": "原版44个.mesh均5.15MB(高模如63001达13.8MB，普通64-100三角约0.37-1.2MB)；分层部件6-14件预估0.6-1.5MB/mesh"
+    },
+    {
+      "category": "战役横幅 (24×654×190 RGB)",
+      "count": 24,
+      "typical_mib": 1.66,
+      "upper_mib": 6.0,
+      "note": "12.9原版 bgs/campaign*.webp 均69KB"
+    },
+    {
+      "category": "城镇外观 (8套×23张=184张: 120村镇簇 + 64城市/村/田)",
+      "count": 184,
+      "typical_mib": 3.0,
+      "upper_mib": 12.0,
+      "note": "拼入图集(PNG RGBA)约3-12MB；若转WebP约1.5-4MB"
+    },
+    {
+      "category": "装备图标 (97×200×200 RGBA + 97×90×90缩略图)",
+      "count": 194,
+      "typical_mib": 2.5,
+      "upper_mib": 7.5,
+      "note": "拼入2048×2048图集(类似image_item_new_06..10 WebP约1-2MB/张)"
+    },
+    {
+      "category": "技能图标 (97×120×120 RGBA)",
+      "count": 97,
+      "typical_mib": 1.0,
+      "upper_mib": 3.5,
+      "note": "拼入图集(类似image_skill_hd PNG/WebP)"
+    },
+    {
+      "category": "兵种横卡 (38×458×150 RGB)",
+      "count": 38,
+      "typical_mib": 1.22,
+      "upper_mib": 5.4,
+      "note": "12.9原版 units/*.webp 均31.8KB / PNG均141.6KB"
+    },
+    {
+      "category": "国家徽章 (70×46×46 UI+战术图集, 256×256仅必要界面)",
+      "count": 70,
+      "typical_mib": 0.5,
+      "upper_mib": 2.0,
+      "note": "46×46拼入 image_flags_hd + tacticalmap 增量极小"
+    },
+    {
+      "category": "章节与剧本封面 (12×700×478 + 10×774×801)",
+      "count": 22,
+      "typical_mib": 3.96,
+      "upper_mib": 15.62,
+      "note": "12.9原版 chapter_*.png 均706KB；转WebP约180KB"
+    },
+    {
+      "category": "兵种模型试点 (3套，Phase 1仅离线评估不入包；远期38套预估)",
+      "count": 0,
+      "typical_mib": 0.0,
+      "upper_mib": 0.0,
+      "note": "本单N8不入包(0MB)；若未来全38套BILE入包按原版均3-4MB计约114-152MB"
+    },
+    {
+      "category": "新机制界面 (飘字4+特效3组+朝向2+状态图标4 + BILE .bin)",
+      "count": 13,
+      "typical_mib": 0.5,
+      "upper_mib": 2.5,
+      "note": "1张小图集 + 1个轻量BILE .bin"
+    },
+    {
+      "category": "配置JSON/XML + runtime.gidx 索引增量",
+      "count": 20,
+      "typical_mib": 0.5,
+      "upper_mib": 1.5,
+      "note": "新增约300-400条资源索引 × ~80B ≈ 32KB + JSON增量"
+    }
+  ]
+}

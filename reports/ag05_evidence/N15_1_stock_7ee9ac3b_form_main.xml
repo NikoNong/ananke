@@ -1,0 +1,580 @@
+<?xml version="1.0" ?>
+<!-- Extracted from canonical 12.9 layout.xml (5,802,482 B, sha256=7ee9ac3bf2c9bf73669d28a844796d05f77eb52077410fd913f950ecb50bc8e9) -->
+<Form id="form_main">
+  <Image id="img_background" margin="0,0,0,0" halign="center" drawmode="stretch" texture="image/tex_mainbg.png">
+    <Animation id="anim_mainui" margin="0" halign="center" valign="center" res="anim_mainui" animvec="anim_mainui" play="true" loop="true"/>
+  </Image>
+  <VGroup id="gbox_modes" width="370" height="470" halign="right" valign="bottom" gap="10" margin="0,0,0,34" unsafemargin="0,0,0,1">
+    <Button id="btn_campaign" halign="right" width="370" height="70" alpha="0">
+      <Image image="btn_bg_right.png" width="370" height="70" drawmode="stretch"/>
+      <Label id="lbl_campaign" margin="0,4" valign="center" halign="center" text="main_campaign" font="font_text_5" color="50,28,8,255"/>
+    </Button>
+    <Button id="btn_conquest" halign="right" width="370" height="70" alpha="0">
+      <Image image="btn_bg_right.png" width="370" height="70" drawmode="stretch"/>
+      <Label id="lbl_conquest" margin="0,4" valign="center" halign="center" text="main_conquest" font="font_text_5" color="50,28,8,255"/>
+    </Button>
+    <Button id="btn_multiplayer" halign="right" width="370" height="70" alpha="0">
+      <Image image="btn_bg_right.png" width="370" height="70" drawmode="stretch"/>
+      <Label id="lbl_multiplayer" margin="0,4" valign="center" halign="center" text="main_multiplayer" font="font_text_5" color="50,28,8,255"/>
+    </Button>
+    <Button id="btn_history" halign="right" width="370" height="70" alpha="0">
+      <Image image="btn_bg_right.png" width="370" height="70" drawmode="stretch"/>
+      <Label id="lbl_history" margin="0,4" valign="center" halign="center" text="history" font="font_text_5" color="50,28,8,255"/>
+    </Button>
+    <Button id="btn_domination" halign="right" width="370" height="70" alpha="0">
+      <Image image="btn_bg_right.png" width="370" height="70" drawmode="stretch"/>
+      <Label id="lbl_domination" margin="0,4" valign="center" halign="center" string="军团模式" font="font_text_5" color="50,28,8,255"/>
+    </Button>
+    <Button id="btn_gallery" halign="right" width="370" height="70" alpha="0">
+      <Image image="btn_bg_right.png" width="370" height="70" drawmode="stretch"/>
+      <Label id="lbl_gallery" margin="0,4" valign="center" halign="center" font="font_text_5" color="50,28,8,255" string="元老院"/>
+    </Button>
+  </VGroup>
+  <Image unsafemargin="1,0,0,0" id="img_title" margin="40,18,0,0"/>
+  <HGroup id="bottom_box" margin="34,0,0,34" unsafemargin="1,0,0,1" halign="left" valign="bottom" height="74" gap="30">
+    <Button id="btn_user" normalimage="btn_main_user.png" alpha="0"/>
+    <Button id="btn_language" normalimage="main_lang_zhs.png" alpha="0" visible="false"/>
+    <Button id="btn_option" normalimage="btn_main_option.png" alpha="0"/>
+    <Button id="btn_homepage" normalimage="btn_main_homepage.png" alpha="0">
+      <Image id="image_new_game" image="new_game_tip.png" margin="50,-70,0,0" width="56" height="24" visible="false" halign="left" valign="bottom"/>
+      <Image id="img_homepage_remind" image="btn_main_homepage.png" alpha="0" visible="false"/>
+    </Button>
+    <Button id="btn_cloud" width="0" height="0" normalimage="" alpha="0" visible="false">
+      <Image id="img_cloudremind" image="" alpha="0" visible="false"/>
+      <Image id="img_cloud_red_dot" image="new_game_red_dot.png" margin="0,0,16,16" visible="false"/>
+    </Button>
+    <Button id="btn_rank" normalimage="btn_main_rank.png" alpha="0"/>
+    <Button id="btn_dailyreward" normalimage="btn_main_vip.png" visible="false" alpha="0">
+      <Image id="img_remind" image="btn_main_vip.png" alpha="0" visible="false"/>
+    </Button>
+    <Button id="btn_cart" normalimage="btn_main_btn_bg.png" visible="false" alpha="0">
+      <Animation id="anim_cart" margin="0,5,0,0" res="anim_cart" animvec="anim_cart" play="true" loop="true" visible="false"/>
+    </Button>
+  </HGroup>
+  <Button id="btn_save_local" width="190" height="62" drawmode="extend" normalimage="genbtn1.png" margin="34,0,0,118" unsafemargin="1,0,0,1" halign="left" valign="bottom" visible="true">
+    <Image image="icon_load.png" drawmode="stretch" width="44" height="44" margin="12,0,0,0" halign="left" valign="center"/>
+    <Label font="font_text_3" color="218,214,195,255" width="130" margin="0,0,8,0" halign="right" valign="center" htextalign="center" text="ui80_layout_001"/>
+  </Button>
+  <Image id="bg_bound" image="bg_skip.png" drawmode="stretch" margin="0,0,0,3" unsafemargin="0,0,0,1" halign="center" valign="bottom" width="460" height="28">
+    <Label id="lbl_bound" font="font_text_3" text="bound_account" htextalign="center" width="300" height="32" halign="center" valign="center" color="255,232,140,255" visible="false"/>
+  </Image>
+  <Button id="btn_sound_test" margin="0,90,-200,0" halign="right" normalimage="btn_bg_right.png">
+    <Label margin="0,0,200,0" width="190" height="36" halign="center" valign="center" backimage="main_label.png" font="font_text_5" color="242,204,137,255" text="sound"/>
+  </Button>
+  <GroupBox id="lg_panel" visible="false" margin="0,0,0,0">
+    <Button margin="-256,-128,-256,-128" normalimage="" pressedimage=""/>
+    <Image image="zfbj.png" margin="0,0,0,0" drawmode="stretch"/>
+    <ScrollViewer id="lg_scroll" margin="0,0,0,0" scrollmode="both" hscrollbarimage=" " vscrollbarimage=" " scrollbars="false" touch="true" clipped="true">
+      <GroupBox id="lg_canvas" margin="0,0,0,0" width="4096" height="2304">
+        <Image id="lg_map" width="4096" height="2304" drawmode="stretch"/>
+        <Image id="lg_tile0" margin="0,0,0,0" width="2048" height="1152" drawmode="stretch" visible="false"/>
+        <Image id="lg_tile1" margin="2048,0,0,0" width="2048" height="1152" drawmode="stretch" visible="false"/>
+        <Image id="lg_tile2" margin="0,1152,0,0" width="2048" height="1152" drawmode="stretch" visible="false"/>
+        <Image id="lg_tile3" margin="2048,1152,0,0" width="2048" height="1152" drawmode="stretch" visible="false"/>
+      </GroupBox>
+    </ScrollViewer>
+    <GroupBox halign="right" valign="top" margin="0,12,16,0" width="355" height="171">
+      <Image image="genbtn1.png" drawmode="extend" width="355" height="59"/>
+      <Label id="lg_title" string="军团模式" font="font_text_5" color="#F6E7BF" margin="7,0,0,0" width="341" height="59" htextalign="center" vtextalign="center" breakwords="true"/>
+      <Button id="lg_rules" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="241,67,0,0" width="113" height="49">
+        <Label id="lg_rules_txt" string="规则" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="113" height="49" htextalign="center" vtextalign="center" breakwords="true"/>
+      </Button>
+      <Button id="lg_change" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="88,67,0,0" width="145" height="49">
+        <Label id="lg_change_txt" string="切换剧本" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="145" height="49" htextalign="center" vtextalign="center" breakwords="true"/>
+      </Button>
+      <GroupBox id="lg_period_bar" margin="88,123,0,0" width="266" height="45" visible="false">
+        <Image image="genbtn1.png" width="266" height="45" drawmode="extend"/>
+        <Label id="lg_period" string="" font="font_text_3" color="#F6E7BF" margin="2,0,0,0" width="262" height="44" htextalign="center" vtextalign="center" breakwords="true"/>
+      </GroupBox>
+    </GroupBox>
+    <GroupBox halign="left" valign="center" margin="12,0,0,0" width="120" height="124">
+      <Button id="lg_list" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,0,0,0" width="120" height="55">
+        <Label id="lg_list_txt" string="军团名册" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="120" height="55" htextalign="center" vtextalign="center" breakwords="true"/>
+      </Button>
+      <Button id="lg_resume" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,65,0,0" width="120" height="55">
+        <Label id="lg_resume_txt" string="继续战局" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="120" height="55" htextalign="center" vtextalign="center" breakwords="true"/>
+      </Button>
+    </GroupBox>
+    <GroupBox halign="right" valign="bottom" margin="0,0,16,12" width="124" height="54">
+      <Button id="lg_exit" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,0,0,0" width="124" height="54">
+        <Label id="lg_exit_txt" string="返回" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="124" height="54" htextalign="center" vtextalign="center" breakwords="true"/>
+      </Button>
+    </GroupBox>
+    <Button margin="12,0,0,154" width="94" height="62" id="ls_open" sound="button" valign="bottom">
+      <Image margin="1,3" width="88" height="55" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+      <Image margin="3,5" width="84" height="51" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+      <Image margin="12,12" width="40" height="40" image="icon_trade_on.png" drawmode="stretch"/>
+      <Image margin="49,14" width="30" height="29" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+    </Button>
+    <GroupBox id="lg_roster" margin="0,0,0,0" visible="false">
+      <Button margin="0,0,0,0" normalimage="" pressedimage=""/>
+      <GroupBox width="660" height="622" halign="center" valign="center">
+        <Image image="win_background.png" width="660" height="622" drawmode="extend"/>
+        <Label id="lg_listtitle" string="军团名册" font="font_text_5" color="#553D28" margin="86,12,0,0" width="488" height="52" htextalign="center" vtextalign="center" breakwords="true"/>
+        <Button id="lg_pick0" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,73,0,0" width="570" height="51">
+          <Image id="lg_flag0" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name0" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick1" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,129,0,0" width="570" height="51">
+          <Image id="lg_flag1" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name1" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick2" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,185,0,0" width="570" height="51">
+          <Image id="lg_flag2" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name2" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick3" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,241,0,0" width="570" height="51">
+          <Image id="lg_flag3" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name3" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick4" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,297,0,0" width="570" height="51">
+          <Image id="lg_flag4" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name4" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick5" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,353,0,0" width="570" height="51">
+          <Image id="lg_flag5" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name5" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick6" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,409,0,0" width="570" height="51">
+          <Image id="lg_flag6" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name6" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_pick7" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,465,0,0" width="570" height="51">
+          <Image id="lg_flag7" margin="16,4,0,0" width="45" height="43" drawmode="stretch"/>
+          <Label id="lg_name7" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_prev" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="46,543,0,0" width="116" height="48">
+          <Label id="lg_prev_txt" string="上一页" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="116" height="48" htextalign="center" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Button id="lg_next" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="278,543,0,0" width="116" height="48">
+          <Label id="lg_next_txt" string="下一页" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="116" height="48" htextalign="center" vtextalign="center" breakwords="true"/>
+        </Button>
+        <Label id="lg_page" string="" font="font_text_3" color="#553D28" margin="164,543,0,0" width="112" height="48" htextalign="center" vtextalign="center" breakwords="true"/>
+        <Button id="lg_backlist" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="466,543,0,0" width="148" height="48">
+          <Label id="lg_backlist_txt" string="关闭" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="148" height="48" htextalign="center" vtextalign="center" breakwords="true"/>
+        </Button>
+      </GroupBox>
+    </GroupBox>
+    <GroupBox id="lg_card" margin="0,0,0,0" visible="false">
+      <Button margin="-256,-128,-256,-128" normalimage="" pressedimage=""/>
+      <Image texture="legion/ew7/mask.png" drawmode="stretch" color="0,0,0,142" margin="-256,-128,-256,-128"/>
+      <GroupBox id="lg_muster_card" width="882" height="584" halign="center" valign="center">
+        <Image texture="legion/ew7/tex_back_5.png" drawmode="stretch" margin="0,0,0,0" width="882" height="584"/>
+        <Image texture="legion/ew7/ui_pnl_title.png" drawmode="stretch" margin="22,13,0,0" width="838" height="47"/>
+        <Label id="lg_name" string="" font="font_text_5" color="248,213,141,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="91,14,0,0" width="700" height="43"/>
+        <Button id="lg_backcard" normalimage="" pressedimage="" darkpressed="true" margin="2,0,0,0" width="66" height="67">
+          <Image texture="legion/ew7/ui_btn_close.png" drawmode="stretch" margin="-5,-5,0,0" width="73" height="73"/>
+        </Button>
+        <Image id="lg_bigflag" drawmode="stretch" margin="116,62,0,0" width="48" height="48"/>
+        <Image id="lg_star0" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="113,113,0,0" width="17" height="16"/>
+        <Image id="lg_star1" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="131,113,0,0" width="17" height="16"/>
+        <Image id="lg_star2" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="149,113,0,0" width="17" height="16"/>
+        <Label string="难度" font="font_text_2" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="313,64,0,0" width="256" height="29"/>
+        <Label id="lg_rating" string="" font="font_text_4" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="305,88,0,0" width="272" height="38"/>
+        <Image id="lg_green" texture="legion/ew7/ui_bg_diplomacy_state_2.png" drawmode="stretch" margin="656,70,0,0" width="125" height="55"/>
+        <Image id="lg_red" texture="legion/ew7/ui_bg_diplomacy_state_0.png" drawmode="stretch" margin="656,70,0,0" width="125" height="55"/>
+        <Label id="lg_alliance" string="" font="font_text_3" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="661,71,0,0" width="115" height="44"/>
+        <Image texture="legion/ew7/ui_diplomacy_line_1.png" drawmode="stretch" margin="30,132,0,0" width="822" height="7"/>
+        <Label id="lg_subtitle" string="将领" font="font_text_3" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,144,0,0" width="165" height="30"/>
+        <Image texture="legion/ew7/ui_ico_title_dot.png" drawmode="stretch" margin="21,153,0,0" width="19" height="13"/>
+        <Button id="lg_brief" normalimage="" pressedimage="" darkpressed="true" margin="716,141,0,0" width="135" height="32">
+          <Label id="lg_brief_txt" string="返回概况" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="0,0,0,0" width="135" height="32"/>
+        </Button>
+        <Button id="lg_muster_prev" normalimage="" pressedimage="" darkpressed="true" margin="345,141,0,0" width="44" height="36">
+          <Image texture="legion/ew7/ui_btn_arrow_left.png" drawmode="stretch" margin="16,7,0,0" width="14" height="21"/>
+        </Button>
+        <Button id="lg_muster_next" normalimage="" pressedimage="" darkpressed="true" margin="493,141,0,0" width="44" height="36">
+          <Image texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch" margin="16,7,0,0" width="14" height="21"/>
+        </Button>
+        <Label id="lg_muster_page" string="" font="font_text_2" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="389,141,0,0" width="104" height="35"/>
+        <GroupBox id="lg_people" margin="0,183,0,0" width="882" height="117">
+          <GroupBox id="lg_person0" margin="61,0,0,0" width="152" height="117">
+            <Image texture="legion/ew7/ui_bg_general_head_3_s.png" drawmode="stretch" margin="34,-2,0,0" width="84" height="84"/>
+            <GroupBox clipped="true" halign="left" valign="top" margin="40,4,0,0" width="72" height="72">
+              <Image id="lg_face0" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top"/>
+            </GroupBox>
+            <Label id="lg_caption0" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40"/>
+          </GroupBox>
+          <GroupBox id="lg_person1" margin="213,0,0,0" width="152" height="117">
+            <Image texture="legion/ew7/ui_bg_general_head_3_s.png" drawmode="stretch" margin="34,-2,0,0" width="84" height="84"/>
+            <GroupBox clipped="true" halign="left" valign="top" margin="40,4,0,0" width="72" height="72">
+              <Image id="lg_face1" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top"/>
+            </GroupBox>
+            <Label id="lg_caption1" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40"/>
+          </GroupBox>
+          <GroupBox id="lg_person2" margin="365,0,0,0" width="152" height="117">
+            <Image texture="legion/ew7/ui_bg_general_head_3_s.png" drawmode="stretch" margin="34,-2,0,0" width="84" height="84"/>
+            <GroupBox clipped="true" halign="left" valign="top" margin="40,4,0,0" width="72" height="72">
+              <Image id="lg_face2" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top"/>
+            </GroupBox>
+            <Label id="lg_caption2" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40"/>
+          </GroupBox>
+          <GroupBox id="lg_person3" margin="517,0,0,0" width="152" height="117">
+            <Image texture="legion/ew7/ui_bg_general_head_3_s.png" drawmode="stretch" margin="34,-2,0,0" width="84" height="84"/>
+            <GroupBox clipped="true" halign="left" valign="top" margin="40,4,0,0" width="72" height="72">
+              <Image id="lg_face3" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top"/>
+            </GroupBox>
+            <Label id="lg_caption3" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40"/>
+          </GroupBox>
+          <GroupBox id="lg_person4" margin="669,0,0,0" width="152" height="117">
+            <Image texture="legion/ew7/ui_bg_general_head_3_s.png" drawmode="stretch" margin="34,-2,0,0" width="84" height="84"/>
+            <GroupBox clipped="true" halign="left" valign="top" margin="40,4,0,0" width="72" height="72">
+              <Image id="lg_face4" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top"/>
+            </GroupBox>
+            <Label id="lg_caption4" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40"/>
+          </GroupBox>
+          <Label id="lg_nogenerals" string="未登记将领" font="font_text_3" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="285,15,0,0" width="312" height="64"/>
+        </GroupBox>
+        <GroupBox id="lg_entries" margin="0,178,0,0" width="882" height="122">
+          <Label id="lg_entry0" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,0,0,0" width="390" height="30"/>
+          <Label id="lg_entry1" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,0,0,0" width="390" height="30"/>
+          <Label id="lg_entry2" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,30,0,0" width="390" height="30"/>
+          <Label id="lg_entry3" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,30,0,0" width="390" height="30"/>
+          <Label id="lg_entry4" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,60,0,0" width="390" height="30"/>
+          <Label id="lg_entry5" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,60,0,0" width="390" height="30"/>
+          <Label id="lg_entry6" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,90,0,0" width="390" height="30"/>
+          <Label id="lg_entry7" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,90,0,0" width="390" height="30"/>
+        </GroupBox>
+        <Image texture="legion/ew7/ui_line_5.png" drawmode="stretch" margin="35,302,0,0" width="812" height="4"/>
+        <Button id="lg_cities" normalimage="" pressedimage="" darkpressed="true" margin="45,310,0,0" width="198" height="61">
+          <Image texture="legion/ew7/ui_ico_city.png" drawmode="stretch" margin="0,5,0,0" width="50" height="50"/>
+          <Label string="城镇" font="font_text_3" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="56,1,0,0" width="68" height="57"/>
+          <Label id="lg_city_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1,0,0" width="48" height="57"/>
+          <Image texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch" margin="180,22,0,0" width="10" height="15"/>
+        </Button>
+        <Button id="lg_troops" normalimage="" pressedimage="" darkpressed="true" margin="342,310,0,0" width="198" height="61">
+          <Image texture="legion/ew7/ui_ico_supply_troop.png" drawmode="stretch" margin="0,5,0,0" width="50" height="50"/>
+          <Label string="部队" font="font_text_3" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="56,1,0,0" width="68" height="57"/>
+          <Label id="lg_unit_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1,0,0" width="48" height="57"/>
+          <Image texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch" margin="180,22,0,0" width="10" height="15"/>
+        </Button>
+        <Button id="lg_commanders" normalimage="" pressedimage="" darkpressed="true" margin="639,310,0,0" width="198" height="61">
+          <Image texture="legion/ew7/ui_ico_generalb.png" drawmode="stretch" margin="0,5,0,0" width="50" height="50"/>
+          <Label string="将领" font="font_text_3" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="56,1,0,0" width="68" height="57"/>
+          <Label id="lg_gen_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1,0,0" width="48" height="57"/>
+          <Image texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch" margin="180,22,0,0" width="10" height="15"/>
+        </Button>
+        <Image texture="legion/ew7/ui_diplomacy_line_1.png" drawmode="stretch" margin="30,377,0,0" width="822" height="7"/>
+        <ScrollViewer id="lg_info_scroll" scrollmode="vertical" clipped="true" touch="true" scrollbars="false" halign="left" valign="top" margin="43,391,0,0" width="796" height="82">
+          <Label id="lg_info" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="top" breakwords="true" clipped="true" margin="0,0,0,0" width="796" height="82" halign="left" valign="top"/>
+        </ScrollViewer>
+        <Label id="lg_funds" string="" font="font_text_2" color="101,76,50,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,476,0,0" width="528" height="33"/>
+        <Label id="lg_merit" string="" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="634,476,0,0" width="205" height="33"/>
+        <Image texture="legion/ew7/ui_line_5.png" drawmode="stretch" margin="35,513,0,0" width="812" height="4"/>
+        <Button id="lg_tier" normalimage="" pressedimage="" darkpressed="true" margin="35,524,0,0" width="193" height="46">
+          <Image texture="legion/ew7/ui_btn_2.png" drawmode="stretch" margin="0,0,0,0" width="193" height="46"/>
+          <Label id="lg_tier_txt" string="开局补给" font="font_text_2" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="7,0,0,0" width="179" height="46"/>
+        </Button>
+        <Button id="lg_action" normalimage="" pressedimage="" darkpressed="true" margin="332,519,0,0" width="218" height="60">
+          <Image texture="legion/ew7/ui_btn_1.png" drawmode="stretch" margin="0,0,0,0" width="218" height="60"/>
+          <Label id="lg_action_txt" string="率领军团" font="font_text_4" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="7,0,0,0" width="204" height="60"/>
+        </Button>
+        <Label id="lg_tier_note" string="" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="595,523,0,0" width="235" height="49"/>
+      </GroupBox>
+    </GroupBox>
+    <GroupBox id="lg_rulebox" margin="0,0,0,0" visible="false">
+      <Button margin="0,0,0,0" normalimage="" pressedimage=""/>
+      <GroupBox width="866" height="510" halign="center" valign="center">
+        <Image image="win_background.png" width="866" height="510" drawmode="extend"/>
+        <Label id="lg_rtitle" string="剧本规则" font="font_text_5" color="#553D28" margin="80,22,0,0" width="706" height="56" htextalign="center" vtextalign="center" breakwords="true"/>
+        <ScrollViewer id="lg_rules_scroll" scrollmode="vertical" clipped="true" touch="true" scrollbars="false" halign="left" valign="top" margin="52,83,0,0" width="762" height="319">
+          <Label id="lg_rtext" string="" font="font_text_3" color="#553D28" margin="0,0,0,0" width="762" height="319" htextalign="left" vtextalign="top" breakwords="true" halign="left" valign="top"/>
+        </ScrollViewer>
+        <Button id="lg_backrules" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="318,428,0,0" width="230" height="52">
+          <Label id="lg_backrules_txt" string="返回地图" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="230" height="52" htextalign="center" vtextalign="center" breakwords="true"/>
+        </Button>
+      </GroupBox>
+    </GroupBox>
+    <Button id="r21mopen" margin="12,0,0,108" width="120" height="46" drawmode="extend" normalimage="genbtn1.png" pressedimage="genbtn2.png" valign="bottom">
+      <Label id="r21mopen_txt" string="军团成就" font="font_text_3" color="#F8E7B9" width="120" height="46" htextalign="center" vtextalign="center"/>
+    </Button>
+    <GroupBox id="r22front" margin="0,0,0,0" visible="false">
+      <Button sound="" margin="-256,-128,-256,-128"/>
+      <Image image="block.png" drawmode="extend" color="0,0,0,132" margin="-256,-128,-256,-128"/>
+      <GroupBox id="r22front_paper" margin="0,0,0,0" width="1080" height="586" halign="center" valign="center">
+        <Image texture="legion/ew7/tex_back_5.png" margin="0,0,0,0" width="1080" height="586" drawmode="stretch"/>
+        <Image texture="legion/ew7/ui_pnl_title.png" margin="14,7,0,0" width="1052" height="44" drawmode="stretch"/>
+        <Label id="r22front_title" margin="100,8,0,0" width="880" height="43" string="集团军成就" font="font_text_5" color="249,224,162,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+        <Button id="r22fclose" margin="22,13,0,0" width="92" height="36" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+          <Label id="r22fclose_caption" margin="0,0,0,0" width="92" height="36" string="关闭" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+        </Button>
+        <Label id="r22sum" margin="850,10,0,0" width="190" height="38" string="" font="font_text_4" color="247,226,162,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+        <Button id="r22ftasks" margin="20,140,0,0" width="144" height="86" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+          <Label id="r22ftasks_caption" margin="0,0,0,0" width="144" height="86" string="成就目标" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+        </Button>
+        <Button id="r22fprizes" margin="20,315,0,0" width="144" height="86" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+          <Label id="r22fprizes_caption" margin="0,0,0,0" width="144" height="86" string="里程奖励" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+        </Button>
+        <GroupBox id="r22tasks" margin="176,66,0,0" width="882" height="502">
+          <GroupBox id="r22task0" margin="0,0,0,0" width="430" height="144">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Image texture="legion/ew7/ui_ico_star.png" margin="18,46,0,0" width="50" height="50" drawmode="stretch"/>
+            <Label id="r22tasktext0" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true"/>
+            <Image image="block.png" drawmode="extend" color="46,36,27,200" margin="86,119,0,0" width="314" height="9"/>
+            <Image id="r22bar0" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false"/>
+          </GroupBox>
+          <GroupBox id="r22task1" margin="440,0,0,0" width="430" height="144">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Image texture="legion/ew7/ui_ico_star.png" margin="18,46,0,0" width="50" height="50" drawmode="stretch"/>
+            <Label id="r22tasktext1" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true"/>
+            <Image image="block.png" drawmode="extend" color="46,36,27,200" margin="86,119,0,0" width="314" height="9"/>
+            <Image id="r22bar1" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false"/>
+          </GroupBox>
+          <GroupBox id="r22task2" margin="0,156,0,0" width="430" height="144">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Image texture="legion/ew7/ui_ico_star.png" margin="18,46,0,0" width="50" height="50" drawmode="stretch"/>
+            <Label id="r22tasktext2" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true"/>
+            <Image image="block.png" drawmode="extend" color="46,36,27,200" margin="86,119,0,0" width="314" height="9"/>
+            <Image id="r22bar2" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false"/>
+          </GroupBox>
+          <GroupBox id="r22task3" margin="440,156,0,0" width="430" height="144">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Image texture="legion/ew7/ui_ico_star.png" margin="18,46,0,0" width="50" height="50" drawmode="stretch"/>
+            <Label id="r22tasktext3" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true"/>
+            <Image image="block.png" drawmode="extend" color="46,36,27,200" margin="86,119,0,0" width="314" height="9"/>
+            <Image id="r22bar3" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false"/>
+          </GroupBox>
+          <GroupBox id="r22task4" margin="0,312,0,0" width="430" height="144">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Image texture="legion/ew7/ui_ico_star.png" margin="18,46,0,0" width="50" height="50" drawmode="stretch"/>
+            <Label id="r22tasktext4" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true"/>
+            <Image image="block.png" drawmode="extend" color="46,36,27,200" margin="86,119,0,0" width="314" height="9"/>
+            <Image id="r22bar4" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false"/>
+          </GroupBox>
+          <GroupBox id="r22task5" margin="440,312,0,0" width="430" height="144">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Image texture="legion/ew7/ui_ico_star.png" margin="18,46,0,0" width="50" height="50" drawmode="stretch"/>
+            <Label id="r22tasktext5" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true"/>
+            <Image image="block.png" drawmode="extend" color="46,36,27,200" margin="86,119,0,0" width="314" height="9"/>
+            <Image id="r22bar5" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false"/>
+          </GroupBox>
+        </GroupBox>
+        <GroupBox id="r22prizes" margin="175,78,0,0" width="890" height="476" visible="false">
+          <Image texture="legion/ew7/ui_line_5.png" margin="16,60,0,0" width="854" height="3" drawmode="stretch"/>
+          <Label id="r22threshold0" margin="4,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+          <GroupBox id="r22reward0" margin="4,85,0,0" width="168" height="345">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Label id="r22rewardtext0" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            <Button id="r22claim0" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+              <Label id="r22state0" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            </Button>
+            <Image id="r23reward0" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count0" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image id="r23reward1" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count1" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image margin="65,119,0,0" width="38" height="28" drawmode="stretch" texture="legion/ew7/ui_ico_supply_troop.png"/>
+          </GroupBox>
+          <Label id="r22threshold1" margin="180,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+          <GroupBox id="r22reward1" margin="180,85,0,0" width="168" height="345">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Label id="r22rewardtext1" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            <Button id="r22claim1" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+              <Label id="r22state1" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            </Button>
+            <Image id="r23reward2" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count2" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image id="r23reward3" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count3" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image margin="65,119,0,0" width="38" height="28" drawmode="stretch" texture="legion/ew7/ui_ico_supply_troop.png"/>
+          </GroupBox>
+          <Label id="r22threshold2" margin="356,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+          <GroupBox id="r22reward2" margin="356,85,0,0" width="168" height="345">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Label id="r22rewardtext2" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            <Button id="r22claim2" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+              <Label id="r22state2" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            </Button>
+            <Image id="r23reward4" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count4" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image id="r23reward5" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count5" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image margin="65,119,0,0" width="38" height="28" drawmode="stretch" texture="legion/ew7/ui_ico_supply_troop.png"/>
+          </GroupBox>
+          <Label id="r22threshold3" margin="532,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+          <GroupBox id="r22reward3" margin="532,85,0,0" width="168" height="345">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Label id="r22rewardtext3" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            <Button id="r22claim3" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+              <Label id="r22state3" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            </Button>
+            <Image id="r23reward6" image="" margin="14,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count6" string="" margin="6,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image id="r23reward7" image="" margin="94,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count7" string="" margin="86,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image margin="65,119,0,0" width="38" height="28" drawmode="stretch" texture="legion/ew7/ui_ico_supply_troop.png"/>
+          </GroupBox>
+          <Label id="r22threshold4" margin="708,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+          <GroupBox id="r22reward4" margin="708,85,0,0" width="168" height="345">
+            <Image image="gen_frame_t1.png" drawmode="extend" margin="0,0,0,0"/>
+            <Label id="r22rewardtext4" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            <Button id="r22claim4" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+              <Label id="r22state4" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true"/>
+            </Button>
+            <Image id="r23reward8" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count8" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image id="r23reward9" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false"/>
+            <Label id="r23count9" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true"/>
+            <Image image="diplomatic_white.png" margin="65,119,0,0" width="38" height="28" drawmode="stretch"/>
+          </GroupBox>
+        </GroupBox>
+      </GroupBox>
+    </GroupBox>
+    <GroupBox id="ls_panel" margin="0" visible="false">
+      <Button sound="" margin="-256,-128,-256,-128"/>
+      <Image image="block.png" drawmode="extend" color="0,0,0,145" margin="-256,-128,-256,-128"/>
+      <GroupBox width="810" height="464" halign="center" valign="center">
+        <Image margin="0,0" width="810" height="464" texture="legion/ew7/tex_back_5.png" drawmode="stretch"/>
+        <Button margin="16,13" width="69" height="54" id="ls_close" sound="button">
+          <Image margin="0,0" width="69" height="54" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+          <Image margin="2,2" width="65" height="50" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+          <Image margin="19,10" width="29" height="34" texture="legion/ew7/ui_btn_arrow_left.png" drawmode="stretch"/>
+        </Button>
+        <Image margin="378,17" width="54" height="54" image="icon_trade_on.png" drawmode="stretch"/>
+        <Image margin="626,18" width="158" height="46" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+        <Image margin="628,20" width="154" height="42" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+        <Image margin="641,25" width="32" height="30" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+        <Label margin="678,17" width="91" height="47" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_bal"/>
+        <Image margin="698,21" width="36" height="36" image="lock.png" drawmode="stretch" id="ls13_badfund" visible="false"/>
+        <Button margin="35,86" width="236" height="291" id="ls_pick0" sound="button">
+          <Image margin="0,0" width="236" height="291" texture="ui/images/ui_v12_equipment_frame.png" drawmode="stretch"/>
+          <Image margin="6,7" width="224" height="207" image="block.png" drawmode="stretch" color="35,29,30,175"/>
+          <Image margin="9,23" width="218" height="177" texture="legion/shop13/alfred.webp" drawmode="stretch"/>
+          <Image margin="0,209" width="236" height="82" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+          <Image margin="2,211" width="232" height="78" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+          <Image margin="12,219" width="45" height="45" texture="legion/ew7/ui_ico_generalb.png" drawmode="stretch"/>
+          <Image margin="119,227" width="32" height="30" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+          <Label margin="155,215" width="57" height="53" string="3" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center"/>
+          <Image margin="175,10" width="48" height="48" texture="ui/images/arena135_accept.png" drawmode="stretch" id="ls13_owned0" visible="false"/>
+          <GroupBox margin="173,9" width="53" height="53" id="ls13_lock0" visible="false">
+            <Image margin="0,0" width="51" height="51" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+            <Image margin="2,2" width="47" height="47" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+            <Image margin="7,7" width="37" height="37" image="lock.png" drawmode="stretch"/>
+          </GroupBox>
+        </Button>
+        <Button margin="284,86" width="236" height="291" id="ls_pick1" sound="button">
+          <Image margin="0,0" width="236" height="291" texture="ui/images/ui_v12_equipment_frame.png" drawmode="stretch"/>
+          <Image margin="6,7" width="224" height="207" image="block.png" drawmode="stretch" color="35,29,30,175"/>
+          <Image margin="9,23" width="218" height="177" texture="legion/shop13/alfred_skin.webp" drawmode="stretch"/>
+          <Image margin="0,209" width="236" height="82" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+          <Image margin="2,211" width="232" height="78" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+          <Image margin="12,219" width="45" height="45" texture="legion/shop13/cloak.png" drawmode="stretch"/>
+          <Image margin="119,227" width="32" height="30" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+          <Label margin="155,215" width="57" height="53" string="2" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center"/>
+          <Image margin="175,10" width="48" height="48" texture="ui/images/arena135_accept.png" drawmode="stretch" id="ls13_owned1" visible="false"/>
+          <GroupBox margin="173,9" width="53" height="53" id="ls13_lock1" visible="false">
+            <Image margin="0,0" width="51" height="51" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+            <Image margin="2,2" width="47" height="47" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+            <Image margin="7,7" width="37" height="37" image="lock.png" drawmode="stretch"/>
+          </GroupBox>
+        </Button>
+        <Button margin="533,86" width="236" height="291" id="ls_pick2" sound="button">
+          <Image margin="0,0" width="236" height="291" texture="ui/images/ui_v12_equipment_frame.png" drawmode="stretch"/>
+          <Image margin="6,7" width="224" height="207" image="block.png" drawmode="stretch" color="35,29,30,175"/>
+          <Image margin="26,20" width="183" height="183" texture="legion/shop13/book.png" drawmode="stretch"/>
+          <Image margin="0,209" width="236" height="82" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+          <Image margin="2,211" width="232" height="78" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+          <Image margin="12,219" width="45" height="45" texture="legion/shop13/book.png" drawmode="stretch"/>
+          <Image margin="119,227" width="32" height="30" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+          <Label margin="155,215" width="57" height="53" string="1" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center"/>
+          <Label margin="53,216" width="45" height="47" string="" font="font_text_3" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_qty"/>
+          <GroupBox margin="173,9" width="53" height="53" id="ls13_full2" visible="false">
+            <Image margin="1,9" width="34" height="34" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="6,4" width="34" height="34" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="11,-1" width="34" height="34" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="24,24" width="23" height="23" texture="ui/images/arena135_cancel.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="173,9" width="53" height="53" id="ls13_lock2" visible="false">
+            <Image margin="0,0" width="51" height="51" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+            <Image margin="2,2" width="47" height="47" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+            <Image margin="7,7" width="37" height="37" image="lock.png" drawmode="stretch"/>
+          </GroupBox>
+        </Button>
+        <GroupBox margin="281,387" width="248" height="60" id="ls13_feedback" visible="false">
+          <Image margin="12,2" width="224" height="55" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+          <Image margin="14,4" width="220" height="51" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+          <GroupBox margin="49,7" width="60" height="44" id="ls13_af0" visible="false">
+            <Image margin="3,0" width="54" height="43" texture="legion/shop13/alfred.webp" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="49,7" width="60" height="44" id="ls13_af1" visible="false">
+            <Image margin="3,0" width="54" height="43" texture="legion/shop13/alfred_skin.webp" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="49,7" width="60" height="44" id="ls13_af2" visible="false">
+            <Image margin="8,0" width="44" height="44" texture="legion/shop13/book.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="135,7" width="54" height="44" id="ls13_outdone" visible="false">
+            <Image margin="3,0" width="42" height="42" texture="ui/images/arena135_accept.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="135,7" width="54" height="44" id="ls13_outowned" visible="false">
+            <Image margin="3,0" width="42" height="42" texture="ui/images/arena135_accept.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="135,7" width="54" height="44" id="ls13_outpoor" visible="false">
+            <Image margin="3,0" width="42" height="39" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+            <Image margin="25,22" width="21" height="21" texture="ui/images/arena135_cancel.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="135,7" width="54" height="44" id="ls13_outcap" visible="false">
+            <Image margin="4,9" width="31" height="31" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="9,4" width="31" height="31" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="14,-1" width="31" height="31" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="25,22" width="21" height="21" texture="ui/images/arena135_cancel.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="135,7" width="54" height="44" id="ls13_outbad" visible="false">
+            <Image margin="3,0" width="42" height="42" image="lock.png" drawmode="stretch"/>
+            <Image margin="25,22" width="21" height="21" texture="ui/images/arena135_cancel.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="135,7" width="54" height="44" id="ls13_outwait" visible="false">
+            <Image margin="3,0" width="42" height="42" image="icon_clock2.png" drawmode="stretch"/>
+          </GroupBox>
+        </GroupBox>
+      </GroupBox>
+      <GroupBox id="ls_confirmbox" margin="0" visible="false">
+        <Button sound="" margin="-256,-128,-256,-128"/>
+        <Image image="block.png" drawmode="extend" color="0,0,0,145" margin="-256,-128,-256,-128"/>
+        <GroupBox width="512" height="306" halign="center" valign="center">
+          <Image margin="0,0" width="512" height="306" texture="legion/ew7/tex_back_5.png" drawmode="stretch"/>
+          <GroupBox margin="26,23" width="460" height="182" id="ls13_sel0" visible="false">
+            <Image margin="4,10" width="142" height="152" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+            <Image margin="6,12" width="138" height="148" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+            <Image margin="34,41" width="53" height="50" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+            <Label margin="91,39" width="46" height="56" string="3" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center"/>
+            <Image margin="165,67" width="25" height="31" texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch"/>
+            <Image margin="212,7" width="221" height="158" texture="ui/images/ui_v12_equipment_frame.png" drawmode="stretch"/>
+            <Image margin="230,13" width="180" height="146" texture="legion/shop13/alfred.webp" drawmode="stretch"/>
+            <Image margin="386,14" width="33" height="33" texture="legion/ew7/ui_ico_generalb.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="26,23" width="460" height="182" id="ls13_sel1" visible="false">
+            <Image margin="4,10" width="142" height="152" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+            <Image margin="6,12" width="138" height="148" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+            <Image margin="34,41" width="53" height="50" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+            <Label margin="91,39" width="46" height="56" string="2" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center"/>
+            <Image margin="165,67" width="25" height="31" texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch"/>
+            <Image margin="212,7" width="221" height="158" texture="ui/images/ui_v12_equipment_frame.png" drawmode="stretch"/>
+            <Image margin="230,13" width="180" height="146" texture="legion/shop13/alfred_skin.webp" drawmode="stretch"/>
+            <Image margin="386,14" width="33" height="33" texture="legion/shop13/cloak.png" drawmode="stretch"/>
+          </GroupBox>
+          <GroupBox margin="26,23" width="460" height="182" id="ls13_sel2" visible="false">
+            <Image margin="4,10" width="142" height="152" image="block.png" drawmode="stretch" color="148,115,65,255"/>
+            <Image margin="6,12" width="138" height="148" image="block.png" drawmode="stretch" color="49,37,30,235"/>
+            <Image margin="34,41" width="53" height="50" texture="legion/ew7/ui_ico_star.png" drawmode="stretch"/>
+            <Label margin="91,39" width="46" height="56" string="1" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center"/>
+            <Image margin="165,67" width="25" height="31" texture="legion/ew7/ui_btn_arrow_right.png" drawmode="stretch"/>
+            <Image margin="212,7" width="221" height="158" texture="ui/images/ui_v12_equipment_frame.png" drawmode="stretch"/>
+            <Image margin="247,13" width="147" height="147" texture="legion/shop13/book.png" drawmode="stretch"/>
+            <Image margin="386,14" width="33" height="33" texture="legion/shop13/book.png" drawmode="stretch"/>
+          </GroupBox>
+          <Button margin="104,213" width="93" height="66" id="ls_cancel" sound="button">
+            <Image margin="16,3" width="60" height="60" texture="ui/images/arena135_cancel.png" drawmode="stretch"/>
+          </Button>
+          <Button margin="314,213" width="93" height="66" id="ls_yes0" sound="button" visible="false">
+            <Image margin="16,3" width="60" height="60" texture="ui/images/arena135_accept.png" drawmode="stretch"/>
+          </Button>
+          <Button margin="314,213" width="93" height="66" id="ls_yes1" sound="button" visible="false">
+            <Image margin="16,3" width="60" height="60" texture="ui/images/arena135_accept.png" drawmode="stretch"/>
+          </Button>
+          <Button margin="314,213" width="93" height="66" id="ls_yes2" sound="button" visible="false">
+            <Image margin="16,3" width="60" height="60" texture="ui/images/arena135_accept.png" drawmode="stretch"/>
+          </Button>
+        </GroupBox>
+      </GroupBox>
+    </GroupBox>
+  </GroupBox>
+</Form>

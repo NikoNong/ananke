@@ -1,0 +1,11 @@
+=== AG05 N3.2: TURN-END HOOK COVERAGE (ew:0x1e9d108) & PURSUIT ROUND-STAMP IDEMPOTENCY LOG ===
+Baseline: Purgatory 12.9 stock gs_greenbox.lua via ew6_offline_env.lua (Lua 5.3)
+
+[Case 1] Naval warship on ocean tile ([area+0x120]=c_own)     : hits=1 (expected=1) -> PASS
+[Case 2] Own unit on allied/foreign tile ([area+0x120]=c_ally): raw_0x1e9d108=0 (proves skip!), with_op74_flush=1 (expected=1) -> PASS
+[Case 3] Knocked-back unit (tile changed, kb_stamp set)       : hits=1, pursued=false -> PASS
+[Case 4] Mid-turn killed unit (hp=0, [area+0x128] cleared)    : hits=0 (expected=0) -> PASS
+[Case 5] Duplicate turn-end / ally-turn call in Round 3       : pursuits_before=1, pursuits_after_dup=1 -> PASS
+[Case 6] New Round 4 resets availability via round number     : total_pursuits=2 (expected=2) -> PASS
+
+N3.2 OFFLINE VERIFICATION: PASS (6/6)

@@ -1,0 +1,198 @@
+=== AG09 N1.3.2: SWAPAREA COMMIT BLOCK (+0x120 / +0xe8), 0x001fdb8c, 0x001f1bfc, & STOCK MOVE/TERRITORY DISASSEMBLY ===
+
+--- [1] SwapArea Mode 3 / Mode 5 Shared Commit Block (ew 0x0817c2d8..0x0817c384) ---
+ew vaddr 0x0817c2d8 | file_off 0x021f42d8 | raw_le 389740f9 | ldr x24, [x25, #0x128]
+ew vaddr 0x0817c2dc | file_off 0x021f42dc | raw_le 816a40f9 | ldr x1, [x20, #0xd0]
+ew vaddr 0x0817c2e0 | file_off 0x021f42e0 | raw_le e80319aa | mov x8, x25
+ew vaddr 0x0817c2e4 | file_off 0x021f42e4 | raw_le 9a1640f9 | ldr x26, [x20, #0x28]
+ew vaddr 0x0817c2e8 | file_off 0x021f42e8 | raw_le 3f9700f9 | str xzr, [x25, #0x128]
+ew vaddr 0x0817c2ec | file_off 0x021f42ec | raw_le 37eb40f9 | ldr x23, [x25, #0x1d0]
+ew vaddr 0x0817c2f0 | file_off 0x021f42f0 | raw_le 3f3301b9 | str wzr, [x25, #0x130]
+ew vaddr 0x0817c2f4 | file_off 0x021f42f4 | raw_le 789600f9 | str x24, [x19, #0x128]
+ew vaddr 0x0817c2f8 | file_off 0x021f42f8 | raw_le 966a00f9 | str x22, [x20, #0xd0]
+ew vaddr 0x0817c2fc | file_off 0x021f42fc | raw_le 600e40bd | ldr s0, [x19, #0xc]
+ew vaddr 0x0817c300 | file_off 0x021f4300 | raw_le 287740f9 | ldr x8, [x25, #0xe8]
+ew vaddr 0x0817c304 | file_off 0x021f4304 | raw_le 603201b9 | str w0, [x19, #0x130]
+ew vaddr 0x0817c308 | file_off 0x021f4308 | raw_le 00d8215e | scvtf s0, s0
+ew vaddr 0x0817c30c | file_off 0x021f430c | raw_le 1fdd40f2 | tst x8, #0xffffffffffffff
+ew vaddr 0x0817c310 | file_off 0x021f4310 | raw_le 80fa00bd | str s0, [x20, #0xf8]
+ew vaddr 0x0817c314 | file_off 0x021f4314 | raw_le 601240bd | ldr s0, [x19, #0x10]
+ew vaddr 0x0817c318 | file_off 0x021f4318 | raw_le 00d8215e | scvtf s0, s0
+ew vaddr 0x0817c31c | file_off 0x021f431c | raw_le 80fe00bd | str s0, [x20, #0xfc]
+ew vaddr 0x0817c320 | file_off 0x021f4320 | raw_le e1000054 | b.ne #0x817c33c
+ew vaddr 0x0817c324 | file_off 0x021f4324 | raw_le 209340f9 | ldr x0, [x25, #0x120]
+ew vaddr 0x0817c328 | file_off 0x021f4328 | raw_le 800000b4 | cbz x0, #0x817c338
+ew vaddr 0x0817c32c | file_off 0x021f432c | raw_le a8f64791 | add x8, x21, #0x1fd, lsl #12
+ew vaddr 0x0817c330 | file_off 0x021f4330 | raw_le 08312e91 | add x8, x8, #0xb8c
+ew vaddr 0x0817c334 | file_off 0x021f4334 | raw_le 00013fd6 | blr x8
+ew vaddr 0x0817c338 | file_off 0x021f4338 | raw_le 3f9300f9 | str xzr, [x25, #0x120]
+ew vaddr 0x0817c33c | file_off 0x021f433c | raw_le a8c64791 | add x8, x21, #0x1f1, lsl #12
+ew vaddr 0x0817c340 | file_off 0x021f4340 | raw_le e00316aa | mov x0, x22
+ew vaddr 0x0817c344 | file_off 0x021f4344 | raw_le e1031aaa | mov x1, x26
+ew vaddr 0x0817c348 | file_off 0x021f4348 | raw_le 08f12f91 | add x8, x8, #0xbfc
+ew vaddr 0x0817c34c | file_off 0x021f434c | raw_le 00013fd6 | blr x8
+ew vaddr 0x0817c350 | file_off 0x021f4350 | raw_le a8564691 | add x8, x21, #0x195, lsl #12
+ew vaddr 0x0817c354 | file_off 0x021f4354 | raw_le e00318aa | mov x0, x24
+ew vaddr 0x0817c358 | file_off 0x021f4358 | raw_le 08b12791 | add x8, x8, #0x9ec
+ew vaddr 0x0817c35c | file_off 0x021f435c | raw_le 00013fd6 | blr x8
+ew vaddr 0x0817c360 | file_off 0x021f4360 | raw_le a8f24691 | add x8, x21, #0x1bc, lsl #12
+ew vaddr 0x0817c364 | file_off 0x021f4364 | raw_le 210b40b9 | ldr w1, [x25, #8]
+ew vaddr 0x0817c368 | file_off 0x021f4368 | raw_le e00317aa | mov x0, x23
+ew vaddr 0x0817c36c | file_off 0x021f436c | raw_le 14910a91 | add x20, x8, #0x2a4
+ew vaddr 0x0817c370 | file_off 0x021f4370 | raw_le 80023fd6 | blr x20
+ew vaddr 0x0817c374 | file_off 0x021f4374 | raw_le 610a40b9 | ldr w1, [x19, #8]
+ew vaddr 0x0817c378 | file_off 0x021f4378 | raw_le e00317aa | mov x0, x23
+ew vaddr 0x0817c37c | file_off 0x021f437c | raw_le 80023fd6 | blr x20
+ew vaddr 0x0817c380 | file_off 0x021f4380 | raw_le 20008052 | mov w0, #1
+ew vaddr 0x0817c384 | file_off 0x021f4384 | raw_le 60ffff17 | b #0x817c104
+
+--- [2] CCountry::RemoveArea (ew 0x001fdb8c..0x001fdbd4) ---
+ew vaddr 0x001fdb8c | file_off 0x001fdb8c | raw_le ffc300d1 | sub sp, sp, #0x30
+ew vaddr 0x001fdb90 | file_off 0x001fdb90 | raw_le f30b00f9 | str x19, [sp, #0x10]
+ew vaddr 0x001fdb94 | file_off 0x001fdb94 | raw_le fd7b02a9 | stp x29, x30, [sp, #0x20]
+ew vaddr 0x001fdb98 | file_off 0x001fdb98 | raw_le fd830091 | add x29, sp, #0x20
+ew vaddr 0x001fdb9c | file_off 0x001fdb9c | raw_le 53d03bd5 | mrs x19, tpidr_el0
+ew vaddr 0x001fdba0 | file_off 0x001fdba0 | raw_le 681640f9 | ldr x8, [x19, #0x28]
+ew vaddr 0x001fdba4 | file_off 0x001fdba4 | raw_le 00400191 | add x0, x0, #0x50
+ew vaddr 0x001fdba8 | file_off 0x001fdba8 | raw_le e80700f9 | str x8, [sp, #8]
+ew vaddr 0x001fdbac | file_off 0x001fdbac | raw_le e10300f9 | str x1, [sp]
+ew vaddr 0x001fdbb0 | file_off 0x001fdbb0 | raw_le e1030091 | mov x1, sp
+ew vaddr 0x001fdbb4 | file_off 0x001fdbb4 | raw_le 0a000094 | bl #0x1fdbdc
+ew vaddr 0x001fdbb8 | file_off 0x001fdbb8 | raw_le 681640f9 | ldr x8, [x19, #0x28]
+ew vaddr 0x001fdbbc | file_off 0x001fdbbc | raw_le e90740f9 | ldr x9, [sp, #8]
+ew vaddr 0x001fdbc0 | file_off 0x001fdbc0 | raw_le 1f0109eb | cmp x8, x9
+ew vaddr 0x001fdbc4 | file_off 0x001fdbc4 | raw_le a1000054 | b.ne #0x1fdbd8
+ew vaddr 0x001fdbc8 | file_off 0x001fdbc8 | raw_le fd7b42a9 | ldp x29, x30, [sp, #0x20]
+ew vaddr 0x001fdbcc | file_off 0x001fdbcc | raw_le f30b40f9 | ldr x19, [sp, #0x10]
+ew vaddr 0x001fdbd0 | file_off 0x001fdbd0 | raw_le ffc30091 | add sp, sp, #0x30
+ew vaddr 0x001fdbd4 | file_off 0x001fdbd4 | raw_le c0035fd6 | ret
+
+--- [3] CCountry::AddArea (ew 0x001fdac8..0x001fdb20) ---
+ew vaddr 0x001fdac8 | file_off 0x001fdac8 | raw_le f50f1df8 | str x21, [sp, #-0x30]!
+ew vaddr 0x001fdacc | file_off 0x001fdacc | raw_le f44f01a9 | stp x20, x19, [sp, #0x10]
+ew vaddr 0x001fdad0 | file_off 0x001fdad0 | raw_le fd7b02a9 | stp x29, x30, [sp, #0x20]
+ew vaddr 0x001fdad4 | file_off 0x001fdad4 | raw_le fd830091 | add x29, sp, #0x20
+ew vaddr 0x001fdad8 | file_off 0x001fdad8 | raw_le 210300b4 | cbz x1, #0x1fdb3c
+ew vaddr 0x001fdadc | file_off 0x001fdadc | raw_le 082c40f9 | ldr x8, [x0, #0x58]
+ew vaddr 0x001fdae0 | file_off 0x001fdae0 | raw_le f40301aa | mov x20, x1
+ew vaddr 0x001fdae4 | file_off 0x001fdae4 | raw_le f30300aa | mov x19, x0
+ew vaddr 0x001fdae8 | file_off 0x001fdae8 | raw_le 15400191 | add x21, x0, #0x50
+ew vaddr 0x001fdaec | file_off 0x001fdaec | raw_le bf0208eb | cmp x21, x8
+ew vaddr 0x001fdaf0 | file_off 0x001fdaf0 | raw_le a1000054 | b.ne #0x1fdb04
+ew vaddr 0x001fdaf4 | file_off 0x001fdaf4 | raw_le 08000014 | b #0x1fdb14
+ew vaddr 0x001fdaf8 | file_off 0x001fdaf8 | raw_le 080540f9 | ldr x8, [x8, #8]
+ew vaddr 0x001fdafc | file_off 0x001fdafc | raw_le bf0208eb | cmp x21, x8
+ew vaddr 0x001fdb00 | file_off 0x001fdb00 | raw_le a0000054 | b.eq #0x1fdb14
+ew vaddr 0x001fdb04 | file_off 0x001fdb04 | raw_le 090940f9 | ldr x9, [x8, #0x10]
+ew vaddr 0x001fdb08 | file_off 0x001fdb08 | raw_le 3f0114eb | cmp x9, x20
+ew vaddr 0x001fdb0c | file_off 0x001fdb0c | raw_le 61ffff54 | b.ne #0x1fdaf8
+ew vaddr 0x001fdb10 | file_off 0x001fdb10 | raw_le 0b000014 | b #0x1fdb3c
+ew vaddr 0x001fdb14 | file_off 0x001fdb14 | raw_le e0071d32 | mov w0, #0x18
+ew vaddr 0x001fdb18 | file_off 0x001fdb18 | raw_le f26cfd97 | bl #0x158ee0
+ew vaddr 0x001fdb1c | file_off 0x001fdb1c | raw_le 15d000a9 | stp x21, x20, [x0, #8]
+ew vaddr 0x001fdb20 | file_off 0x001fdb20 | raw_le 682a40f9 | ldr x8, [x19, #0x50]
+
+--- [4] CUnitArea::SetCountry Entry (ew 0x001f1bfc..0x001f1c50) ---
+ew vaddr 0x001f1bfc | file_off 0x001f1bfc | raw_le ffc301d1 | sub sp, sp, #0x70
+ew vaddr 0x001f1c00 | file_off 0x001f1c00 | raw_le fa6702a9 | stp x26, x25, [sp, #0x20]
+ew vaddr 0x001f1c04 | file_off 0x001f1c04 | raw_le f85f03a9 | stp x24, x23, [sp, #0x30]
+ew vaddr 0x001f1c08 | file_off 0x001f1c08 | raw_le f65704a9 | stp x22, x21, [sp, #0x40]
+ew vaddr 0x001f1c0c | file_off 0x001f1c0c | raw_le f44f05a9 | stp x20, x19, [sp, #0x50]
+ew vaddr 0x001f1c10 | file_off 0x001f1c10 | raw_le fd7b06a9 | stp x29, x30, [sp, #0x60]
+ew vaddr 0x001f1c14 | file_off 0x001f1c14 | raw_le fd830191 | add x29, sp, #0x60
+ew vaddr 0x001f1c18 | file_off 0x001f1c18 | raw_le 57d03bd5 | mrs x23, tpidr_el0
+ew vaddr 0x001f1c1c | file_off 0x001f1c1c | raw_le e81640f9 | ldr x8, [x23, #0x28]
+ew vaddr 0x001f1c20 | file_off 0x001f1c20 | raw_le e80f00f9 | str x8, [sp, #0x18]
+ew vaddr 0x001f1c24 | file_off 0x001f1c24 | raw_le 159040f9 | ldr x21, [x0, #0x120]
+ew vaddr 0x001f1c28 | file_off 0x001f1c28 | raw_le bf0201eb | cmp x21, x1
+ew vaddr 0x001f1c2c | file_off 0x001f1c2c | raw_le 00120054 | b.eq #0x1f1e6c
+ew vaddr 0x001f1c30 | file_off 0x001f1c30 | raw_le 087440f9 | ldr x8, [x0, #0xe8]
+ew vaddr 0x001f1c34 | file_off 0x001f1c34 | raw_le f30300aa | mov x19, x0
+ew vaddr 0x001f1c38 | file_off 0x001f1c38 | raw_le f40301aa | mov x20, x1
+ew vaddr 0x001f1c3c | file_off 0x001f1c3c | raw_le a80300b4 | cbz x8, #0x1f1cb0
+ew vaddr 0x001f1c40 | file_off 0x001f1c40 | raw_le 689a41b9 | ldr w8, [x19, #0x198]
+ew vaddr 0x001f1c44 | file_off 0x001f1c44 | raw_le 1f050071 | cmp w8, #1
+ew vaddr 0x001f1c48 | file_off 0x001f1c48 | raw_le cb010054 | b.lt #0x1f1c80
+ew vaddr 0x001f1c4c | file_off 0x001f1c4c | raw_le bcabff97 | bl #0x1dcb3c
+
+--- [5] CUnitArea::SetCountry Tail & Province Center Check [area+0x18]==area (ew 0x001f1df8..0x001f1e6c) ---
+ew vaddr 0x001f1df8 | file_off 0x001f1df8 | raw_le 550200b4 | cbz x21, #0x1f1e40
+ew vaddr 0x001f1dfc | file_off 0x001f1dfc | raw_le e00315aa | mov x0, x21
+ew vaddr 0x001f1e00 | file_off 0x001f1e00 | raw_le e10313aa | mov x1, x19
+ew vaddr 0x001f1e04 | file_off 0x001f1e04 | raw_le 622f0094 | bl #0x1fdb8c
+ew vaddr 0x001f1e08 | file_off 0x001f1e08 | raw_le 88ee4439 | ldrb w8, [x20, #0x13b]
+ew vaddr 0x001f1e0c | file_off 0x001f1e0c | raw_le a8010035 | cbnz w8, #0x1f1e40
+ew vaddr 0x001f1e10 | file_off 0x001f1e10 | raw_le 680e40f9 | ldr x8, [x19, #0x18]
+ew vaddr 0x001f1e14 | file_off 0x001f1e14 | raw_le 1f0113eb | cmp x8, x19
+ew vaddr 0x001f1e18 | file_off 0x001f1e18 | raw_le 41010054 | b.ne #0x1f1e40
+ew vaddr 0x001f1e1c | file_off 0x001f1e1c | raw_le a83241b9 | ldr w8, [x21, #0x130]
+ew vaddr 0x001f1e20 | file_off 0x001f1e20 | raw_le 60ea40f9 | ldr x0, [x19, #0x1d0]
+ew vaddr 0x001f1e24 | file_off 0x001f1e24 | raw_le e2430091 | add x2, sp, #0x10
+ew vaddr 0x001f1e28 | file_off 0x001f1e28 | raw_le e3230091 | add x3, sp, #8
+ew vaddr 0x001f1e2c | file_off 0x001f1e2c | raw_le e81300b9 | str w8, [sp, #0x10]
+ew vaddr 0x001f1e30 | file_off 0x001f1e30 | raw_le 883241b9 | ldr w8, [x20, #0x130]
+ew vaddr 0x001f1e34 | file_off 0x001f1e34 | raw_le e10313aa | mov x1, x19
+ew vaddr 0x001f1e38 | file_off 0x001f1e38 | raw_le e80b00b9 | str w8, [sp, #8]
+ew vaddr 0x001f1e3c | file_off 0x001f1e3c | raw_le b02aff97 | bl #0x1bc8fc
+ew vaddr 0x001f1e40 | file_off 0x001f1e40 | raw_le e00314aa | mov x0, x20
+ew vaddr 0x001f1e44 | file_off 0x001f1e44 | raw_le e10313aa | mov x1, x19
+ew vaddr 0x001f1e48 | file_off 0x001f1e48 | raw_le 749200f9 | str x20, [x19, #0x120]
+ew vaddr 0x001f1e4c | file_off 0x001f1e4c | raw_le 1f2f0094 | bl #0x1fdac8
+ew vaddr 0x001f1e50 | file_off 0x001f1e50 | raw_le 607640f9 | ldr x0, [x19, #0xe8]
+ew vaddr 0x001f1e54 | file_off 0x001f1e54 | raw_le c00000b4 | cbz x0, #0x1f1e6c
+ew vaddr 0x001f1e58 | file_off 0x001f1e58 | raw_le 086c40f9 | ldr x8, [x0, #0xd8]
+ew vaddr 0x001f1e5c | file_off 0x001f1e5c | raw_le 680000b4 | cbz x8, #0x1f1e68
+ew vaddr 0x001f1e60 | file_off 0x001f1e60 | raw_le 699240f9 | ldr x9, [x19, #0x120]
+ew vaddr 0x001f1e64 | file_off 0x001f1e64 | raw_le 091500f9 | str x9, [x8, #0x28]
+ew vaddr 0x001f1e68 | file_off 0x001f1e68 | raw_le 56220094 | bl #0x1fa7c0
+ew vaddr 0x001f1e6c | file_off 0x001f1e6c | raw_le e81640f9 | ldr x8, [x23, #0x28]
+
+--- [6] Stock Normal Step Move LeaveUnit #1 & #2 (ew 0x001f144c..0x001f1480 & 0x001f14d4..0x001f14ec) ---
+ew vaddr 0x001f144c | file_off 0x001f144c | raw_le 9f3201b9 | str wzr, [x20, #0x130]
+ew vaddr 0x001f1450 | file_off 0x001f1450 | raw_le 3d010094 | bl #0x1f1944
+ew vaddr 0x001f1454 | file_off 0x001f1454 | raw_le 887640f9 | ldr x8, [x20, #0xe8]
+ew vaddr 0x001f1458 | file_off 0x001f1458 | raw_le a80000b5 | cbnz x8, #0x1f146c
+ew vaddr 0x001f145c | file_off 0x001f145c | raw_le 809240f9 | ldr x0, [x20, #0x120]
+ew vaddr 0x001f1460 | file_off 0x001f1460 | raw_le e10314aa | mov x1, x20
+ew vaddr 0x001f1464 | file_off 0x001f1464 | raw_le ca310094 | bl #0x1fdb8c
+ew vaddr 0x001f1468 | file_off 0x001f1468 | raw_le 9f9200f9 | str xzr, [x20, #0x120]
+ew vaddr 0x001f146c | file_off 0x001f146c | raw_le 883241b9 | ldr w8, [x20, #0x130]
+ew vaddr 0x001f1470 | file_off 0x001f1470 | raw_le 88000035 | cbnz w8, #0x1f1480
+ew vaddr 0x001f1474 | file_off 0x001f1474 | raw_le 80ea40f9 | ldr x0, [x20, #0x1d0]
+ew vaddr 0x001f1478 | file_off 0x001f1478 | raw_le 810a40b9 | ldr w1, [x20, #8]
+ew vaddr 0x001f147c | file_off 0x001f147c | raw_le 8a2bff97 | bl #0x1bc2a4
+
+--- [7] Stock Normal Step Move LeaveUnit #2 (ew 0x001f14d4..0x001f14ec) ---
+ew vaddr 0x001f14d4 | file_off 0x001f14d4 | raw_le 809240f9 | ldr x0, [x20, #0x120]
+ew vaddr 0x001f14d8 | file_off 0x001f14d8 | raw_le e10314aa | mov x1, x20
+ew vaddr 0x001f14dc | file_off 0x001f14dc | raw_le ac310094 | bl #0x1fdb8c
+ew vaddr 0x001f14e0 | file_off 0x001f14e0 | raw_le 883241b9 | ldr w8, [x20, #0x130]
+ew vaddr 0x001f14e4 | file_off 0x001f14e4 | raw_le 9f9200f9 | str xzr, [x20, #0x120]
+ew vaddr 0x001f14e8 | file_off 0x001f14e8 | raw_le 28f9ff34 | cbz w8, #0x1f140c
+
+--- [8] Stock CUnitArea::EnterUnit -> SetCountry (ew 0x07c69128..0x07c69138) ---
+ew vaddr 0x07c69128 | file_off 0x01f59128 | raw_le f37bbfa9 | stp x19, x30, [sp, #-0x10]!
+ew vaddr 0x07c6912c | file_off 0x01f5912c | raw_le f30300aa | mov x19, x0
+ew vaddr 0x07c69130 | file_off 0x01f59130 | raw_le b3221696 | bl #0x1f1bfc
+ew vaddr 0x07c69134 | file_off 0x01f59134 | raw_le 760300b4 | cbz x22, #0x7c691a0
+
+--- [9] Stock Unit Death / Removal Leave Path (ew 0x001f22a8..0x001f22cc) ---
+ew vaddr 0x001f22a8 | file_off 0x001f22a8 | raw_le 687640f9 | ldr x8, [x19, #0xe8]
+ew vaddr 0x001f22ac | file_off 0x001f22ac | raw_le 080100b5 | cbnz x8, #0x1f22cc
+ew vaddr 0x001f22b0 | file_off 0x001f22b0 | raw_le 609240f9 | ldr x0, [x19, #0x120]
+ew vaddr 0x001f22b4 | file_off 0x001f22b4 | raw_le c00000b4 | cbz x0, #0x1f22cc
+ew vaddr 0x001f22b8 | file_off 0x001f22b8 | raw_le 689640f9 | ldr x8, [x19, #0x128]
+ew vaddr 0x001f22bc | file_off 0x001f22bc | raw_le 880000b5 | cbnz x8, #0x1f22cc
+ew vaddr 0x001f22c0 | file_off 0x001f22c0 | raw_le e10313aa | mov x1, x19
+ew vaddr 0x001f22c4 | file_off 0x001f22c4 | raw_le 322e0094 | bl #0x1fdb8c
+ew vaddr 0x001f22c8 | file_off 0x001f22c8 | raw_le 7f9200f9 | str xzr, [x19, #0x120]
+
+--- [10] Map Province Territory Color Lookup via [area+0x18]->[center+0x120] (ew 0x001bc91c..0x001bc938) ---
+ew vaddr 0x001bc91c | file_off 0x001bc91c | raw_le 09010034 | cbz w9, #0x1bc93c
+ew vaddr 0x001bc920 | file_off 0x001bc920 | raw_le 290c40f9 | ldr x9, [x1, #0x18]
+ew vaddr 0x001bc924 | file_off 0x001bc924 | raw_le 490200b4 | cbz x9, #0x1bc96c
+ew vaddr 0x001bc928 | file_off 0x001bc928 | raw_le 299140f9 | ldr x9, [x9, #0x120]
+ew vaddr 0x001bc92c | file_off 0x001bc92c | raw_le 090200b4 | cbz x9, #0x1bc96c
+ew vaddr 0x001bc930 | file_off 0x001bc930 | raw_le 293541b9 | ldr w9, [x9, #0x134]
+ew vaddr 0x001bc934 | file_off 0x001bc934 | raw_le 090100b9 | str w9, [x8]
+ew vaddr 0x001bc938 | file_off 0x001bc938 | raw_le c0035fd6 | ret

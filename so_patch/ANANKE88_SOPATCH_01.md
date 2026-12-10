@@ -27,19 +27,19 @@
   - 地形通行耗费：调用 `GetMoveCost`（`ew_base + 0x001f2cd4`），仅用 `tbnz w0, #0x1f` 排除负值不可通行地形，不改写行动力字段 `[army + 0x4c]`。
 - **工单 08 `N0.A#3` & `N1.6.2` 四项条件在代码中的逐条落实地址（N0.2 四项格式）**：
   1. **比较或解引用之前先清掉 `bit 56`**：
-     - `vaddr 0x08195468 | file_off 0x02299468 | raw_le 21f84792 | and x1, x1, #0xfeffffffffffffff`
-     - `vaddr 0x0819546c | file_off 0x0229946c | raw_le 29dc4092 | and x9, x1, #0xffffffffffffff`
-     - `vaddr 0x08195470 | file_off 0x02299470 | raw_le e1031faa | mov x1, xzr`（清位后立即清零 `x1`）。
+     - `ew_p1 vaddr 0x08195468 | file_off 0x02299468 | raw_le 21f84792 | and x1, x1, #0xfeffffffffffffff`
+     - `ew_p1 vaddr 0x0819546c | file_off 0x0229946c | raw_le 29dc4092 | and x9, x1, #0xffffffffffffff`
+     - `ew_p1 vaddr 0x08195470 | file_off 0x02299470 | raw_le e1031faa | mov x1, xzr`（清位后立即清零 `x1`）。
   2. **目标格从起点格的邻接表 `[area + 32 + dir*8]` 取，不使用 Lua 传进来的值**：
-     - `vaddr 0x081954e8 | file_off 0x022994e8 | raw_le 2a830091 | add x10, x25, #0x20`
-     - `vaddr 0x081954f0 | file_off 0x022994f0 | raw_le 567978f8 | ldr x22, [x10, x24, lsl #3]`
-     - `vaddr 0x081954f4 | file_off 0x022994f4 | raw_le d3de40f2 | ands x19, x22, #0xffffffffffffff`
-     - `vaddr 0x08195514 | file_off 0x02299514 | raw_le e9031faa | mov x9, xzr`（匹配命中后连查找键 `x9` 一并清零，后续只用邻接表取出的 `x22` / `x19`）。
+     - `ew_p1 vaddr 0x081954e8 | file_off 0x022994e8 | raw_le 2a830091 | add x10, x25, #0x20`
+     - `ew_p1 vaddr 0x081954f0 | file_off 0x022994f0 | raw_le 567978f8 | ldr x22, [x10, x24, lsl #3]`
+     - `ew_p1 vaddr 0x081954f4 | file_off 0x022994f4 | raw_le d3de40f2 | ands x19, x22, #0xffffffffffffff`
+     - `ew_p1 vaddr 0x08195514 | file_off 0x02299514 | raw_le e9031faa | mov x9, xzr`（匹配命中后连查找键 `x9` 一并清零，后续只用邻接表取出的 `x22` / `x19`）。
   3. **Lua 包装层只接受 `Lua_EW6ReadPointer`（`gb 0x00348800`）返回的指针，且代码洞入口校验顶字节精确为 `0x01`**：
-     - Lua 包装层内部仅以 `Lua_EW6ReadPointer(start_area, 32 + dir * 8)` 取邻格并校验 `(ptr >> 56) == 0` 后置 `bit 56 = 1`；
-     - 代码洞入口：`vaddr 0x08195410 | file_off 0x02299410 | raw_le 6101c0b6 | tbz x1, #0x38, #0x819543c`，配合 `vaddr 0x08195424 | file_off 0x02299424 | raw_le 29fc79d3 | lsr x9, x1, #0x39` 与 `vaddr 0x08195428 | file_off 0x02299428 | raw_le a90000b5 | cbnz x9, #0x819543c`（及 `mode=2` 分支 `0x08195430..0x08195434`），拒绝任何 `bits 63:57 != 0` 的未去标记 MTE 指针（如 `0xB100...`）。
-  4. **模式 5 提交与模式 3（`str x22, [x20, #0xd0]`）合并**：
-     - 模式 5 的 `x22`（起点格邻接表读出的原生带标签目标格指针）与模式 3 的 `x22` 一致，由 `vaddr 0x081956a0 | file_off 0x022996a0 | raw_le 0e9bff17 | b #0x817c2d8` 直接跳入原版模式 3 提交块复用 `0x0817c2d8..0x0817c384`。
+     - Lua 包装层（`src/lua/ananke88_knockback.lua:27-39`、`src/lua/ananke88_knockback.lua:113-132`）用私有词法闭包表 `minted_read_pointers` 仅登记 `Lua_EW6ReadPointer` 返回值，非该接口返回的指针在 `src/lua/ananke88_knockback.lua:120-122` 直接拒绝返回 `0`（反例日志见 `reports/offline/AG09_N1_3_lua53_unicorn.log:129-135`）；
+     - 代码洞入口：`ew_p1 vaddr 0x08195410 | file_off 0x02299410 | raw_le 6101c0b6 | tbz x1, #0x38, #0x819543c`，配合 `ew_p1 vaddr 0x08195424 | file_off 0x02299424 | raw_le 29fc79d3 | lsr x9, x1, #0x39` 与 `ew_p1 vaddr 0x08195428 | file_off 0x02299428 | raw_le a90000b5 | cbnz x9, #0x819543c`（及 `mode=2` 分支 `0x08195430..0x08195434`），拒绝任何 `bits 63:57 != 0` 的未去标记 MTE 指针（如 `0xB100...`）。
+  4. **模式 5 提交与模式 3（`str x22, [x20, #0xd0]`）合并（含 `+0x120` 副作用核实）**：
+     - 模式 5 的 `x22`（起点格邻接表读出的原生带标签目标格指针）与模式 3 的 `x22` 一致，由 `ew_p1 vaddr 0x081956a0 | file_off 0x022996a0 | raw_le 0e9bff17 | b #0x817c2d8` 直接跳入原版模式 3 提交块复用 `0x0817c2d8..0x0817c384`（`+0x120` 与 `+0xe8` 副作用逐指令证明见 `reports/AG09_N1_3_提交块0x120副作用分析.md:1-78`）。
 
 ## 4. 改前字节和改后字节（十六进制）
 - **钩子点 `vaddr 0x0817c000`（`file_off 0x021f4000`，4 字节）**：
@@ -239,13 +239,13 @@
 - 校验结果：单补丁① `.so` MD5 = `31d1f7e026af5274aa3b20465a85ff76`；执行 `revert_01.py` 还原后 MD5 = `4e44472909398fe43dc3e78858adcd5a`，与基线 `4e44472909398fe43dc3e78858adcd5a` 一致（见 `reports/ag08_evidence/N1_10_so_md5_and_revert_verify.txt:3`）。
 
 ## 8. 离线验证日志与真机边界说明
-- **Unicorn 验证脚本**：`tools/unicorn_ag08_patch01_swaparea.py`
-- **验证日志**：`reports/offline/AG08_Patch01_unicorn_verify.log` 及 `reports/offline/N5_case01.txt` .. `reports/offline/N5_case18.txt`
+- **Unicorn 与 Lua 5.3 联调脚本**：`tools/unicorn_ag08_patch01_swaparea.py`、`tools/run_ag09_n1_3_lua_worker.lua`、`src/lua/ananke88_knockback.lua`
+- **验证日志**：`reports/offline/AG08_Patch01_unicorn_verify.log`、`reports/offline/AG09_N1_3_lua53_unicorn.log` 及 `reports/offline/N5_case01.txt` .. `reports/offline/N5_case19.txt`
   - 方案 A 指针标记与安全套件 `T1..T6`（`0xB4` 标记、`bit 56=1`、`bit 56=0`、MTE `0xB1` 拦截、非相邻格与未映射伪造地址零解引用、空指针）：`6/6` 通过；
-  - `N5.5` 全地形/建筑/海陆/礁石/河流/舰船/无将领 `18` 组状态核验：`18/18` 通过；
+  - `N5.5` 全地形/建筑/海陆/礁石/河流/舰船/无将领 + 提交块 `+0x120`/`+0xe8` 对照共 `19` 组状态核验：`19/19` 通过；
   - 原版 vs 补丁①模式 `0..3`（含 `canCaracole` 半回旋）`1,200` 例逐返回值 + 全内存写入差分回归：`1200/1200` 通过（不一致数 = `0`）；
-  - Lua 层边界与 `knockback.enabled = false` 开关 `L1..L5`：`5/5` 通过。
-- **离线模拟边界**：GPU 位移动画平滑度、AI 回合完整帧表现与手机触控交互在纯指令级 Unicorn 中**不能**模拟，已按 `N0.5` / `N1.9` 写入 `reports/AG08_N1_9_全解锁测试存档说明.md` 第 3 项交由 Lucian 在手机上实测。
+  - 真实 `/usr/bin/lua5.3` 执行 `src/lua/ananke88_knockback.lua` 直连 Unicorn 补丁①桥接 `20` 组边界/朝向/撞击/开关用例 + `3` 组非 `Lua_EW6ReadPointer` 指针拒绝反例（`L1..L17` + `L18_GATE`）：全部通过，且与 `tests/offline_harness/ew6_offline_env.lua` 逐例一致。
+- **离线模拟边界**：GPU 位移动画平滑度、AI 回合完整帧表现与手机触控交互在纯指令级 Unicorn 中**不能**模拟，已按 `N0.5` / `N1.7` 写入 `reports/AG09_N1_7_全解锁测试存档说明.md:69-86` 第 3 项交由 Lucian 在手机上实测。
 
 ## 9. 与其他补丁的相互影响
 - 补丁①改动 `vaddr 0x0817c000..0x0817c004` 与代码洞 `0x08195400..0x081956ac`；补丁②改动 `0x01e9d4ec..0x01e9e4f8` 与 `0x081c47e0..0x081c47e8`；补丁③改动 `0x001b9694..0x001b9698` 与代码洞 `0x01f18000..0x01f181a4`（读 `0x01f32000`）。三者无共用代码洞、无共用被钩函数，支持任意顺序独立应用或回退。

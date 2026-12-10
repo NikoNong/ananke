@@ -1,0 +1,8 @@
+=== LOCAL MIRROR BACKUP & TEMP FILTER RULES DESTRUCTION RECORD ===
+MirrorPath            : /var/tmp/_ananke_repo_mirror_backup.git
+MirrorDestroyedUTC    : 2026-12-09T19:50:50.548083+00:00
+MirrorExistsAfter     : False
+TempFilterRulesPath   : /tmp/_ananke_filter_rules.txt
+TempRulesExistsAfter  : False
+LocalWithKeystoreZips : []
+LocalAlpha12Installers: []

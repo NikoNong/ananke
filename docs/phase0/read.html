@@ -292,12 +292,12 @@
     </header>
 
     <nav class="doc-switcher" id="doc-switcher" aria-label="切换核查报告">
-      <a href="?doc=ag08/AG08_自检表.csv" data-doc="ag08/AG08_自检表.csv">工单 08 · 自检表</a>
-      <a href="?doc=ag08/ANANKE88_SOPATCH_01.md" data-doc="ag08/ANANKE88_SOPATCH_01.md">补丁①②③ 文档</a>
-      <a href="?doc=ag08/AG08_N1_10_补丁字节对照表.md" data-doc="ag08/AG08_N1_10_补丁字节对照表.md">字节与基线校验</a>
-      <a href="?doc=ag08/AG08_N5_指针标记分析.md" data-doc="ag08/AG08_N5_指针标记分析.md">N1.4–N1.9 返工</a>
+      <a href="?doc=ag09/AG09_自检表.csv" data-doc="ag09/AG09_自检表.csv">工单 09 · 自检表</a>
+      <a href="?doc=ag09/AG09_N11_钩子审批单.md" data-doc="ag09/AG09_N11_钩子审批单.md">N11 钩子二改审批单</a>
+      <a href="?doc=ag09/AG09_N1_3_提交块0x120副作用分析.md" data-doc="ag09/AG09_N1_3_提交块0x120副作用分析.md">补丁①③ 补证</a>
+      <a href="?doc=ag09/N1_9_clean_dir_repro.log" data-doc="ag09/N1_9_clean_dir_repro.log">干净目录复现</a>
+      <a href="?doc=ag08/AG08_自检表.csv" data-doc="ag08/AG08_自检表.csv">工单 08 (归档)</a>
       <a href="?doc=ag05/AG05_N1_安全整改.md" data-doc="ag05/AG05_N1_安全整改.md">N1 / 工单 06 安全</a>
-      <a href="?doc=AG04_N1_phase0.md" data-doc="AG04_N1_phase0.md">Phase 0 (旧)</a>
     </nav>
 
     <div class="meta-bar" id="meta-bar">正在加载文档...</div>
@@ -314,7 +314,36 @@
 
   <script>
     const ALLOWED_DOCS = {
-      "ag08/AG08_自检表.csv": { title: "工单 08 · 40 项总自检表 (精确行号引用 / 四态结论)", mode: "csv" },
+      "ag09/AG09_自检表.csv": { title: "补充工单 09 · 43 项总自检表 (精确行号引用 / 四态结论)", mode: "csv" },
+      "ag09/AG09_N11_钩子审批单.md": { title: "补充工单 09 N1.1 · 主菜单循环视频最小 .so 钩子第二次重做审批单（未改 so）", mode: "md" },
+      "ag09/N1_1_readelf_relocs.txt": { title: "补充工单 09 N1.1 · .rela.plt JUMP_SLOT readelf -r 原始输出", mode: "pre" },
+      "ag09/N1_1_n11_assembled_cave_listing.txt": { title: "补充工单 09 N1.1 · N11 代码洞 720B 实编设计清单", mode: "pre" },
+      "ag09/n11_menu_hook_proposal.S": { title: "补充工单 09 N1.1 · n11_menu_hook_proposal.S 汇编源码", mode: "pre" },
+      "ag09/AG09_N1_1_unicorn_menu_hook.log": { title: "补充工单 09 N1.1 · Unicorn 原版判定链 9/9 路径运行日志", mode: "pre" },
+      "ag09/N1_2_check_n02_evidence.log": { title: "补充工单 09 N1.2 · 全包 3,832 条四段式反汇编核对输出（0 不符）", mode: "pre" },
+      "ag09/AG09_N1_3_提交块0x120副作用分析.md": { title: "补充工单 09 N1.3 · 补丁① 0x0817c2d8 提交块 +0x120/+0xe8 副作用分析", mode: "md" },
+      "ag09/AG09_N1_3_lua53_unicorn.log": { title: "补充工单 09 N1.3 · 真 lua5.3 桥接补丁① Unicorn 联调日志（L1..L18）", mode: "pre" },
+      "ag09/ananke88_knockback.lua": { title: "补充工单 09 N1.3 · src/lua/ananke88_knockback.lua 击退 Lua 模块", mode: "pre" },
+      "ag09/ANANKE88_config.lua": { title: "补充工单 09 N1.3/N1.7 · src/lua/ANANKE88_config.lua 配置表", mode: "pre" },
+      "ag09/CHECKSUMS.md": { title: "补充工单 09 N1.4 · houses 2048 占位校准图集与 TownVisualSettings_188.json 校验值", mode: "md" },
+      "ag09/AG09_N1_5_nonempty_1000_unicorn.log": { title: "补充工单 09 N1.5 · 补丁③ 1,200 例非空帧跨帧回归日志", mode: "pre" },
+      "ag09/N1_5_sprite_and_lua_write_disasm.txt": { title: "补充工单 09 N1.5 · boundary_inner.png / DrawWedge / Lua 写接口四段式证据", mode: "pre" },
+      "ag09/ananke88_facing_overlay.lua": { title: "补充工单 09 N1.5 · src/lua/ananke88_facing_overlay.lua 朝向覆层写模块", mode: "pre" },
+      "ag09/AG09_N1_6_layout覆盖路径.md": { title: "补充工单 09 N1.6 · 原版 APK 全部 4 份 layout.xml 查找顺序与覆盖路径", mode: "md" },
+      "ag09/N1_6_assets_assets_layout_disasm.txt": { title: "补充工单 09 N1.6 · assets/assets/layout.xml 四段式反汇编证据", mode: "pre" },
+      "ag09/AG09_N1_7_全解锁测试存档说明.md": { title: "补充工单 09 N1.7 · 手机可直接操作的全解锁测试存档验证说明", mode: "md" },
+      "ag09/N1_8_git_rev_list.txt": { title: "补充工单 09 N1.8 · 带采集时刻与 HEAD 哈希的 git rev-list 快照", mode: "pre" },
+      "ag09/N1_8_stock_lua_excerpts.txt": { title: "补充工单 09 N1.8 · 原版 12.9 Lua/XML 引用行段只读摘录", mode: "pre" },
+      "ag09/N1_9_clean_dir_repro.log": { title: "补充工单 09 N1.9 · 干净目录 14 步 Unicorn 与离线脚本独立复现日志", mode: "pre" },
+      "ag09/N1_10_pages_vs_pkg_sha256.txt": { title: "补充工单 09 N1.10.2 · Pages 与包内同名文件 SHA-256 对比表（0 不一致）", mode: "pre" },
+      "ag09/N1_10_preseal_pkg_secret_scan.log": { title: "补充工单 09 N1.10 · 包内预封包递归零机密扫描日志", mode: "pre" },
+      "ag09/AG09_final_zip_secret_scan.log": { title: "补充工单 09 N1.10.1 · 最终上传 ANANKE_AG_09_Rework.zip 零机密自扫日志", mode: "pre" },
+      "ag09/ANANKE88_SOPATCH_01.md": { title: "ANANKE88_SOPATCH_01 · 补丁① SwapArea 击退模式 4/5 与方案 A", mode: "md" },
+      "ag09/ANANKE88_SOPATCH_02.md": { title: "ANANKE88_SOPATCH_02 · 补丁② 村镇簇 TownVisual 512/2048/8 套新风格", mode: "md" },
+      "ag09/ANANKE88_SOPATCH_03.md": { title: "ANANKE88_SOPATCH_03 · 补丁③ 地图层朝向箭头与背后 3 格高亮覆层钩子", mode: "md" },
+      "ag09/CHANGES.md": { title: "CHANGES.md · Purgatory 12.9 原生获准补丁变更台账", mode: "md" },
+      "ag09/KEYS.md": { title: "KEYS.md · 新模式号、覆层缓冲区 ABI 与风格映射约定", mode: "md" },
+      "ag08/AG08_自检表.csv": { title: "工单 08 · 40 项总自检表 (历史归档)", mode: "csv" },
       "ag08/AG08_N2_桩函数依据表.csv": { title: "工单 08 N1.3 · 103 项桩函数四分类依据表", mode: "csv" },
       "ag08/AG08_N1_4_六方向补证.md": { title: "工单 08 N1.4 · ew 0x0179c000 六方向反汇编与 Unicorn 补证", mode: "md" },
       "ag08/AG08_N3_2_补扫方案.md": { title: "工单 08 N1.5 · TurnEnd 回合结束补扫方案与 Unicorn 7 用例验证", mode: "md" },
@@ -621,8 +650,8 @@
 
     async function main() {
       const params = new URLSearchParams(window.location.search);
-      const reqDoc = params.get("doc") || "ag08/AG08_自检表.csv";
-      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "ag08/AG08_自检表.csv";
+      const reqDoc = params.get("doc") || "ag09/AG09_自检表.csv";
+      const docKey = Object.prototype.hasOwnProperty.call(ALLOWED_DOCS, reqDoc) ? reqDoc : "ag09/AG09_自检表.csv";
       const meta = ALLOWED_DOCS[docKey];
 
       document.title = `ANANKE · ${meta.title}`;

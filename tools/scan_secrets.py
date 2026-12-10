@@ -376,10 +376,21 @@ def main() -> None:
     if not scopes_run:
         raise SystemExit("ERROR: Specify --full-audit and/or at least one --target <path>.")
 
+    import hashlib
+    target_meta_lines: list[str] = []
+    for t in args.target:
+        if t.is_file():
+            raw_t = t.read_bytes()
+            t_sha = hashlib.sha256(raw_t).hexdigest()
+            target_meta_lines.append(
+                f"TargetFile: {t.as_posix()} | TargetSizeBytes: {len(raw_t)} | TargetSHA256: {t_sha}"
+            )
+
     total_pw_occurrences = sum(c for _, _, _, c in rec.pw_hits)
     lines = [
         "=== ANANKE SECRET & KEY-FILE SCAN REPORT ===",
         f"Scopes: {', '.join(scopes_run)}",
+        *target_meta_lines,
         f"PasswordCategoriesLoaded: {', '.join(lbl for lbl, _ in secrets_list)}",
         f"FilesOrBlobsScanned: {rec.files_scanned}",
         f"ArchivesUnpacked: {rec.archives_scanned}",

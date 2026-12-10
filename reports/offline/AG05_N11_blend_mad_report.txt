@@ -1,0 +1,33 @@
+=== AG05 N11.2 STEP 4: GL BLEND FORMULA vs ANDROID PREMULTIPLIED WINDOW COMPOSITION PIXEL MAD REPORT ===
+Logical Canvas: 1332x750 (16:9 DEVICE_PHONE), glClearColor=(0, 0, 0, 0)
+Formula A (Actual Stock GL): glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA) -> FB_A = srcA*srcA + dstA*(1-srcA)
+Formula B (Expected Correct): glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA) -> FB_A = srcA + dstA*(1-srcA)
+Android SurfaceFlinger Composition (Premultiplied OVER): Out_RGB = clamp(FB_RGB + Video_RGB * (1 - FB_A), 0, 1)
+
+--- [1] Analytic Single-Layer Error Proof (Analytical & Pixel-Verified) ---
+For 1 semi-transparent UI layer (Cs, As) drawn over cleared (0,0,0,0) framebuffer:
+  Stock GL writes   : FB_RGB = Cs * As,  FB_A = As^2
+  Correct GL writes : FB_RGB = Cs * As,  FB_A = As
+  SurfaceFlinger error: Delta_RGB = Out_actual - Out_expected = Video_RGB * (As - As^2) = Video_RGB * As * (1 - As)
+  Peak error occurs at As = 0.50: Video_RGB leaks +25.0% extra brightness (+63.75 / 255 on white background)!
+  For 2 overlapping semi-transparent layers (e.g. button alpha=0.55 + highlight alpha=0.45):
+    Correct FB_A = 0.55 + 0.45*(1-0.55) = 0.7525; Stock unseparated FB_A = 0.55*(1-0.45)*0.55 + 0.45^2 = 0.3689 (error ΔA = -0.3836 -> +38.4% excess video bleed!).
+
+--- [2] Per-Set Pixel Mean Absolute Difference (MAD in 0..255 RGB units) Across All 14 First-Frame Artworks ---
+SET_ID                            FULL_FRAME_MAD    SEMI_UI_MAD   BTN_ALPHA50_MAD   TITLE_FRINGE_MAD   MAX_ABS_DIFF
+01_epic_特洛伊与史诗归途                           4.691         13.420            14.886             15.146          92.09
+02_archaic_城邦兴起                           11.387         32.584            57.360             23.669          93.95
+03_classical_古典希腊                          7.290         20.859            41.276             16.964          88.73
+04_hellenistic_马其顿与希腊化                     7.843         22.441            44.453             16.707          85.66
+05_republic_罗马共和国                          8.641         24.724            44.590             20.041          87.61
+06_empire_罗马帝国盛期                           9.096         26.023            46.506             24.648          87.24
+07_crisis_帝国危机                             2.658          7.606            14.628              5.302          72.33
+08_late_roman_帝国晚期                         4.970         14.222            38.598              8.826          91.72
+09_late_antiquity_古代晚期                     6.847         19.592            34.409             12.572          92.09
+10_early_medieval_中世纪早期                   10.498         30.039            53.960             23.538          94.33
+11_high_medieval_中世纪盛期                     6.350         18.171            37.302             12.466          92.09
+12_late_medieval_中世纪晚期                     1.866          5.339            14.576              2.966          88.65
+13_early_modern_近代早期                       8.245         23.592            50.872             18.754          87.79
+14_heroes_英雄集结                             5.625         16.097            38.497              9.449          91.34
+
+14-SET MEAN: Semi-transparent UI MAD = 19.622 / 255 (Button alpha=0.50 region MAD = 37.994 / 255)

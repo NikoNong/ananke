@@ -1,0 +1,125 @@
+=== ANANKE SECRET & KEY-FILE SCAN REPORT ===
+Scopes: worktree, pages(docs/), git_history(--all), github_releases(NikoNong/ananke), tmp_and_shell_history
+PasswordCategoriesLoaded: CLASS1_OLD_KS_PASS, CLASS1_NEW_KS_PASS, CLASS2_OLD_ZIP_PASS, CLASS3_OLD_P12_PASS
+FilesOrBlobsScanned: 14417
+ArchivesUnpacked: 29
+KeyFileHitsCount: 4
+PasswordHitLocationsCount: 109
+PasswordTotalOccurrences: 230
+
+--- Key File Hits ---
+[KEYFILE] scope=worktree ref=tools/scan_secrets.py reason=PEM_PRIVATE_KEY_HEADER
+[KEYFILE] scope=github_release ref=release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/keystore/ananke-dev.jks reason=archive_entry_extension(encrypted=True)
+[KEYFILE] scope=github_release ref=release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/keystore/ananke-dev.jks reason=archive_entry_extension(encrypted=True)
+[KEYFILE] scope=github_release ref=release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/keystore/ananke-dev.jks reason=archive_entry_extension(encrypted=True)
+
+--- Password Hits (scope | path_or_commit | category | count) ---
+[PASSWORD] scope=pages | docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=pages | docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=worktree | installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=worktree | installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java | category=CLASS3_OLD_P12_PASS | count=2
+[PASSWORD] scope=worktree | reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=worktree | tests/offline_harness/pack_129_roundtrip_apk.py | category=CLASS1_OLD_KS_PASS | count=1
+[PASSWORD] scope=worktree | tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=worktree | tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=worktree | tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=worktree | tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java | category=CLASS3_OLD_P12_PASS | count=2
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java | category=CLASS3_OLD_P12_PASS | count=2
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java | category=CLASS3_OLD_P12_PASS | count=2
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java | category=CLASS3_OLD_P12_PASS | count=2
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=6da4e1ba26739a328577f374f3c0bfa782ed94b8 path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=1eb2fd072ef33fc69bd5746abc33784b93a68f47 path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=42d96d7577edf99a84bd07d20a13d10cd8fed204 path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=9a53d53b36ff9cebb456ae582f3bc805db6e369a path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6 path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=git_history | commit=0a7a1f1dcb7c5b268b709a6ccc762eae1aeec563 path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=git_history | commit=24df82d8920815ef69fa184e22c855871401f841 path=docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:phase0-12.9-reports/ANANKE-12.9-Phase0-Reports-And-Evidence.zip!/tests/offline_harness/pack_129_roundtrip_apk.py | category=CLASS1_OLD_KS_PASS | count=1
+[PASSWORD] scope=github_release | release:phase0-12.9-reports/ANANKE-12.9-Phase0-Reports-Only.zip!/tests/offline_harness/pack_129_roundtrip_apk.py | category=CLASS1_OLD_KS_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/KEYSTORE_README.txt | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/KEYSTORE_README.txt | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java | category=CLASS3_OLD_P12_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip!/tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Installer-1.0.0-alpha3.apk!/classes.dex | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha3/ANANKE-Installer-1.0.0-alpha3.apk.zip!/ANANKE-Installer-1.0.0-alpha3.apk!/classes.dex | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/KEYSTORE_README.txt | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/KEYSTORE_README.txt | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip!/tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Installer-1.0.0-alpha2.apk!/classes.dex | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha2/ANANKE-Installer-1.0.0-alpha2.apk.zip!/ANANKE-Installer-1.0.0-alpha2.apk!/classes.dex | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/KEYSTORE_README.txt | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/KEYSTORE_README.txt | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/docs/index.html | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/docs/releases.json | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/reports/phase3a_recon.md | category=CLASS2_OLD_ZIP_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/tools/build_installer.py | category=CLASS1_OLD_KS_PASS | count=4
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/tools/package_complete_project.py | category=CLASS1_OLD_KS_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/tools/package_complete_project.py | category=CLASS2_OLD_ZIP_PASS | count=3
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip!/tools/publish_release.py | category=CLASS2_OLD_ZIP_PASS | count=2
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Installer-1.0.0-alpha1.apk!/classes.dex | category=CLASS3_OLD_P12_PASS | count=1
+[PASSWORD] scope=github_release | release:v1.0.0-alpha1/ANANKE-Installer-1.0.0-alpha1.apk.zip!/ANANKE-Installer-1.0.0-alpha1.apk!/classes.dex | category=CLASS3_OLD_P12_PASS | count=1

@@ -1,0 +1,11 @@
+# AG09 N1.1: aarch64-linux-gnu-readelf -Wr vendor/engine_baseline_12.9/so/libeuropean-war-6w.so (.rela.plt JUMP_SLOT raw lines)
+# stock_so_md5 = 4e44472909398fe43dc3e78858adcd5a
+
+Relocation section '.rela.plt' at offset 0x13ebd0 contains 3844 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+00000000008eb918  0000031300000402 R_AARCH64_JUMP_SLOT    0000000000000000 glClear + 0
+00000000008edb78  00000cdf00000402 R_AARCH64_JUMP_SLOT    0000000000000000 glBlendFunc + 0
+00000000008efd30  000016ad00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_getspecific@LIBC + 0
+00000000008f0668  0000193400000402 R_AARCH64_JUMP_SLOT    0000000000000000 glClearColor + 0
+00000000008f1940  00001e9100000402 R_AARCH64_JUMP_SLOT    0000000000000000 dlopen@LIBC + 0
+00000000008f2468  000021b300000402 R_AARCH64_JUMP_SLOT    0000000000000000 dlsym@LIBC + 0

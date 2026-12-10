@@ -1,0 +1,153 @@
+=== AG09 N1.6: COMPLETE layout.xml & assets/assets/layout.xml LOOKUP ORDER & CALLER N0.2 DISASSEMBLY ===
+libeuropean-war-6w.so MD5 : 4e44472909398fe43dc3e78858adcd5a
+libgreenbox.so MD5        : a4d433f6c08235c8616e95a50129ce55
+Raw search 'assets/layout.xml' in libeuropean-war-6w.so : -1 (0 occurrences)
+Raw search 'assets/layout.xml' in libgreenbox.so        : -1 (0 occurrences)
+
+--- [1] Candidate APK Entries in vendor/stock/ttzl12.9_stock.apk ---
+  assets/layout.xml: PRESENT | raw_bytes=6006990 | unsealed_bytes=6006798 | sha256=23aa97900a26d9371da9c2377d38ce4db0a68e7f6f377ab477c5abf9fc92e56b
+  assets/ui/layout.xml: PRESENT | raw_bytes=5419656 | unsealed_bytes=5419464 | sha256=4cc64a54a26d72361a3c4e2af22a0e1161ed6d5a21dc2b656287c5445fe7e97e
+  assets/assets/layout.xml: PRESENT | raw_bytes=5802674 | unsealed_bytes=5802482 | sha256=7ee9ac3bf2c9bf73669d28a844796d05f77eb52077410fd913f950ecb50bc8e9
+  assets/data/layout.xml: ABSENT in stock 12.9 APK
+  assets/data/ui/layout.xml: ABSENT in stock 12.9 APK
+  assets/cg/layout.xml: PRESENT | raw_bytes=840 | unsealed_bytes=648 | sha256=8e8963c093059490d43efb0a1882f1d1acd7c68098b6e8d089705d9ae2544e0d
+
+--- [2] Main UI Layout Loader passing 'layout.xml' (0x006e9ef8) (ew 0x001dcc48..0x001dcc68) ---
+ew vaddr 0x001dcc48 | file_off 0x001dcc48 | raw_le 692800b0 | adrp x9, #0x6e9000
+ew vaddr 0x001dcc4c | file_off 0x001dcc4c | raw_le ea03182a | mov w10, w24
+ew vaddr 0x001dcc50 | file_off 0x001dcc50 | raw_le e8230091 | add x8, sp, #8
+ew vaddr 0x001dcc54 | file_off 0x001dcc54 | raw_le 29e13b91 | add x9, x9, #0xef8
+ew vaddr 0x001dcc58 | file_off 0x001dcc58 | raw_le 08150a8b | add x8, x8, x10, lsl #5
+ew vaddr 0x001dcc5c | file_off 0x001dcc5c | raw_le 0a2ca852 | mov w10, #0x41600000
+ew vaddr 0x001dcc60 | file_off 0x001dcc60 | raw_le ff7f01a9 | stp xzr, xzr, [sp, #0x10]
+ew vaddr 0x001dcc64 | file_off 0x001dcc64 | raw_le e91300f9 | str x9, [sp, #0x20]
+
+--- [3] Asset Open Callers passing relative paths directly to PLT 0x0015b2a0 (ew 0x0016d688..0x0016d6a8 & 0x00170ec8..0x00170ee8) ---
+ew vaddr 0x0016d688 | file_off 0x0016d688 | raw_le 293c00b0 | adrp x9, #0x8f2000
+ew vaddr 0x0016d68c | file_off 0x0016d68c | raw_le 29b944f9 | ldr x9, [x9, #0x970]
+ew vaddr 0x0016d690 | file_off 0x0016d690 | raw_le e10308aa | mov x1, x8
+ew vaddr 0x0016d694 | file_off 0x0016d694 | raw_le e2031f2a | mov w2, wzr
+ew vaddr 0x0016d698 | file_off 0x0016d698 | raw_le 200140f9 | ldr x0, [x9]
+ew vaddr 0x0016d69c | file_off 0x0016d69c | raw_le 01b7ff97 | bl #0x15b2a0
+ew vaddr 0x0016d6a0 | file_off 0x0016d6a0 | raw_le 600000b4 | cbz x0, #0x16d6ac
+ew vaddr 0x0016d6a4 | file_off 0x0016d6a4 | raw_le 5fa7ff97 | bl #0x157420
+
+--- [4] ecAssetStream Caller #2 to PLT 0x0015b2a0 (ew 0x00170ec8..0x00170ee8) ---
+ew vaddr 0x00170ec8 | file_off 0x00170ec8 | raw_le 083c00d0 | adrp x8, #0x8f2000
+ew vaddr 0x00170ecc | file_off 0x00170ecc | raw_le 08b944f9 | ldr x8, [x8, #0x970]
+ew vaddr 0x00170ed0 | file_off 0x00170ed0 | raw_le e10314aa | mov x1, x20
+ew vaddr 0x00170ed4 | file_off 0x00170ed4 | raw_le e2031f2a | mov w2, wzr
+ew vaddr 0x00170ed8 | file_off 0x00170ed8 | raw_le 000140f9 | ldr x0, [x8]
+ew vaddr 0x00170edc | file_off 0x00170edc | raw_le f1a8ff97 | bl #0x15b2a0
+ew vaddr 0x00170ee0 | file_off 0x00170ee0 | raw_le 600e00f9 | str x0, [x19, #0x18]
+ew vaddr 0x00170ee4 | file_off 0x00170ee4 | raw_le 1f0000f1 | cmp x0, #0
+
+--- [5] AAssetManager_open PLT Redirect -> 0x06f0cc10 (ew 0x0015b29c..0x0015b2ac) ---
+ew vaddr 0x0015b29c | file_off 0x0015b29c | raw_le 20021fd6 | br x17
+ew vaddr 0x0015b2a0 | file_off 0x0015b2a0 | raw_le 5cc6b615 | b #0x6f0cc10
+ew vaddr 0x0015b2a4 | file_off 0x0015b2a4 | raw_le 11de46f9 | ldr x17, [x16, #0xdb8]
+ew vaddr 0x0015b2a8 | file_off 0x0015b2a8 | raw_le 10e23691 | add x16, x16, #0xdb8
+
+--- [6] Path Canonicalizer 0x06f0cb50..0x06f0cc0c (ui/layout.xml, data/layout.xml, data/ui/layout.xml -> layout.xml) ---
+ew vaddr 0x06f0cb50 | file_off 0x01ce0b50 | raw_le fe0f1ef8 | str x30, [sp, #-0x20]!
+ew vaddr 0x06f0cb54 | file_off 0x01ce0b54 | raw_le f44f01a9 | stp x20, x19, [sp, #0x10]
+ew vaddr 0x06f0cb58 | file_off 0x01ce0b58 | raw_le c00400b4 | cbz x0, #0x6f0cbf0
+ew vaddr 0x06f0cb5c | file_off 0x01ce0b5c | raw_le 1f2003d5 | nop
+ew vaddr 0x06f0cb60 | file_off 0x01ce0b60 | raw_le e16f0930 | adr x1, #0x6f1f95d
+ew vaddr 0x06f0cb64 | file_off 0x01ce0b64 | raw_le f30300aa | mov x19, x0
+ew vaddr 0x06f0cb68 | file_off 0x01ce0b68 | raw_le fe474996 | bl #0x15eb60
+ew vaddr 0x06f0cb6c | file_off 0x01ce0b6c | raw_le c0030034 | cbz w0, #0x6f0cbe4
+ew vaddr 0x06f0cb70 | file_off 0x01ce0b70 | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0cb74 | file_off 0x01ce0b74 | raw_le 21ac2591 | add x1, x1, #0x96b
+ew vaddr 0x06f0cb78 | file_off 0x01ce0b78 | raw_le e00313aa | mov x0, x19
+ew vaddr 0x06f0cb7c | file_off 0x01ce0b7c | raw_le f9474996 | bl #0x15eb60
+ew vaddr 0x06f0cb80 | file_off 0x01ce0b80 | raw_le 20030034 | cbz w0, #0x6f0cbe4
+ew vaddr 0x06f0cb84 | file_off 0x01ce0b84 | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0cb88 | file_off 0x01ce0b88 | raw_le 21602591 | add x1, x1, #0x958
+ew vaddr 0x06f0cb8c | file_off 0x01ce0b8c | raw_le e00313aa | mov x0, x19
+ew vaddr 0x06f0cb90 | file_off 0x01ce0b90 | raw_le f4474996 | bl #0x15eb60
+ew vaddr 0x06f0cb94 | file_off 0x01ce0b94 | raw_le 80020034 | cbz w0, #0x6f0cbe4
+ew vaddr 0x06f0cb98 | file_off 0x01ce0b98 | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0cb9c | file_off 0x01ce0b9c | raw_le 210c2f91 | add x1, x1, #0xbc3
+ew vaddr 0x06f0cba0 | file_off 0x01ce0ba0 | raw_le e00313aa | mov x0, x19
+ew vaddr 0x06f0cba4 | file_off 0x01ce0ba4 | raw_le ef474996 | bl #0x15eb60
+ew vaddr 0x06f0cba8 | file_off 0x01ce0ba8 | raw_le e0020034 | cbz w0, #0x6f0cc04
+ew vaddr 0x06f0cbac | file_off 0x01ce0bac | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0cbb0 | file_off 0x01ce0bb0 | raw_le 217c2f91 | add x1, x1, #0xbdf
+ew vaddr 0x06f0cbb4 | file_off 0x01ce0bb4 | raw_le e00313aa | mov x0, x19
+ew vaddr 0x06f0cbb8 | file_off 0x01ce0bb8 | raw_le ea474996 | bl #0x15eb60
+ew vaddr 0x06f0cbbc | file_off 0x01ce0bbc | raw_le 940000f0 | adrp x20, #0x6f1f000
+ew vaddr 0x06f0cbc0 | file_off 0x01ce0bc0 | raw_le 94922f91 | add x20, x20, #0xbe4
+ew vaddr 0x06f0cbc4 | file_off 0x01ce0bc4 | raw_le 80010034 | cbz w0, #0x6f0cbf4
+ew vaddr 0x06f0cbc8 | file_off 0x01ce0bc8 | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0cbcc | file_off 0x01ce0bcc | raw_le 21f82e91 | add x1, x1, #0xbbe
+ew vaddr 0x06f0cbd0 | file_off 0x01ce0bd0 | raw_le e00313aa | mov x0, x19
+ew vaddr 0x06f0cbd4 | file_off 0x01ce0bd4 | raw_le e3474996 | bl #0x15eb60
+ew vaddr 0x06f0cbd8 | file_off 0x01ce0bd8 | raw_le 1f000071 | cmp w0, #0
+ew vaddr 0x06f0cbdc | file_off 0x01ce0bdc | raw_le 9402939a | csel x20, x20, x19, eq
+ew vaddr 0x06f0cbe0 | file_off 0x01ce0be0 | raw_le 05000014 | b #0x6f0cbf4
+ew vaddr 0x06f0cbe4 | file_off 0x01ce0be4 | raw_le 940000f0 | adrp x20, #0x6f1f000
+ew vaddr 0x06f0cbe8 | file_off 0x01ce0be8 | raw_le 94c22591 | add x20, x20, #0x970
+ew vaddr 0x06f0cbec | file_off 0x01ce0bec | raw_le 02000014 | b #0x6f0cbf4
+ew vaddr 0x06f0cbf0 | file_off 0x01ce0bf0 | raw_le f4031faa | mov x20, xzr
+ew vaddr 0x06f0cbf4 | file_off 0x01ce0bf4 | raw_le e00314aa | mov x0, x20
+ew vaddr 0x06f0cbf8 | file_off 0x01ce0bf8 | raw_le f44f41a9 | ldp x20, x19, [sp, #0x10]
+ew vaddr 0x06f0cbfc | file_off 0x01ce0bfc | raw_le fe0742f8 | ldr x30, [sp], #0x20
+ew vaddr 0x06f0cc00 | file_off 0x01ce0c00 | raw_le c0035fd6 | ret
+ew vaddr 0x06f0cc04 | file_off 0x01ce0c04 | raw_le 940000f0 | adrp x20, #0x6f1f000
+ew vaddr 0x06f0cc08 | file_off 0x01ce0c08 | raw_le 94922f91 | add x20, x20, #0xbe4
+
+--- [7] AAssetManager_open Wrapper 0x06f0cc50..0x06f0ccc4 & 0x06f0ce14..0x06f0cf08 (4-Step Lookup Order) ---
+ew vaddr 0x06f0cc50 | file_off 0x01ce0c50 | raw_le a1000054 | b.ne #0x6f0cc64
+ew vaddr 0x06f0cc54 | file_off 0x01ce0c54 | raw_le e00315aa | mov x0, x21
+ew vaddr 0x06f0cc58 | file_off 0x01ce0c58 | raw_le beffff97 | bl #0x6f0cb50
+ew vaddr 0x06f0cc5c | file_off 0x01ce0c5c | raw_le 1f0015eb | cmp x0, x21
+ew vaddr 0x06f0cc60 | file_off 0x01ce0c60 | raw_le 200f0054 | b.eq #0x6f0ce44
+ew vaddr 0x06f0cc64 | file_off 0x01ce0c64 | raw_le f70300aa | mov x23, x0
+ew vaddr 0x06f0cc68 | file_off 0x01ce0c68 | raw_le 02000014 | b #0x6f0cc70
+ew vaddr 0x06f0cc6c | file_off 0x01ce0c6c | raw_le f7031faa | mov x23, xzr
+ew vaddr 0x06f0cc70 | file_off 0x01ce0c70 | raw_le e00314aa | mov x0, x20
+ew vaddr 0x06f0cc74 | file_off 0x01ce0c74 | raw_le e10317aa | mov x1, x23
+ew vaddr 0x06f0cc78 | file_off 0x01ce0c78 | raw_le e203132a | mov w2, w19
+ew vaddr 0x06f0cc7c | file_off 0x01ce0c7c | raw_le 20033fd6 | blr x25
+ew vaddr 0x06f0cc80 | file_off 0x01ce0c80 | raw_le 550100b4 | cbz x21, #0x6f0cca8
+ew vaddr 0x06f0cc84 | file_off 0x01ce0c84 | raw_le 200100b5 | cbnz x0, #0x6f0cca8
+ew vaddr 0x06f0cc88 | file_off 0x01ce0c88 | raw_le e00317aa | mov x0, x23
+ew vaddr 0x06f0cc8c | file_off 0x01ce0c8c | raw_le e10315aa | mov x1, x21
+ew vaddr 0x06f0cc90 | file_off 0x01ce0c90 | raw_le b4474996 | bl #0x15eb60
+ew vaddr 0x06f0cc94 | file_off 0x01ce0c94 | raw_le 80010034 | cbz w0, #0x6f0ccc4
+ew vaddr 0x06f0cc98 | file_off 0x01ce0c98 | raw_le e00314aa | mov x0, x20
+ew vaddr 0x06f0cc9c | file_off 0x01ce0c9c | raw_le e10315aa | mov x1, x21
+ew vaddr 0x06f0cca0 | file_off 0x01ce0ca0 | raw_le e203132a | mov w2, w19
+ew vaddr 0x06f0cca4 | file_off 0x01ce0ca4 | raw_le 20033fd6 | blr x25
+ew vaddr 0x06f0cca8 | file_off 0x01ce0ca8 | raw_le ff030891 | add sp, sp, #0x200
+ew vaddr 0x06f0ccac | file_off 0x01ce0cac | raw_le f44f44a9 | ldp x20, x19, [sp, #0x40]
+ew vaddr 0x06f0ccb0 | file_off 0x01ce0cb0 | raw_le f65743a9 | ldp x22, x21, [sp, #0x30]
+ew vaddr 0x06f0ccb4 | file_off 0x01ce0cb4 | raw_le f85f42a9 | ldp x24, x23, [sp, #0x20]
+ew vaddr 0x06f0ccb8 | file_off 0x01ce0cb8 | raw_le fe6741a9 | ldp x30, x25, [sp, #0x10]
+ew vaddr 0x06f0ccbc | file_off 0x01ce0cbc | raw_le fd0745f8 | ldr x29, [sp], #0x50
+ew vaddr 0x06f0ccc0 | file_off 0x01ce0cc0 | raw_le c0035fd6 | ret
+
+--- [8] Fallback Sequence on layout.xml Miss (ew 0x06f0ce14..0x06f0ce28 & 0x06f0cecc..0x06f0cf08) ---
+ew vaddr 0x06f0ce14 | file_off 0x01ce0e14 | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0ce18 | file_off 0x01ce0e18 | raw_le 21c02591 | add x1, x1, #0x970
+ew vaddr 0x06f0ce1c | file_off 0x01ce0e1c | raw_le e00315aa | mov x0, x21
+ew vaddr 0x06f0ce20 | file_off 0x01ce0e20 | raw_le 50474996 | bl #0x15eb60
+ew vaddr 0x06f0ce24 | file_off 0x01ce0e24 | raw_le 40050034 | cbz w0, #0x6f0cecc
+
+--- [9] Fallback Sequence Branches #2/#3/#4 (ew 0x06f0cecc..0x06f0cf08) ---
+ew vaddr 0x06f0cecc | file_off 0x01ce0ecc | raw_le 1f2003d5 | nop
+ew vaddr 0x06f0ced0 | file_off 0x01ce0ed0 | raw_le 61540930 | adr x1, #0x6f1f95d
+ew vaddr 0x06f0ced4 | file_off 0x01ce0ed4 | raw_le e00314aa | mov x0, x20
+ew vaddr 0x06f0ced8 | file_off 0x01ce0ed8 | raw_le e203132a | mov w2, w19
+ew vaddr 0x06f0cedc | file_off 0x01ce0edc | raw_le 20033fd6 | blr x25
+ew vaddr 0x06f0cee0 | file_off 0x01ce0ee0 | raw_le 40eeffb5 | cbnz x0, #0x6f0cca8
+ew vaddr 0x06f0cee4 | file_off 0x01ce0ee4 | raw_le 810000f0 | adrp x1, #0x6f1f000
+ew vaddr 0x06f0cee8 | file_off 0x01ce0ee8 | raw_le 21ac2591 | add x1, x1, #0x96b
+ew vaddr 0x06f0ceec | file_off 0x01ce0eec | raw_le e00314aa | mov x0, x20
+ew vaddr 0x06f0cef0 | file_off 0x01ce0ef0 | raw_le e203132a | mov w2, w19
+ew vaddr 0x06f0cef4 | file_off 0x01ce0ef4 | raw_le 20033fd6 | blr x25
+ew vaddr 0x06f0cef8 | file_off 0x01ce0ef8 | raw_le 80edffb5 | cbnz x0, #0x6f0cca8
+ew vaddr 0x06f0cefc | file_off 0x01ce0efc | raw_le 950000f0 | adrp x21, #0x6f1f000
+ew vaddr 0x06f0cf00 | file_off 0x01ce0f00 | raw_le b5622591 | add x21, x21, #0x958
+ew vaddr 0x06f0cf04 | file_off 0x01ce0f04 | raw_le 65ffff17 | b #0x6f0cc98

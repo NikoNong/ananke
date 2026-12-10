@@ -531,11 +531,53 @@
       <p class="btn-caption" id="save-caption">ZIP 存档包 · 游戏内直接导入</p>
     </section>
 
-    <!-- 7. Purgatory 12.9 工程核查报告与工单 08 返工 / 获准三补丁交付 -->
+    <!-- 7. Purgatory 12.9 补充工单 09 返工包与获准三补丁补证交付 -->
     <section class="section" id="phase0-reports">
-      <h2 class="sec-heading">Purgatory 12.9 工单 08 返工包与获准三补丁交付（Release ag08-rework）</h2>
+      <h2 class="sec-heading">Purgatory 12.9 补充工单 09 返工包交付（Release ag09-rework）</h2>
       <p class="sec-desc">
-        按工单 08 完成批 1 审阅返工与 <span class="mono-inline">N0.A</span> 放行的三处原生补丁（补丁①击退 <span class="mono-inline">SwapArea</span> 模式 4/5 与方案 A 隧道、补丁②村镇簇 <span class="mono-inline">TownVisual</span> 512 条/2048px/8 套新风格、补丁③地图层朝向箭头与背后 3 格覆层钩子；<span class="mono-inline">libgreenbox.so</span> 与 <span class="mono-inline">libew6buff.so</span> 与原版 md5 相同，零字节改动；追击逻辑未实现，<span class="mono-inline">N11</span> 主菜单钩子仅交新审批单未改 <span class="mono-inline">so</span>）。
+        按补充工单 09 完成工单 08 审阅返工：三处已放行原生补丁字节保持不变（单补丁 MD5 <span class="mono-inline">31d1f7e0…</span> / <span class="mono-inline">c9bfcc40…</span> / <span class="mono-inline">f7c98fc1…</span>，叠加版 MD5 <span class="mono-inline">e4b1faa6f1215d165d278937d85bb929</span>），补齐全包四段式反汇编脚本核对（3,832 条不符数为 0）、真 <span class="mono-inline">lua5.3</span> 桥接补丁①联调与 <span class="mono-inline">+0x120</span> 归属证明、补丁② 2048 占位校准图集与防混发拦截、补丁③ 1,200 例非空帧跨帧回归、<span class="mono-inline">N11</span> 钩子第二次重做审批单（未改 <span class="mono-inline">so</span>）、干净目录 14 步独立复现及最终上传 <span class="mono-inline">.zip</span> 零机密自扫。
+      </p>
+      <div class="secondary-row" style="margin-top: 0;">
+        <a class="btn-secondary" href="https://github.com/NikoNong/ananke/releases/download/ag09-rework/ANANKE_AG_09_Rework.zip" target="_blank" rel="noopener">
+          下载补充工单 09 返工包 (GitHub Release)
+        </a>
+        <a class="btn-secondary" href="ag09_rework/ANANKE_AG_09_Rework.zip" download="ANANKE_AG_09_Rework.zip">
+          Pages 镜像 (.zip · 8.95 MB)
+        </a>
+      </div>
+      <p class="btn-caption">8.95 MB (9,382,269 B) · 208 份文件 · <a class="doc-link" href="https://github.com/NikoNong/ananke/releases/download/ag09-rework/SHA256SUMS.txt" target="_blank" rel="noopener">Release SHA256SUMS.txt</a> · <a class="doc-link" href="ag09_rework/SHA256SUMS.txt" download="SHA256SUMS.txt">Pages SHA256SUMS.txt</a> · <a class="doc-link" href="https://github.com/NikoNong/ananke/releases/download/ag09-rework/AG09_final_zip_secret_scan.log" target="_blank" rel="noopener">最终包自扫日志 (Release)</a> · <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_final_zip_secret_scan.log">在线查看最终包自扫</a></p>
+
+      <ul class="bullet-list" style="margin-top: 18px;">
+        <li>
+          <strong>补充工单 09 总自检表（43 项，精确行号引用、四态结论）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_自检表.csv">在线查阅 AG09_自检表.csv</a> ·
+          <a class="doc-link" href="phase0/ag09/AG09_自检表.csv" download="AG09_自检表.csv">下载 CSV</a>
+        </li>
+        <li>
+          <strong>工单 09 核心返工报告与补证（N1.1–N1.7）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_N11_钩子审批单.md">N1.1 N11钩子审批单(二改)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/N1_2_check_n02_evidence.log">N1.2 全包四段式核对(0不符)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_N1_3_提交块0x120副作用分析.md">N1.3 +0x120副作用证明</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_N1_3_lua53_unicorn.log">N1.3 lua5.3+Unicorn日志</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/CHECKSUMS.md">N1.4 2048校准图集校验值</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_N1_5_nonempty_1000_unicorn.log">N1.5 1200例非空帧回归</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_N1_6_layout覆盖路径.md">N1.6 4份layout覆盖路径</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/AG09_N1_7_全解锁测试存档说明.md">N1.7 手机实测存档说明</a>
+        </li>
+        <li>
+          <strong>独立复现、Pages 同步对比与三处补丁最新文档（N1.8–N1.10）</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag09/N1_9_clean_dir_repro.log">N1.9 干净目录全量重跑日志</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/N1_10_pages_vs_pkg_sha256.txt">N1.10 Pages与包SHA256对比(0不一致)</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/ANANKE88_SOPATCH_01.md">补丁①击退</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/ANANKE88_SOPATCH_02.md">补丁②村镇簇</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/ANANKE88_SOPATCH_03.md">补丁③朝向覆层</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/ananke88_knockback.lua">ananke88_knockback.lua</a> ·
+          <a class="doc-link" href="phase0/read.html?doc=ag09/ananke88_facing_overlay.lua">ananke88_facing_overlay.lua</a>
+        </li>
+      </ul>
+
+      <p class="sec-desc" style="margin-top: 22px;">
+        历史归档 — 工单 08 返工包（Release <span class="mono-inline">ag08-rework</span>，三处获准原生补丁首次交付归档）：
       </p>
       <div class="secondary-row" style="margin-top: 0;">
         <a class="btn-secondary" href="https://github.com/NikoNong/ananke/releases/download/ag08-rework/ANANKE_AG_08_Rework.zip" target="_blank" rel="noopener">
@@ -549,29 +591,15 @@
 
       <ul class="bullet-list" style="margin-top: 18px;">
         <li>
-          <strong>工单 08 总自检表（40 项，精确行号引用、四态结论）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_自检表.csv">在线查阅 AG08_自检表.csv</a> ·
-          <a class="doc-link" href="phase0/ag08/AG08_自检表.csv" download="AG08_自检表.csv">下载 CSV</a>
-        </li>
-        <li>
-          <strong>返工核查与离线 Unicorn 补证（N1.3–N1.9）</strong>：
+          <strong>工单 08 核查与基线表归档</strong>：
+          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_自检表.csv">AG08_自检表.csv</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N2_桩函数依据表.csv">N1.3 103桩依据表</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_4_六方向补证.md">N1.4 六方向Unicorn补证</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N3_2_补扫方案.md">N1.5 TurnEnd补扫方案</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N5_指针标记分析.md">N1.6 TBI/MTE指针标记</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N11_钩子审批单.md">N1.7 主菜单钩子重交审批单</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_8_layout覆盖路径.md">N1.8 layout覆盖路径</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_9_全解锁测试存档说明.md">N1.9 测试存档手机验证项</a>
-        </li>
-        <li>
-          <strong>获准三处原生 so 补丁文档与基线校验（N1.10 / 工单 05 N4）</strong>：
-          <a class="doc-link" href="phase0/read.html?doc=ag08/ANANKE88_SOPATCH_01.md">补丁①击退</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/ANANKE88_SOPATCH_02.md">补丁②村镇簇</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/ANANKE88_SOPATCH_03.md">补丁③朝向覆层</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_10_补丁字节对照表.md">前后字节对照表</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag08/AG08_N1_10_51项基线校验表.csv">51项基线MD5表</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/CHANGES.md">CHANGES.md</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag08/KEYS.md">KEYS.md</a>
+          <a class="doc-link" href="phase0/read.html?doc=ag08/N1_10_gidx_and_apk_resign.txt">expanded replaced=4</a>
         </li>
       </ul>
 
@@ -625,8 +653,35 @@
       </ul>
 
       <details class="subtle-details" id="phase0-sha-details">
-        <summary>工单 08 返工包、工单 05 批 1 与 Phase 0 归档 SHA-256 校验值</summary>
+        <summary>补充工单 09、工单 08、工单 05 批 1 与 Phase 0 归档 SHA-256 校验值</summary>
         <div class="checksum-list">
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">ANANKE_AG_09_Rework.zip (Release ag09-rework)</span>
+              <span class="checksum-bytes">8.95 MB (9,382,269 B)</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">af4a4d79182ebea4a78be481dfb4d34af6edcc25171c1eeaecaecf2d7a285685</code>
+            </div>
+          </div>
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">AG09_final_zip_secret_scan.log (Release ag09-rework)</span>
+              <span class="checksum-bytes">620 B</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">e9131eab5a43607f9898ef4cb76d651a42fe64cc95abc4ecbbe45090050f9204</code>
+            </div>
+          </div>
+          <div class="checksum-row">
+            <div class="checksum-meta">
+              <span class="checksum-file">SHA256SUMS.txt (Release ag09-rework)</span>
+              <span class="checksum-bytes">187 B</span>
+            </div>
+            <div class="checksum-hash-line">
+              <code class="checksum-hash">4c9e9502073c8da218596f646a7124fd498c9234924c65da577531f5a9370665</code>
+            </div>
+          </div>
           <div class="checksum-row">
             <div class="checksum-meta">
               <span class="checksum-file">ANANKE_AG_08_Rework.zip (Release ag08-rework)</span>

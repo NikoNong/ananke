@@ -1,0 +1,136 @@
+# AG09 N1.8 Stock 12.9 Asset Read-Only Excerpts (Packaged Evidence for Markdown Citations)
+
+=== [global_data_45] assets/global_data.xml (bytes=4220, sha256=e7cf8c960cb05bd1698d37b71cd7ca3dffd218e903e04f15980bf845cd1a9042, lines 40..50) ===
+assets/global_data.xml[L40]: 		<data name="BattleIdent" type="int" value="0" desc=""/>
+assets/global_data.xml[L41]:         <data name="BattleAge" type="int" value="0" desc=""/>
+assets/global_data.xml[L42]: 		<data name="GameRound" type="int" value="0" desc=""/>
+assets/global_data.xml[L43]: 		<data name="DevTechCD" type="int" value="0" desc=""/>
+assets/global_data.xml[L44]: 		<data name="WonderCD" type="int" value="0" desc=""/>	
+assets/global_data.xml[L45]: 		<data name="SaveFile" type="string" value="0" save="true" desc=""/>
+assets/global_data.xml[L46]: 		<data name="TaskNote" type="int" value="0" desc=""/>
+assets/global_data.xml[L47]: 		<data name="MsgBoxId" type="int" value="0" desc=""/>
+assets/global_data.xml[L48]: 		<data name="TargetPlayer" type="string" value="0" desc=""/>
+assets/global_data.xml[L49]: 		<data name="GamePause" type="int" value="0" desc="pause status"/>
+assets/global_data.xml[L50]: 		<data name="UnlockSlot" type="int" value="0"/>
+
+=== [ew6_state_43_69] assets/lua/ew6_state.lua (bytes=20920, sha256=9cba96badfacaecb5b2a926ae85d10bd6bc480d910ee4ebd63a246f54ab9e200, lines 43..69) ===
+assets/lua/ew6_state.lua[L43]: local function ResolvePersistPath()
+assets/lua/ew6_state.lua[L44]:     if persist_path_checked then return persist_path end
+assets/lua/ew6_state.lua[L45]:     persist_path_checked = true
+assets/lua/ew6_state.lua[L46]:     if type(io) ~= "table" or type(io.open) ~= "function" then return nil end
+assets/lua/ew6_state.lua[L47]:     local candidates = {}
+assets/lua/ew6_state.lua[L48]:     local cmd = io.open("/proc/self/cmdline", "rb")
+assets/lua/ew6_state.lua[L49]:     if cmd ~= nil then
+assets/lua/ew6_state.lua[L50]:         local raw = cmd:read(512)
+assets/lua/ew6_state.lua[L51]:         cmd:close()
+assets/lua/ew6_state.lua[L52]:         if type(raw) == "string" then
+assets/lua/ew6_state.lua[L53]:             local package_name = raw:match("^([^%z:]+)")
+assets/lua/ew6_state.lua[L54]:             if package_name ~= nil and package_name:match("^[%w%._]+$") ~= nil then
+assets/lua/ew6_state.lua[L55]:                 candidates[#candidates+1] = "/data/user/0/"..package_name.."/files/"..persist_name
+assets/lua/ew6_state.lua[L56]:                 candidates[#candidates+1] = "/data/data/"..package_name.."/files/"..persist_name
+assets/lua/ew6_state.lua[L57]:             end
+assets/lua/ew6_state.lua[L58]:         end
+assets/lua/ew6_state.lua[L59]:     end
+assets/lua/ew6_state.lua[L60]:     candidates[#candidates+1] = persist_name
+assets/lua/ew6_state.lua[L61]:     for _, path in ipairs(candidates) do
+assets/lua/ew6_state.lua[L62]:         local f = io.open(path,"a+b")
+assets/lua/ew6_state.lua[L63]:         if f ~= nil then
+assets/lua/ew6_state.lua[L64]:             f:close()
+assets/lua/ew6_state.lua[L65]:             persist_path = path
+assets/lua/ew6_state.lua[L66]:             return path
+assets/lua/ew6_state.lua[L67]:         end
+assets/lua/ew6_state.lua[L68]:     end
+assets/lua/ew6_state.lua[L69]:     return nil
+
+=== [gs_greenbox_8534_8540] assets/lua/gs_greenbox.lua (bytes=608757, sha256=9764ac83b4f8dc12a20480679ff2eae65a1d88b39001468aa4ed5c375cd473cf, lines 8532..8542) ===
+assets/lua/gs_greenbox.lua[L8532]:  return count
+assets/lua/gs_greenbox.lua[L8533]: end
+assets/lua/gs_greenbox.lua[L8534]: local function tileAt(map,i)
+assets/lua/gs_greenbox.lua[L8535]:  local t=ptr(map,480);if t==0 then return 0 end
+assets/lua/gs_greenbox.lua[L8536]:  local a,b=ptr(t,40),ptr(t,48)
+assets/lua/gs_greenbox.lua[L8537]:  if a==0 or b<a or (b-a)%8~=0 or not integer(i,0,(b-a)//8-1) then return 0 end
+assets/lua/gs_greenbox.lua[L8538]:  -- The pointer reader accepts field offsets through 4096. Index the checked vector first.
+assets/lua/gs_greenbox.lua[L8539]:  return ptr(a+i*8,0)
+assets/lua/gs_greenbox.lua[L8540]: end
+assets/lua/gs_greenbox.lua[L8541]: local function restricted(which,area,round)
+assets/lua/gs_greenbox.lua[L8542]:  if area==0 then return false end
+
+=== [ew6_queries_55_68] assets/lua/ew6_queries.lua (bytes=11836, sha256=d89b148b75b277e66e99cf7e55d569a237a8856949c1201ed2f4b98369087961, lines 54..70) ===
+assets/lua/ew6_queries.lua[L54]: function EW658.candidates(rules,army,context,extra)
+assets/lua/ew6_queries.lua[L55]:  if not army or army==0 or(context and(context.nativeBuilding or context.general or context.activeRoot or context.instanceProbe or context.auraRules))then return rules end
+assets/lua/ew6_queries.lua[L56]:  if type(Lua_EW6CollectEffectIds)~='function'or type(EW6_IsInstanceDefinition)~='function'then return rules end
+assets/lua/ew6_queries.lua[L57]:  local ok,data
+assets/lua/ew6_queries.lua[L58]:  if context and context.shareCandidateIds then
+assets/lua/ew6_queries.lua[L59]:   data=context.collectedIds
+assets/lua/ew6_queries.lua[L60]:   if data==nil then
+assets/lua/ew6_queries.lua[L61]:    ok,data=pcall(Lua_EW6CollectEffectIds,army)
+assets/lua/ew6_queries.lua[L62]:    data=ok and data or false
+assets/lua/ew6_queries.lua[L63]:    context.collectedIds=data
+assets/lua/ew6_queries.lua[L64]:   end
+assets/lua/ew6_queries.lua[L65]:   ok=data~=false
+assets/lua/ew6_queries.lua[L66]:  else ok,data=pcall(Lua_EW6CollectEffectIds,army) end
+assets/lua/ew6_queries.lua[L67]:  if not ok or type(data)~='string'or #data<4 or #data>32772 or #data%4~=0 or data:sub(1,4)~='E6I1'then return rules end
+assets/lua/ew6_queries.lua[L68]:  if extra and #extra.ids>0 then data=data..extra.ids end
+assets/lua/ew6_queries.lua[L69]:  local index=indexes[rules]
+assets/lua/ew6_queries.lua[L70]:  if not index or index.instanceFunction~=EW6_IsInstanceDefinition then
+
+=== [gs_greenbox_swaparea_calls] assets/lua/gs_greenbox.lua (bytes=608757, sha256=9764ac83b4f8dc12a20480679ff2eae65a1d88b39001468aa4ed5c375cd473cf, lines 12659..12716) ===
+assets/lua/gs_greenbox.lua[L12659]:  end
+assets/lua/gs_greenbox.lua[L12660]:  function S.landing(a,b)
+assets/lua/gs_greenbox.lua[L12661]:   local direction=EW6_Skills58.facing(a,b)
+assets/lua/gs_greenbox.lua[L12662]:   local rear=P(Lua_EW6ReadPointer(tile(b),32+direction*8))
+assets/lua/gs_greenbox.lua[L12663]:   if rear==0 or Lua_EW6SwapArea(a,rear,2)~=1 then return 0 end
+assets/lua/gs_greenbox.lua[L12664]:   return rear
+assets/lua/gs_greenbox.lua[L12665]:  end
+assets/lua/gs_greenbox.lua[L12666]:  function S.caracole(rule,a,b,context)
+assets/lua/gs_greenbox.lua[L12667]:   trace(200)
+assets/lua/gs_greenbox.lua[L12668]:   if not S.canCaracole(a,b) then return false end
+assets/lua/gs_greenbox.lua[L12669]:   trace(210)
+assets/lua/gs_greenbox.lua[L12670]:   trace(220)
+assets/lua/gs_greenbox.lua[L12671]:   local rear=S.landing(a,b)
+assets/lua/gs_greenbox.lua[L12672]:   trace(221,rear~=0)
+assets/lua/gs_greenbox.lua[L12673]:   local percent,status=rule.argv[1],rule.argv[2]
+assets/lua/gs_greenbox.lua[L12674]:   local origin,center=tile(a),tile(b)
+assets/lua/gs_greenbox.lua[L12675]:   trace(230)
+assets/lua/gs_greenbox.lua[L12676]:   local follow=records(FOLLOW,a,b)[1]
+assets/lua/gs_greenbox.lua[L12677]:   local consume=follow and entangled(b,follow.argv[1])
+assets/lua/gs_greenbox.lua[L12678]:   trace(231,consume==true)
+assets/lua/gs_greenbox.lua[L12679]:   local previous=EW6_ACTIVE_DAMAGE_PREVIEW79
+assets/lua/gs_greenbox.lua[L12680]:   EW6_ACTIVE_DAMAGE_PREVIEW79=true
+assets/lua/gs_greenbox.lua[L12681]:   trace(240)
+assets/lua/gs_greenbox.lua[L12682]:   local ok,normal=pcall(Lua_ChargeArmyGeneral,a,20,Lua_ReadPointerOperation_uint32t(center,8),0x45364135)
+assets/lua/gs_greenbox.lua[L12683]:   EW6_ACTIVE_DAMAGE_PREVIEW79=previous
+assets/lua/gs_greenbox.lua[L12684]:   trace(241,ok and normal or -1)
+assets/lua/gs_greenbox.lua[L12685]:   assert(ok,normal)
+assets/lua/gs_greenbox.lua[L12686]:   assert(type(normal)=='number' and normal>=0,'caracole damage preview')
+assets/lua/gs_greenbox.lua[L12687]:   -- Capture the old state before the hit. A newly applied entangle must not
+assets/lua/gs_greenbox.lua[L12688]:   -- immediately refresh its own cast; an obstructed rear only prevents a new one.
+assets/lua/gs_greenbox.lua[L12689]:   local shot=consume and {target=b,area=center,rule=follow} or nil
+assets/lua/gs_greenbox.lua[L12690]:   S.playCaracole(a)
+assets/lua/gs_greenbox.lua[L12691]:   context.activeVisualDone=true
+assets/lua/gs_greenbox.lua[L12692]:   local amount=math.max(0,math.floor(EW6_Weather14.bonusDamage(a,normal*percent/100)+.5))
+assets/lua/gs_greenbox.lua[L12693]:   -- The native damage command accepts positive damage only. A zero-damage
+assets/lua/gs_greenbox.lua[L12694]:   -- attack still performs its relocation and entangle, without a damage call.
+assets/lua/gs_greenbox.lua[L12695]:   if amount>0 then
+assets/lua/gs_greenbox.lua[L12696]:    trace(260,amount)
+assets/lua/gs_greenbox.lua[L12697]:    local result=S.commitShot(a,b,amount,shot)
+assets/lua/gs_greenbox.lua[L12698]:    trace(261,result)
+assets/lua/gs_greenbox.lua[L12699]:    assert(result>0,'caracole damage commit')
+assets/lua/gs_greenbox.lua[L12700]:    if result>1 then
+assets/lua/gs_greenbox.lua[L12701]:     trace(270)
+assets/lua/gs_greenbox.lua[L12702]:     Lua_CEntityFightAddDymnaicTextAnim(Lua_ObtainphysicalCEntityMapParmy(a),center,1-result)
+assets/lua/gs_greenbox.lua[L12703]:     trace(271)
+assets/lua/gs_greenbox.lua[L12704]:    end
+assets/lua/gs_greenbox.lua[L12705]:   end
+assets/lua/gs_greenbox.lua[L12706]:   if amount==0 and shot then S.finishShot(a,shot) end
+assets/lua/gs_greenbox.lua[L12707]:   if consume then context.activeCooldownRefreshed=true end
+assets/lua/gs_greenbox.lua[L12708]:   if rear~=0 then
+assets/lua/gs_greenbox.lua[L12709]:    trace(280)
+assets/lua/gs_greenbox.lua[L12710]:    EW6_Refuge40.start(a)
+assets/lua/gs_greenbox.lua[L12711]:    trace(281)
+assets/lua/gs_greenbox.lua[L12712]:    trace(282)
+assets/lua/gs_greenbox.lua[L12713]:    assert(Lua_EW6SwapArea(a,rear,3)==1,'caracole relocation commit')
+assets/lua/gs_greenbox.lua[L12714]:    trace(283)
+assets/lua/gs_greenbox.lua[L12715]:    trace(284)
+assets/lua/gs_greenbox.lua[L12716]:    EW6_Refuge40.step(a,origin,rear)
+

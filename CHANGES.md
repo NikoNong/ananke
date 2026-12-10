@@ -15,7 +15,7 @@
 - **单补丁版 MD5**：`31d1f7e026af5274aa3b20465a85ff76`
 - **改动目的**：工单 05 `N5` 及工单 08 `N0.A#3` 放行的 1 格击退可推性检查（模式 4）与位移刷新（模式 5），落实先清 `bit 56`、目标格仅取自 `[startArea + 32 + dir*8]`、仅接受 `Lua_EW6ReadPointer` 顶字节 `0x01` 隧道指针及复用模式 3 `0x0817c2d8` 提交块四项约束。
 - **回退方法**：`python3 so_patch/revert_01.py <patched.so> <reverted.so>`（还原后 MD5 = `4e44472909398fe43dc3e78858adcd5a`）。
-- **验证日志**：`reports/offline/AG08_Patch01_unicorn_verify.log`、`reports/offline/N5_case01.txt`..`N5_case18.txt`、`reports/ag08_evidence/N1_10_so_md5_and_revert_verify.txt`。
+- **验证日志**：`reports/offline/AG08_Patch01_unicorn_verify.log`、`reports/offline/AG09_N1_3_lua53_unicorn.log`、`reports/offline/N5_case01.txt`..`N5_case19.txt`、`reports/ag08_evidence/N1_10_so_md5_and_revert_verify.txt`。
 <!-- ANANKE88 SO-PATCH 01 END -->
 
 ---
@@ -42,5 +42,5 @@
 - **单补丁版 MD5**：`f7c98fc1ba42b0b96949ad5ed74e70d2`
 - **改动目的**：工单 05 `N6.2` 及工单 08 `N0.A#1` 放行的地图地面层朝向箭头与背后 3 格高亮渲染钩子。
 - **回退方法**：`python3 so_patch/revert_03.py <patched.so> <reverted.so>`（还原后 MD5 = `4e44472909398fe43dc3e78858adcd5a`）。
-- **验证日志**：`reports/offline/AG08_Patch03_unicorn_verify.log`。
+- **验证日志**：`reports/offline/AG08_Patch03_unicorn_verify.log`、`reports/offline/AG09_N1_5_nonempty_1000_unicorn.log`。
 <!-- ANANKE88 SO-PATCH 03 END -->

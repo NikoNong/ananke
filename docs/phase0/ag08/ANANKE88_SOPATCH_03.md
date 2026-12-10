@@ -16,11 +16,64 @@
    - `file_off`：`0x01990000..0x019901a4`
    - 所属可执行段：`LOAD[vaddr 0x01f10000..0x01f30000, file_off 0x01988000..0x019a8000, RX]`
 3. **只读共享缓冲区（不改 `.so` 文件字节，运行期 R+W `.bss` 页）**：
-   - `vaddr`：`0x01f32000..0x01f33000`（`4,096` 字节，最多容纳 `508` 条 8 字节绘制项），所属段：`LOAD[vaddr 0x01f30000..0x01f34000, file_off 0x019a8000..0x019ac000, RW]`。
+   - `vaddr`：`0x01f32000..0x01f33000`（`4,096` 字节，代码洞单帧钳位上限 `0x1fc = 508` 条 8 字节绘制项），所属段：`LOAD[vaddr 0x01f30000..0x01f34000, file_off 0x019a8000..0x019ac000, RW]`。
 
-## 3. 改动目的与复用函数说明（对应工单 05 `N6.2`–`N6.5`、工单 08 `N0.A#1`）
-- **改动目的**：在 `CEMap::Render` 完成地面高亮层（`[CEMap+0x38]` `CLayerOutline`）后、进入单位层（`[CEMap+0x48]`）前，只读扫描 Lua 写入 `ew_base + 0x01f32000` 的 `'FACE'`（`0x46414345`）缓冲区，复用既有 `CAreaManager::GetAreaById`（`0x0024aa90`）与 `[CLayerOutline+0x70]` 已加载的 `boundary_inner.png`（`122×126`，中心锚点 `(61,63)`）对应的 `ecSprite` 方法 `SetZ`（`0x003cfe68`）、`Render`（`0x003cff2c`）、`RenderEx`（`0x003d002c`）、`SetColor`（`0x003d1f2c`）绘制单位朝向箭头（`kind=1`，按 `dir * (pi/3)` 旋转，暖金 `0xFFE4C78D`）和背后 3 格高亮（`kind=2`，绯红半透明 `0xB0FF5040`），并在退出前将 `ecSprite` 顶点色恢复为 `0xFFFFFFFF` 并补执行原指令 `ldr x0, [x19, #0x48]` 返回 `0x001b9698`。
-- **零分配 / 零调 Lua 约束**：代码洞内无 `malloc`/`new`、无纹理重加载、无任何 Lua VM 调用；当缓冲区未初始化（`magic != 'FACE'`）、`count == 0` 或配置开关 `flags & 3 == 0`（bit 0 = `facing.arrow`，bit 1 = `facing.rear_highlight`）时，9 条指令快速直通退出，不建栈、不改任何非易失寄存器或内存。
+## 3. 改动目的、`[CLayerOutline+0x70]` 来源与状态证明及 Lua 写接口（对应工单 05 `N6.2`–`N6.5`、补充工单 09 `N1.5.1`–`N1.5.4`）
+- **改动目的**：在 `CEMap::Render` 完成地面高亮层（`[CEMap+0x38]` `CLayerOutline`）后、进入单位层（`[CEMap+0x48]`）前，只读扫描 Lua 写入 `ew_base + 0x01f32000` 的 `'FACE'`（`0x46414345`）缓冲区，复用既有 `CAreaManager::GetAreaById`（`0x0024aa90`）与 `[CLayerOutline+0x70]` 已加载的 `boundary_inner.png` 对应 `ecSprite*` 的 `SetZ`（`0x003cfe68`）、`Render`（`0x003cff2c`）、`RenderEx`（`0x003d002c`）、`SetColor`（`0x003d1f2c`）绘制单位朝向箭头（`kind=1`，按 `dir * (pi/3)` 旋转，暖金 `0xFFE4C78D`）和背后 3 格高亮（`kind=2`，绯红半透明 `0xB0FF5040`），退出前恢复 `SetColor(sprite, 0xFFFFFFFF, -1)` 并补执行原指令 `ldr x0, [x19, #0x48]` 返回 `0x001b9698`。
+- **`[CLayerOutline + 0x70]` 为 `"boundary_inner.png"` `ecSprite*` 的四段式证据（`N1.5.1`，`reports/ag09_evidence/N1_5_sprite_and_lua_write_disasm.txt:7-19`）**：
+  在构造函数 `CLayerOutline::CLayerOutline`（`0x001e2548..0x001e263c`）中，`0x001e25c4..0x001e25f0` 分配 `0xe0` 字节对象，加载只读段 `vaddr 0x006ea004`（`file_off 0x006ea004`）处的字符串 `"boundary_inner.png"` 纹理，调用 `ecSprite::ecSprite`（`0x003cf98c`）构造精灵并写入 `[x19 + 0x70]`：
+  - `ew vaddr 0x001e25c4 | file_off 0x001e25c4 | raw_le e00b1b32 | mov w0, #0xe0`
+  - `ew vaddr 0x001e25c8 | file_off 0x001e25c8 | raw_le 46dafd97 | bl #0x158ee0`
+  - `ew vaddr 0x001e25cc | file_off 0x001e25cc | raw_le f40300aa | mov x20, x0`
+  - `ew vaddr 0x001e25d0 | file_off 0x001e25d0 | raw_le 600a40f9 | ldr x0, [x19, #0x10]`
+  - `ew vaddr 0x001e25d4 | file_off 0x001e25d4 | raw_le 41280090 | adrp x1, #0x6ea000`
+  - `ew vaddr 0x001e25d8 | file_off 0x001e25d8 | raw_le 21100091 | add x1, x1, #4`
+  - `ew vaddr 0x001e25dc | file_off 0x001e25dc | raw_le 60920194 | bl #0x246f5c`
+  - `ew vaddr 0x001e25e0 | file_off 0x001e25e0 | raw_le e10300aa | mov x1, x0`
+  - `ew vaddr 0x001e25e4 | file_off 0x001e25e4 | raw_le e00314aa | mov x0, x20`
+  - `ew vaddr 0x001e25e8 | file_off 0x001e25e8 | raw_le e2031f2a | mov w2, wzr`
+  - `ew vaddr 0x001e25ec | file_off 0x001e25ec | raw_le e8b40794 | bl #0x3cf98c`
+  - `ew vaddr 0x001e25f0 | file_off 0x001e25f0 | raw_le 743a00f9 | str x20, [x19, #0x70]`
+- **原版高亮层每次绘制前重设全部顶点 Z 与颜色、不受 `SetZ`/`SetColor` 影响的四段式证据（`N1.5.2`，`reports/ag09_evidence/N1_5_sprite_and_lua_write_disasm.txt:21-72`）**：
+  1. `CLayerOutline::Render`（`0x001e2d8c`）在 `0x001e2df4..0x001e2dfc` **仅从 `[this + 0x70]` 读取 `+0x18` 处的 GL 纹理句柄**传给 `ecGraphics::SetTexture`（`0x001735bc`），全程不读取 `ecSprite` 内部四顶点缓存的 Z（`+0x38/+0x58/+0x70/+0x88/+0xa0`）或颜色（`+0x5c/+0x74/+0x8c/+0xa4`）：
+     - `ew vaddr 0x001e2df4 | file_off 0x001e2df4 | raw_le 683a40f9 | ldr x8, [x19, #0x70]`
+     - `ew vaddr 0x001e2df8 | file_off 0x001e2df8 | raw_le 010d40f9 | ldr x1, [x8, #0x18]`
+     - `ew vaddr 0x001e2dfc | file_off 0x001e2dfc | raw_le f041fe97 | bl #0x1735bc`
+  2. 原版高亮层绘制每一片六边扇形边缘时调用 `CLayerOutline::DrawWedge`（`0x001e3090`），在每次调用 `ecGraphics::RenderTri`（`0x00174cf4`）前，固定通过 3 条 `stp wzr, w3, ...` 指令将自身内联三顶点 `ecTri`（`[this + 0x28..0x68]`）全部 3 个顶点的 **`Z` 重设为 `0.0f`（`wzr`）、`color` 重设为当前国家轮廓色 `w3`**：
+     - `ew vaddr 0x001e30a4 | file_off 0x001e30a4 | raw_le 1f0c0629 | stp wzr, w3, [x0, #0x30]`
+     - `ew vaddr 0x001e30a8 | file_off 0x001e30a8 | raw_le 1f0c0929 | stp wzr, w3, [x0, #0x48]`
+     - `ew vaddr 0x001e30ac | file_off 0x001e30ac | raw_le 1f0c0c29 | stp wzr, w3, [x0, #0x60]`
+     - `ew vaddr 0x001e3140 | file_off 0x001e3140 | raw_le ed46fe97 | bl #0x174cf4`
+  3. 此外代码洞末尾 `0x01f18164..0x01f18170` 已将 `sprite` 顶点色恢复为 `0xFFFFFFFF`。实跑 `1,200` 例非空帧接下一帧原版 `CLayerOutline::Render`（累计 `21,086` 次 `RenderTri`）逐顶点 `(Z, color, X, Y, U, V)` 比对不一致数为 `0`（见 `reports/offline/AG09_N1_5_nonempty_1000_unicorn.log:17-30`），故补丁③代码洞字节无需改动。
+- **Lua 写入 `ew_base + 0x01f32000` `'FACE'` 缓冲区的 `libgreenbox.so` 接口与行号（`N1.5.4`，`reports/ag09_evidence/N1_5_sprite_and_lua_write_disasm.txt:93-138`）**：
+  - Lua 模块与行号：`src/lua/ananke88_facing_overlay.lua:27-39`（调用 `Lua_LoadELFMemoryBase("libeuropean-war-6w.so")` 解析 `ew_base + 0x01f32000`）、`src/lua/ananke88_facing_overlay.lua:56-98`（调用 `Lua_WritePointerOperation_uint32t(buf_base, off, val)` 先置 `count=0`、逐项写 `area_id` 与 `kind | (dir << 8)`，最后写魔数 `0x46414345` 与总项数）。
+  - `Lua_LoadELFMemoryBase`（字符串位于 `gb 0x0004b6df`）：注册点 `gb 0x000fe128..0x000fe140`，核心实现 `gb 0x001067f0..0x00106804`：
+    - `gb vaddr 0x000fe134 | file_off 0x000fe134 | raw_le 61faffb0 | adrp x1, #0x4b000`
+    - `gb vaddr 0x000fe138 | file_off 0x000fe138 | raw_le 217c1b91 | add x1, x1, #0x6df`
+    - `gb vaddr 0x000fe13c | file_off 0x000fe13c | raw_le e00313aa | mov x0, x19`
+    - `gb vaddr 0x000fe140 | file_off 0x000fe140 | raw_le ad10ff97 | bl #0xc23f4`
+    - `gb vaddr 0x001067f0 | file_off 0x001067f0 | raw_le fd7bbfa9 | stp x29, x30, [sp, #-0x10]!`
+    - `gb vaddr 0x001067f4 | file_off 0x001067f4 | raw_le fd030091 | mov x29, sp`
+    - `gb vaddr 0x001067f8 | file_off 0x001067f8 | raw_le d40b0094 | bl #0x109748`
+    - `gb vaddr 0x001067fc | file_off 0x001067fc | raw_le 00dc4092 | and x0, x0, #0xffffffffffffff`
+    - `gb vaddr 0x00106800 | file_off 0x00106800 | raw_le fd7bc1a8 | ldp x29, x30, [sp], #0x10`
+    - `gb vaddr 0x00106804 | file_off 0x00106804 | raw_le c0035fd6 | ret`
+  - `Lua_WritePointerOperation_uint32t`（字符串位于 `gb 0x00055b3d`）：注册点 `gb 0x000fa7fc..0x000fa818`，Lua 包装入口 `gb 0x00102aa8..0x00102af8`，底层 32 位写入指令 `gb 0x00102a94` → `gb 0x00109a10`：
+    - `gb vaddr 0x000fa7fc | file_off 0x000fa7fc | raw_le 61150410 | adr x1, #0x102aa8`
+    - `gb vaddr 0x000fa800 | file_off 0x000fa800 | raw_le e00314aa | mov x0, x20`
+    - `gb vaddr 0x000fa804 | file_off 0x000fa804 | raw_le 42008052 | mov w2, #2`
+    - `gb vaddr 0x000fa808 | file_off 0x000fa808 | raw_le 561cff97 | bl #0xc1960`
+    - `gb vaddr 0x000fa80c | file_off 0x000fa80c | raw_le c1fafff0 | adrp x1, #0x55000`
+    - `gb vaddr 0x000fa810 | file_off 0x000fa810 | raw_le 21f42c91 | add x1, x1, #0xb3d`
+    - `gb vaddr 0x000fa814 | file_off 0x000fa814 | raw_le e00314aa | mov x0, x20`
+    - `gb vaddr 0x000fa818 | file_off 0x000fa818 | raw_le f71eff97 | bl #0xc23f4`
+    - `gb vaddr 0x00102aa8 | file_off 0x00102aa8 | raw_le 1f2003d5 | nop`
+    - `gb vaddr 0x00102aac | file_off 0x00102aac | raw_le 41000010 | adr x1, #0x102ab4`
+    - `gb vaddr 0x00102ab0 | file_off 0x00102ab0 | raw_le 83fcff17 | b #0x101cbc`
+    - `gb vaddr 0x00102ab4 | file_off 0x00102ab4 | raw_le ff4301d1 | sub sp, sp, #0x50`
+    - `gb vaddr 0x00102af8 | file_off 0x00102af8 | raw_le 18000094 | bl #0x102b58`
+    - `gb vaddr 0x00109a10 | file_off 0x00109a10 | raw_le 026821b8 | str w2, [x0, x1]`
+    - `gb vaddr 0x00109a14 | file_off 0x00109a14 | raw_le c0035fd6 | ret`
 
 ## 4. 改前字节和改后字节（十六进制）
 - **钩子点 `vaddr 0x001b9694`（`file_off 0x001b9694`，4 字节）**：
@@ -154,11 +207,12 @@
 - 校验结果：单补丁③ `.so` MD5 = `f7c98fc1ba42b0b96949ad5ed74e70d2`；执行 `revert_03.py` 还原后 MD5 = `4e44472909398fe43dc3e78858adcd5a`，与基线 `4e44472909398fe43dc3e78858adcd5a` 一致（见 `reports/ag08_evidence/N1_10_so_md5_and_revert_verify.txt:5`）。补丁回退或将 `facing.arrow` / `facing.rear_highlight` 设为 `false` 后，Lua 朝向与背击伤害计算照常运行，仅不绘制地图层箭头与高亮。
 
 ## 8. 离线验证日志与真机边界说明
-- **Unicorn 验证脚本**：`tools/unicorn_ag08_patch03_overlay.py`
+- **Unicorn 与 Lua 5.3 验证脚本**：`tools/unicorn_ag08_patch03_overlay.py`、`tools/unicorn_ag09_n1_5_overlay_nonempty.py`、`src/lua/ananke88_facing_overlay.lua`
 - **验证日志与离线合成图**：
-  - `reports/offline/AG08_Patch03_unicorn_verify.log`：空缓冲区/未初始化/双开关关闭 `1,100` 例原版 vs 补丁③逐返回值与全内存写入零差异；`dir = 0..5` 全部 6 个朝向发出的绘制调用序列（坐标、颜色、旋转角）与 Lua `rear_cells(dir)` 输出逐格一致；单开关独立控制与越界/无效格跳过核验通过；
+  - `reports/offline/AG08_Patch03_unicorn_verify.log`：空缓冲区/未初始化/双开关关闭 `1,100` 例原版 vs 补丁③逐返回值与全内存写入零差异；`dir = 0..5` 全部 6 个朝向发出的绘制调用序列与 Lua `rear_cells(dir)` 输出逐格一致；单开关独立控制与越界/无效格跳过核验通过；
+  - `reports/offline/AG09_N1_5_nonempty_1000_unicorn.log`：真实 `/usr/bin/lua5.3` 运行 `src/lua/ananke88_facing_overlay.lua` 经 `gb 0x00109a10` 写入 `'FACE'` 缓冲区联调通过；**`1,200` 例非空帧（累计 `7,726` 次覆层绘制，真实执行未打桩 `ecSprite::SetZ` 与 `ecSprite::SetColor`）接下一帧原版 `CLayerOutline::Render`（累计 `21,086` 次 `RenderTri`）逐顶点 `(Z, color, X, Y, U, V)` 对比不一致数 = `0`**；
   - `reports/offline/AG08_N6_5_facing_dir_0.png` .. `AG08_N6_5_facing_dir_5.png`（6 张以原版 `boundary_inner.png` 为占位的战场坐标离线合成图，非游戏截图）。
-- **离线模拟边界**：真机 GL 镜头缩放滚动下的视觉遮挡层次与开关切换体感在 Unicorn 中**不能**模拟，已写入 `reports/AG08_N1_9_全解锁测试存档说明.md` 第 5 项由 Lucian 在手机上实测。
+- **离线模拟边界**：真机 GL 镜头缩放滚动下的视觉遮挡层次与 4 个开关组合测试包切换效果在 Unicorn 中**不能**模拟，已写入 `reports/AG09_N1_7_全解锁测试存档说明.md:109-131` 第 5 项由 Lucian 在手机上实测。
 
 ## 9. 与其他补丁的相互影响
 - 补丁③改动 `0x001b9694` 与代码洞 `0x01f18000..0x01f181a4`（读 `.bss` `0x01f32000`），与补丁①、补丁②无任何地址重叠或函数交叉，可独立应用或回退。

@@ -1,0 +1,30 @@
+=== OLD v1.0.0-alpha3 (prior to AG07) ===
+SHA-256: 768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73 (258712826 B)
+package: name='cn.lucian.ananke.installer' versionCode='10003' versionName='1.0.0-alpha3' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'26'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+application-label:'ANANKE Installer'
+application-icon-160:'res/mipmap-mdpi-v4/ic_launcher.png'
+application-icon-240:'res/mipmap-hdpi-v4/ic_launcher.png'
+application-icon-320:'res/mipmap-xhdpi-v4/ic_launcher.png'
+application-icon-480:'res/mipmap-xxhdpi-v4/ic_launcher.png'
+application-icon-640:'res/mipmap-xxxhdpi-v4/ic_launcher.png'
+application: label='ANANKE Installer' icon='res/mipmap-mdpi-v4/ic_launcher.png'
+launchable-activity: name='cn.lucian.ananke.installer.MainActivity'  label='' icon=''
+
+=== NEW v1.0.0-alpha3 (AG07 clean rebuild) ===
+APK SHA-256: f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5 (258712826 B)
+ZIP SHA-256: bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe (258712990 B)
+package: name='cn.lucian.ananke.installer' versionCode='10004' versionName='1.0.0-alpha3' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'26'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+application-label:'ANANKE Installer'
+application-icon-160:'res/mipmap-mdpi-v4/ic_launcher.png'
+application-icon-240:'res/mipmap-hdpi-v4/ic_launcher.png'
+application-icon-320:'res/mipmap-xhdpi-v4/ic_launcher.png'
+application-icon-480:'res/mipmap-xxhdpi-v4/ic_launcher.png'
+application-icon-640:'res/mipmap-xxxhdpi-v4/ic_launcher.png'
+application: label='ANANKE Installer' icon='res/mipmap-mdpi-v4/ic_launcher.png'
+launchable-activity: name='cn.lucian.ananke.installer.MainActivity'  label='' icon=''

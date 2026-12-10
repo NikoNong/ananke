@@ -19,7 +19,10 @@
 
 ## 3. 改动目的与 4 位掩码不改动依据（对应工单 05 `N7`、工单 08 `N0.A#1`）
 - **改动目的**：支持原版 `68` 条 + 新增 8 套古典文明村镇簇（`8 × 15 = 120` 条）合计 `188` 条（上限 `512` 条）及 `2048×2048` `houses.png` 图集，并将 `buildings_hd` / 国家建筑风格 `17..24` 映射为 `TownVisual` 内部风格号 `6..13`，同时严格保持代码洞返回 `0x01e9e1a0` 时寄存器 `w9 = 4` 的原版存活不变量，使原版风格 `1..5` 及非法回退值与基线逐寄存器一致。
-- **4 位 Style 掩码够用不改依据（`N7.3`）**：`ew vaddr 0x01e9d6f4 | file_off 0x0191d6f4 | raw_le 290d0012 | and w9, w9, #0xf` 使用低 4 位（`0..15`）存放格子的 `TownVisual` 风格号，而原版 `1..5` 与新增 `6..13` 最大值为 `13 <= 15`，全部落在 4 位无符号区间内，无需扩宽位域。
+- **4 位 Style 掩码够用不改依据（`N7.3` & `N1.2.1`）**：`ew vaddr 0x01e9d6f4 | file_off 0x0191d6f4 | raw_le 000d0012 | and w0, w8, #0xf` 使用低 4 位（`0..15`）提取格子的 `TownVisual` 风格号，而原版 `1..5` 与新增 `6..13` 最大值为 `13 <= 15`，全部落在 4 位无符号区间内，无需扩宽位域。
+- **配套资源与禁止混搭硬门禁（`N1.4.1` & `N1.4.2`）**：
+  - **包内配套资源与占位声明**：`assets_patch02/houses_2048_placeholder_calibration.png`（`549844` B，MD5 `1929d4ad25a2279c0896a6ddcb0a5519`，SHA-256 `69cb20f15c9093e1fbf0fc8e61901b0063c6da8e03af71041d73d61d069a4862`；**在 Gemini 正式 8 套古典村镇美术到位前为占位校准图集**，左上 `1024×1024` 保留原版 `68` 格像素不变）与 `assets_patch02/TownVisualSettings_188.json`（`76323` B，MD5 `df06e74347d16f4f3096b2a61214c4db`，SHA-256 `e297285b7dfb4f377b825fc3110563d2a0516c3480422d44400bc88e1b8deeae`），校验清单见 `assets_patch02/CHECKSUMS.md:8-10`。
+  - **禁止混搭约束与打包脚本自动拦截**：补丁②在 `vaddr 0x01e9d4ec`（`file_off 0x0191d4ec`）把全局共享 UV 比例常量从 `1/1024`（`0x3a800000`）改为 `1/2048`（`0x3a000000`），该常量作用于**全部**样式条目（含原版风格 `1..5`）。因此**含补丁②的 `libeuropean-war-6w.so` 绝不能与原版 `1024×1024` 的 `assets/ew7_visuals/towns/houses.png` 一起打包发布**（否则原版风格 UV 会缩小一半采样错误）。APK 打包脚本已在 `tests/offline_harness/pack_129_roundtrip_apk.py:199-227` 实现硬门禁函数 `enforce_patch02_houses_2048_pairing`（于 `tests/offline_harness/pack_129_roundtrip_apk.py:264-266` 强制调用）：直接读取待入包 `libeuropean-war-6w.so` 的 `file_off 0x0191d4ec` 4 字节与待入包 `houses.png` 的 PNG `IHDR` 宽高，一旦检测到 `0840a752`（`1/2048`）配非 `2048×2048` 图集（或 `0850a752` 配非 `1024×1024` 图集），立即抛出 `ValueError` 中止打包。
 
 ## 4. 改前字节和改后字节（十六进制）
 - `0x01e9d4ec`（`file_off 0x0191d4ec`）：`0850a752` → `0840a752`
@@ -76,7 +79,7 @@
   - `reports/offline/AG08_Patch02_120slots_uv_anchor.log`：8 套 × 15 格 = `120` 槽位 UV 与中心锚点逐格核验通过；
   - `reports/offline/AG08_Patch02_style_collision_check.log`：国家风格、`buildings_hd` 风格、村镇簇 `TownVisual` 风格三套编号无撞号；
   - `reports/offline/AG08_N7_5_town_style_06_aegean.png` .. `AG08_N7_5_town_style_13_lateroman.png`（8 张并排离线合成图，非游戏截图）。
-- **离线模拟边界**：真机 GPU `2048×2048` 纹理采样与战役大地图实景叠放效果在 Unicorn 中**不能**模拟，已写入 `reports/AG08_N1_9_全解锁测试存档说明.md` 第 4 项由 Lucian 在手机上实测。
+- **离线模拟边界**：真机 GPU `2048×2048` 纹理采样与战役大地图实景叠放效果在 Unicorn 中**不能**模拟，已写入 `reports/AG09_N1_7_全解锁测试存档说明.md:89-106` 第 4 项由 Lucian 在手机上实测。
 
 ## 9. 与其他补丁的相互影响
 - 补丁②的 7 处区间与补丁①、补丁③在虚拟地址和文件偏移上互不重叠，无共用代码洞，无共用被钩函数。

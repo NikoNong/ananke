@@ -1,0 +1,768 @@
+=== AG09 N1.9 CLEAN-DIRECTORY STANDALONE REPRODUCTION LOG ===
+CleanReproDirectory: /tmp/ag09_clean_repro
+TopLevelEntries: CHANGES.md, KEYS.md, assets_patch02, lists, reports, so_patch, src, tests, tools, vendor
+ExternalInputsMounted: vendor/engine_baseline_12.9 (symlink -> stock 12.9 baseline); vendor/stock/ttzl12.9_stock.apk (symlink -> stock 12.9 APK)
+PythonVersion: 3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]
+CapstoneVersion: 5.0.7
+UnicornVersion: 2.1.4
+Lua53Version: Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
+AArch64BinutilsVersion: GNU assembler (GNU Binutils for Ubuntu) 2.42
+
+--- [STEP 01_unseal_ew6grd1_smoke] CMD: python3 tools/unseal_ew6grd1.py --stock vendor/stock/ttzl12.9_stock.apk --out build/clean_unseal_out --report build/clean_unseal_report.json ---
+EXIT_CODE: 0
+{
+  "apk": "vendor/stock/ttzl12.9_stock.apk",
+  "results": [
+    {
+      "path": "assets/layout.xml",
+      "status": "unsealed",
+      "sealedBytes": 6006990,
+      "plainBytes": 6006798,
+      "plainSHA256": "23aa97900a26d9371da9c2377d38ce4db0a68e7f6f377ab477c5abf9fc92e56b",
+      "isJson": false,
+      "isXml": true
+    },
+    {
+      "path": "assets/config/def_motion.xml",
+      "status": "unsealed",
+      "sealedBytes": 1085513,
+      "plainBytes": 1085321,
+      "plainSHA256": "0fbc6058d17dbc4f94a178a052b56f8824d8291126ed2e034e0809e263941386",
+      "isJson": false,
+      "isXml": true
+    },
+    {
+      "path": "assets/json/CampaignSettings.json",
+      "status": "unsealed",
+      "sealedBytes": 23162,
+      "plainBytes": 22970,
+      "plainSHA256": "d85537cf6efafb49089bbd26636ef25994915319d790b9ad7219b628df8ec6a3",
+      "isJson": true,
+      "isXml": false
+    },
+    {
+      "path": "assets/json/CampaignMajorChapters.json",
+      "status": "unsealed",
+      "sealedBytes": 1142,
+      "plainBytes": 950,
+      "plainSHA256": "0aed7a326a1dadaa32ad1015ab4accdc3ed645ee28269b9b7eab23a059b12da7",
+      "isJson": true,
+      "isXml": false
+    },
+    {
+      "path": "assets/json/CampaignChapterPresentation.json",
+      "status": "unsealed",
+      "sealedBytes": 4280,
+      "plainBytes": 4088,
+      "plainSHA256": "70c2895fd8a8472b02683d66172aa681639944176f9c02d5e2684875a66370af",
+      "isJson": true,
+      "isXml": false
+    },
+    {
+      "path": "assets/json/ConquerSettings.json",
+      "status": "unsealed",
+      "sealedBytes": 6094,
+      "plainBytes": 5902,
+      "plainSHA256": "4bfafecfafe4b2632b3dd2af109e11a4cbf050b8219b0775eed1cdd4e9ac7a6d",
+      "isJson": true,
+      "isXml": false
+    },
+    {
+      "path": "assets/json/ArmySettings.json",
+      "status": "unsealed",
+      "sealedBytes": 848535,
+      "plainBytes": 848343,
+      "plainSHA256": "5da11f31b5388711c076a49eb0d3726e4d1792735951c6e1d3f16366246290eb",
+      "isJson": true,
+      "isXml": false
+    },
+    {
+      "path": "assets/json/GeneralSettings.json",
+      "status": "unsealed",
+      "sealedBytes": 3501993,
+      "plainBytes": 3501801,
+      "plainSHA256": "da1ed9c58407a39e44d6dbb2a4551f617d982d46f7bdb52124faf5c0be9c939d",
+      "isJson": true,
+      "isXml": false
+    },
+    {
+      "path": "assets/json/SkillSettings.json",
+      "status": "unsealed",
+      "sealedBytes": 684485,
+      "plainBytes": 684293,
+      "plainSHA256": "2913e8ba49622851cd99d9b4aabc85ed1e5cb1e67a935c422d384b12256d8c22",
+      "isJson": true,
+      "isXml": false
+    }
+  ]
+}
+
+--- [STEP 02_lua53_compile_check] CMD: lua5.3 tests/offline_harness/run_n1_compile_check.lua ---
+EXIT_CODE: 0
+=== N1 Step 3: Lua 5.3 Offline Engine Compilation & Harness Smoke Check ===
+Lua runtime      : Lua 5.3
+Baseline assets  : vendor/engine_baseline_12.9/assets
+ew6_ws_engine.lua: 120762 bytes (limit=131072, headroom=10310)
+ew6_buff.xml     : 1048718 bytes
+Compiler versions: version=624 feature=627 nativeQuery=628 nativeHooks=682 activeState=631
+STANDALONE_COMPILE_STATUS: OK (rules=4884, defs=3647, unsupported_errors=0)
+V6_LUA_RULES_STATUS: engine=external xml=configured common=external version=6 engine_err=nil xml_err=nil
+HARNESS_SMOKE: unit1(20203+buff70039 solo) crit_rate=15 crit_dmg=15 | unit2(inf+buff11103) native_critical=15 | dmg=0 resist=0
+HARNESS_SMOKE_COUNTER: unit1(with adjacent ally) crit_rate=0 crit_dmg=0
+N1_STEP3_RESULT: PASS (0 unsupported errors, full gs_greenbox.lua stack verified)
+
+--- [STEP 03_lua53_ag05_n3_offline_tests] CMD: lua5.3 tests/offline_harness/run_ag05_n3_offline_tests.lua ---
+EXIT_CODE: 0
+=== AG05 N3.2: TURN-END HOOK COVERAGE (ew:0x1e9d108) & PURSUIT ROUND-STAMP IDEMPOTENCY LOG ===
+Baseline: Purgatory 12.9 stock gs_greenbox.lua via ew6_offline_env.lua (Lua 5.3)
+
+[Case 1] Naval warship on ocean tile ([area+0x120]=c_own)     : hits=1 (expected=1) -> PASS
+[Case 2] Own unit on allied/foreign tile ([area+0x120]=c_ally): raw_0x1e9d108=0 (proves skip!), with_op74_flush=1 (expected=1) -> PASS
+[Case 3] Knocked-back unit (tile changed, kb_stamp set)       : hits=1, pursued=false -> PASS
+[Case 4] Mid-turn killed unit (hp=0, [area+0x128] cleared)    : hits=0 (expected=0) -> PASS
+[Case 5] Duplicate turn-end / ally-turn call in Round 3       : pursuits_before=1, pursuits_after_dup=1 -> PASS
+[Case 6] New Round 4 resets availability via round number     : total_pursuits=2 (expected=2) -> PASS
+
+N3.2 OFFLINE VERIFICATION: PASS (6/6)
+
+=== AG05 N3.3: EW6_MovementTracked79 GATE OPENING REGRESSION & ARCHIVE SIZE LOG ===
+
+--- [1] Stock Trap / Refuge40 Unit (u_ref, owns 55242 + general) Before vs After ---
+  tracked         : stock=1 | open=1 (equal=true)
+  pre_move op73/77: stock=0/0 | open=0/0 (equal=true)
+  post_step op73/77: stock=1/0 | open=1/0 (equal=true)
+  post_undo op73  : stock=0 | open=0 (equal=true)
+  damage_present  : stock=0 | open=0 (equal=true)
+
+--- [2] Ordinary Non-Trap Generalless Unit (u_norm, 1 U| line) Before vs After ---
+  tracked         : stock=0 | open=1 (expected 0 -> 1)
+  damage_present  : stock=0 | open=0 (combat output identical=true)
+  TRAP_MOVED field: stock=0 | open=3 (only newly recorded TempVar differs, round+1=3)
+  op73 (if queried): stock=0 | open=1 (native callers of op73/77 are gated by 0x6200050 TrapTracked, never reached by non-trap units)
+
+--- [3] EW6WSSTATE15 Archive Payload Delta Measurement ---
+  Archive bytes (stock): 915 B
+  Archive bytes (open) : 945 B (delta for 1 newly tracked generalless moved unit = +30 B; with general 4 U| lines = ~120-136 B)
+  Raw stock archive lines:
+    EW6WSSTATE15
+    H|4096|1566465132
+    U|200|1075550933|128|0
+    U|200|1075550933|132|2
+    U|200|1075550933|136|0
+    U|200|1075550933|140|2
+    U|200|1075550933|144|0
+    U|200|1075550933|148|2
+    U|200|1075550933|4512277941|0
+    U|300|1075550933|128|0
+    U|300|1075550933|132|2
+    U|300|1075550933|136|0
+    U|300|1075550933|140|2
+    U|300|1075550933|144|0
+    U|300|1075550933|148|2
+    U|300|1075550933|4512277903|1
+    U|300|1075550933|4512277904|1
+    U|300|1075550933|4512277941|0
+    U|300|1075550933|4512299737|3
+    U|300|1075550933|4512299738|0
+    U|300|1075550933|4512299739|101
+    U|300|1075550933|4512299742|3
+    U|400|1075550933|4512277941|0
+    U|400|1075550933|6441751933|0
+    U|400|1075550933|6441751934|1
+    U|400|1075550933|6441751935|100
+    U|400|1075550933|6441751936|2
+    U|400|1075550933|6441751937|2
+    U|400|1075550933|6441751938|0
+    U|400|1075550933|6441751939|0
+    U|400|1075550933|6441751940|0
+    U|400|1075550933|6441751941|0
+    U|400|1075550933|6441751942|120
+    U|400|1075550933|6441751943|704
+    
+  Raw open archive lines:
+    EW6WSSTATE15
+    H|4096|1566465132
+    U|200|1075550933|128|0
+    U|200|1075550933|132|2
+    U|200|1075550933|136|0
+    U|200|1075550933|140|2
+    U|200|1075550933|144|0
+    U|200|1075550933|148|2
+    U|200|1075550933|4512277941|0
+    U|200|1075550933|4512299742|3
+    U|300|1075550933|128|0
+    U|300|1075550933|132|2
+    U|300|1075550933|136|0
+    U|300|1075550933|140|2
+    U|300|1075550933|144|0
+    U|300|1075550933|148|2
+    U|300|1075550933|4512277903|1
+    U|300|1075550933|4512277904|1
+    U|300|1075550933|4512277941|0
+    U|300|1075550933|4512299737|3
+    U|300|1075550933|4512299738|0
+    U|300|1075550933|4512299739|101
+    U|300|1075550933|4512299742|3
+    U|400|1075550933|4512277941|0
+    U|400|1075550933|6441751933|0
+    U|400|1075550933|6441751934|1
+    U|400|1075550933|6441751935|100
+    U|400|1075550933|6441751936|2
+    U|400|1075550933|6441751937|2
+    U|400|1075550933|6441751938|0
+    U|400|1075550933|6441751939|0
+    U|400|1075550933|6441751940|0
+    U|400|1075550933|6441751941|0
+    U|400|1075550933|6441751942|120
+    U|400|1075550933|6441751943|704
+    
+N3.3 OFFLINE REGRESSION: PASS (identical combat & trap/undo outputs; only expected movement TempVar added)
+
+=== AG05 N3.6: op 20 CONSISTENCY CHECK (ew:0x6f100fc..0x6f10118) IN RETREATING TURN-END HOOK ===
+Active turn country: c_retreat (0x10010000); Pursuer country: c_pursuer (0x10011000)
+
+[Case 1] Enemy pursuer op 20 on distant retreated target (tile=43): pass=true, preview_dmg=73 -> PASS
+[Case 2] Commit 35% pursuit dmg (26) via op 1000+amount          : ret=27, hp 240 -> 214 -> PASS
+[Case 3] Non-hostile ally calling op 20 (0x6f0fed0 != 2)         : pass=false, ret=0 -> PASS
+[Case 4] Empty vacated start tile (tile=41, [area+0x128]==0)     : pass=false, ret=0 -> PASS
+[Case 5] Mismatched [fightScene+0x150] != [country+0x3e0]        : pass=false, reason=map_mismatch_0x6f10114 -> PASS
+
+N3.6 OFFLINE VERIFICATION: PASS (5/5)
+
+=== AG05 N3.7: 26149 CITY/FORTRESS DURABILITY RESIST (distance=0 AURA) OFFLINE LOG ===
+Lua_EW6CollectAreas(a_city, 0): len=16 B (1x16B record), ptr=0x10012000 (==a_city:true), dist=0
+
+[Case 1] Garrisoned City wall (Type=6) w/ 26149 general     : resist=25% (expected=25%) -> PASS
+[Case 2] Garrisoned Fortress wall (Type=5) w/ 26149 general : resist=25% (expected=25%) -> PASS
+[Case 3] Garrison troop itself (Type=1) on same City tile   : resist=0% (expected=0%)  -> PASS
+[Case 4] Ungarrisoned City (even w/ 26149 ally 1 hex away!) : resist=0% (expected=0%)  -> PASS
+[Case 5] Ordinary field troop w/ 26149 on open plain        : resist=0% (expected=0%)  -> PASS
+
+N3.7 OFFLINE VERIFICATION: PASS (5/5)
+
+=== AG05 N3.8: CHINESE FLOATING TEXT (RanTextAnim, 0xAABBGGRR) RECORDING STUB & FALLBACK LOG ===
+Total recorded events in env.logs: 10
+
+  #3 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF7AD8FF (RGB=#FFD87A) text="击退" utf8_len=6B bytes=[E5 87 BB E9 80 80]
+  #4 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF4A6BFF (RGB=#FF6B4A) text="撞击" utf8_len=6B bytes=[E6 92 9E E5 87 BB]
+  #5 [num_text] map=0x10000000 area=0x10010000 value=-42
+  #6 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF40A9FF (RGB=#FFA940) text="追击" utf8_len=6B bytes=[E8 BF BD E5 87 BB]
+  #7 [num_text] map=0x10000000 area=0x10010000 value=-36
+  #8 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF4F4DFF (RGB=#FF4D4F) text="背击" utf8_len=6B bytes=[E8 83 8C E5 87 BB]
+  #9 [num_text] map=0x10000000 area=0x10010000 value=-15
+  #10 [num_text] map=0x10000000 area=0x10010000 value=-28
+
+Summary: ran_text=4 (expected=4: 击退/撞击/追击/背击; area==0, >511B & error safely skipped), num_text=4 (expected=4: -42/-36/-15/-28)
+N3.8 OFFLINE VERIFICATION: PASS
+
+--- [STEP 04_ag09_n1_1_n11_menu_hook_unicorn] CMD: python3 tools/build_ag09_n1_1_n11.py ---
+EXIT_CODE: 0
+[OK] readelf relocs  -> /tmp/ag09_clean_repro/reports/ag09_evidence/N1_1_readelf_relocs.txt (11 lines)
+[OK] cave listing    -> /tmp/ag09_clean_repro/reports/ag09_evidence/N1_1_n11_assembled_cave_listing.txt (720 B, 170 lines)
+[OK] unicorn log     -> /tmp/ag09_clean_repro/reports/offline/AG09_N1_1_unicorn_menu_hook.log (39 lines)
+[OK] N11 approval md -> /tmp/ag09_clean_repro/reports/AG09_N11_钩子审批单.md
+
+--- [STEP 05_ag08_n1_4_hex_dir_unicorn] CMD: python3 tools/unicorn_ag08_n1_4_hex_dir.py ---
+EXIT_CODE: 0
+=== AG08 N1.4: UNICORN EXECUTION OF ew 0x0179c000 vs ew6_offline_env.lua DIRECTION TABLE ===
+Engine Binary  : so/libeuropean-war-6w.so (md5=4e44472909398fe43dc3e78858adcd5a)
+Stock APK      : ttzl12.9_stock.apk (sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+Emulated Range : vaddr 0x0179c000 -> exit vaddr 0x0179c124
+Lua Target     : tests/offline_harness/ew6_offline_env.lua (HEX_DIRS + linkHexGrid via lua5.3)
+
+[Map] assets/stage/stage10102.btl
+  btl_apk_entry_sha256      : 244e74b3c1223387c1804ee26ffb654036eb4ea0f40c749833d6b60b24a815c2
+  btl_unsealed_sha256       : f636f0e9c2d2793abfa1c8a432f9df3f78142c62284bb90149da33ca8c3c9e5f
+  world_bin_entry           : assets/world3.bin
+  world_apk_entry_sha256    : 1ef52b056e861b5293283f573d5ad6ebbe02af50d6adaa7a50fcfa300e00d5e5
+  world_unsealed_sha256     : 1ef52b056e861b5293283f573d5ad6ebbe02af50d6adaa7a50fcfa300e00d5e5
+  dimensions (width*height) : 46 * 41 = 1886 cells (crop=20*10)
+  unicorn_exit_vaddr        : 0x0179c124 (expected 0x0179c124)
+  compared_cells            : 1886
+  compared_direction_slots  : 11316
+  inconsistent_cells        : 0
+  inconsistent_dir_slots    : 0
+  sample_even_col (2,2)     : [[2, 1], [3, 1], [3, 2], [2, 3], [1, 2], [1, 1]]
+  sample_odd_col  (3,2)     : [[3, 1], [4, 2], [4, 3], [3, 3], [2, 3], [2, 2]]
+
+[Map] assets/biography/993001.btl
+  btl_apk_entry_sha256      : 8ca31b964197de5a01c4eed17252fd99d0f1e847740501d284960a60d888225a
+  btl_unsealed_sha256       : 616df32e572e31270fba0cb9b6c729d5434a453be5803be20bde9a99a3755b33
+  world_bin_entry           : assets/world1281.bin
+  world_apk_entry_sha256    : 91ced509954e5a27fd7b4f938ab763f566f60c16dbb522f8fc29a98769daad87
+  world_unsealed_sha256     : 91ced509954e5a27fd7b4f938ab763f566f60c16dbb522f8fc29a98769daad87
+  dimensions (width*height) : 148 * 54 = 7992 cells (crop=15*10)
+  unicorn_exit_vaddr        : 0x0179c124 (expected 0x0179c124)
+  compared_cells            : 7992
+  compared_direction_slots  : 47952
+  inconsistent_cells        : 0
+  inconsistent_dir_slots    : 0
+  sample_even_col (2,2)     : [[2, 1], [3, 1], [3, 2], [2, 3], [1, 2], [1, 1]]
+  sample_odd_col  (3,2)     : [[3, 1], [4, 2], [4, 3], [3, 3], [2, 3], [2, 2]]
+
+[Map] assets/stage/conquest6982.btl
+  btl_apk_entry_sha256      : 8859b0d14d581bf8d445bd04b03174181d90606e32eba6b99e3b693011d8ce59
+  btl_unsealed_sha256       : 42c33773390ac4acc0d02500d1aa91b121648070e16682d1a5cbc3392a6f0732
+  world_bin_entry           : assets/world41.bin
+  world_apk_entry_sha256    : e2063b31ebf9adf8fe8f448281d3faee27f31dd9aec97690de0259a590870fec
+  world_unsealed_sha256     : e2063b31ebf9adf8fe8f448281d3faee27f31dd9aec97690de0259a590870fec
+  dimensions (width*height) : 40 * 26 = 1040 cells (crop=40*26)
+  unicorn_exit_vaddr        : 0x0179c124 (expected 0x0179c124)
+  compared_cells            : 1040
+  compared_direction_slots  : 6240
+  inconsistent_cells        : 0
+  inconsistent_dir_slots    : 0
+  sample_even_col (2,2)     : [[2, 1], [3, 1], [3, 2], [2, 3], [1, 2], [1, 1]]
+  sample_odd_col  (3,2)     : [[3, 1], [4, 2], [4, 3], [3, 3], [2, 3], [2, 2]]
+
+=== SUMMARY ===
+MapsVerified           : 3
+TotalComparedCells     : 10918
+TotalComparedDirSlots  : 65508
+TotalInconsistentCells : 0
+Verdict                : 通过
+
+--- [STEP 06_ag08_n1_5_turnend_unicorn] CMD: python3 tools/unicorn_ag08_n1_5_turnend.py ---
+EXIT_CODE: 0
+=== AG08 N1.5 (N3.2 REWORK): UNICORN REAL ew 0x01e9d108 + LUA OFF-TERRITORY SWEEP VERIFICATION ===
+Stock Binary     : vendor/engine_baseline_12.9/so/libeuropean-war-6w.so (Unicorn @ 0x10000000)
+Executed Code    : ew vaddr 0x01e9d108..0x01e9d258 (with stack alloca helper 0x00205868..0x002058bc)
+Raw Native Tiles : c_own=3 tiles (sea_own, knocked_dest_own, dead_tile_own); c_ally=1; c_enemy=2
+
+Case 1 [舰船]
+  预期值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1
+  实际值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1
+  判定  : 通过
+
+Case 2 [外国格未移动]
+  预期值: c_own TurnEnd 原生调用=0(漏调), 叠加补扫后在本国 TurnEnd 结算=1, c_enemy TurnEnd 误结算=0
+  实际值: c_own TurnEnd 原生调用=0, 本国 TurnEnd 结算=1, c_enemy TurnEnd 误结算=0
+  判定  : 通过
+
+Case 3 [盟友格未移动（本国 TurnEnd 当场结算，不等盟友回合）]
+  预期值: c_own TurnEnd 原生调用=0, 本国 TurnEnd 补扫当场结算=1, 随后 c_ally TurnEnd 原生扫到该格但误结算=0
+  实际值: c_own TurnEnd 原生调用=0, 本国 TurnEnd 当场结算=1, c_ally 原生扫格=1, c_ally TurnEnd 误结算=0
+  判定  : 通过
+
+Case 4 [被击退]
+  预期值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1, voluntary_retreat=False
+  实际值: c_own TurnEnd 原生调用=1, 叠加补扫后结算=1, voluntary_retreat=False
+  判定  : 通过
+
+Case 5 [阵亡]
+  预期值: c_own 原生扫过阵亡空置领土格=1, 阵亡单位结算次数=0
+  实际值: c_own 原生扫过阵亡格=1, 阵亡单位结算次数=0
+  判定  : 通过
+
+Case 6 [同一回合重复调用]
+  预期值: 同回合第 2 次调 ew 0x01e9d108(c_own) 新增结算数=0（累计保持 1）
+  实际值: 同回合第 2 次调新增结算数=0（各存活本方单位累计结算=[1, 1, 1, 1]）
+  判定  : 通过
+
+Case 7 [N3.3 门控 ew 0x06f17bc8 关闭退化]
+  预期值: 门控关闭时全图格子向量补扫仍在本国 TurnEnd 覆盖场外本方单位=1，但依赖 op 74 的位移轨迹退化为 trajectory_available=False
+  实际值: 本国 TurnEnd 补扫结算=1, trajectory_available=False
+  判定  : 通过
+
+OVERALL_N1_5_UNICORN_VERDICT: 通过
+
+--- [STEP 07_build_and_revert_patch01_02_03] CMD: bash -lc set -euo pipefail && python3 so_patch/patch_01.py --out-so build/ag08_so/single_01/libeuropean-war-6w.so && python3 so_patch/patch_02.py --out-so build/ag08_so/single_02/libeuropean-war-6w.so && python3 so_patch/patch_03.py --out-so build/ag08_so/single_03/libeuropean-war-6w.so && python3 so_patch/patch_01.py --out-so build/ag08_so/_c1.so && python3 so_patch/patch_02.py --in-so build/ag08_so/_c1.so --out-so build/ag08_so/_c12.so && python3 so_patch/patch_03.py --in-so build/ag08_so/_c12.so --out-so build/ag08_so/combined_123/libeuropean-war-6w.so && python3 so_patch/revert_01.py build/ag08_so/single_01/libeuropean-war-6w.so build/ag08_so/_rev1.so && python3 so_patch/revert_02.py build/ag08_so/single_02/libeuropean-war-6w.so build/ag08_so/_rev2.so && python3 so_patch/revert_03.py build/ag08_so/single_03/libeuropean-war-6w.so build/ag08_so/_rev3.so && md5sum build/ag08_so/single_01/libeuropean-war-6w.so build/ag08_so/single_02/libeuropean-war-6w.so build/ag08_so/single_03/libeuropean-war-6w.so build/ag08_so/combined_123/libeuropean-war-6w.so ---
+EXIT_CODE: 0
+Applied Patch 01 -> build/ag08_so/single_01/libeuropean-war-6w.so | md5=31d1f7e026af5274aa3b20465a85ff76 | cave_bytes=684 (171 insns)
+Applied Patch 02 -> build/ag08_so/single_02/libeuropean-war-6w.so (md5=c9bfcc407891f3bc06059328481b8fc3, roundtrip_revert_md5=4e44472909398fe43dc3e78858adcd5a)
+Applied Patch 03 (420B cave) -> build/ag08_so/single_03/libeuropean-war-6w.so (md5=f7c98fc1ba42b0b96949ad5ed74e70d2, roundtrip_revert_md5=4e44472909398fe43dc3e78858adcd5a)
+Applied Patch 01 -> build/ag08_so/_c1.so | md5=31d1f7e026af5274aa3b20465a85ff76 | cave_bytes=684 (171 insns)
+Applied Patch 02 -> build/ag08_so/_c12.so (md5=8e23c7a8663d7191f752af9e80d41f72, roundtrip_revert_md5=31d1f7e026af5274aa3b20465a85ff76)
+Applied Patch 03 (420B cave) -> build/ag08_so/combined_123/libeuropean-war-6w.so (md5=e4b1faa6f1215d165d278937d85bb929, roundtrip_revert_md5=8e23c7a8663d7191f752af9e80d41f72)
+Reverted Patch 01 -> build/ag08_so/_rev1.so | md5=4e44472909398fe43dc3e78858adcd5a | stock_md5=4e44472909398fe43dc3e78858adcd5a
+Reverted Patch 02 -> build/ag08_so/_rev2.so | md5=4e44472909398fe43dc3e78858adcd5a | stock_md5=4e44472909398fe43dc3e78858adcd5a
+Reverted Patch 03 -> build/ag08_so/_rev3.so | md5=4e44472909398fe43dc3e78858adcd5a | stock_md5=4e44472909398fe43dc3e78858adcd5a
+31d1f7e026af5274aa3b20465a85ff76  build/ag08_so/single_01/libeuropean-war-6w.so
+c9bfcc407891f3bc06059328481b8fc3  build/ag08_so/single_02/libeuropean-war-6w.so
+f7c98fc1ba42b0b96949ad5ed74e70d2  build/ag08_so/single_03/libeuropean-war-6w.so
+e4b1faa6f1215d165d278937d85bb929  build/ag08_so/combined_123/libeuropean-war-6w.so
+
+--- [STEP 08_patch01_swaparea_and_lua53_unicorn] CMD: python3 tools/unicorn_ag08_patch01_swaparea.py ---
+EXIT_CODE: 0
+=== AG08 PATCH 01 & N1.6: UNICORN REAL libgreenbox.so + libeuropean-war-6w.so VERIFICATION LOG ===
+Stock libeuropean-war-6w.so MD5  : 4e44472909398fe43dc3e78858adcd5a
+Patch 01 libeuropean-war-6w.so   : 31d1f7e026af5274aa3b20465a85ff76
+Stock libgreenbox.so MD5 (0-mod) : a4d433f6c08235c8616e95a50129ce55
+Patch 01 Hook & Cave             : vaddr 0x0817c000 -> cave vaddr 0x08195400 (684 bytes)
+
+--- [Part 1] Pointer Tagging & Scheme-A Security Cases (N0.A#3 & N1.6.4) ---
+[T1] 0xB4 标记指针 + ReadPointer 去标记 + bit56=1 执行推开
+  预期值: ReadPointer=0x0000000060001b00, check=1(未位移), exec=1, [army+0xd0]=0xb400000060001b00(保留邻接表原生 0xB4 标记，无 bit56 残留)
+  实际值: ReadPointer=0x0000000060001b00, check=1(d0=0xb400000060001900), exec=1, [army+0xd0]=0xb400000060001b00
+  判定  : 通过
+[T2] bit 56 = 1（Lua_EW6SwapArea 传 dest|(1<<56), mode=2/3）
+  预期值: mode=2 返回 1 且 0 处数据区内存写入；mode=3 返回 1 并完成 1 格位移
+  实际值: mode=2 返回 1 (data_writes=0)；mode=3 返回 1
+  判定  : 通过
+[T3] bit 56 = 0（Lua mode=2 单格保持原版返回 0、双格半回旋返回 1；原生直调 mode=4/5 返回 1）
+  预期值: lua_1hex_m2=0, lua_2hex_caracole_m2=1, direct_m4=1, direct_m5=1
+  实际值: lua_1hex_m2=0, lua_2hex_caracole_m2=1, direct_m4=1, direct_m5=1
+  判定  : 通过
+[T4] MTE 0xB1 未去标记指针（bit 56=1 但高 7 位!=0，非 ReadPointer 返回）防误入模式 4/5
+  预期值: 回落原版 mode=2（单格不满足 2 格直线，返回 0，不误触发击退）
+  实际值: ret=0
+  判定  : 通过
+[T5] 非相邻格（距离 2 格）及未映射伪造地址 0x01000000deadbee0（零解引用安全拦截）
+  预期值: non_adjacent=0, unmapped_bogus=0（无内存访问异常）
+  实际值: non_adjacent=0, unmapped_bogus=0
+  判定  : 通过
+[T6] 空指针（army=0 / dest=0 / dest=0|(1<<56)）
+  预期值: null_army=0, null_dest=0, tagged_zero_dest=0
+  实际值: null_army=0, null_dest=0, tagged_zero_dest=0
+  判定  : 通过
+
+--- [Part 2] 工单 05 N5.5 全地形/建筑/海陆/舰船/无将领 18 组状态核验（详见 reports/offline/N5_case01..18.txt） ---
+[N5_case01] 平原 dir=0
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(340.0, 240.0), mov=14
+  判定  : 通过
+[N5_case02] 平原 dir=1
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(380.0, 270.0), mov=14
+  判定  : 通过
+[N5_case03] 平原 dir=2
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(420.0, 300.0), mov=14
+  判定  : 通过
+[N5_case04] 平原 dir=3
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(460.0, 330.0), mov=14
+  判定  : 通过
+[N5_case05] 平原 dir=4
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(500.0, 360.0), mov=14
+  判定  : 通过
+[N5_case06] 平原 dir=5
+  预期值: m4=1, m5=1, 占格/坐标刷新且不扣行动力
+  实际值: m4=1, m5=1, pos=(540.0, 390.0), mov=14
+  判定  : 通过
+[N5_case07] 地图边缘出界阻挡
+  预期值: null_nb=0, sentinel_m4=0, sentinel_m5=0
+  实际值: null_nb=0, m4=0, m5=0
+  判定  : 通过
+[N5_case08] 目的格有单位阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case09] 陆军推向岸边海格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case10] 离岸海域战舰推入海格
+  预期值: m4=1, m5=1
+  实际值: m4=1, m5=1, pos=(480.0, 440.0)
+  判定  : 通过
+[N5_case11] 河流格按陆地可推开且不扣行动力
+  预期值: m4=1, m5=1, mov=10
+  实际值: m4=1, m5=1, mov=10
+  判定  : 通过
+[N5_case12] 礁石格阻挡舰船与陆军
+  预期值: ship_m4=0, ship_m5=0, land_m4=0
+  实际值: ship_m4=0, ship_m5=0, land_m4=0
+  判定  : 通过
+[N5_case13] 城市(type=9)作为目的格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case14] 要塞(type=6)作为目的格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case15] 港口(type=3)作为目的格阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case16] 舰船被推向陆地阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+[N5_case17] 无将领部队正常推开
+  预期值: m4=1, m5=1
+  实际值: m4=1, m5=1
+  判定  : 通过
+[N5_case18] 不可通行地形(MoveCost<0)阻挡
+  预期值: m4=0, m5=0
+  实际值: m4=0, m5=0
+  判定  : 通过
+
+--- [Part 3] 原版 vs 补丁① 模式 0–3（含半回旋 canCaracole）1,200 例逐返回值+全内存写入差分回归（工单 05 N4.2 / N5.5#2-3） ---
+[R1] 模式 0–3 原版 vs 补丁① 1,200 例返回值+内存写入集合逐例对比
+  预期值: 1200 例不一致数 = 0（含 canCaracole 2 格半回旋正向命中与模式 0/1 换位正向命中）
+  实际值: 总例数=1200, 不一致数=0, canCaracole 正向通过例=92, 模式 0/1 换位正向通过例=85
+  判定  : 通过
+
+--- [Part 3B] 提交块 +0x120 (m_pCountry) 与 +0xe8 (m_pBuilding) 原版 Mode 3 vs 补丁① Mode 5 对照验证（AG09 N1.3.2） ---
+[C19] 原版 Mode 3 vs 补丁① Mode 5 在 [src+0xe8]==0 与 [src+0xe8]!=0 下的 +0x120 副作用一致性
+  预期值: 无建筑空地离开均调 0x1fdb8c 清零 src+0x120 并登记 dst+0x120；有建筑格离开均跳过 0x1fdb8c 保留 src+0x120；事件序列与原版 Mode 3 一致
+  实际值: open(m3_src120=0xb400000060001300->0x0000000000000000, m5_src120=0xb400000060001300->0x0000000000000000, ev=['RemoveAreaFromCountry', 'SetAreaCountry', 'RefreshArmyVisual', 'RefreshMapBorder', 'RefreshMapBorder']); bldg(m3_src120->0xb400000060001300, m5_src120->0xb400000060001300, ev=['SetAreaCountry', 'RefreshArmyVisual', 'RefreshMapBorder', 'RefreshMapBorder'])
+  判定  : 通过
+
+--- [Part 4] 真实 /usr/bin/lua5.3 执行 src/lua/ananke88_knockback.lua 直连 Unicorn 补丁①桥接验证（AG09 N1.3.1） ---
+[L1] 平原近战命中未受阻 -> 推开 1 格、同步 Refuge40、朝向不变、不触发追击 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=4->4, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L2] 背后礁石阻挡 -> 被挡改撞击（1000+20 提交伤害、扣士气 -1、朝向不变、不触发追击） (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=4->4, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L3a] 目标站在城市(9)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L3b] 目标站在要塞(6)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L3c] 目标站在大型要塞(7)/海岸要塞(8)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L3d] 目标站在港口(3)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L4] 免疫目标（26108 knockback_immune88，即使背后被挡）-> 连撞击也不吃 (src/lua/ananke88_knockback.lua:296)
+  预期值: pushed=false, slammed=false, facing不变(3), pursuit=false, offline_parity=true
+  实际值: outcome=immune_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=3->3, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L5] 配置开关 knockback.enabled = false -> 既不推也不撞 (src/lua/ananke88_knockback.lua:237)
+  预期值: pushed=false, slammed=false, facing不变(5), pursuit=false, offline_parity=true
+  实际值: outcome=disabled, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=5->5, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L6] 六向推开+朝向保持 dir=0 (N)，守方原朝向=5 推后仍为 5 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(5), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=5->5, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L7] 六向推开+朝向保持 dir=1 (NE)，守方原朝向=4 推后仍为 4 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=4->4, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L8] 六向推开+朝向保持 dir=2 (SE)，守方原朝向=3 推后仍为 3 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(3), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=3->3, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L9] 六向推开+朝向保持 dir=3 (S)，守方原朝向=2 推后仍为 2 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L10] 六向推开+朝向保持 dir=4 (SW)，守方原朝向=1 推后仍为 1 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(1), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=1->1, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L11] 六向推开+朝向保持 dir=5 (NW)，守方原朝向=0 推后仍为 0 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(0), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=0->0, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L12] 地图边缘无邻格 ([def+32+dir*8]==0) -> 被挡改撞击 (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(3), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=3->3, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L13] 目的格已有其他单位占格 -> mode4=0 被挡改撞击（挡路单位不受伤） (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(1), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=1->1, src_120=0xb400000060001500->0xb400000060001500, dst_120=0xb400000060001500->0xb400000060001500, parity=true
+  判定  : 通过
+[L14] 陆军被推向海岸海格 (terrain=1, sea=1) -> mode4=0 被挡改撞击 (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L15] 陆军被推向河流格 (terrain=9, sea=0) -> mode4=1, mode5=1 正常推入河流 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(0), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=0->0, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L16] 目的格有城市建筑 (dest_bldg=9) -> mode4=0 被挡改撞击 (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=4->4, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L17] 反击阶段 (is_counter=true) -> 不触发击退也不触发撞击 (src/lua/ananke88_knockback.lua:244)
+  预期值: pushed=false, slammed=false, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=not_active_melee, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=4->4, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L18_GATE] Lua 包装层仅接受 Lua_EW6ReadPointer (gb 0x00348800) 返回指针的门禁与 3 组反例
+  预期值: 3 组非 ReadPointer 来源指针全部在 Lua 层拒绝返回 0；ReadPointer 返回指针正常进 .so 返回 1
+  实际值: r1=0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121; r2=0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121; r3=0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121; r4=1:OK@src/lua/ananke88_knockback.lua:131
+  判定  : 通过
+
+OVERALL_PATCH01_UNICORN_VERDICT: 通过
+
+--- [STEP 09_patch02_townvisual_unicorn] CMD: python3 tools/unicorn_ag08_patch02_townvisual.py ---
+EXIT_CODE: 0
+=== AG08 PATCH 02 (TownVisual) UNICORN NATIVE VERIFICATION LOG ===
+Baseline .so MD5 : 4e44472909398fe43dc3e78858adcd5a
+Patch 02 .so MD5 : c9bfcc407891f3bc06059328481b8fc3
+
+[1] Unicorn TownVisual::LoadSettings (ew vaddr 0x01e9dcf0..0x01e9dea0):
+  - Stock 68 entries      : stock_cnt=68, patch_cnt=68, 3808B_table_equal=True | 判定=通过
+  - Expanded 188 entries  : stock_cnt=0 (rejected >128), patch_cnt=188 (10528B loaded, 0 OOB) | 判定=通过
+  - Overflow 513 entries  : patch_cnt=0, table_ptr=0x0 (matches stock 129-entry rejection) | 判定=通过
+  - X+W=2059 > 2048 entry : patch_cnt=0 (rejected at 0x01e9de28) | 判定=通过
+
+[2] Unicorn TownVisual::Render NEON Quad & UV Builder (ew vaddr 0x01e9d4dc..0x01e9d7e0):
+  - Stock 68 entries vertex (x,y,z,color) byte-identical : 68/68 | 判定=通过
+  - Stock 68 entries texel (u*1024 == u_new*2048, 0 ULP) : 68/68 | 判定=通过
+  - New 8 sets * 15 slots = 120 slots UV & center anchor : 120/120 (see AG08_Patch02_120slots_uv_anchor.log) | 判定=通过
+
+[3] Unmodified-Path Differential Regression (>= 1,000 cases, stock .so vs Patch 02 .so):
+  - RebuildStyleGrid clamp #1 unmodified styles : 700/700 identical (registers + [sp+0x58] write)
+  - Outer-ring clamp #2 unmodified bytes        : 500/500 identical
+  - Combined unmodified differential cases      : 1200/1200 | 判定=通过
+  - New styles 17..24 -> 6..13 & outer 6..13    : map_ok=True, outer_ok=True | 判定=通过
+
+[4] Companion Calibration Atlas & 8 Synthetic Side-by-Side Composites:
+  - Top-left 1024x1024 of 2048x2048 houses.png pixel-identical to stock : True
+  - 8 synthetic composites : AG08_N7_5_town_style_06_aegean.png, AG08_N7_5_town_style_07_polis.png, AG08_N7_5_town_style_08_rome.png, AG08_N7_5_town_style_09_neareast.png, AG08_N7_5_town_style_10_egypt.png, AG08_N7_5_town_style_11_punic.png, AG08_N7_5_town_style_12_tribal.png, AG08_N7_5_town_style_13_lateroman.png
+OVERALL_PATCH_02_UNICORN_VERDICT: 通过
+
+--- [STEP 10_patch03_overlay_unicorn] CMD: python3 tools/unicorn_ag08_patch03_overlay.py ---
+EXIT_CODE: 0
+=== AG08 PATCH 03 (Map-Layer Facing Overlay Hook) UNICORN NATIVE VERIFICATION LOG ===
+Baseline .so MD5 : 4e44472909398fe43dc3e78858adcd5a
+Patch 03 .so MD5 : f7c98fc1ba42b0b96949ad5ed74e70d2
+Hook Site        : ew vaddr 0x001b9694 -> cave 0x01f18000 (shared R+W buffer 0x01f32000)
+
+[1] Unmodified-Path Differential Regression (>= 1,000 cases, stock .so vs Patch 03 .so):
+  - Empty / uninit / switches-off frames : 1100/1100 identical (0 draw calls, 0 memory writes, exact x0/callee regs) | 判定=通过
+
+[2] Unicorn 6-Direction Draw Sequence & Lua rear_cells(dir) Alignment:
+  - dir=0 | lua_rear_cells=[32, 31, 30] | rear_renders=[(336.0, 376.0), (282.0, 408.0), (228.0, 376.0)] | arrow_rot=0.0 | 判定=通过
+  - dir=1 | lua_rear_cells=[31, 30, 23] | rear_renders=[(282.0, 408.0), (228.0, 376.0), (228.0, 312.0)] | arrow_rot=1.0472 | 判定=通过
+  - dir=2 | lua_rear_cells=[30, 23, 17] | rear_renders=[(228.0, 376.0), (228.0, 312.0), (282.0, 280.0)] | arrow_rot=2.0944 | 判定=通过
+  - dir=3 | lua_rear_cells=[23, 17, 25] | rear_renders=[(228.0, 312.0), (282.0, 280.0), (336.0, 312.0)] | arrow_rot=3.14159 | 判定=通过
+  - dir=4 | lua_rear_cells=[17, 25, 32] | rear_renders=[(282.0, 280.0), (336.0, 312.0), (336.0, 376.0)] | arrow_rot=4.18879 | 判定=通过
+  - dir=5 | lua_rear_cells=[25, 32, 31] | rear_renders=[(336.0, 312.0), (336.0, 376.0), (282.0, 408.0)] | arrow_rot=5.23599 | 判定=通过
+
+[3] Switch Matrix & Invalid/OOB Tile Guards:
+  - facing.arrow=true, facing.rear_highlight=false (with OOB id=999 skipped)        : arrow_only_ok=True | 判定=通过
+  - facing.arrow=false, facing.rear_highlight=true (with invalid cell 0/-5 skipped) : rear_only_ok=True | 判定=通过
+
+[4] 6 Synthetic Battlefield Composites (using stock boundary_inner.png 122x126 ref 61,63 placeholder):
+  - Generated files : AG08_N6_5_facing_dir_0.png, AG08_N6_5_facing_dir_1.png, AG08_N6_5_facing_dir_2.png, AG08_N6_5_facing_dir_3.png, AG08_N6_5_facing_dir_4.png, AG08_N6_5_facing_dir_5.png
+OVERALL_PATCH_03_UNICORN_VERDICT: 通过
+
+--- [STEP 11_ag09_n1_5_nonempty_1200_unicorn] CMD: python3 tools/unicorn_ag09_n1_5_overlay_nonempty.py ---
+EXIT_CODE: 0
+=== AG09 N1.5.3 & N1.5.4: PATCH 03 1,200 NON-EMPTY-FRAME REGRESSION & LUA 'FACE' WRITER UNICORN LOG ===
+Stock libeuropean-war-6w.so MD5    : 4e44472909398fe43dc3e78858adcd5a
+Patch 03 libeuropean-war-6w.so MD5 : f7c98fc1ba42b0b96949ad5ed74e70d2
+Stock libgreenbox.so MD5 (0-mod)   : a4d433f6c08235c8616e95a50129ce55
+Real Unstubbed Engine Functions    : CEMap::Render slice (0x001b9688..0x001b9698), CLayerOutline::Render (0x001e2d8c),
+                                     CLayerOutline::DrawWedge (0x001e3090), TerritoryColor (0x001bc918),
+                                     CAreaManager::GetAreaById (0x0024aa90), ecSprite::SetZ (0x003cfe68),
+                                     ecSprite::SetColor (0x003d1f2c), gb raw store (0x00109a10)
+GL Submission Leaf Hooks Only      : SetShader (0x1742bc), SetBlendMode (0x173448), SetTexture (0x1735bc),
+                                     RenderTri (0x174cf4), ecSprite::Render (0x3cff2c), ecSprite::RenderEx (0x3d002c)
+
+--- [1] Real /usr/bin/lua5.3 (src/lua/ananke88_facing_overlay.lua:63-98) -> gb 0x00109a10 Bridge Test ---
+  Result : DONE ok=true cnt=4, gb_0x109a10_writes=13, buf_hdr=(0x46414345,cnt=4,flags=3), overlay_draws=4 (1 RenderEx + 3 Render), stock_outline_tris=10
+  判定   : 通过
+
+--- [2] 1,200 Non-Empty-Frame Overlay -> Next-Frame Stock CLayerOutline::Render Differential Regression ---
+  Non-empty frames executed        : 1200 (every frame has count >= 2 and >= 1 active overlay draw)
+  Total Patch-03 overlay draws     : 7726
+  Total next-frame RenderTri calls : 21086 (each comparing bound_tex + 3 vertices x (x, y, z, color, u, v))
+  Stock vs Patch-03 mismatches     : 0
+  Sample Frame Pairs:
+  [FramePair #0001] flags=3, face_items=6, active_overlay_draws=6, next_frame_RenderTri=27, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc338c26, xy0=(390.0,152.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0002] flags=2, face_items=8, active_overlay_draws=6, next_frame_RenderTri=4, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc2640b3, xy0=(336.0,376.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0003] flags=1, face_items=9, active_overlay_draws=7, next_frame_RenderTri=13, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc2640b3, xy0=(174.0,472.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0004] flags=1, face_items=9, active_overlay_draws=4, next_frame_RenderTri=26, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdcb37319, xy0=(390.0,344.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0005] flags=1, face_items=11, active_overlay_draws=6, next_frame_RenderTri=32, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc7333a6, xy0=(174.0,536.0)), stock_vs_patch3_diff=NONE
+  [FramePair #1200] flags=1, face_items=11, active_overlay_draws=7, next_frame_RenderTri=16, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc2640b3, xy0=(444.0,248.0)), stock_vs_patch3_diff=NONE
+  判定                             : 通过
+
+OVERALL_AG09_N1_5_VERDICT: 通过
+
+--- [STEP 12_verify_129_mesh1_roundtrip] CMD: python3 tools/verify_129_mesh1_roundtrip.py ---
+EXIT_CODE: 0
+=== AG05 N13.2: 22 STOCK EW7MESH1 STRUCTURAL PARSE -> RE-SERIALIZE ROUND-TRIP LOG ===
+Source Stock APK: ttzl12.9_stock.apk (sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+Total valid .mesh files in APK: 44 (hidden temp files excluded: 1)
+Total EW7MESH1 files tested: 22
+Exact byte-for-byte & MD5 round-trip matches: 22/22
+
+#   STATUS REL_PATH                                               SIZE_B FRAMES  DUR_MS MAX_TRI  MD5_ORIG                          MD5_REBUILT                       NOTES
+1   PASS   data/ew7_visuals/mesh/Arthur2.mesh                     695692    100    3333     106  10d9eaaf6408c0fc8b6239d521e46cfe  10d9eaaf6408c0fc8b6239d521e46cfe  clean
+2   PASS   data/ew7_visuals/mesh/Attila1.mesh                    1300100    120    4000     160  a20f1ba90034b354d58a0c6dedeb9488  a20f1ba90034b354d58a0c6dedeb9488  clean
+3   PASS   data/ew7_visuals/mesh/Charlemagne2.mesh               1184816    100    3333     186  c1181e43e3b15fef026222db01ac452b  c1181e43e3b15fef026222db01ac452b  clean
+4   PASS   data/ew7_visuals/mesh/Edward the Black Prince1.mesh    1223372    100    3333     183  adf1663b411372493711ba5c6f345e1a  adf1663b411372493711ba5c6f345e1a  clean
+5   PASS   data/ew7_visuals/mesh/Empress Matilda2.mesh          12133108    400   13333     449  c085e030101500875d8bb7d108d25859  c085e030101500875d8bb7d108d25859  clean
+6   PASS   data/ew7_visuals/mesh/Genghis Khan2.mesh              2401796     81    2667     436  3c7ca97083523bada44ca071a5f02473  3c7ca97083523bada44ca071a5f02473  clean
+7   PASS   data/ew7_visuals/mesh/Joan of Arc2.mesh                343860    100    3333      53  3432c74cb56eca3ac72127916fda1643  3432c74cb56eca3ac72127916fda1643  clean
+8   PASS   data/ew7_visuals/mesh/Li Shimin1.mesh                  369428    100    3333      55  18402458035dfe6fdbbdfd0ff542960f  18402458035dfe6fdbbdfd0ff542960f  clean
+9   PASS   data/ew7_visuals/mesh/Mehmed the Conqueror2.mesh     18080692    200    6667    1374  ad3155a700c13f6498bf31dba9843f48  ad3155a700c13f6498bf31dba9843f48  clean
+10  PASS   data/ew7_visuals/mesh/Olga2.mesh                      1768784     81    2667     321  ffd8471d3c70d13b5bd61346925c04de  ffd8471d3c70d13b5bd61346925c04de  clean
+11  PASS   data/ew7_visuals/mesh/Otto I1.mesh                   23740536    200    6667    1762  d534b6fe85eeddf3d4ae178a4ca7d2a8  d534b6fe85eeddf3d4ae178a4ca7d2a8  clean
+12  PASS   data/ew7_visuals/mesh/Richard I2.mesh                 2910860    100    3333     439  92bec9dd0f751da9edbb65e7048dd66b  92bec9dd0f751da9edbb65e7048dd66b  clean
+13  PASS   data/ew7_visuals/mesh/Roger II1.mesh                   570300    100    3333      86  9c4d31c5d5b22f3956a8ba2100864153  9c4d31c5d5b22f3956a8ba2100864153  clean
+14  PASS   data/ew7_visuals/mesh/Saladin2.mesh                    371060    100    3333      64  bc0e6eb05cf6b01b202a0c2b12fdee5d  bc0e6eb05cf6b01b202a0c2b12fdee5d  clean
+15  PASS   data/ew7_visuals/mesh/Su Dingfang1.mesh               2228004    100    3333     332  c0d5d4454331f6155e6623e20f342541  c0d5d4454331f6155e6623e20f342541  clean
+16  PASS   data/ew7_visuals/mesh/William Wallace2.mesh            308228    100    3333      46  285bc68dd1dec86fc1416775b4b84869  285bc68dd1dec86fc1416775b4b84869  clean
+17  PASS   data/ew7_visuals/mesh/WuTianXinXuan1.mesh             2962948    100    3333     440  191593bad6ac24c047d656d6e8e3d010  191593bad6ac24c047d656d6e8e3d010  clean
+18  PASS   data/ew7_visuals/mesh/ZhiTianXinChang1.mesh          17629764    240    8000    1089  55a88d2ab14cf15e8ac7c3048249b2b9  55a88d2ab14cf15e8ac7c3048249b2b9  clean
+19  PASS   data/ew7_visuals/mesh/haiou.mesh                        15188    105    3500       2  fc76fd25b4781bad4fc2641a7111280c  fc76fd25b4781bad4fc2641a7111280c  clean
+20  PASS   data/ew7_visuals/mesh/haitun.mesh                       98020     38    1233      51  cd2c078abf21c816b86a60be3bd212b5  cd2c078abf21c816b86a60be3bd212b5  clean
+21  PASS   data/ew7_visuals/mesh/v718/Charlemagne2.mesh          1171216    100    3333     184  4819c7d48d67d7d843ad322f538eb3b0  4819c7d48d67d7d843ad322f538eb3b0  clean
+22  PASS   data/ew7_visuals/mesh/v718/Edward the Black Prince1.mesh    1155372    100    3333     173  12ca2d699ac651f49bbefe0bd99a4353  12ca2d699ac651f49bbefe0bd99a4353  clean
+
+--- [STEP 13_inline_ananke88_config_verify] CMD: python3 tools/inline_ananke88_config.py --dry-run-verify --config src/lua/ANANKE88_config.lua ---
+EXIT_CODE: 0
+=== AG05 N3.4: ANANKE88_config.lua INLINE & BYTE-IDENTICAL VERIFICATION LOG ===
+Stock gs_greenbox.lua size : 608757 B (md5=aa390b0ec46daf68081a7da1acbebe23, sha256=9764ac83b4f8dc12a20480679ff2eae65a1d88b39001468aa4ed5c375cd473cf)
+Config source              : src/lua/ANANKE88_config.lua
+Config source size         : 5405 B (sha256=8f9795d522473baae6e3f761d8e7b52814f577c824f0e612c011086e8525819a)
+Inlined gs_greenbox.lua    : 614246 B (sha256=80e303a3936a9c945e8d953c7ae57389b8cbd09f8e51ae9196269435bf5dcb43)
+Extracted inline size      : 5405 B (sha256=8f9795d522473baae6e3f761d8e7b52814f577c824f0e612c011086e8525819a)
+Byte-for-byte match (Pass1): True
+Idempotent re-inline(Pass2): True
+Stock 608,757B prefix intact: True
+
+--- Runtime Module Size & Cap Audit Table (12.9 Stock Baseline vs Post-Inline) ---
+MODULE                              STOCK_BYTES  POST_INLINE   HARD_CAP_BYTES   HEADROOM_BYTES
+assets/lua/gs_greenbox.lua               608757       614246          4194304          3580058
+assets/lua/ew6_common_rules.lua           15020        15020            65536            50516
+assets/lua/ew6_ws_engine.lua             120762       120762           131072            10310
+assets/lua/ew6_state.lua                  20920        20920           262143           241223
+assets/lua/ew6_queries.lua                11836        11836           262143           250307
+assets/config/ew6_buff.xml              1048718      1048718          4194303          3145585
+
+OVERALL VERIFICATION: PASS
+
+--- [STEP 14_check_n02_evidence_clean_dir] CMD: python3 tools/check_n02_evidence.py --target . ---
+EXIT_CODE: 0
+=== AG09 N1.2 / N0.2 全包四段式反汇编证据核对报告 ===
+scan_target: .
+stock_ew_so: vendor/engine_baseline_12.9/so/libeuropean-war-6w.so (36404778 B)
+stock_gb_so: vendor/engine_baseline_12.9/so/libgreenbox.so (9257680 B)
+n11_design_cave_bin: build/ag09_n11/n11_menu_hook_cave.bin (720 B)
+
+--- 含四段式证据的文件统计 ---
+  reports/AG08_N1_10_补丁字节对照表.md: checked=600, mismatch=0
+  reports/AG08_N1_4_六方向补证.md: checked=20, mismatch=0
+  reports/AG08_N2_桩函数依据表.csv: checked=109, mismatch=0
+  reports/AG08_N3_2_补扫方案.md: checked=32, mismatch=0
+  reports/AG08_N5_指针标记分析.md: checked=23, mismatch=0
+  reports/AG09_N11_钩子审批单.md: checked=74, mismatch=0
+  reports/AG09_N1_3_提交块0x120副作用分析.md: checked=73, mismatch=0
+  reports/AG09_N1_6_layout覆盖路径.md: checked=28, mismatch=0
+  reports/ag08_evidence/N1_4_179c000_disasm.txt: checked=86, mismatch=0
+  reports/ag08_evidence/N1_5_turnend_disasm.txt: checked=379, mismatch=0
+  reports/ag08_evidence/N1_6_swaparea_ptr_tag_disasm.txt: checked=801, mismatch=0
+  reports/ag08_evidence/N1_8_layout_override_disasm.txt: checked=328, mismatch=0
+  reports/ag09_evidence/N1_1_n11_assembled_cave_listing.txt: checked=161, mismatch=0
+  reports/ag09_evidence/N1_3_commit_0x120_disasm.txt: checked=177, mismatch=0
+  reports/ag09_evidence/N1_5_sprite_and_lua_write_disasm.txt: checked=159, mismatch=0
+  reports/ag09_evidence/N1_6_assets_assets_layout_disasm.txt: checked=124, mismatch=0
+  so_patch/ANANKE88_SOPATCH_01.md: checked=355, mismatch=0
+  so_patch/ANANKE88_SOPATCH_02.md: checked=45, mismatch=0
+  so_patch/ANANKE88_SOPATCH_03.md: checked=256, mismatch=0
+  so_patch/n11_menu_hook_proposal.S: checked=2, mismatch=0
+
+总条数: 3832 (其中设计清单汇编产物核对条数: 162)
+不符条数: 0
+
+=== ALL 14 CLEAN-DIRECTORY STANDALONE REPRODUCTION STEPS PASSED (EXIT_CODE=0) ===

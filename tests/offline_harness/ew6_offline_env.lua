@@ -169,6 +169,8 @@ function M.new(opts)
             terrain = spec.terrain or 0, -- 0=平原, 1=海洋, 9=河流, 11=礁石 (def_terraintype.xml)
             upper_terrain = spec.upper_terrain or 0,
             sea_flag = spec.sea_flag or ((spec.terrain == 1 or spec.terrain == 11) and 1 or 0),
+            valid = (spec.valid ~= nil) and spec.valid or 1,
+            move_cost = (spec.move_cost ~= nil) and spec.move_cost or 12,
             building_type = spec.building_type or 0, -- 3=港口, 6/7/8=要塞, 9=城市
             building_level = spec.building_level or 0,
             building_ptr = 0,
@@ -185,7 +187,7 @@ function M.new(opts)
         write_u32(p, 0x08, a.id) -- ew:0x6f1006c & gs_greenbox.lua:7815 ([area+8] == area_id)
         -- ANANKE88 END
         write_u32(p, 0x00, a.id)
-        write_u32(p, 20, 1)
+        write_u32(p, 20, a.valid)
         write_u8(p, 108, a.sea_flag)
         write_u64(p, 232, 0)
         write_u64(p, 288, a.owner_country)
@@ -635,15 +637,64 @@ function M.new(opts)
         end
         G.Lua_EW6AreaDamage = function() return 0 end
 
-        -- Lua_EW6SwapArea(army, x, mode)：忠实还原 ew:0x1ddf0dc (mode 0/1) 与 ew:0x817c000 (mode 2/3)
+        -- Lua_EW6SwapArea(army, x, mode)：忠实还原 ew:0x1ddf0dc (mode 0/1)、ew:0x817c000 (mode 2/3) 及补丁① (mode 4/5 + bit56 通道)
         G.Lua_EW6SwapArea = function(army_ptr, x_ptr, mode)
-            local u = env.armies[army_ptr]
+            if type(army_ptr) ~= "number" or type(x_ptr) ~= "number" then return 0 end
+            local clean_army = army_ptr & 0x00FFFFFFFFFFFFFF
+            local u = env.armies[clean_army]
             if not u or u.hp < 1 then return 0 end
             local start = env.areas[u.area_ptr]
-            if not start or start.army_ptr ~= army_ptr then return 0 end
+            if not start or start.army_ptr ~= clean_army then return 0 end
+
+            -- ANANKE88 BEGIN: 补丁① 入口分发 (ew:0x08195400..0x0819544c)
+            local eff_mode = mode
+            if mode ~= 4 and mode ~= 5 then
+                if ((x_ptr >> 56) & 0xFF) == 0x01 then
+                    if mode == 2 then eff_mode = 4
+                    elseif mode == 3 then eff_mode = 5 end
+                end
+            end
+            if eff_mode == 4 or eff_mode == 5 then
+                local clean_x = x_ptr & 0x00FFFFFFFFFFFFFF
+                if clean_x < 0x10000 or (clean_x & 7) ~= 0 or clean_x == start.ptr then return 0 end
+                local matched_dest = nil
+                for d = 0, 5 do
+                    local nb_ptr = start.neighbors[d]
+                    if nb_ptr and nb_ptr ~= 0 and (nb_ptr & 0x00FFFFFFFFFFFFFF) == clean_x then
+                        matched_dest = env.areas[nb_ptr & 0x00FFFFFFFFFFFFFF]
+                        break
+                    end
+                end
+                if not matched_dest then return 0 end
+                if matched_dest.map_id == 0 or matched_dest.map_id ~= start.map_id then return 0 end
+                if matched_dest.valid == 0 or matched_dest.sea_flag == 8 then return 0 end
+                if matched_dest.army_ptr ~= 0 then return 0 end
+                if matched_dest.building_ptr ~= 0 or (matched_dest.building_type and matched_dest.building_type ~= 0) then return 0 end
+                if matched_dest.terrain == 11 then return 0 end
+                local cfg = env.cfgs[u.cfg_ptr]
+                local unit_type = cfg and cfg.type or 1
+                if unit_type == 4 or start.sea_flag == 1 then
+                    if matched_dest.terrain ~= 1 or matched_dest.sea_flag ~= 1 then return 0 end
+                else
+                    if matched_dest.terrain == 1 or matched_dest.sea_flag == 1 then return 0 end
+                end
+                if (matched_dest.move_cost or 12) < 0 then return 0 end
+                if eff_mode == 4 then return 1 end
+                -- 模式 5 复用原版模式 3 提交块 (ew:0x0817c2d8..0x0817c384)
+                start.army_ptr = 0; write_u64(start.ptr, 296, 0); write_u32(start.ptr, 304, 0)
+                if start.building_ptr == 0 then
+                    start.owner_country = 0; write_u64(start.ptr, 288, 0)
+                end
+                matched_dest.army_ptr = clean_army; matched_dest.owner_country = u.country_ptr
+                write_u64(matched_dest.ptr, 296, clean_army); write_u32(matched_dest.ptr, 304, 1); write_u64(matched_dest.ptr, 288, u.country_ptr)
+                u.area_ptr = matched_dest.ptr; write_u64(clean_army, 208, matched_dest.ptr)
+                return 1
+            end
+            -- ANANKE88 END
+
             if mode == 0 or mode == 1 then
                 local u2 = env.armies[x_ptr]
-                if not u2 or u2.hp < 1 or army_ptr == x_ptr then return 0 end
+                if not u2 or u2.hp < 1 or clean_army == x_ptr then return 0 end
                 local a2 = env.areas[u2.area_ptr]
                 if not a2 or a2.army_ptr ~= x_ptr then return 0 end
                 if start.building_ptr ~= 0 or a2.building_ptr ~= 0 then return 0 end
@@ -652,10 +703,10 @@ function M.new(opts)
                     local c1, c2 = env.countries[u.country_ptr], env.countries[u2.country_ptr]
                     return (c1 and c2 and c1.team == c2.team) and 1 or 2
                 end
-                start.army_ptr, a2.army_ptr = x_ptr, army_ptr
+                start.army_ptr, a2.army_ptr = x_ptr, clean_army
                 u.area_ptr, u2.area_ptr = a2.ptr, start.ptr
-                write_u64(start.ptr, 296, x_ptr); write_u64(a2.ptr, 296, army_ptr)
-                write_u64(army_ptr, 208, a2.ptr); write_u64(x_ptr, 208, start.ptr)
+                write_u64(start.ptr, 296, x_ptr); write_u64(a2.ptr, 296, clean_army)
+                write_u64(clean_army, 208, a2.ptr); write_u64(x_ptr, 208, start.ptr)
                 return 1
             elseif mode == 2 or mode == 3 then
                 local dest = env.areas[x_ptr]
@@ -675,9 +726,12 @@ function M.new(opts)
                 if not matched then return 0 end
                 if mode == 2 then return 1 end
                 start.army_ptr = 0; write_u64(start.ptr, 296, 0); write_u32(start.ptr, 304, 0)
-                dest.army_ptr = army_ptr; dest.owner_country = u.country_ptr
-                write_u64(dest.ptr, 296, army_ptr); write_u32(dest.ptr, 304, 1); write_u64(dest.ptr, 288, u.country_ptr)
-                u.area_ptr = dest.ptr; write_u64(army_ptr, 208, dest.ptr)
+                if start.building_ptr == 0 then
+                    start.owner_country = 0; write_u64(start.ptr, 288, 0)
+                end
+                dest.army_ptr = clean_army; dest.owner_country = u.country_ptr
+                write_u64(dest.ptr, 296, clean_army); write_u32(dest.ptr, 304, 1); write_u64(dest.ptr, 288, u.country_ptr)
+                u.area_ptr = dest.ptr; write_u64(clean_army, 208, dest.ptr)
                 return 1
             end
             return 0

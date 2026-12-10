@@ -1,0 +1,14 @@
+=== ANANKE SECRET & KEY-FILE SCAN REPORT ===
+Scopes: worktree, pages(docs/), git_history(--all), github_releases(NikoNong/ananke), tmp_and_shell_history
+PasswordCategoriesLoaded: CLASS1_OLD_KS_PASS, CLASS1_NEW_KS_PASS, CLASS2_OLD_ZIP_PASS, CLASS3_OLD_P12_PASS
+FilesOrBlobsScanned: 8429
+ArchivesUnpacked: 15
+KeyFileHitsCount: 0
+PasswordHitLocationsCount: 0
+PasswordTotalOccurrences: 0
+
+--- Key File Hits ---
+(none)
+
+--- Password Hits (scope | path_or_commit | category | count) ---
+(none)

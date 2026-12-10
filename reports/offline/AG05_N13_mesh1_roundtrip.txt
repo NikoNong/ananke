@@ -1,0 +1,29 @@
+=== AG05 N13.2: 22 STOCK EW7MESH1 STRUCTURAL PARSE -> RE-SERIALIZE ROUND-TRIP LOG ===
+Source Stock APK: ttzl12.9_stock.apk (sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+Total valid .mesh files in APK: 44 (hidden temp files excluded: 1)
+Total EW7MESH1 files tested: 22
+Exact byte-for-byte & MD5 round-trip matches: 22/22
+
+#   STATUS REL_PATH                                               SIZE_B FRAMES  DUR_MS MAX_TRI  MD5_ORIG                          MD5_REBUILT                       NOTES
+1   PASS   data/ew7_visuals/mesh/Arthur2.mesh                     695692    100    3333     106  10d9eaaf6408c0fc8b6239d521e46cfe  10d9eaaf6408c0fc8b6239d521e46cfe  clean
+2   PASS   data/ew7_visuals/mesh/Attila1.mesh                    1300100    120    4000     160  a20f1ba90034b354d58a0c6dedeb9488  a20f1ba90034b354d58a0c6dedeb9488  clean
+3   PASS   data/ew7_visuals/mesh/Charlemagne2.mesh               1184816    100    3333     186  c1181e43e3b15fef026222db01ac452b  c1181e43e3b15fef026222db01ac452b  clean
+4   PASS   data/ew7_visuals/mesh/Edward the Black Prince1.mesh    1223372    100    3333     183  adf1663b411372493711ba5c6f345e1a  adf1663b411372493711ba5c6f345e1a  clean
+5   PASS   data/ew7_visuals/mesh/Empress Matilda2.mesh          12133108    400   13333     449  c085e030101500875d8bb7d108d25859  c085e030101500875d8bb7d108d25859  clean
+6   PASS   data/ew7_visuals/mesh/Genghis Khan2.mesh              2401796     81    2667     436  3c7ca97083523bada44ca071a5f02473  3c7ca97083523bada44ca071a5f02473  clean
+7   PASS   data/ew7_visuals/mesh/Joan of Arc2.mesh                343860    100    3333      53  3432c74cb56eca3ac72127916fda1643  3432c74cb56eca3ac72127916fda1643  clean
+8   PASS   data/ew7_visuals/mesh/Li Shimin1.mesh                  369428    100    3333      55  18402458035dfe6fdbbdfd0ff542960f  18402458035dfe6fdbbdfd0ff542960f  clean
+9   PASS   data/ew7_visuals/mesh/Mehmed the Conqueror2.mesh     18080692    200    6667    1374  ad3155a700c13f6498bf31dba9843f48  ad3155a700c13f6498bf31dba9843f48  clean
+10  PASS   data/ew7_visuals/mesh/Olga2.mesh                      1768784     81    2667     321  ffd8471d3c70d13b5bd61346925c04de  ffd8471d3c70d13b5bd61346925c04de  clean
+11  PASS   data/ew7_visuals/mesh/Otto I1.mesh                   23740536    200    6667    1762  d534b6fe85eeddf3d4ae178a4ca7d2a8  d534b6fe85eeddf3d4ae178a4ca7d2a8  clean
+12  PASS   data/ew7_visuals/mesh/Richard I2.mesh                 2910860    100    3333     439  92bec9dd0f751da9edbb65e7048dd66b  92bec9dd0f751da9edbb65e7048dd66b  clean
+13  PASS   data/ew7_visuals/mesh/Roger II1.mesh                   570300    100    3333      86  9c4d31c5d5b22f3956a8ba2100864153  9c4d31c5d5b22f3956a8ba2100864153  clean
+14  PASS   data/ew7_visuals/mesh/Saladin2.mesh                    371060    100    3333      64  bc0e6eb05cf6b01b202a0c2b12fdee5d  bc0e6eb05cf6b01b202a0c2b12fdee5d  clean
+15  PASS   data/ew7_visuals/mesh/Su Dingfang1.mesh               2228004    100    3333     332  c0d5d4454331f6155e6623e20f342541  c0d5d4454331f6155e6623e20f342541  clean
+16  PASS   data/ew7_visuals/mesh/William Wallace2.mesh            308228    100    3333      46  285bc68dd1dec86fc1416775b4b84869  285bc68dd1dec86fc1416775b4b84869  clean
+17  PASS   data/ew7_visuals/mesh/WuTianXinXuan1.mesh             2962948    100    3333     440  191593bad6ac24c047d656d6e8e3d010  191593bad6ac24c047d656d6e8e3d010  clean
+18  PASS   data/ew7_visuals/mesh/ZhiTianXinChang1.mesh          17629764    240    8000    1089  55a88d2ab14cf15e8ac7c3048249b2b9  55a88d2ab14cf15e8ac7c3048249b2b9  clean
+19  PASS   data/ew7_visuals/mesh/haiou.mesh                        15188    105    3500       2  fc76fd25b4781bad4fc2641a7111280c  fc76fd25b4781bad4fc2641a7111280c  clean
+20  PASS   data/ew7_visuals/mesh/haitun.mesh                       98020     38    1233      51  cd2c078abf21c816b86a60be3bd212b5  cd2c078abf21c816b86a60be3bd212b5  clean
+21  PASS   data/ew7_visuals/mesh/v718/Charlemagne2.mesh          1171216    100    3333     184  4819c7d48d67d7d843ad322f538eb3b0  4819c7d48d67d7d843ad322f538eb3b0  clean
+22  PASS   data/ew7_visuals/mesh/v718/Edward the Black Prince1.mesh    1155372    100    3333     173  12ca2d699ac651f49bbefe0bd99a4353  12ca2d699ac651f49bbefe0bd99a4353  clean

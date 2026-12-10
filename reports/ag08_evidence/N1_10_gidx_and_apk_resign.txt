@@ -1,17 +1,37 @@
-=== AG08 N1.10 & 工单 05 N4.3: runtime.gidx REGENERATION, ED25519 VERIFY & 12.9 APK RE-SIGN LOG ===
+=== AG08 N1.10 / AG09 N1.4.3 & 工单 05 N4.3: runtime.gidx REGENERATION, ED25519 VERIFY & 12.9 APK RE-SIGN LOG ===
 Stock 12.9 APK                        : vendor/stock/ttzl12.9_stock.apk
 Patched combined_123 .so MD5          : e4b1faa6f1215d165d278937d85bb929
 
---- [1] runtime.gidx Entry Before vs After (lib/arm64-v8a/libeuropean-war-6w.so) ---
-BEFORE : index=21836, path=lib/arm64-v8a/libeuropean-war-6w.so, flags=4, size=36404778, blake2b256=92c85cb9375e98f18cc09ac42abfd58c93ea5ceb8e8680e44a2f0422c3ef1629
-AFTER  : index=21836, path=lib/arm64-v8a/libeuropean-war-6w.so, flags=4, size=36404778, blake2b256=6f3b47030dca482c34653f390ab3bed2bde996061b3643bd83a937d716a828d9
+--- [1] Expanded `replaced=4` APK Entries: Before/After MD5 & runtime.gidx Entries (AG09 N1.4.3) ---
+Replaced #1: lib/arm64-v8a/libeuropean-war-6w.so
+  Before size / MD5 : 36404778 bytes / 4e44472909398fe43dc3e78858adcd5a
+  After  size / MD5 : 36404778 bytes / e4b1faa6f1215d165d278937d85bb929
+  Before gidx entry : index=21836, path=lib/arm64-v8a/libeuropean-war-6w.so, flags=4, size=36404778, blake2b256=92c85cb9375e98f18cc09ac42abfd58c93ea5ceb8e8680e44a2f0422c3ef1629
+  After  gidx entry : index=21836, path=lib/arm64-v8a/libeuropean-war-6w.so, flags=4, size=36404778, blake2b256=6f3b47030dca482c34653f390ab3bed2bde996061b3643bd83a937d716a828d9
+Replaced #2: lib/arm64-v8a/libew6guard.so
+  Before size / MD5 : 560112 bytes / 074ab3f24ea6400b550f7f4619e5141e
+  After  size / MD5 : 594080 bytes / cf657fb6e5c4454da9f9d1a825c40a14
+  Before gidx entry : index=21838, path=lib/arm64-v8a/libew6guard.so, flags=4, size=560112, blake2b256=c30755b33442855974a05fb0603e0877085a802f21fc45e5626e22ad70501b4e
+  After  gidx entry : index=21838, path=lib/arm64-v8a/libew6guard.so, flags=4, size=594080, blake2b256=a0bf8c6e6cd3e730a61c05787c313f9e1161d3e158780e7102f8ccee8977392f
+Replaced #3: assets/unit_while.bin
+  Before size / MD5 : 136 bytes / 18cb4fe9150021dba9862d493b7f50d0
+  After  size / MD5 : 136 bytes / 5a9ed6f9f654d3aebddfe9606e4d35c8
+  Before gidx entry : index=21132, path=assets/unit_while.bin, flags=2, size=136, blake2b256=50f0664f53e7b7c2103f245f7171710ddb8833f44a6907ec68472a31f6e1c1c0
+  After  gidx entry : index=21132, path=assets/unit_while.bin, flags=2, size=136, blake2b256=84c8bb1139c5e917f540bae3adbefa594fc4305bd0af98e0c26097f3a02b045e
+Replaced #4: assets/ew6guard/runtime.gidx
+  Before size / MD5 : 1756001 bytes / 4d247262a29da7b2b300eacfceca3dc9
+  After  size / MD5 : 1756001 bytes / 465aba632650d2520634aca28d45dd6e
+  Before gidx entry : NOT_IN_GIDX (self-manifest table assets/ew6guard/runtime.gidx; verified by trailing 64-byte Ed25519 signature)
+  After  gidx entry : NOT_IN_GIDX (self-manifest table assets/ew6guard/runtime.gidx; verified by trailing 64-byte Ed25519 signature)
 Ed25519 Signature Verification        : OK (runtime.gidx size=1756001 bytes, entries=22407)
 
---- [2] 16KB Zipalign & APK Re-Sign Verification ---
+--- [2] 16KB Zipalign, Patch-02 2048 Pairing Gate & APK Re-Sign Verification ---
 Repack summary                        : copied=22404, replaced=4, stripped_old_meta=3
 zipalign -c -P 16 4                   : OK
 Signed APK size                       : 2662251294 bytes
 Signed APK SHA-256                    : 1bcc1172d4da5393765618749dbd3236ff04e1d2ef6d561025f320641d1899df
+Patch-02 + 1024 houses.png gate check : REJECTED as required (FATAL [AG09 N1.4.2]: Patch-02 libeuropean-war-6w.so (UV=1/2048 at file_off 0x0191d4ec) MUST NOT be packaged with 1024x1024 houses.png (expected 2048x2048)!)
+Patch-02 + 2048 houses.png gate check : ACCEPTED (2048x2048, md5=1929d4ad25a2279c0896a6ddcb0a5519)
 
 --- [3] apksigner verify --verbose --print-certs ---
 Verifies

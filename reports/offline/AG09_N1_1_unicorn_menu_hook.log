@@ -1,0 +1,39 @@
+# AG09 N1.1 Unicorn Real-.so Main-Menu Detection Chain & Hook Verification Log
+disk_stock_so_md5_before_and_after = 4e44472909398fe43dc3e78858adcd5a (UNMODIFIED)
+internal_so_functions_executed_directly (0 internal stubs):
+  - 0x00368a88 CVarMap::CVarMap + 0x00368d00 CVarMap::AddVar + 0x001ddc9c->0x00369684 CGameApp::GetIntVar
+  - 0x001eacd8 CSceneManager::CSceneManager + 0x001ebffc vector<SceneCmd>::push_back + 0x001eaf6c CSceneManager::Update + 0x001ebd14 CSceneManager::GetActiveScene
+  - 0x00251f84 CSceneMain::CSceneMain (vtable 0x008c2cc8) + 0x001e5448 CScene::CScene (vtable 0x008c0ec8)
+  - 0x002e4dec CControl::Init + 0x002e4e94 CControl::AddChild + 0x002e5c1c CControl::SetVisible + 0x002e51c4->0x07280c94->0x07c73220->0x01f42000 CControl::GetChildByName
+  - 0x0016d904 ecGraphicsGL::ecGraphicsGL (vtable 0x008bf818) + 0x0016e070 ecGraphicsGL::BeginFrame + 0x0016e2e4->0x01e9c6b8 ecGraphicsGL::ApplyBlendMode
+  - 0x00300a00 cocos2d::JniHelper::getStaticMethodInfo (calls 0x0030066c getEnv & 0x0016b514 CallObjectMethod) + 0x002ca93c _JNIEnv::CallStaticVoidMethod
+external_import_stubs_only (symbol -> call_count):
+  [EXTERNAL_STUB] .rela.plt::dlopen: calls=1
+  [EXTERNAL_STUB] .rela.plt::dlsym: calls=2
+  [EXTERNAL_STUB] .rela.plt::free: calls=1
+  [EXTERNAL_STUB] .rela.plt::glBlendFunc: calls=3
+  [EXTERNAL_STUB] .rela.plt::glClear: calls=8
+  [EXTERNAL_STUB] .rela.plt::glClearColor: calls=3
+  [EXTERNAL_STUB] .rela.plt::malloc: calls=14
+  [EXTERNAL_STUB] .rela.plt::memcmp: calls=9
+  [EXTERNAL_STUB] .rela.plt::memcpy: calls=2
+  [EXTERNAL_STUB] .rela.plt::memmove: calls=8
+  [EXTERNAL_STUB] .rela.plt::pthread_getspecific: calls=8
+  [EXTERNAL_STUB] .rela.plt::strcpy: calls=2
+  [EXTERNAL_STUB] .rela.plt::strlen: calls=18
+  [EXTERNAL_STUB] ART_JNIEnv::CallObjectMethodV (JNINativeInterface+0x118): calls=4
+  [EXTERNAL_STUB] ART_JNIEnv::CallStaticVoidMethodV (JNINativeInterface+0x470): calls=4
+  [EXTERNAL_STUB] ART_JNIEnv::DeleteLocalRef (JNINativeInterface+0xb8): calls=8
+  [EXTERNAL_STUB] ART_JNIEnv::GetStaticMethodID (JNINativeInterface+0x388): calls=4
+  [EXTERNAL_STUB] ART_JNIEnv::NewStringUTF (JNINativeInterface+0x538): calls=4
+  [EXTERNAL_STUB] libGLESv2.so::glBlendFuncSeparate (dlsym return): calls=2
+[Path A1] 钩子1：非主菜单 CScene 位于栈顶 | regs_restored=True | events=[('glClear', '0x4000'), ('JNI::loadClass', 'com/easytech/lib/ecNative'), ('JNI::GetStaticMethodID', 'onMainMenuVideoState', '(III)V'), ('JNI::CallStaticVoidMethodV', 0, 2, 104), ('JNI::DeleteLocalRef', '0xcafe0001')]
+[Path B1] 钩子2：非主菜单 mode=2 回落原版 glBlendFunc | regs_restored=True | events=[('glBlendFunc', '0x302', '0x303')]
+[Path A2] 钩子1：进入纯主菜单 CSceneMain (form_main 可见) | regs_restored=True | events=[('glClear', '0x4000'), ('glClearColor', (0.0, 0.0, 0.0, 0.0)), ('glClear', '0x4000'), ('JNI::loadClass', 'com/easytech/lib/ecNative'), ('JNI::GetStaticMethodID', 'onMainMenuVideoState', '(III)V'), ('JNI::CallStaticVoidMethodV', 1, 2, 104), ('JNI::DeleteLocalRef', '0xcafe0001')]
+[Path A3] 钩子1：主菜单连续稳态帧（0 次 JNI 调用） | regs_restored=True | events=[('glClear', '0x4000'), ('glClearColor', (0.0, 0.0, 0.0, 0.0)), ('glClear', '0x4000')]
+[Path B2] 钩子2：主菜单 mode=2 懒解析并调 glBlendFuncSeparate | regs_restored=True | events=[('dlsym', 0, 'glBlendFuncSeparate'), ('glBlendFuncSeparate', '0x302', '0x303', '0x1', '0x303')]
+[Path B3] 钩子2：主菜单 mode=1 加法光晕命中缓存调 glBlendFuncSeparate | regs_restored=True | events=[('glBlendFuncSeparate', '0x302', '0x1', '0x0', '0x1')]
+[Path B4] 钩子2：主菜单 mode=5 非 1/2 走原版路径 | regs_restored=True | events=[('glBlendFunc', '0x1', '0x303')]
+[Path A4] 钩子1：CControl::SetVisible(lg_panel, 1) 后识别离开纯主菜单 | regs_restored=True | events=[('glClear', '0x4000'), ('JNI::loadClass', 'com/easytech/lib/ecNative'), ('JNI::GetStaticMethodID', 'onMainMenuVideoState', '(III)V'), ('JNI::CallStaticVoidMethodV', 0, 2, 104), ('JNI::DeleteLocalRef', '0xcafe0001')]
+[Path B5] 钩子2：dlsym+dlopen 返回 NULL 时置 init_state=-1 回落原版 glBlendFunc | regs_restored=True | events=[('dlsym', 0, 'glBlendFuncSeparate'), ('dlopen', 'libGLESv2.so', 2), ('glBlendFunc', '0x302', '0x303')]
+ALL_9_PATHS_PASSED = True | disk_stock_so_untouched = True (4e44472909398fe43dc3e78858adcd5a)

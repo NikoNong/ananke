@@ -1,0 +1,20 @@
+=== N5 Case 19: 起点有非城防附属建筑([src+0xe8]!=0, type=1)推开后保留起点[src+0x120]归属 ===
+Expected Return (Mode 4 / Mode 5): 1 / 1
+Actual Return   (Mode 4 / Mode 5): 1 / 1
+Before State:
+  srcArea (+0x128/+0x130): 0xb400000060001e80 / 1
+  srcArea (+0x120/+0xe8) : 0xb400000060001300 / 0x0000000060001b80
+  dstArea (+0x128/+0x130): 0x0000000000000000 / 0
+  dstArea (+0x120/+0xe8) : 0x0000000000000000 / 0x0000000000000000
+  army+0xd0              : 0xb400000060001900
+  army+0xf8/+0xfc (float): (100.0, 100.0)
+  army+0x4c(mov)/+0xf0   : 14 / 1
+After Mode 5 State:
+  srcArea (+0x128/+0x130): 0x0000000000000000 / 0
+  srcArea (+0x120/+0xe8) : 0xb400000060001300 / 0x0000000060001b80
+  dstArea (+0x128/+0x130): 0xb400000060001e80 / 1
+  dstArea (+0x120/+0xe8) : 0xb400000060001300 / 0x0000000000000000
+  army+0xd0              : 0xb400000060001c80
+  army+0xf8/+0xfc (float): (160.0, 100.0)
+  army+0x4c(mov)/+0xf0   : 14 / 1
+判定: 通过

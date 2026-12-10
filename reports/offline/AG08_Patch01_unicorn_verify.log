@@ -110,26 +110,96 @@ Patch 01 Hook & Cave             : vaddr 0x0817c000 -> cave vaddr 0x08195400 (68
   实际值: 总例数=1200, 不一致数=0, canCaracole 正向通过例=92, 模式 0/1 换位正向通过例=85
   判定  : 通过
 
---- [Part 4] Lua 层击退/撞击边界规则与 knockback.enabled 开关验证（直连 Unicorn 补丁①桥接） ---
-[L1] 平原近战命中未受阻 -> 推开 1 格、不撞击、不改朝向、不触发追击
-  预期值: pushed=True, slammed=False, facing_dir=4, pursuit_triggered=False
-  实际值: {'pushed': True, 'slammed': False, 'slam_dmg': 0, 'morale_delta': 0, 'pursuit_triggered': False, 'facing_dir': 4}
+--- [Part 3B] 提交块 +0x120 (m_pCountry) 与 +0xe8 (m_pBuilding) 原版 Mode 3 vs 补丁① Mode 5 对照验证（AG09 N1.3.2） ---
+[C19] 原版 Mode 3 vs 补丁① Mode 5 在 [src+0xe8]==0 与 [src+0xe8]!=0 下的 +0x120 副作用一致性
+  预期值: 无建筑空地离开均调 0x1fdb8c 清零 src+0x120 并登记 dst+0x120；有建筑格离开均跳过 0x1fdb8c 保留 src+0x120；事件序列与原版 Mode 3 一致
+  实际值: open(m3_src120=0xb400000060001300->0x0000000000000000, m5_src120=0xb400000060001300->0x0000000000000000, ev=['RemoveAreaFromCountry', 'SetAreaCountry', 'RefreshArmyVisual', 'RefreshMapBorder', 'RefreshMapBorder']); bldg(m3_src120->0xb400000060001300, m5_src120->0xb400000060001300, ev=['SetAreaCountry', 'RefreshArmyVisual', 'RefreshMapBorder', 'RefreshMapBorder'])
   判定  : 通过
-[L2] 被挡才撞 -> 触发额外伤害与扣士气，且撞击不触发追击
-  预期值: pushed=False, slammed=True, slam_dmg=20, morale_delta=-1, pursuit_triggered=False
-  实际值: {'pushed': False, 'slammed': True, 'slam_dmg': 20, 'morale_delta': -1, 'pursuit_triggered': False, 'facing_dir': 4}
+
+--- [Part 4] 真实 /usr/bin/lua5.3 执行 src/lua/ananke88_knockback.lua 直连 Unicorn 补丁①桥接验证（AG09 N1.3.1） ---
+[L1] 平原近战命中未受阻 -> 推开 1 格、同步 Refuge40、朝向不变、不触发追击 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=4->4, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
   判定  : 通过
-[L3] 目标站在城市(9)/要塞(6)/港口(3)上 -> 不推也不撞
-  预期值: city=(False,False), fort=(False,False), port=(False,False)
-  实际值: city=(False,False), fort=(False,False), port=(False,False)
+[L2] 背后礁石阻挡 -> 被挡改撞击（1000+20 提交伤害、扣士气 -1、朝向不变、不触发追击） (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=4->4, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
   判定  : 通过
-[L4] 免疫目标（即使背后被挡）-> 连撞击也不吃
-  预期值: pushed=False, slammed=False, slam_dmg=0
-  实际值: {'pushed': False, 'slammed': False, 'slam_dmg': 0, 'morale_delta': 0, 'pursuit_triggered': False, 'facing_dir': 4}
+[L3a] 目标站在城市(9)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
   判定  : 通过
-[L5] 配置开关 knockback.enabled = false -> 既不推也不撞
-  预期值: pushed=False, slammed=False
-  实际值: {'pushed': False, 'slammed': False, 'slam_dmg': 0, 'morale_delta': 0, 'pursuit_triggered': False, 'facing_dir': 4}
+[L3b] 目标站在要塞(6)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L3c] 目标站在大型要塞(7)/海岸要塞(8)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L3d] 目标站在港口(3)上 -> 不推也不撞 (src/lua/ananke88_knockback.lua:288)
+  预期值: pushed=false, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=standing_building_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L4] 免疫目标（26108 knockback_immune88，即使背后被挡）-> 连撞击也不吃 (src/lua/ananke88_knockback.lua:296)
+  预期值: pushed=false, slammed=false, facing不变(3), pursuit=false, offline_parity=true
+  实际值: outcome=immune_skip, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=3->3, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L5] 配置开关 knockback.enabled = false -> 既不推也不撞 (src/lua/ananke88_knockback.lua:237)
+  预期值: pushed=false, slammed=false, facing不变(5), pursuit=false, offline_parity=true
+  实际值: outcome=disabled, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=5->5, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L6] 六向推开+朝向保持 dir=0 (N)，守方原朝向=5 推后仍为 5 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(5), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=5->5, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L7] 六向推开+朝向保持 dir=1 (NE)，守方原朝向=4 推后仍为 4 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=4->4, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L8] 六向推开+朝向保持 dir=2 (SE)，守方原朝向=3 推后仍为 3 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(3), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=3->3, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L9] 六向推开+朝向保持 dir=3 (S)，守方原朝向=2 推后仍为 2 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=2->2, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L10] 六向推开+朝向保持 dir=4 (SW)，守方原朝向=1 推后仍为 1 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(1), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=1->1, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L11] 六向推开+朝向保持 dir=5 (NW)，守方原朝向=0 推后仍为 0 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(0), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=0->0, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L12] 地图边缘无邻格 ([def+32+dir*8]==0) -> 被挡改撞击 (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(3), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=3->3, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L13] 目的格已有其他单位占格 -> mode4=0 被挡改撞击（挡路单位不受伤） (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(1), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=1->1, src_120=0xb400000060001500->0xb400000060001500, dst_120=0xb400000060001500->0xb400000060001500, parity=true
+  判定  : 通过
+[L14] 陆军被推向海岸海格 (terrain=1, sea=1) -> mode4=0 被挡改撞击 (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(2), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=2->2, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L15] 陆军被推向河流格 (terrain=9, sea=0) -> mode4=1, mode5=1 正常推入河流 (src/lua/ananke88_knockback.lua:131)
+  预期值: pushed=true, slammed=false, facing不变(0), pursuit=false, offline_parity=true
+  实际值: outcome=pushed, m4=1, m5=1, chg=nil, slam_dmg=0, morale=0, facing=0->0, src_120=0xb400000060001500->0x0000000000000000, dst_120=0x0000000000000000->0xb400000060001500, parity=true
+  判定  : 通过
+[L16] 目的格有城市建筑 (dest_bldg=9) -> mode4=0 被挡改撞击 (src/lua/ananke88_knockback.lua:362)
+  预期值: pushed=false, slammed=true, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=slammed, m4=0, m5=nil, chg=21, slam_dmg=20, morale=-1, facing=4->4, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L17] 反击阶段 (is_counter=true) -> 不触发击退也不触发撞击 (src/lua/ananke88_knockback.lua:244)
+  预期值: pushed=false, slammed=false, facing不变(4), pursuit=false, offline_parity=true
+  实际值: outcome=not_active_melee, m4=nil, m5=nil, chg=nil, slam_dmg=0, morale=0, facing=4->4, src_120=0xb400000060001500->0xb400000060001500, dst_120=0x0000000000000000->0x0000000000000000, parity=true
+  判定  : 通过
+[L18_GATE] Lua 包装层仅接受 Lua_EW6ReadPointer (gb 0x00348800) 返回指针的门禁与 3 组反例
+  预期值: 3 组非 ReadPointer 来源指针全部在 Lua 层拒绝返回 0；ReadPointer 返回指针正常进 .so 返回 1
+  实际值: r1=0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121; r2=0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121; r3=0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121; r4=1:OK@src/lua/ananke88_knockback.lua:131
   判定  : 通过
 
 OVERALL_PATCH01_UNICORN_VERDICT: 通过

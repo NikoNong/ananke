@@ -1,0 +1,30 @@
+=== AG09 N1.2 / N0.2 全包四段式反汇编证据核对报告 ===
+scan_target: /home/antigravity/build/ag09_pkg_stage
+stock_ew_so: vendor/engine_baseline_12.9/so/libeuropean-war-6w.so (36404778 B)
+stock_gb_so: vendor/engine_baseline_12.9/so/libgreenbox.so (9257680 B)
+n11_design_cave_bin: build/ag09_n11/n11_menu_hook_cave.bin (720 B)
+
+--- 含四段式证据的文件统计 ---
+  reports/AG08_N1_10_补丁字节对照表.md: checked=600, mismatch=0
+  reports/AG08_N1_4_六方向补证.md: checked=20, mismatch=0
+  reports/AG08_N2_桩函数依据表.csv: checked=109, mismatch=0
+  reports/AG08_N3_2_补扫方案.md: checked=32, mismatch=0
+  reports/AG08_N5_指针标记分析.md: checked=23, mismatch=0
+  reports/AG09_N11_钩子审批单.md: checked=74, mismatch=0
+  reports/AG09_N1_3_提交块0x120副作用分析.md: checked=73, mismatch=0
+  reports/AG09_N1_6_layout覆盖路径.md: checked=28, mismatch=0
+  reports/ag08_evidence/N1_4_179c000_disasm.txt: checked=86, mismatch=0
+  reports/ag08_evidence/N1_5_turnend_disasm.txt: checked=379, mismatch=0
+  reports/ag08_evidence/N1_6_swaparea_ptr_tag_disasm.txt: checked=801, mismatch=0
+  reports/ag08_evidence/N1_8_layout_override_disasm.txt: checked=328, mismatch=0
+  reports/ag09_evidence/N1_1_n11_assembled_cave_listing.txt: checked=161, mismatch=0
+  reports/ag09_evidence/N1_3_commit_0x120_disasm.txt: checked=177, mismatch=0
+  reports/ag09_evidence/N1_5_sprite_and_lua_write_disasm.txt: checked=159, mismatch=0
+  reports/ag09_evidence/N1_6_assets_assets_layout_disasm.txt: checked=124, mismatch=0
+  so_patch/ANANKE88_SOPATCH_01.md: checked=355, mismatch=0
+  so_patch/ANANKE88_SOPATCH_02.md: checked=45, mismatch=0
+  so_patch/ANANKE88_SOPATCH_03.md: checked=256, mismatch=0
+  so_patch/n11_menu_hook_proposal.S: checked=2, mismatch=0
+
+总条数: 3832 (其中设计清单汇编产物核对条数: 162)
+不符条数: 0

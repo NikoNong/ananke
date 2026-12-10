@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<Excerpts>
+  <!-- Key AG04/AG05 Forms & Nodes Extracted from Canonical 12.9 layout.xml (5,802,482 B, sha256=7ee9ac3bf2c9bf73669d28a844796d05f77eb52077410fd913f950ecb50bc8e9) -->
+  <Form id="form_loading" unsafemargin="1,0,1,0">
+    <Image id="img_title" margin="0,30,0,0" halign="center" scale="0.5"/>
+    <GroupBox backimage="bg_loading.png" margin="200,0,200,0" height="226" width="1100" halign="center" valign="center" drawmode="extend">
+      <GroupBox backimage="" margin="-200,0" height="2400" width="1000" halign="left" valign="center" drawmode="extend">
+        <Image id="img_general_random" image="" width="2400" height="1000" halign="center" valign="center" drawmode="stretch"/>
+      </GroupBox>
+      <GroupBox margin="390,20,80,20" height="186" width="630" halign="right" valign="center" drawmode="hextend">
+        <Label id="lbl_general_name" vtextalign="top" margin="0,0" height="40" font="font_text_4" htextalign="left" color="229,220,187,255"/>
+        <Label id="lbl_general_dsc" color="229,220,187,255" width="630" margin="0,60" vtextalign="top" htextalign="left" font="font_text_2" breakwords="true" adaptive="true"/>
+      </GroupBox>
+    </GroupBox>
+    <Image margin="200,0,200,64" halign="center" valign="bottom" image="line_loading.png" drawmode="hextend"/>
+    <Label id="lbl_tips" unsafemargin="0,0,0,1" height="90" width="700" color="229,220,187,255" margin="200,0,200,72" halign="center" valign="bottom" htextalign="center" vtextalign="top" font="font_text_2" breakwords="true" adaptive="true"/>
+    <Label id="lbl_loading" margin="0,0,0,168" halign="center" valign="bottom" width="128" height="24" htextalign="center" font="font_text_3" color="229,220,187,255" visible="true" breakwords="true" text="LOADING..."/>
+    <Label id="lbl_custom_tips" color="229,220,187,255" width="400" margin="0,0,0,198" vtextalign="top" htextalign="left" font="font_text_2" breakwords="true" height="80" text="custom_tips_random"/>
+    <Image id="img_loading" margin="0,0,0,100" halign="center" valign="bottom" color="189,189,189,255" texture=""/>
+  </Form>
+  <Form id="form_android_login">
+    <Image id="img_background" margin="0,0,0,0" halign="center" drawmode="stretch" texture="image/tex_mainbg.png">
+      <Animation id="anim_mainui" margin="0" halign="center" valign="center" res="anim_mainui" animvec="anim_mainui" play="true" loop="true"/>
+    </Image>
+    <Image texture="image/tex_title_hd_cn.png" margin="40,18,0,0"/>
+    <GroupBox id="official_login" height="44" halign="center" valign="bottom" margin="70,0,70,140" visible="true">
+      <Button id="btn_qq_login" width="230" height="62" drawmode="extend" normalimage="btn_bg_right.png" halign="center" valign="bottom" margin="-300,0,0,28">
+        <Image image="icon_qq.png" margin="20,0" valign="center"/>
+        <Label id="lbl_ok" color="218,214,195,255" halign="left" valign="center" font="font_text_3" text="qq_login" margin="70,0,0,0"/>
+      </Button>
+      <Button id="btn_wx_login" width="230" height="62" drawmode="extend" normalimage="btn_bg_right.png" halign="center" valign="bottom" margin="300,0,0,28">
+        <Image image="icon_wx.png" margin="20,0" valign="center"/>
+        <Label id="lbl_ok" color="218,214,195,255" halign="left" valign="center" font="font_text_3" text="wx_login" margin="70,0,0,0"/>
+      </Button>
+      <Button id="btn_amazon_login" width="230" height="62" drawmode="extend" normalimage="btn_bg_right.png" halign="center" valign="bottom" margin="0,0,0,28">
+        <Label id="lbl_ok" color="218,214,195,255" halign="center" valign="center" font="font_text_3" text="Amazon"/>
+      </Button>
+    </GroupBox>
+  </Form>
+  <Form id="form_ConquestVictory" title="false" fade="false">
+    <Image id="ui_fade" image="block.png" drawmode="extend" color="0,0,0,125"/>
+    <GroupBox id="box_main" width="780" height="520" valign="center" halign="center">
+      <Image texture="image/tex_paper.png" margin="15,0" drawmode="stretch" valign="center" halign="center"/>
+      <Image id="img_top" image="victory_top.png" margin="0,40" halign="center">
+        <Image image="victory_title_line.png" margin="0,46" halign="center"/>
+      </Image>
+      <Image id="bg_img_stage" margin="0,0,0,248" drawmode="stretch" valign="bottom" width="636" height="174" halign="center"/>
+      <GroupBox id="group_ConquestVictory" backimage="gen_frame1.png" width="644" height="200" margin="0,0,0,44" valign="bottom" halign="center">
+        <Image image="gen_frame_t1.png" margin="0,0" height="38" drawmode="extend" halign="center">
+          <Label id="title_victory" color="85,87,77,255" text="DECLARATION OF INDEPENDENCE" font="font_text_3"/>
+        </Image>
+        <Label id="lbl_victory_main" text="DECLARATION OF INDEPENDENCE" color="85,87,77,255" font="font_text_2" valign="center" margin="15,50,10,0" breakwords="true" vtextalign="top" htextalign="left"/>
+        <Label id="lbl_unit_desc" margin="2,36,2,2" font="font_text_2" breakwords="true"/>
+      </GroupBox>
+    </GroupBox>
+    <Button id="btn_finish"/>
+    <Button id="btn_close"/>
+  </Form>
+  <Image id="campaign_story_screen" image="block.png" drawmode="stretch" color="5,7,12,248" visible="false" fade="true">
+    <Image id="campaign_story_picture" drawmode="stretch" width="1090" height="430" halign="center" valign="top" margin="0,24,0,0"/>
+    <Label id="campaign_story_title" font="font_text_4" color="#FFE8BB" margin="75,14,165,0" height="54"/>
+    <ScrollViewer margin="140,480,140,98" scrollmode="vertical" scrollbars="false" clipped="true" touch="true">
+      <Label id="campaign_story_text" font="font_text_3" color="#F3EBDD" width="1380" height="520" breakwords="true" vtextalign="top"/>
+    </ScrollViewer>
+    <Button id="campaign_story_back" normalimage="btn_back.png" width="78" height="70" valign="top" halign="right" margin="0,19,35,0"/>
+    <Label font="font_text_2" color="#B1C1CA" valign="bottom" htextalign="center" height="55" text="ui80_layout_110"/>
+  </Image>
+</Excerpts>

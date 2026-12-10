@@ -1,0 +1,14 @@
+=== AG05 N3.8: CHINESE FLOATING TEXT (RanTextAnim, 0xAABBGGRR) RECORDING STUB & FALLBACK LOG ===
+Total recorded events in env.logs: 10
+
+  #3 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF7AD8FF (RGB=#FFD87A) text="击退" utf8_len=6B bytes=[E5 87 BB E9 80 80]
+  #4 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF4A6BFF (RGB=#FF6B4A) text="撞击" utf8_len=6B bytes=[E6 92 9E E5 87 BB]
+  #5 [num_text] map=0x10000000 area=0x10010000 value=-42
+  #6 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF40A9FF (RGB=#FFA940) text="追击" utf8_len=6B bytes=[E8 BF BD E5 87 BB]
+  #7 [num_text] map=0x10000000 area=0x10010000 value=-36
+  #8 [ran_text] map=0x10000000 area=0x10010000 color_abgr=0xFF4F4DFF (RGB=#FF4D4F) text="背击" utf8_len=6B bytes=[E8 83 8C E5 87 BB]
+  #9 [num_text] map=0x10000000 area=0x10010000 value=-15
+  #10 [num_text] map=0x10000000 area=0x10010000 value=-28
+
+Summary: ran_text=4 (expected=4: 击退/撞击/追击/背击; area==0, >511B & error safely skipped), num_text=4 (expected=4: -42/-36/-15/-28)
+N3.8 OFFLINE VERIFICATION: PASS

@@ -1,0 +1,19 @@
+=== AG05 N13.2 PortraitVisualSettings (json/ vs data/) & DynamicGeneralSkins Audit ===
+Source Stock APK: ttzl12.9_stock.apk (sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+json/ew7_visuals/PortraitVisualSettings.json rows: 44
+data/ew7_visuals/PortraitVisualSettings.json rows: 44
+json/ew7_visuals/DynamicGeneralSkins.json rows: 25
+
+DIFF Id=58017:
+  json/: {"Enabled": true, "ExpressionTransitionMs": 480, "Id": 58017, "ManualExpression": true, "Mesh": "data/ew7_visuals/mesh/Wu Zetian1.mesh", "MeshBytes": 52300608, "Photo": "ew7dyn_58017", "Texture": "ew7_visuals/source/spine/Wu Zetian1.png", "TextureH": 2048, "TextureW": 2048}
+  data/: {"Enabled": true, "ExpressionTransitionMs": 480, "Id": 58017, "ManualExpression": true, "Mesh": "data/ew7_visuals/mesh/Wu Zetian1.mesh", "MeshBytes": 50700896, "Photo": "ew7dyn_58017", "Texture": "ew7_visuals/source/spine/Wu Zetian1.png", "TextureH": 2048, "TextureW": 2048}
+RESULT: 1 differing Id(s): [58017]
+
+--- Missing .mesh references in PortraitVisualSettings.json ---
+  MISSING MESH: Id=58017 Photo=ew7dyn_58017 Mesh=data/ew7_visuals/mesh/Wu Zetian1.mesh
+
+--- Unreferenced .mesh files in APK ---
+  UNREFERENCED MESH: data/ew7_visuals/mesh/Charlemagne2.mesh (magic=EW7MESH1, size=1184816)
+  UNREFERENCED MESH: data/ew7_visuals/mesh/Edward the Black Prince1.mesh (magic=EW7MESH1, size=1223372)
+  UNREFERENCED MESH: data/ew7_visuals/mesh/Joan of Arc2.mesh (magic=EW7MESH1, size=343860)
+  HIDDEN TRUNCATED TEMP FILE: assets/data/ew7_visuals/mesh/.ZhiTianXinChang1.mesh.dNI634 (actual_size=14417920, header_file_size=17629764, magic=EW7MESH1, md5=52a9b37bf9fe1b964dc17328d45292d0)

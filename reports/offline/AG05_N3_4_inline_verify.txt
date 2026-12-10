@@ -1,0 +1,20 @@
+=== AG05 N3.4: ANANKE88_config.lua INLINE & BYTE-IDENTICAL VERIFICATION LOG ===
+Stock gs_greenbox.lua size : 608757 B (md5=aa390b0ec46daf68081a7da1acbebe23, sha256=9764ac83b4f8dc12a20480679ff2eae65a1d88b39001468aa4ed5c375cd473cf)
+Config source              : <in-memory N3.4 audit fixture (568 B)>
+Config source size         : 632 B (sha256=4d6c999a478de90f9b1eedd9e236c0200e6c769f2153295013bb86a6349f702b)
+Inlined gs_greenbox.lua    : 609473 B (sha256=89d7a6c11500843844c99b6182854d213383df6f34972450d770be5f48cd0152)
+Extracted inline size      : 632 B (sha256=4d6c999a478de90f9b1eedd9e236c0200e6c769f2153295013bb86a6349f702b)
+Byte-for-byte match (Pass1): True
+Idempotent re-inline(Pass2): True
+Stock 608,757B prefix intact: True
+
+--- Runtime Module Size & Cap Audit Table (12.9 Stock Baseline vs Post-Inline) ---
+MODULE                              STOCK_BYTES  POST_INLINE   HARD_CAP_BYTES   HEADROOM_BYTES
+assets/lua/gs_greenbox.lua               608757       609473          4194304          3584831
+assets/lua/ew6_common_rules.lua           15020        15020            65536            50516
+assets/lua/ew6_ws_engine.lua             120762       120762           131072            10310
+assets/lua/ew6_state.lua                  20920        20920           262143           241223
+assets/lua/ew6_queries.lua                11836        11836           262143           250307
+assets/config/ew6_buff.xml              1048718      1048718          4194303          3145585
+
+OVERALL VERIFICATION: PASS

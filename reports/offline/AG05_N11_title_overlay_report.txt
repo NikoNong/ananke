@@ -1,0 +1,21 @@
+=== AG05 N11.2 STEP 5 & N12.3: img_title (763x351, scale=1.0) OVERLAY ON 14 MENU FIRST-FRAME ARTWORKS ===
+16:9 Logical Canvas     : 1332 x 750 (ew:0x16a52c / 0x1dcb8c DEVICE_PHONE)
+img_title Widget Box    : pos=(40, 18), size=763x351 -> screen (40,18)..(803,369) [3.0%..60.3% W, 2.4%..49.2% H]
+img_title Visible Box   : local (46, 24, 666, 261) -> screen (86,42)..(706,279) = (86,42)..(706,279) [6.5%..53.0% W, 5.6%..37.2% H]
+Gemini V4 Safe Zone Ref : Top-Left 40.0% W x 33.0% H -> screen (0,0)..(533,248) (img_title visible box exceeds V4 right by +173 px [+13.0% W] and bottom by +31 px [+4.2% H])
+
+SET  ERA_DIR                            SOURCE_SIZE  VIS_BOX_MEAN_LUMA  VIS_BOX_EDGE_ENERGY  RATIO_VS_FULL_EDGE  OUTSIDE_V4_EDGE_RATIO
+01   01_epic_特洛伊与史诗归途                   2560x1440                138.5                 3.65               0.52x                  0.65x
+02   02_archaic_城邦兴起                    2560x1440                189.6                 4.98               0.49x                  0.69x
+03   03_classical_古典希腊                  2560x1440                133.4                 6.41               0.61x                  0.89x
+04   04_hellenistic_马其顿与希腊化             2560x1440                125.1                 3.40               0.45x                  0.41x
+05   05_republic_罗马共和国                  2560x1440                155.2                 2.99               0.29x                  0.37x
+06   06_empire_罗马帝国盛期                   2560x1440                197.0                 1.60               0.19x                  0.24x
+07   07_crisis_帝国危机                     2560x1440                 41.0                 3.84               0.67x                  0.80x
+08   08_late_roman_帝国晚期                 2560x1440                 64.2                 3.95               0.47x                  0.65x
+09   09_late_antiquity_古代晚期             2560x1440                 96.3                 5.58               0.69x                  0.93x
+10   10_early_medieval_中世纪早期            2560x1440                186.6                 3.39               0.46x                  0.83x
+11   11_high_medieval_中世纪盛期             2560x1440                 85.6                 1.98               0.19x                  0.33x
+12   12_late_medieval_中世纪晚期             2560x1440                 22.3                 2.92               0.38x                  0.40x
+13   13_early_modern_近代早期               2560x1440                148.6                 2.84               0.38x                  0.63x
+14   14_heroes_英雄集结                     2560x1440                 69.0                 2.20               0.46x                  0.74x

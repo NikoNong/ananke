@@ -1,0 +1,645 @@
+=== AG05 N15.1: STOCK 12.9 APK layout.xml UNSEAL & ELEMENT DIFF AUDIT ===
+Source Stock APK: ttzl12.9_stock.apk (size=2662805461 B, sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+
+--- [1] All '*layout.xml' Entries Inside Stock ttzl12.9_stock.apk ---
+  APK entry: assets/assets/layout.xml
+    rel_after_assets : assets/layout.xml
+    EW6GRD1 sealed   : True (sealed_bytes=5802674)
+    unsealed_bytes   : 5802482
+    unsealed_md5     : 9f2869df96430d71c2f08dc47f849ece
+    unsealed_sha256  : 7ee9ac3bf2c9bf73669d28a844796d05f77eb52077410fd913f950ecb50bc8e9
+  APK entry: assets/cg/layout.xml
+    rel_after_assets : cg/layout.xml
+    EW6GRD1 sealed   : True (sealed_bytes=840)
+    unsealed_bytes   : 648
+    unsealed_md5     : 18c3bab5815db2f8977845f420819629
+    unsealed_sha256  : 8e8963c093059490d43efb0a1882f1d1acd7c68098b6e8d089705d9ae2544e0d
+  APK entry: assets/layout.xml
+    rel_after_assets : layout.xml
+    EW6GRD1 sealed   : True (sealed_bytes=6006990)
+    unsealed_bytes   : 6006798
+    unsealed_md5     : d86bdafbb9ab3d3dd4194e72f5cebf3e
+    unsealed_sha256  : 23aa97900a26d9371da9c2377d38ce4db0a68e7f6f377ab477c5abf9fc92e56b
+  APK entry: assets/ui/layout.xml
+    rel_after_assets : ui/layout.xml
+    EW6GRD1 sealed   : True (sealed_bytes=5419656)
+    unsealed_bytes   : 5419464
+    unsealed_md5     : c42a1d0d86252aa4e518cc6bbc93cdb3
+    unsealed_sha256  : 4cc64a54a26d72361a3c4e2af22a0e1161ed6d5a21dc2b656287c5445fe7e97e
+  APK entry: res/drawable/tp_bg_internative_layout.xml
+    rel_after_assets : res/drawable/tp_bg_internative_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=484)
+    unsealed_bytes   : 484
+    unsealed_md5     : 70a86fd9140978631aa0928fcbf2a376
+    unsealed_sha256  : 691e5e99ef7eebc0444308d8a233f53570babe346c1a8651ca84e76727f7ba10
+  APK entry: res/layout/abc_action_menu_item_layout.xml
+    rel_after_assets : res/layout/abc_action_menu_item_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=768)
+    unsealed_bytes   : 768
+    unsealed_md5     : ec26ce458a447ea71ad0d938c43a5686
+    unsealed_sha256  : a15072f6279f70c629d045fe51c5e7218215ae0d747d87ea74fba18d863e9f0d
+  APK entry: res/layout/abc_action_menu_layout.xml
+    rel_after_assets : res/layout/abc_action_menu_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=576)
+    unsealed_bytes   : 576
+    unsealed_md5     : fc4ad31f4723372a0a8f35b6b956f81f
+    unsealed_sha256  : 4965f276cbf7fe4b6e8cd24c299a0fab1ee17f39bf52675481e39f362ecc04c5
+  APK entry: res/layout/abc_cascading_menu_item_layout.xml
+    rel_after_assets : res/layout/abc_cascading_menu_item_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=1868)
+    unsealed_bytes   : 1868
+    unsealed_md5     : 3868316ddaf2c6a373c106eeeb856e8b
+    unsealed_sha256  : b8ac617d3df06692b2883c8b6a98969cffb53fcc5baec395e1ee96a447f83eaa
+  APK entry: res/layout/abc_expanded_menu_layout.xml
+    rel_after_assets : res/layout/abc_expanded_menu_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=388)
+    unsealed_bytes   : 388
+    unsealed_md5     : 2b48c06873b3aa223a6d0de4c2925d35
+    unsealed_sha256  : d1eab7ed7e93894a9612fdee67d0e25b27a4b9961f29b64eb674341214c22af0
+  APK entry: res/layout/abc_list_menu_item_layout.xml
+    rel_after_assets : res/layout/abc_list_menu_item_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=1396)
+    unsealed_bytes   : 1396
+    unsealed_md5     : 20c60364bfc9d5c78b6a1d142ede69cd
+    unsealed_sha256  : 95cae5b2c08807adf25831e9e80bcadb7926820aef517ae4385b51cb06342992
+  APK entry: res/layout/abc_popup_menu_header_item_layout.xml
+    rel_after_assets : res/layout/abc_popup_menu_header_item_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=848)
+    unsealed_bytes   : 848
+    unsealed_md5     : 3a7fe81584fa42ab1ff46645289c3823
+    unsealed_sha256  : 52090f668399aa52359089ac284d3e3b0bc761407815b044d8ad3863ff58e1bc
+  APK entry: res/layout/abc_popup_menu_item_layout.xml
+    rel_after_assets : res/layout/abc_popup_menu_item_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=2072)
+    unsealed_bytes   : 2072
+    unsealed_md5     : ec2fd1a45e473ef5a0d4e2bdb0541bbe
+    unsealed_sha256  : 30367852cdc59eb0c84ff6e2757704bb9ec574d6655bb1564fb21de231a52c50
+  APK entry: res/layout/admob_empty_layout.xml
+    rel_after_assets : res/layout/admob_empty_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=396)
+    unsealed_bytes   : 396
+    unsealed_md5     : a04d3fd734bacddc63f46810cab06dd9
+    unsealed_sha256  : f627f9e7f85168df4094325a64518e3c51ffe60059aab6500862617cb3a1bca7
+  APK entry: res/layout/com_facebook_activity_layout.xml
+    rel_after_assets : res/layout/com_facebook_activity_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=356)
+    unsealed_bytes   : 356
+    unsealed_md5     : 06ac719c5514ff8cd6268a19df13109b
+    unsealed_sha256  : 15b17346eea76848ba5bc160d6b02f888792840562cdfcfb245e82a2d5a8650a
+  APK entry: res/layout/tp_native_interstitial_layout.xml
+    rel_after_assets : res/layout/tp_native_interstitial_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=1220)
+    unsealed_bytes   : 1220
+    unsealed_md5     : 2477337e20a7b6e42d341b9827243e53
+    unsealed_sha256  : d79599def064da332b5871993c465598aad32036c4afc2cd0abc56678563d15a
+  APK entry: res/layout/tp_privace_policy_layout.xml
+    rel_after_assets : res/layout/tp_privace_policy_layout.xml
+    EW6GRD1 sealed   : False (sealed_bytes=2272)
+    unsealed_bytes   : 2272
+    unsealed_md5     : 44b83ed330d82d49655baefc88fc62f3
+    unsealed_sha256  : e5d51038ba44be2fa00732a069f78f98c41f3c9ba52adeb11f6556a093f092bf
+
+--- [2] Baseline Package Check ---
+  vendor/engine_baseline_12.9/MD5SUMS.txt covers 46 Lua/JSON/XML combat files and does not include layout.xml; layout.xml is unsealed directly from ttzl12.9_stock.apk.
+
+--- [3] Total XML Element Count Comparison ---
+  7ee9ac3b (5,802,482 B): 44602 elements
+  23aa9790 (6,006,798 B): 47638 elements (delta = +3036)
+
+--- [4] Per-Form Element Count Differences (7ee9ac3b vs 23aa9790) ---
+  Form id='form_main': 7ee9ac3b=454, 23aa9790=498 (delta=+44)
+  Form id='form_selectcountry': 7ee9ac3b=972, 23aa9790=981 (delta=+9)
+  Form id='form_waitingplayer': 7ee9ac3b=949, 23aa9790=958 (delta=+9)
+  Form id='form_build_army': 7ee9ac3b=41, 23aa9790=50 (delta=+9)
+  Form id='form_build_structure': 7ee9ac3b=42, 23aa9790=51 (delta=+9)
+  Form id='form_unitinfo': 7ee9ac3b=110, 23aa9790=119 (delta=+9)
+  Form id='form_battle': 7ee9ac3b=929, 23aa9790=949 (delta=+20)
+  Form id='form_pause': 7ee9ac3b=103, 23aa9790=109 (delta=+6)
+  Form id='form_pause_conquest': 7ee9ac3b=101, 23aa9790=107 (delta=+6)
+  Form id='form_pass': 7ee9ac3b=56, 23aa9790=66 (delta=+10)
+  Form id='form_generalbank': 7ee9ac3b=523, 23aa9790=589 (delta=+66)
+  Form id='form_selectgeneral': 7ee9ac3b=43, 23aa9790=161 (delta=+118)
+  Form id='form_join_pvp': 7ee9ac3b=946, 23aa9790=955 (delta=+9)
+  Form id='form_gallery': 7ee9ac3b=2013, 23aa9790=4586 (delta=+2573)
+  Form id='tpl_ew6_bag_bank': 7ee9ac3b=97, 23aa9790=158 (delta=+61)
+  Form id='tpl_ew6_mount_itembank_icon100': 7ee9ac3b=111, 23aa9790=172 (delta=+61)
+  Form id='tpl_ew6_conquest_reward_item': 7ee9ac3b=0, 23aa9790=9 (delta=+9)
+  Form id='tpl_reward33': 7ee9ac3b=0, 23aa9790=8 (delta=+8)
+
+--- [5] Exact Extra / Changed Elements in form_main (7ee9ac3b vs 23aa9790) ---
+  IDs only in 23aa9790 (56): ['ls13_json_artA0', 'ls13_json_badgeA0', 'ls13_json_costA0', 'ls13_json_nameA0', 'ls13_qty0', 'ls13_full0', 'ls13_json_artA1', 'ls13_json_badgeA1', 'ls13_json_costA1', 'ls13_json_nameA1', 'ls13_qty1', 'ls13_full1', 'ls13_json_artA2', 'ls13_json_badgeA2', 'ls13_json_costA2', 'ls13_qty2', 'ls13_json_cap0', 'ls13_json_cap1', 'ls13_json_cap2', 'ls13_json_nameA2', 'ls13_owned2', 'ls13_json_costB0', 'ls13_json_artB0', 'ls13_json_badgeB0', 'ls13_json_nameB0', 'ls13_json_costB1', 'ls13_json_artB1', 'ls13_json_badgeB1', 'ls13_json_nameB1', 'ls13_json_costB2', 'ls13_json_artB2', 'ls13_json_badgeB2', 'ls13_json_nameB2', 'lc_cover_panel', 'lc_wall', 'lc_art', 'lc_center', 'lc_menu_txt', 'lc_number', 'lc_back', 'lc_back_txt', 'lc_prev', 'lc_prev_txt', 'lc_next', 'lc_next_txt', 'lc_pure', 'lc_pure_txt', 'lc_footer', 'lc_name', 'lc_enter', 'lc_enter_txt', 'lc_lock', 'lc_swipe', 'lc_desc_scroll', 'lc_desc_inner', 'lc_desc']
+    + <Image margin="9,23" width="218" height="177" texture="legion/shop13/alfred.webp" drawmode="stretch" id="ls13_json_artA0">
+    + <Image margin="12,219" width="45" height="45" texture="legion/ew7/ui_ico_generalb.png" drawmode="stretch" id="ls13_json_badgeA0">
+    + <Label margin="155,215" width="57" height="53" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_json_costA0">
+    + <Label margin="8,265" width="220" height="22" string="" font="font_text_2" color="#FBE6AA" htextalign="center" vtextalign="center" outline="true" id="ls13_json_nameA0">
+    + <Label margin="53,216" width="45" height="47" string="" font="font_text_3" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_qty0">
+    + <Image margin="175,10" width="48" height="48" texture="ui/images/arena135_cancel.png" drawmode="stretch" id="ls13_full0" visible="false">
+    + <Image margin="9,23" width="218" height="177" texture="legion/shop13/alfred_skin.webp" drawmode="stretch" id="ls13_json_artA1">
+    + <Image margin="12,219" width="45" height="45" texture="legion/shop13/cloak.png" drawmode="stretch" id="ls13_json_badgeA1">
+    + <Label margin="155,215" width="57" height="53" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_json_costA1">
+    + <Label margin="8,265" width="220" height="22" string="" font="font_text_2" color="#FBE6AA" htextalign="center" vtextalign="center" outline="true" id="ls13_json_nameA1">
+    + <Label margin="53,216" width="45" height="47" string="" font="font_text_3" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_qty1">
+    + <Image margin="175,10" width="48" height="48" texture="ui/images/arena135_cancel.png" drawmode="stretch" id="ls13_full1" visible="false">
+    + <Image margin="26,20" width="183" height="183" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_artA2">
+    + <Image margin="12,219" width="45" height="45" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_badgeA2">
+    + <Label margin="155,215" width="57" height="53" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_json_costA2">
+    + <Label margin="53,216" width="45" height="47" string="" font="font_text_3" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_qty2">
+    + <Image margin="1,9" width="34" height="34" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_cap0">
+    + <Image margin="6,4" width="34" height="34" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_cap1">
+    + <Image margin="11,-1" width="34" height="34" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_cap2">
+    + <Label margin="8,265" width="220" height="22" string="" font="font_text_2" color="#FBE6AA" htextalign="center" vtextalign="center" outline="true" id="ls13_json_nameA2">
+    + <Image margin="175,10" width="48" height="48" texture="ui/images/arena135_accept.png" drawmode="stretch" id="ls13_owned2" visible="false">
+    + <Label margin="91,39" width="46" height="56" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_json_costB0">
+    + <Image margin="230,13" width="180" height="146" texture="legion/shop13/alfred.webp" drawmode="stretch" id="ls13_json_artB0">
+    + <Image margin="386,14" width="33" height="33" texture="legion/ew7/ui_ico_generalb.png" drawmode="stretch" id="ls13_json_badgeB0">
+    + <Label margin="224,153" width="196" height="23" string="" font="font_text_2" color="#FBE6AA" htextalign="center" vtextalign="center" outline="true" id="ls13_json_nameB0">
+    + <Label margin="91,39" width="46" height="56" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_json_costB1">
+    + <Image margin="230,13" width="180" height="146" texture="legion/shop13/alfred_skin.webp" drawmode="stretch" id="ls13_json_artB1">
+    + <Image margin="386,14" width="33" height="33" texture="legion/shop13/cloak.png" drawmode="stretch" id="ls13_json_badgeB1">
+    + <Label margin="224,153" width="196" height="23" string="" font="font_text_2" color="#FBE6AA" htextalign="center" vtextalign="center" outline="true" id="ls13_json_nameB1">
+    + <Label margin="91,39" width="46" height="56" string="" font="font_text_4" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_json_costB2">
+    + <Image margin="247,13" width="147" height="147" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_artB2">
+    + <Image margin="386,14" width="33" height="33" texture="legion/shop13/book.png" drawmode="stretch" id="ls13_json_badgeB2">
+    + <Label margin="224,153" width="196" height="23" string="" font="font_text_2" color="#FBE6AA" htextalign="center" vtextalign="center" outline="true" id="ls13_json_nameB2">
+    + <GroupBox id="lc_cover_panel" visible="false" margin="0">
+    + <Image id="lc_wall" image="block.png" drawmode="stretch" color="12,20,26,255" margin="-336,-144,-336,-144" unsafemargin="1,1,1,1">
+    + <Image id="lc_art" margin="0" unsafemargin="1,1,1,1" texture="image/legion_cover/preview.png" drawmode="stretch">
+    + <GroupBox id="lc_center" margin="0">
+    + <Label id="lc_menu_txt" string="" font="font_text_4" color="#E9D5A0" halign="left" valign="top" width="430" height="52" margin="42,5" vtextalign="center">
+    + <Label id="lc_number" string="" font="font_text_3" color="#EBDBB7" halign="right" valign="top" width="120" height="52" margin="0,5,170" htextalign="right" vtextalign="center">
+    + <Button id="lc_back" normalimage="" pressedimage="" darkpressed="true" width="106" height="42" halign="right" valign="top" margin="0,10,38">
+    + <Label id="lc_back_txt" string="" font="font_text_3" color="#F4E0B8" htextalign="center" vtextalign="center">
+    + <Button id="lc_prev" normalimage="" pressedimage="" darkpressed="true" width="76" height="46" halign="left" valign="center" margin="18,0">
+    + <Label id="lc_prev_txt" string="" font="font_text_4" color="#F4E0B8" htextalign="center" vtextalign="center">
+    + <Button id="lc_next" normalimage="" pressedimage="" darkpressed="true" width="76" height="46" halign="right" valign="center" margin="0,0,18">
+    + <Label id="lc_next_txt" string="" font="font_text_4" color="#F4E0B8" htextalign="center" vtextalign="center">
+    + <Button id="lc_pure" sound="" normalimage="" darkpressed="true" width="140" height="42" halign="right" valign="top" margin="0,10,302">
+    + <Label id="lc_pure_txt" string="" font="font_text_3" color="#F4E0B8" htextalign="center" vtextalign="center">
+    + <GroupBox id="lc_footer" halign="center" valign="bottom" width="1060" height="218" margin="0,0,0,35">
+    + <Label id="lc_name" string="" font="font_text_4" color="#F5E6C7" halign="left" valign="top" height="43" margin="23,9" vtextalign="center" width="788" htextalign="left">
+    + <Button id="lc_enter" normalimage="" pressedimage="" darkpressed="true" width="188" height="61" halign="right" valign="center" margin="0,0,21" visible="false">
+    + <Label id="lc_enter_txt" string="" font="font_text_4" color="#172126" htextalign="center" vtextalign="center">
+    + <Label id="lc_lock" string="" font="font_text_3" color="#E7C88C" halign="right" valign="center" width="188" height="61" margin="0,0,21" htextalign="center" vtextalign="center" visible="false">
+    + <Label id="lc_swipe" string="" font="font_text_2" color="#D7C8A5" halign="left" valign="bottom" height="28" margin="24,0,0,7" vtextalign="center" width="776" htextalign="left">
+    + <GroupBox id="lc_desc_scroll" clipped="true" touch="true" halign="left" valign="top" width="790" height="120" margin="24,56">
+    + <GroupBox id="lc_desc_inner" halign="left" valign="top" width="778" height="120">
+    + <Label id="lc_desc" string="" font="font_text_3" color="#DBD5C9" halign="left" valign="top" height="120" margin="0" vtextalign="top" breakwords="true" width="778" htextalign="left">
+  IDs only in 7ee9ac3b (1): ['ls13_qty']
+    - <Label margin="53,216" width="45" height="47" string="" font="font_text_3" color="#FBE6AA" htextalign="center" vtextalign="center" id="ls13_qty">
+  IDs with changed attributes (193): ['img_background', 'img_title', 'image_new_game', 'btn_sound_test', 'lg_panel', 'lg_canvas', 'lg_tile0', 'lg_tile1', 'lg_tile2', 'lg_tile3', 'lg_title', 'lg_rules', 'lg_rules_txt', 'lg_change', 'lg_change_txt', 'lg_period_bar', 'lg_period', 'lg_list', 'lg_list_txt', 'lg_resume', 'lg_resume_txt', 'lg_exit', 'lg_exit_txt', 'lg_roster', 'lg_listtitle', 'lg_pick0', 'lg_flag0', 'lg_name0', 'lg_pick1', 'lg_flag1', 'lg_name1', 'lg_pick2', 'lg_flag2', 'lg_name2', 'lg_pick3', 'lg_flag3', 'lg_name3', 'lg_pick4', 'lg_flag4', 'lg_name4', 'lg_pick5', 'lg_flag5', 'lg_name5', 'lg_pick6', 'lg_flag6', 'lg_name6', 'lg_pick7', 'lg_flag7', 'lg_name7', 'lg_prev', 'lg_prev_txt', 'lg_next', 'lg_next_txt', 'lg_page', 'lg_backlist', 'lg_backlist_txt', 'lg_card', 'lg_name', 'lg_backcard', 'lg_bigflag', 'lg_star0', 'lg_star1', 'lg_star2', 'lg_rating', 'lg_green', 'lg_red', 'lg_alliance', 'lg_subtitle', 'lg_brief', 'lg_brief_txt', 'lg_muster_prev', 'lg_muster_next', 'lg_muster_page', 'lg_people', 'lg_person0', 'lg_face0', 'lg_caption0', 'lg_person1', 'lg_face1', 'lg_caption1', 'lg_person2', 'lg_face2', 'lg_caption2', 'lg_person3', 'lg_face3', 'lg_caption3', 'lg_person4', 'lg_face4', 'lg_caption4', 'lg_nogenerals', 'lg_entries', 'lg_entry0', 'lg_entry1', 'lg_entry2', 'lg_entry3', 'lg_entry4', 'lg_entry5', 'lg_entry6', 'lg_entry7', 'lg_cities', 'lg_city_n', 'lg_troops', 'lg_unit_n', 'lg_commanders', 'lg_gen_n', 'lg_info', 'lg_funds', 'lg_merit', 'lg_tier', 'lg_tier_txt', 'lg_action', 'lg_action_txt', 'lg_tier_note', 'lg_rulebox', 'lg_rtitle', 'lg_rtext', 'lg_backrules', 'lg_backrules_txt', 'r22front', 'r22front_paper', 'r22front_title', 'r22fclose', 'r22fclose_caption', 'r22sum', 'r22ftasks', 'r22ftasks_caption', 'r22fprizes', 'r22fprizes_caption', 'r22tasks', 'r22task0', 'r22tasktext0', 'r22bar0', 'r22task1', 'r22tasktext1', 'r22bar1', 'r22task2', 'r22tasktext2', 'r22bar2', 'r22task3', 'r22tasktext3', 'r22bar3', 'r22task4', 'r22tasktext4', 'r22bar4', 'r22task5', 'r22tasktext5', 'r22bar5', 'r22prizes', 'r22threshold0', 'r22reward0', 'r22rewardtext0', 'r22claim0', 'r22state0', 'r23reward0', 'r23count0', 'r23reward1', 'r23count1', 'r22threshold1', 'r22reward1', 'r22rewardtext1', 'r22claim1', 'r22state1', 'r23reward2', 'r23count2', 'r23reward3', 'r23count3', 'r22threshold2', 'r22reward2', 'r22rewardtext2', 'r22claim2', 'r22state2', 'r23reward4', 'r23count4', 'r23reward5', 'r23count5', 'r22threshold3', 'r22reward3', 'r22rewardtext3', 'r22claim3', 'r22state3', 'r23reward6', 'r23count6', 'r23reward7', 'r23count7', 'r22threshold4', 'r22reward4', 'r22rewardtext4', 'r22claim4', 'r22state4', 'r23reward8', 'r23count8', 'r23reward9', 'r23count9']
+    7ee9ac3b: <Image id="img_background" margin="0,0,0,0" halign="center" drawmode="stretch" texture="image/tex_mainbg.png">
+    23aa9790: <Image id="img_background" margin="0" halign="center" drawmode="stretch" texture="image/tex_mainbg.png">
+    7ee9ac3b: <Image unsafemargin="1,0,0,0" id="img_title" margin="40,18,0,0">
+    23aa9790: <Image unsafemargin="1,0,0,0" id="img_title" margin="40,18">
+    7ee9ac3b: <Image id="image_new_game" image="new_game_tip.png" margin="50,-70,0,0" width="56" height="24" visible="false" halign="left" valign="bottom">
+    23aa9790: <Image id="image_new_game" image="new_game_tip.png" margin="50,-70" width="56" height="24" visible="false" halign="left" valign="bottom">
+    7ee9ac3b: <Button id="btn_sound_test" margin="0,90,-200,0" halign="right" normalimage="btn_bg_right.png">
+    23aa9790: <Button id="btn_sound_test" margin="0,90,-200" halign="right" normalimage="btn_bg_right.png" visible="false">
+    7ee9ac3b: <GroupBox id="lg_panel" visible="false" margin="0,0,0,0">
+    23aa9790: <GroupBox id="lg_panel" visible="false" margin="0">
+    7ee9ac3b: <GroupBox id="lg_canvas" margin="0,0,0,0" width="4096" height="2304">
+    23aa9790: <GroupBox id="lg_canvas" margin="0" width="4096" height="2304">
+    7ee9ac3b: <Image id="lg_tile0" margin="0,0,0,0" width="2048" height="1152" drawmode="stretch" visible="false">
+    23aa9790: <Image id="lg_tile0" margin="0" width="2048" height="1152" drawmode="stretch" visible="false">
+    7ee9ac3b: <Image id="lg_tile1" margin="2048,0,0,0" width="2048" height="1152" drawmode="stretch" visible="false">
+    23aa9790: <Image id="lg_tile1" margin="2048,0" width="2048" height="1152" drawmode="stretch" visible="false">
+    7ee9ac3b: <Image id="lg_tile2" margin="0,1152,0,0" width="2048" height="1152" drawmode="stretch" visible="false">
+    23aa9790: <Image id="lg_tile2" margin="0,1152" width="2048" height="1152" drawmode="stretch" visible="false">
+    7ee9ac3b: <Image id="lg_tile3" margin="2048,1152,0,0" width="2048" height="1152" drawmode="stretch" visible="false">
+    23aa9790: <Image id="lg_tile3" margin="2048,1152" width="2048" height="1152" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="lg_title" string="军团模式" font="font_text_5" color="#F6E7BF" margin="7,0,0,0" width="341" height="59" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_title" string="军团模式" font="font_text_5" color="#F6E7BF" margin="7,0" width="341" height="59" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_rules" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="241,67,0,0" width="113" height="49">
+    23aa9790: <Button id="lg_rules" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="241,67" width="113" height="49">
+    7ee9ac3b: <Label id="lg_rules_txt" string="规则" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="113" height="49" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_rules_txt" string="规则" font="font_text_3" color="#F6E7BF" margin="0" width="113" height="49" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_change" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="88,67,0,0" width="145" height="49">
+    23aa9790: <Button id="lg_change" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="88,67" width="145" height="49">
+    7ee9ac3b: <Label id="lg_change_txt" string="切换剧本" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="145" height="49" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_change_txt" string="切换剧本" font="font_text_3" color="#F6E7BF" margin="0" width="145" height="49" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <GroupBox id="lg_period_bar" margin="88,123,0,0" width="266" height="45" visible="false">
+    23aa9790: <GroupBox id="lg_period_bar" margin="88,123" width="266" height="45" visible="false">
+    7ee9ac3b: <Label id="lg_period" string="" font="font_text_3" color="#F6E7BF" margin="2,0,0,0" width="262" height="44" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_period" string="" font="font_text_3" color="#F6E7BF" margin="2,0" width="262" height="44" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_list" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,0,0,0" width="120" height="55">
+    23aa9790: <Button id="lg_list" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0" width="120" height="55">
+    7ee9ac3b: <Label id="lg_list_txt" string="军团名册" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="120" height="55" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_list_txt" string="军团名册" font="font_text_3" color="#F6E7BF" margin="0" width="120" height="55" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_resume" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,65,0,0" width="120" height="55">
+    23aa9790: <Button id="lg_resume" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,65" width="120" height="55">
+    7ee9ac3b: <Label id="lg_resume_txt" string="继续战局" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="120" height="55" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_resume_txt" string="继续战局" font="font_text_3" color="#F6E7BF" margin="0" width="120" height="55" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_exit" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0,0,0,0" width="124" height="54">
+    23aa9790: <Button id="lg_exit" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="0" width="124" height="54">
+    7ee9ac3b: <Label id="lg_exit_txt" string="返回" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="124" height="54" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_exit_txt" string="返回" font="font_text_3" color="#F6E7BF" margin="0" width="124" height="54" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <GroupBox id="lg_roster" margin="0,0,0,0" visible="false">
+    23aa9790: <GroupBox id="lg_roster" margin="0" visible="false">
+    7ee9ac3b: <Label id="lg_listtitle" string="军团名册" font="font_text_5" color="#553D28" margin="86,12,0,0" width="488" height="52" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_listtitle" string="军团名册" font="font_text_5" color="#553D28" margin="86,12" width="488" height="52" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick0" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,73,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick0" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,73" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag0" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag0" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name0" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name0" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick1" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,129,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick1" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,129" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag1" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag1" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name1" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name1" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick2" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,185,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick2" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,185" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag2" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag2" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name2" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name2" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick3" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,241,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick3" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,241" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag3" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag3" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name3" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name3" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick4" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,297,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick4" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,297" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag4" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag4" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name4" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name4" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick5" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,353,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick5" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,353" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag5" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag5" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name5" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name5" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick6" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,409,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick6" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,409" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag6" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag6" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name6" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name6" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_pick7" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,465,0,0" width="570" height="51">
+    23aa9790: <Button id="lg_pick7" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="45,465" width="570" height="51">
+    7ee9ac3b: <Image id="lg_flag7" margin="16,4,0,0" width="45" height="43" drawmode="stretch">
+    23aa9790: <Image id="lg_flag7" margin="16,4" width="45" height="43" drawmode="stretch">
+    7ee9ac3b: <Label id="lg_name7" string="" font="font_text_3" color="#F6E7BF" margin="73,0,0,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_name7" string="" font="font_text_3" color="#F6E7BF" margin="73,0" width="478" height="51" htextalign="left" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_prev" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="46,543,0,0" width="116" height="48">
+    23aa9790: <Button id="lg_prev" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="46,543" width="116" height="48">
+    7ee9ac3b: <Label id="lg_prev_txt" string="上一页" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="116" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_prev_txt" string="上一页" font="font_text_3" color="#F6E7BF" margin="0" width="116" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_next" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="278,543,0,0" width="116" height="48">
+    23aa9790: <Button id="lg_next" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="278,543" width="116" height="48">
+    7ee9ac3b: <Label id="lg_next_txt" string="下一页" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="116" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_next_txt" string="下一页" font="font_text_3" color="#F6E7BF" margin="0" width="116" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Label id="lg_page" string="" font="font_text_3" color="#553D28" margin="164,543,0,0" width="112" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_page" string="" font="font_text_3" color="#553D28" margin="164,543" width="112" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Button id="lg_backlist" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="466,543,0,0" width="148" height="48">
+    23aa9790: <Button id="lg_backlist" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="466,543" width="148" height="48">
+    7ee9ac3b: <Label id="lg_backlist_txt" string="关闭" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="148" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_backlist_txt" string="关闭" font="font_text_3" color="#F6E7BF" margin="0" width="148" height="48" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <GroupBox id="lg_card" margin="0,0,0,0" visible="false">
+    23aa9790: <GroupBox id="lg_card" margin="0" visible="false">
+    7ee9ac3b: <Label id="lg_name" string="" font="font_text_5" color="248,213,141,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="91,14,0,0" width="700" height="43">
+    23aa9790: <Label id="lg_name" string="" font="font_text_5" color="248,213,141,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="91,14" width="700" height="43">
+    7ee9ac3b: <Button id="lg_backcard" normalimage="" pressedimage="" darkpressed="true" margin="2,0,0,0" width="66" height="67">
+    23aa9790: <Button id="lg_backcard" normalimage="" pressedimage="" darkpressed="true" margin="2,0" width="66" height="67">
+    7ee9ac3b: <Image id="lg_bigflag" drawmode="stretch" margin="116,62,0,0" width="48" height="48">
+    23aa9790: <Image id="lg_bigflag" drawmode="stretch" margin="116,62" width="48" height="48">
+    7ee9ac3b: <Image id="lg_star0" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="113,113,0,0" width="17" height="16">
+    23aa9790: <Image id="lg_star0" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="113,113" width="17" height="16">
+    7ee9ac3b: <Image id="lg_star1" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="131,113,0,0" width="17" height="16">
+    23aa9790: <Image id="lg_star1" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="131,113" width="17" height="16">
+    7ee9ac3b: <Image id="lg_star2" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="149,113,0,0" width="17" height="16">
+    23aa9790: <Image id="lg_star2" texture="legion/ew7/ui_ico_star.png" drawmode="stretch" margin="149,113" width="17" height="16">
+    7ee9ac3b: <Label id="lg_rating" string="" font="font_text_4" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="305,88,0,0" width="272" height="38">
+    23aa9790: <Label id="lg_rating" string="" font="font_text_4" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="305,88" width="272" height="38">
+    7ee9ac3b: <Image id="lg_green" texture="legion/ew7/ui_bg_diplomacy_state_2.png" drawmode="stretch" margin="656,70,0,0" width="125" height="55">
+    23aa9790: <Image id="lg_green" texture="legion/ew7/ui_bg_diplomacy_state_2.png" drawmode="stretch" margin="656,70" width="125" height="55">
+    7ee9ac3b: <Image id="lg_red" texture="legion/ew7/ui_bg_diplomacy_state_0.png" drawmode="stretch" margin="656,70,0,0" width="125" height="55">
+    23aa9790: <Image id="lg_red" texture="legion/ew7/ui_bg_diplomacy_state_0.png" drawmode="stretch" margin="656,70" width="125" height="55">
+    7ee9ac3b: <Label id="lg_alliance" string="" font="font_text_3" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="661,71,0,0" width="115" height="44">
+    23aa9790: <Label id="lg_alliance" string="" font="font_text_3" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="661,71" width="115" height="44">
+    7ee9ac3b: <Label id="lg_subtitle" string="将领" font="font_text_3" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,144,0,0" width="165" height="30">
+    23aa9790: <Label id="lg_subtitle" string="将领" font="font_text_3" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,144" width="165" height="30">
+    7ee9ac3b: <Button id="lg_brief" normalimage="" pressedimage="" darkpressed="true" margin="716,141,0,0" width="135" height="32">
+    23aa9790: <Button id="lg_brief" normalimage="" pressedimage="" darkpressed="true" margin="716,141" width="135" height="32">
+    7ee9ac3b: <Label id="lg_brief_txt" string="返回概况" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="0,0,0,0" width="135" height="32">
+    23aa9790: <Label id="lg_brief_txt" string="返回概况" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="0" width="135" height="32">
+    7ee9ac3b: <Button id="lg_muster_prev" normalimage="" pressedimage="" darkpressed="true" margin="345,141,0,0" width="44" height="36">
+    23aa9790: <Button id="lg_muster_prev" normalimage="" pressedimage="" darkpressed="true" margin="345,141" width="44" height="36">
+    7ee9ac3b: <Button id="lg_muster_next" normalimage="" pressedimage="" darkpressed="true" margin="493,141,0,0" width="44" height="36">
+    23aa9790: <Button id="lg_muster_next" normalimage="" pressedimage="" darkpressed="true" margin="493,141" width="44" height="36">
+    7ee9ac3b: <Label id="lg_muster_page" string="" font="font_text_2" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="389,141,0,0" width="104" height="35">
+    23aa9790: <Label id="lg_muster_page" string="" font="font_text_2" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="389,141" width="104" height="35">
+    7ee9ac3b: <GroupBox id="lg_people" margin="0,183,0,0" width="882" height="117">
+    23aa9790: <GroupBox id="lg_people" margin="0,183" width="882" height="117">
+    7ee9ac3b: <GroupBox id="lg_person0" margin="61,0,0,0" width="152" height="117">
+    23aa9790: <GroupBox id="lg_person0" margin="61,0" width="152" height="117">
+    7ee9ac3b: <Image id="lg_face0" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top">
+    23aa9790: <Image id="lg_face0" drawmode="stretch" margin="0" width="120" height="140" halign="center" valign="top">
+    7ee9ac3b: <Label id="lg_caption0" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40">
+    23aa9790: <Label id="lg_caption0" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76" width="150" height="40">
+    7ee9ac3b: <GroupBox id="lg_person1" margin="213,0,0,0" width="152" height="117">
+    23aa9790: <GroupBox id="lg_person1" margin="213,0" width="152" height="117">
+    7ee9ac3b: <Image id="lg_face1" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top">
+    23aa9790: <Image id="lg_face1" drawmode="stretch" margin="0" width="120" height="140" halign="center" valign="top">
+    7ee9ac3b: <Label id="lg_caption1" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40">
+    23aa9790: <Label id="lg_caption1" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76" width="150" height="40">
+    7ee9ac3b: <GroupBox id="lg_person2" margin="365,0,0,0" width="152" height="117">
+    23aa9790: <GroupBox id="lg_person2" margin="365,0" width="152" height="117">
+    7ee9ac3b: <Image id="lg_face2" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top">
+    23aa9790: <Image id="lg_face2" drawmode="stretch" margin="0" width="120" height="140" halign="center" valign="top">
+    7ee9ac3b: <Label id="lg_caption2" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40">
+    23aa9790: <Label id="lg_caption2" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76" width="150" height="40">
+    7ee9ac3b: <GroupBox id="lg_person3" margin="517,0,0,0" width="152" height="117">
+    23aa9790: <GroupBox id="lg_person3" margin="517,0" width="152" height="117">
+    7ee9ac3b: <Image id="lg_face3" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top">
+    23aa9790: <Image id="lg_face3" drawmode="stretch" margin="0" width="120" height="140" halign="center" valign="top">
+    7ee9ac3b: <Label id="lg_caption3" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40">
+    23aa9790: <Label id="lg_caption3" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76" width="150" height="40">
+    7ee9ac3b: <GroupBox id="lg_person4" margin="669,0,0,0" width="152" height="117">
+    23aa9790: <GroupBox id="lg_person4" margin="669,0" width="152" height="117">
+    7ee9ac3b: <Image id="lg_face4" drawmode="stretch" margin="0,0,0,0" width="120" height="140" halign="center" valign="top">
+    23aa9790: <Image id="lg_face4" drawmode="stretch" margin="0" width="120" height="140" halign="center" valign="top">
+    7ee9ac3b: <Label id="lg_caption4" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76,0,0" width="150" height="40">
+    23aa9790: <Label id="lg_caption4" string="" font="font_text_2" color="67,48,31,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true" margin="1,76" width="150" height="40">
+    7ee9ac3b: <Label id="lg_nogenerals" string="未登记将领" font="font_text_3" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="285,15,0,0" width="312" height="64">
+    23aa9790: <Label id="lg_nogenerals" string="未登记将领" font="font_text_3" color="101,76,50,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="285,15" width="312" height="64">
+    7ee9ac3b: <GroupBox id="lg_entries" margin="0,178,0,0" width="882" height="122">
+    23aa9790: <GroupBox id="lg_entries" margin="0,178" width="882" height="122">
+    7ee9ac3b: <Label id="lg_entry0" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,0,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry0" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,0" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry1" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,0,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry1" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,0" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry2" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,30,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry2" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,30" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry3" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,30,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry3" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,30" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry4" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,60,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry4" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,60" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry5" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,60,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry5" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,60" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry6" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,90,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry6" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,90" width="390" height="30">
+    7ee9ac3b: <Label id="lg_entry7" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,90,0,0" width="390" height="30">
+    23aa9790: <Label id="lg_entry7" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="456,90" width="390" height="30">
+    7ee9ac3b: <Button id="lg_cities" normalimage="" pressedimage="" darkpressed="true" margin="45,310,0,0" width="198" height="61">
+    23aa9790: <Button id="lg_cities" normalimage="" pressedimage="" darkpressed="true" margin="45,310" width="198" height="61">
+    7ee9ac3b: <Label id="lg_city_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1,0,0" width="48" height="57">
+    23aa9790: <Label id="lg_city_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1" width="48" height="57">
+    7ee9ac3b: <Button id="lg_troops" normalimage="" pressedimage="" darkpressed="true" margin="342,310,0,0" width="198" height="61">
+    23aa9790: <Button id="lg_troops" normalimage="" pressedimage="" darkpressed="true" margin="342,310" width="198" height="61">
+    7ee9ac3b: <Label id="lg_unit_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1,0,0" width="48" height="57">
+    23aa9790: <Label id="lg_unit_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1" width="48" height="57">
+    7ee9ac3b: <Button id="lg_commanders" normalimage="" pressedimage="" darkpressed="true" margin="639,310,0,0" width="198" height="61">
+    23aa9790: <Button id="lg_commanders" normalimage="" pressedimage="" darkpressed="true" margin="639,310" width="198" height="61">
+    7ee9ac3b: <Label id="lg_gen_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1,0,0" width="48" height="57">
+    23aa9790: <Label id="lg_gen_n" string="0" font="font_text_4" color="67,48,31,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="119,1" width="48" height="57">
+    7ee9ac3b: <Label id="lg_info" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="top" breakwords="true" clipped="true" margin="0,0,0,0" width="796" height="82" halign="left" valign="top">
+    23aa9790: <Label id="lg_info" string="" font="font_text_2" color="67,48,31,255" htextalign="left" vtextalign="top" breakwords="true" clipped="true" margin="0" width="796" height="82" halign="left" valign="top">
+    7ee9ac3b: <Label id="lg_funds" string="" font="font_text_2" color="101,76,50,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,476,0,0" width="528" height="33">
+    23aa9790: <Label id="lg_funds" string="" font="font_text_2" color="101,76,50,255" htextalign="left" vtextalign="center" breakwords="false" clipped="true" margin="43,476" width="528" height="33">
+    7ee9ac3b: <Label id="lg_merit" string="" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="634,476,0,0" width="205" height="33">
+    23aa9790: <Label id="lg_merit" string="" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="634,476" width="205" height="33">
+    7ee9ac3b: <Button id="lg_tier" normalimage="" pressedimage="" darkpressed="true" margin="35,524,0,0" width="193" height="46">
+    23aa9790: <Button id="lg_tier" normalimage="" pressedimage="" darkpressed="true" margin="35,524" width="193" height="46">
+    7ee9ac3b: <Label id="lg_tier_txt" string="开局补给" font="font_text_2" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="7,0,0,0" width="179" height="46">
+    23aa9790: <Label id="lg_tier_txt" string="开局补给" font="font_text_2" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="7,0" width="179" height="46">
+    7ee9ac3b: <Button id="lg_action" normalimage="" pressedimage="" darkpressed="true" margin="332,519,0,0" width="218" height="60">
+    23aa9790: <Button id="lg_action" normalimage="" pressedimage="" darkpressed="true" margin="332,519" width="218" height="60">
+    7ee9ac3b: <Label id="lg_action_txt" string="率领军团" font="font_text_4" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="7,0,0,0" width="204" height="60">
+    23aa9790: <Label id="lg_action_txt" string="率领军团" font="font_text_4" color="248,233,198,255" htextalign="center" vtextalign="center" breakwords="false" clipped="true" margin="7,0" width="204" height="60">
+    7ee9ac3b: <Label id="lg_tier_note" string="" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="595,523,0,0" width="235" height="49">
+    23aa9790: <Label id="lg_tier_note" string="" font="font_text_2" color="101,76,50,255" htextalign="right" vtextalign="center" breakwords="false" clipped="true" margin="595,523" width="235" height="49">
+    7ee9ac3b: <GroupBox id="lg_rulebox" margin="0,0,0,0" visible="false">
+    23aa9790: <GroupBox id="lg_rulebox" margin="0" visible="false">
+    7ee9ac3b: <Label id="lg_rtitle" string="剧本规则" font="font_text_5" color="#553D28" margin="80,22,0,0" width="706" height="56" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_rtitle" string="剧本规则" font="font_text_5" color="#553D28" margin="80,22" width="706" height="56" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Label id="lg_rtext" string="" font="font_text_3" color="#553D28" margin="0,0,0,0" width="762" height="319" htextalign="left" vtextalign="top" breakwords="true" halign="left" valign="top">
+    23aa9790: <Label id="lg_rtext" string="" font="font_text_3" color="#553D28" margin="0" width="762" height="319" htextalign="left" vtextalign="top" breakwords="true" halign="left" valign="top">
+    7ee9ac3b: <Button id="lg_backrules" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="318,428,0,0" width="230" height="52">
+    23aa9790: <Button id="lg_backrules" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend" margin="318,428" width="230" height="52">
+    7ee9ac3b: <Label id="lg_backrules_txt" string="返回地图" font="font_text_3" color="#F6E7BF" margin="0,0,0,0" width="230" height="52" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="lg_backrules_txt" string="返回地图" font="font_text_3" color="#F6E7BF" margin="0" width="230" height="52" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <GroupBox id="r22front" margin="0,0,0,0" visible="false">
+    23aa9790: <GroupBox id="r22front" margin="0" visible="false">
+    7ee9ac3b: <GroupBox id="r22front_paper" margin="0,0,0,0" width="1080" height="586" halign="center" valign="center">
+    23aa9790: <GroupBox id="r22front_paper" margin="0" width="1080" height="586" halign="center" valign="center">
+    7ee9ac3b: <Label id="r22front_title" margin="100,8,0,0" width="880" height="43" string="集团军成就" font="font_text_5" color="249,224,162,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22front_title" margin="100,8" width="880" height="43" string="军团成就" font="font_text_5" color="249,224,162,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22fclose" margin="22,13,0,0" width="92" height="36" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22fclose" margin="22,13" width="92" height="36" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22fclose_caption" margin="0,0,0,0" width="92" height="36" string="关闭" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22fclose_caption" margin="0" width="92" height="36" string="关闭" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Label id="r22sum" margin="850,10,0,0" width="190" height="38" string="" font="font_text_4" color="247,226,162,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22sum" margin="850,10" width="190" height="38" string="" font="font_text_4" color="247,226,162,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22ftasks" margin="20,140,0,0" width="144" height="86" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22ftasks" margin="20,140" width="144" height="86" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22ftasks_caption" margin="0,0,0,0" width="144" height="86" string="成就目标" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22ftasks_caption" margin="0" width="144" height="86" string="成就目标" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22fprizes" margin="20,315,0,0" width="144" height="86" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22fprizes" margin="20,315" width="144" height="86" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22fprizes_caption" margin="0,0,0,0" width="144" height="86" string="里程奖励" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22fprizes_caption" margin="0" width="144" height="86" string="里程奖励" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <GroupBox id="r22tasks" margin="176,66,0,0" width="882" height="502">
+    23aa9790: <GroupBox id="r22tasks" margin="176,66" width="882" height="502">
+    7ee9ac3b: <GroupBox id="r22task0" margin="0,0,0,0" width="430" height="144">
+    23aa9790: <GroupBox id="r22task0" margin="0" width="430" height="144">
+    7ee9ac3b: <Label id="r22tasktext0" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22tasktext0" margin="83,5" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r22bar0" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false">
+    23aa9790: <Image id="r22bar0" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119" width="314" height="9" visible="false">
+    7ee9ac3b: <GroupBox id="r22task1" margin="440,0,0,0" width="430" height="144">
+    23aa9790: <GroupBox id="r22task1" margin="440,0" width="430" height="144">
+    7ee9ac3b: <Label id="r22tasktext1" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22tasktext1" margin="83,5" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r22bar1" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false">
+    23aa9790: <Image id="r22bar1" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119" width="314" height="9" visible="false">
+    7ee9ac3b: <GroupBox id="r22task2" margin="0,156,0,0" width="430" height="144">
+    23aa9790: <GroupBox id="r22task2" margin="0,156" width="430" height="144">
+    7ee9ac3b: <Label id="r22tasktext2" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22tasktext2" margin="83,5" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r22bar2" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false">
+    23aa9790: <Image id="r22bar2" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119" width="314" height="9" visible="false">
+    7ee9ac3b: <GroupBox id="r22task3" margin="440,156,0,0" width="430" height="144">
+    23aa9790: <GroupBox id="r22task3" margin="440,156" width="430" height="144">
+    7ee9ac3b: <Label id="r22tasktext3" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22tasktext3" margin="83,5" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r22bar3" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false">
+    23aa9790: <Image id="r22bar3" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119" width="314" height="9" visible="false">
+    7ee9ac3b: <GroupBox id="r22task4" margin="0,312,0,0" width="430" height="144">
+    23aa9790: <GroupBox id="r22task4" margin="0,312" width="430" height="144">
+    7ee9ac3b: <Label id="r22tasktext4" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22tasktext4" margin="83,5" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r22bar4" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false">
+    23aa9790: <Image id="r22bar4" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119" width="314" height="9" visible="false">
+    7ee9ac3b: <GroupBox id="r22task5" margin="440,312,0,0" width="430" height="144">
+    23aa9790: <GroupBox id="r22task5" margin="440,312" width="430" height="144">
+    7ee9ac3b: <Label id="r22tasktext5" margin="83,5,0,0" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22tasktext5" margin="83,5" width="337" height="105" string="" font="font_text_3" color="77,51,29,255" htextalign="left" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r22bar5" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119,0,0" width="314" height="9" visible="false">
+    23aa9790: <Image id="r22bar5" image="block.png" drawmode="extend" color="133,160,70,255" margin="86,119" width="314" height="9" visible="false">
+    7ee9ac3b: <GroupBox id="r22prizes" margin="175,78,0,0" width="890" height="476" visible="false">
+    23aa9790: <GroupBox id="r22prizes" margin="175,78" width="890" height="476" visible="false">
+    7ee9ac3b: <Label id="r22threshold0" margin="4,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22threshold0" margin="4,6" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <GroupBox id="r22reward0" margin="4,85,0,0" width="168" height="345">
+    23aa9790: <GroupBox id="r22reward0" margin="4,85" width="168" height="345">
+    7ee9ac3b: <Label id="r22rewardtext0" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22rewardtext0" margin="8,151" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22claim0" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22claim0" margin="10,250" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22state0" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22state0" margin="0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r23reward0" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward0" image="" margin="54,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count0" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count0" string="" margin="46,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Image id="r23reward1" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward1" image="" margin="96,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count1" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count1" string="" margin="88,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Label id="r22threshold1" margin="180,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22threshold1" margin="180,6" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <GroupBox id="r22reward1" margin="180,85,0,0" width="168" height="345">
+    23aa9790: <GroupBox id="r22reward1" margin="180,85" width="168" height="345">
+    7ee9ac3b: <Label id="r22rewardtext1" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22rewardtext1" margin="8,151" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22claim1" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22claim1" margin="10,250" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22state1" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22state1" margin="0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r23reward2" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward2" image="" margin="54,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count2" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count2" string="" margin="46,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Image id="r23reward3" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward3" image="" margin="96,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count3" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count3" string="" margin="88,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Label id="r22threshold2" margin="356,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22threshold2" margin="356,6" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <GroupBox id="r22reward2" margin="356,85,0,0" width="168" height="345">
+    23aa9790: <GroupBox id="r22reward2" margin="356,85" width="168" height="345">
+    7ee9ac3b: <Label id="r22rewardtext2" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22rewardtext2" margin="8,151" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22claim2" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22claim2" margin="10,250" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22state2" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22state2" margin="0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r23reward4" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward4" image="" margin="54,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count4" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count4" string="" margin="46,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Image id="r23reward5" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward5" image="" margin="96,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count5" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count5" string="" margin="88,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Label id="r22threshold3" margin="532,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22threshold3" margin="532,6" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <GroupBox id="r22reward3" margin="532,85,0,0" width="168" height="345">
+    23aa9790: <GroupBox id="r22reward3" margin="532,85" width="168" height="345">
+    7ee9ac3b: <Label id="r22rewardtext3" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22rewardtext3" margin="8,151" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22claim3" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22claim3" margin="10,250" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22state3" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22state3" margin="0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r23reward6" image="" margin="14,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward6" image="" margin="14,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count6" string="" margin="6,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count6" string="" margin="6,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Image id="r23reward7" image="" margin="94,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward7" image="" margin="94,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count7" string="" margin="86,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count7" string="" margin="86,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Label id="r22threshold4" margin="708,6,0,0" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22threshold4" margin="708,6" width="168" height="46" string="" font="font_text_4" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <GroupBox id="r22reward4" margin="708,85,0,0" width="168" height="345">
+    23aa9790: <GroupBox id="r22reward4" margin="708,85" width="168" height="345">
+    7ee9ac3b: <Label id="r22rewardtext4" margin="8,151,0,0" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22rewardtext4" margin="8,151" width="154" height="82" string="" font="font_text_2" color="77,51,29,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Button id="r22claim4" margin="10,250,0,0" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    23aa9790: <Button id="r22claim4" margin="10,250" width="148" height="54" normalimage="genbtn1.png" pressedimage="genbtn2.png" drawmode="extend">
+    7ee9ac3b: <Label id="r22state4" margin="0,0,0,0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    23aa9790: <Label id="r22state4" margin="0" width="148" height="54" string="" font="font_text_3" color="255,232,177,255" htextalign="center" vtextalign="center" breakwords="true" clipped="true">
+    7ee9ac3b: <Image id="r23reward8" image="" margin="54,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward8" image="" margin="54,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count8" string="" margin="46,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count8" string="" margin="46,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    7ee9ac3b: <Image id="r23reward9" image="" margin="96,23,0,0" width="60" height="60" drawmode="stretch" visible="false">
+    23aa9790: <Image id="r23reward9" image="" margin="96,23" width="60" height="60" drawmode="stretch" visible="false">
+    7ee9ac3b: <Label id="r23count9" string="" margin="88,86,0,0" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+    23aa9790: <Label id="r23count9" string="" margin="88,86" width="76" height="32" font="font_text_3" color="#52371E" htextalign="center" vtextalign="center" breakwords="true">
+
+--- [6] Side-by-Side Audit of All AG04-Dependent Layout Nodes ---
+  [form_main -> id='img_background']
+    7ee9ac3b: <Image id="img_background" margin="0,0,0,0" halign="center" drawmode="stretch" texture="image/tex_mainbg.png">
+    23aa9790: <Image id="img_background" margin="0" halign="center" drawmode="stretch" texture="image/tex_mainbg.png">
+    IDENTICAL: False
+  [form_main -> id='anim_mainui']
+    7ee9ac3b: <Animation id="anim_mainui" margin="0" halign="center" valign="center" res="anim_mainui" animvec="anim_mainui" play="true" loop="true">
+    23aa9790: <Animation id="anim_mainui" margin="0" halign="center" valign="center" res="anim_mainui" animvec="anim_mainui" play="true" loop="true">
+    IDENTICAL: True
+  [form_main -> id='img_title']
+    7ee9ac3b: <Image unsafemargin="1,0,0,0" id="img_title" margin="40,18,0,0">
+    23aa9790: <Image unsafemargin="1,0,0,0" id="img_title" margin="40,18">
+    IDENTICAL: False
+  [form_main -> id='gbox_modes']
+    7ee9ac3b: <VGroup id="gbox_modes" width="370" height="470" halign="right" valign="bottom" gap="10" margin="0,0,0,34" unsafemargin="0,0,0,1">
+    23aa9790: <VGroup id="gbox_modes" width="370" height="470" halign="right" valign="bottom" gap="10" margin="0,0,0,34" unsafemargin="0,0,0,1">
+    IDENTICAL: True
+  [form_main -> id='btn_campaign']
+    7ee9ac3b: <Button id="btn_campaign" halign="right" width="370" height="70" alpha="0">
+    23aa9790: <Button id="btn_campaign" halign="right" width="370" height="70" alpha="0">
+    IDENTICAL: True
+  [form_main -> id='btn_conquest']
+    7ee9ac3b: <Button id="btn_conquest" halign="right" width="370" height="70" alpha="0">
+    23aa9790: <Button id="btn_conquest" halign="right" width="370" height="70" alpha="0">
+    IDENTICAL: True
+  [form_main -> id='btn_history']
+    7ee9ac3b: <Button id="btn_history" halign="right" width="370" height="70" alpha="0">
+    23aa9790: <Button id="btn_history" halign="right" width="370" height="70" alpha="0">
+    IDENTICAL: True
+  [form_main -> id='btn_domination']
+    7ee9ac3b: <Button id="btn_domination" halign="right" width="370" height="70" alpha="0">
+    23aa9790: <Button id="btn_domination" halign="right" width="370" height="70" alpha="0">
+    IDENTICAL: True
+  [form_main -> id='btn_gallery']
+    7ee9ac3b: <Button id="btn_gallery" halign="right" width="370" height="70" alpha="0">
+    23aa9790: <Button id="btn_gallery" halign="right" width="370" height="70" alpha="0">
+    IDENTICAL: True
+  [form_main -> id='bottom_box']
+    7ee9ac3b: <HGroup id="bottom_box" margin="34,0,0,34" unsafemargin="1,0,0,1" halign="left" valign="bottom" height="74" gap="30">
+    23aa9790: <HGroup id="bottom_box" margin="34,0,0,34" unsafemargin="1,0,0,1" halign="left" valign="bottom" height="74" gap="30">
+    IDENTICAL: True
+  [form_main -> id='btn_save_local']
+    7ee9ac3b: <Button id="btn_save_local" width="190" height="62" drawmode="extend" normalimage="genbtn1.png" margin="34,0,0,118" unsafemargin="1,0,0,1" halign="left" valign="bottom" visible="true">
+    23aa9790: <Button id="btn_save_local" width="190" height="62" drawmode="extend" normalimage="genbtn1.png" margin="34,0,0,118" unsafemargin="1,0,0,1" halign="left" valign="bottom" visible="true">
+    IDENTICAL: True
+  [form_loading -> id='img_title']
+    7ee9ac3b: <Image id="img_title" margin="0,30,0,0" halign="center" scale="0.5">
+    23aa9790: <Image id="img_title" margin="0,30" halign="center" scale="0.5">
+    IDENTICAL: False
+  [form_android_login -> tex_title*]
+    7ee9ac3b: ['<Image texture="image/tex_title_hd_cn.png" margin="40,18,0,0">']
+    23aa9790: ['<Image texture="image/tex_title_hd_cn.png" margin="40,18">']
+    IDENTICAL: False
+  [form_ConquestVictory -> id='bg_img_stage']
+    7ee9ac3b: <Image id="bg_img_stage" margin="0,0,0,248" drawmode="stretch" valign="bottom" width="636" height="174" halign="center">
+    23aa9790: <Image id="bg_img_stage" margin="0,0,0,248" drawmode="stretch" valign="bottom" width="636" height="174" halign="center">
+    IDENTICAL: True
+  [campaign_story_screen -> id='campaign_story_picture']
+    7ee9ac3b: <Image id="campaign_story_picture" drawmode="stretch" width="1090" height="430" halign="center" valign="top" margin="0,24,0,0">
+    23aa9790: <Image id="campaign_story_picture" drawmode="stretch" width="1090" height="430" halign="center" valign="top" margin="0,24">
+    IDENTICAL: False
+  [campaign_story_screen -> id='campaign_story_title']
+    7ee9ac3b: <Label id="campaign_story_title" font="font_text_4" color="#FFE8BB" margin="75,14,165,0" height="54">
+    23aa9790: <Label id="campaign_story_title" font="font_text_4" color="#FFE8BB" margin="75,14,165" height="54">
+    IDENTICAL: False
+  [campaign_story_screen -> id='campaign_story_back']
+    7ee9ac3b: <Button id="campaign_story_back" normalimage="btn_back.png" width="78" height="70" valign="top" halign="right" margin="0,19,35,0">
+    23aa9790: <Button id="campaign_story_back" normalimage="btn_back.png" width="78" height="70" valign="top" halign="right" margin="0,19,35">
+    IDENTICAL: False

@@ -1,0 +1,87 @@
+--- a/installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java
++++ b/installer/src/cn/lucian/ananke/installer/AnankeCertBinder.java
+@@ -47,8 +47,6 @@
+     private static final byte[] SLOT = "PUF82_DEVICE_INDEX_PUBLIC_KEY___".getBytes(StandardCharsets.US_ASCII);
+     private static final String ORIGINAL_CERT = "6bd00cb101c71c0287a64652dc8e1f53f0074e0c570368ea928060ac47cd9ab0";
+     private static final String ENVELOPE_SHA = "b2ae7b09de1f44aefa1a6ef48bcb709326d3e8fefceba70654627d8bd42a8433";
+-    private static final char[] LOCAL_PASS = "<REDACTED>".toCharArray();
+-    private static final String LOCAL_ALIAS = "ananke_local";
+ 
+     public static final class SignerIdentity {
+         public final PrivateKey privateKey;
+@@ -283,30 +281,6 @@
+         return new SignerIdentity(key, cert);
+     }
+ 
+-    public static SignerIdentity loadOrCreateLocalSigner(File p12File) throws Exception {
+-        if (p12File.isFile()) {
+-            try {
+-                return loadFromKeystore(p12File, LOCAL_ALIAS, LOCAL_PASS, LOCAL_PASS);
+-            } catch (Exception ignored) {
+-                p12File.delete();
+-            }
+-        }
+-        KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
+-        kpg.initialize(2048, new SecureRandom());
+-        KeyPair pair = kpg.generateKeyPair();
+-        X509Certificate cert = createSelfSignedRsaCert(pair);
+-        KeyStore ks = KeyStore.getInstance("PKCS12");
+-        ks.load(null, null);
+-        ks.setKeyEntry(LOCAL_ALIAS, pair.getPrivate(), LOCAL_PASS, new Certificate[] {cert});
+-        File parent = p12File.getParentFile();
+-        if (parent != null && !parent.exists()) {
+-            parent.mkdirs();
+-        }
+-        try (FileOutputStream out = new FileOutputStream(p12File)) {
+-            ks.store(out, LOCAL_PASS);
+-        }
+-        return new SignerIdentity(pair.getPrivate(), cert);
+-    }
+ 
+     static X509Certificate createSelfSignedRsaCert(KeyPair pair) throws Exception {
+         // sha256WithRSAEncryption OID: 1.2.840.113549.1.1.11 + NULL
+
+--- a/installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java
++++ b/installer/src/cn/lucian/ananke/installer/AnankeSigningIdentity.java
+@@ -30,7 +30,7 @@
+ 
+ /**
+  * Local ANANKE signing keypair management + PBKDF2-HMAC-SHA256 + AES-256-GCM encrypted backup/restore.
+- * Migrates seamlessly from legacy ananke-local-signer.p12 if present. Pure Java (zero android.* imports).
++ * Pure Java (zero android.* imports).
+  */
+ public final class AnankeSigningIdentity {
+     static final byte[] BACKUP_MAGIC = "ANANKKEY".getBytes(StandardCharsets.US_ASCII);
+@@ -82,13 +82,13 @@
+             return buildValidatedIdentity(pkcs8, certDer);
+         }
+         if (legacyP12File != null && legacyP12File.isFile()) {
+-            AnankeCertBinder.SignerIdentity legacy = AnankeCertBinder.loadFromKeystore(
+-                    legacyP12File, "ananke_local", "<REDACTED>".toCharArray(), "<REDACTED>".toCharArray());
+-            byte[] pkcs8 = legacy.privateKey.getEncoded();
+-            byte[] certDer = legacy.certificate.getEncoded();
+-            Restored migrated = buildRestored(pkcs8, certDer);
+-            installBackup(identityDir, migrated);
+-            return new AnankeSigningIdentity(migrated.privateKey, migrated.certificate, migrated.pkcs8Bytes, migrated.certDerBytes);
++            if (!allowCreate) {
++                throw new IOException(
++                        "检测到早期 alpha1/alpha2 遗留的旧版本地签名文件（已退役）。请先导出游戏存档备份，卸载旧版 ANANKE 游戏本体后重新生成并导回存档。");
++            }
++            // Retire obsolete alpha1/alpha2 sandbox p12 file without fixed password literal
++            //noinspection ResultOfMethodCallIgnored
++            legacyP12File.delete();
+         }
+         if (!allowCreate) {
+             throw new IOException(
+
+--- a/installer/AndroidManifest.xml
++++ b/installer/AndroidManifest.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="cn.lucian.ananke.installer"
+-    android:versionCode="10003"
++    android:versionCode="10004"
+     android:versionName="1.0.0-alpha3">
+ 
+     <uses-sdk

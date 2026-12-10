@@ -1,0 +1,418 @@
+=== AG05 N2.1 SAVE DIRECTORY, IN-GAME EXPORT & SAF IMPORT EVIDENCE ===
+Source Stock APK: ttzl12.9_stock.apk (size=2,662,805,461 B, sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+lib/arm64-v8a/libeuropean-war-6w.so: size=36404778 B, md5=4e44472909398fe43dc3e78858adcd5a, sha256=613c10cfb011dd303c7879a70b8bac174c26b6808111a574c623e89dc0e30075
+classes.dex: size=8494780 B, sha256=7fe7891f64b2e82949d0490e30abd462b8638e92ae36c5487a74c074574f0d89
+classes5.dex: size=4288 B, sha256=2c563da526773f34881f16371d7e0783b8281fd70a92bcd6789c5709d1aa4ca9
+
+--- [1] Key Save & Backup/Restore Strings in libeuropean-war-6w.so (File Offsets) ---
+  file_off=0x1e19268: '%s/ew6_savegame.zip'
+  file_off=0x1e3c86a: 'com.easytech.ew6.compat.SaveImport127'
+  file_off=0x1e19217: 'getExternalFilesDir'
+  file_off=0x6e6c9e: 'conquest%d.sav'
+  file_off=0x6e70a2: 'stage/conquest%d.btl'
+  file_off=0x6e827f: 'ew6w_conquest1_high_scores'
+  file_off=0x6e829a: 'ew6w_conquest2_high_scores'
+  file_off=0x6e82b5: 'ew6w_conquest3_high_scores'
+  file_off=0x6e82d0: 'ew6w_conquest4_high_scores'
+  file_off=0x6e82eb: 'ew6w_challenge_conquest1_high_scores'
+  file_off=0x6e8310: 'ew6w_challenge_conquest2_high_scores'
+  file_off=0x6e8335: 'ew6w_challenge_conquest3_high_scores'
+  file_off=0x6e835a: 'ew6w_challenge_conquest4_high_scores'
+
+--- [2] Save Path & SAF Calls in classes.dex (dexdump excerpt) ---
+  -- context around line 222638 --
+    49fb14: 6200 8214                              |0026: sget-object v0, Landroidx/browser/browseractions/BrowserServiceFileProvider;.sFileCleanupLock:Ljava/lang/Object; // field@1482
+    49fb18: 1d00                                   |0028: monitor-enter v0
+    49fb1a: 2203 8427                              |0029: new-instance v3, Ljava/io/File; // type@2784
+    49fb1e: 54d4 7414                              |002b: iget-object v4, v13, Landroidx/browser/browseractions/BrowserServiceFileProvider$FileCleanupTask;.mAppContext:Landroid/content/Context; // field@1474
+    49fb22: 6e10 6c03 0400                         |002d: invoke-virtual {v4}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    49fb28: 0c04                                   |0030: move-result-object v4
+    49fb2a: 1a05 d1b2                              |0031: const-string v5, "image_provider" // string@b2d1
+    49fb2e: 7030 06f2 4305                         |0033: invoke-direct {v3, v4, v5}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    49fb34: 6e10 10f2 0300                         |0036: invoke-virtual {v3}, Ljava/io/File;.exists:()Z // method@f210
+    49fb3a: 0a04                                   |0039: move-result v4
+  -- context around line 222883 --
+          insns size    : 95 16-bit code units
+    49fd30:                                        |[49fd30] androidx.browser.browseractions.BrowserServiceFileProvider$FileSaveTask.saveFileIfNeededBlocking:()V
+    49fd40: 2200 8427                              |0000: new-instance v0, Ljava/io/File; // type@2784
+    49fd44: 5451 7514                              |0002: iget-object v1, v5, Landroidx/browser/browseractions/BrowserServiceFileProvider$FileSaveTask;.mAppContext:Landroid/content/Context; // field@1475
+    49fd48: 6e10 6c03 0100                         |0004: invoke-virtual {v1}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    49fd4e: 0c01                                   |0007: move-result-object v1
+    49fd50: 1a02 d1b2                              |0008: const-string v2, "image_provider" // string@b2d1
+    49fd54: 7030 06f2 1002                         |000a: invoke-direct {v0, v1, v2}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    49fd5a: 6201 8214                              |000d: sget-object v1, Landroidx/browser/browseractions/BrowserServiceFileProvider;.sFileCleanupLock:Ljava/lang/Object; // field@1482
+    49fd5e: 1d01                                   |000f: monitor-enter v1
+  -- context around line 223545 --
+    4c3284: 1a05 379a                              |003a: const-string v5, "files-path" // string@9a37
+    4c3288: 6e20 ecf3 a500                         |003c: invoke-virtual {v5, v10}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@f3ec
+    4c328e: 0a05                                   |003f: move-result v5
+    4c3290: 3805 0700                              |0040: if-eqz v5, 0047 // +0007
+    4c3294: 6e10 6c03 0800                         |0042: invoke-virtual {v8}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    4c329a: 0c02                                   |0045: move-result-object v2
+    4c329c: 2856                                   |0046: goto 009c // +0056
+    4c329e: 1a05 0d88                              |0047: const-string v5, "cache-path" // string@880d
+    4c32a2: 6e20 ecf3 a500                         |0049: invoke-virtual {v5, v10}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@f3ec
+    4c32a8: 0a05                                   |004c: move-result v5
+  -- context around line 223566 --
+    4c32d2: 1a05 9d98                              |0061: const-string v5, "external-files-path" // string@989d
+    4c32d6: 6e20 ecf3 a500                         |0063: invoke-virtual {v5, v10}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@f3ec
+    4c32dc: 0a05                                   |0066: move-result v5
+    4c32de: 3805 0c00                              |0067: if-eqz v5, 0073 // +000c
+    4c32e2: 7120 ed38 2800                         |0069: invoke-static {v8, v2}, Landroidx/core/content/ContextCompat;.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File; // method@38ed
+    4c32e8: 0c0a                                   |006c: move-result-object v10
+    4c32ea: 21a5                                   |006d: array-length v5, v10
+    4c32ec: 3d05 2e00                              |006e: if-lez v5, 009c // +002e
+    4c32f0: 4602 0a06                              |0070: aget-object v2, v10, v6
+    4c32f4: 282a                                   |0072: goto 009c // +002a
+  -- context around line 266771 --
+          locals        :
+            0x0000 - 0x0016 reg=2 (null) Landroid/content/Context;
+    
+        #12              : (in Landroidx/core/content/ContextCompat;)
+          name          : 'getExternalFilesDirs'
+          type          : '(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File;'
+          access        : 0x0009 (PUBLIC STATIC)
+          code          -
+          registers     : 4
+          ins           : 2
+  -- context around line 266779 --
+          registers     : 4
+          ins           : 2
+          outs          : 2
+          insns size    : 22 16-bit code units
+    4c2788:                                        |[4c2788] androidx.core.content.ContextCompat.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File;
+    4c2798: 6000 f200                              |0000: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@00f2
+    4c279c: 1301 1300                              |0002: const/16 v1, #int 19 // #13
+    4c27a0: 3410 0700                              |0004: if-lt v0, v1, 000b // +0007
+    4c27a4: 7120 cb38 3200                         |0006: invoke-static {v2, v3}, Landroidx/core/content/ContextCompat$Api19Impl;.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File; // method@38cb
+    4c27aa: 0c02                                   |0009: move-result-object v2
+  -- context around line 266783 --
+    4c2788:                                        |[4c2788] androidx.core.content.ContextCompat.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File;
+    4c2798: 6000 f200                              |0000: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@00f2
+    4c279c: 1301 1300                              |0002: const/16 v1, #int 19 // #13
+    4c27a0: 3410 0700                              |0004: if-lt v0, v1, 000b // +0007
+    4c27a4: 7120 cb38 3200                         |0006: invoke-static {v2, v3}, Landroidx/core/content/ContextCompat$Api19Impl;.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File; // method@38cb
+    4c27aa: 0c02                                   |0009: move-result-object v2
+    4c27ac: 1102                                   |000a: return-object v2
+    4c27ae: 1210                                   |000b: const/4 v0, #int 1 // #1
+    4c27b0: 2300 5f2b                              |000c: new-array v0, v0, [Ljava/io/File; // type@2b5f
+    4c27b4: 1201                                   |000e: const/4 v1, #int 0 // #0
+  -- context around line 266789 --
+    4c27ac: 1102                                   |000a: return-object v2
+    4c27ae: 1210                                   |000b: const/4 v0, #int 1 // #1
+    4c27b0: 2300 5f2b                              |000c: new-array v0, v0, [Ljava/io/File; // type@2b5f
+    4c27b4: 1201                                   |000e: const/4 v1, #int 0 // #0
+    4c27b6: 6e20 6803 3200                         |000f: invoke-virtual {v2, v3}, Landroid/content/Context;.getExternalFilesDir:(Ljava/lang/String;)Ljava/io/File; // method@0368
+    4c27bc: 0c02                                   |0012: move-result-object v2
+    4c27be: 4d02 0001                              |0013: aput-object v2, v0, v1
+    4c27c2: 1100                                   |0015: return-object v0
+          catches       : (none)
+          positions     :
+  -- context around line 303789 --
+          locals        :
+            0x0000 - 0x0005 reg=0 (null) Landroid/content/Context;
+    
+        #2              : (in Landroidx/core/content/ContextCompat$Api19Impl;)
+          name          : 'getExternalFilesDirs'
+          type          : '(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File;'
+          access        : 0x0008 (STATIC)
+          code          -
+          registers     : 2
+          ins           : 2
+  -- context around line 303797 --
+          registers     : 2
+          ins           : 2
+          outs          : 2
+          insns size    : 5 16-bit code units
+    4c1ef4:                                        |[4c1ef4] androidx.core.content.ContextCompat$Api19Impl.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File;
+    4c1f04: 6e20 6903 1000                         |0000: invoke-virtual {v0, v1}, Landroid/content/Context;.getExternalFilesDirs:(Ljava/lang/String;)[Ljava/io/File; // method@0369
+    4c1f0a: 0c00                                   |0003: move-result-object v0
+    4c1f0c: 1100                                   |0004: return-object v0
+          catches       : (none)
+          positions     :
+  -- context around line 303798 --
+          ins           : 2
+          outs          : 2
+          insns size    : 5 16-bit code units
+    4c1ef4:                                        |[4c1ef4] androidx.core.content.ContextCompat$Api19Impl.getExternalFilesDirs:(Landroid/content/Context;Ljava/lang/String;)[Ljava/io/File;
+    4c1f04: 6e20 6903 1000                         |0000: invoke-virtual {v0, v1}, Landroid/content/Context;.getExternalFilesDirs:(Ljava/lang/String;)[Ljava/io/File; // method@0369
+    4c1f0a: 0c00                                   |0003: move-result-object v0
+    4c1f0c: 1100                                   |0004: return-object v0
+          catches       : (none)
+          positions     :
+            0x0000 line=847
+  -- context around line 550753 --
+          outs          : 3
+          insns size    : 238 16-bit code units
+    534750:                                        |[534750] androidx.multidex.MultiDex.clearOldDexDir:(Landroid/content/Context;)V
+    534760: 2200 8427                              |0000: new-instance v0, Ljava/io/File; // type@2784
+    534764: 6e10 6c03 0800                         |0002: invoke-virtual {v8}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    53476a: 0c08                                   |0005: move-result-object v8
+    53476c: 1a01 b3dd                              |0006: const-string v1, "secondary-dexes" // string@ddb3
+    534770: 7030 06f2 8001                         |0008: invoke-direct {v0, v8, v1}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    534776: 6e10 19f2 0000                         |000b: invoke-virtual {v0}, Ljava/io/File;.isDirectory:()Z // method@f219
+    53477c: 0a08                                   |000e: move-result v8
+  -- context around line 551281 --
+    534d88: 7030 06f2 3001                         |0004: invoke-direct {v0, v3, v1}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    534d8e: 7110 6257 0000                         |0007: invoke-static {v0}, Landroidx/multidex/MultiDex;.mkdirChecked:(Ljava/io/File;)V // method@5762
+    534d94: 280d                                   |000a: goto 0017 // +000d
+    534d96: 2200 8427                              |000b: new-instance v0, Ljava/io/File; // type@2784
+    534d9a: 6e10 6c03 0200                         |000d: invoke-virtual {v2}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    534da0: 0c02                                   |0010: move-result-object v2
+    534da2: 7030 06f2 2001                         |0011: invoke-direct {v0, v2, v1}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    534da8: 7110 6257 0000                         |0014: invoke-static {v0}, Landroidx/multidex/MultiDex;.mkdirChecked:(Ljava/io/File;)V // method@5762
+    534dae: 2202 8427                              |0017: new-instance v2, Ljava/io/File; // type@2784
+    534db2: 7030 06f2 0204                         |0019: invoke-direct {v2, v0, v4}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+  -- context around line 655742 --
+    564e74: 2802                                   |0016: goto 0018 // +0002
+    564e76: 1213                                   |0017: const/4 v3, #int 1 // #1
+    564e78: 2204 0d0e                              |0018: new-instance v4, Landroidx/room/util/CopyLock; // type@0e0d
+    564e7c: 5485 3c31                              |001a: iget-object v5, v8, Landroidx/room/SQLiteCopyOpenHelper;.mContext:Landroid/content/Context; // field@313c
+    564e80: 6e10 6c03 0500                         |001c: invoke-virtual {v5}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    564e86: 0c05                                   |001f: move-result-object v5
+    564e88: 7040 2a63 1435                         |0020: invoke-direct {v4, v1, v5, v3}, Landroidx/room/util/CopyLock;.<init>:(Ljava/lang/String;Ljava/io/File;Z)V // method@632a
+    564e8e: 6e10 2c63 0400                         |0023: invoke-virtual {v4}, Landroidx/room/util/CopyLock;.lock:()V // method@632c
+    564e94: 6e10 10f2 0200                         |0026: invoke-virtual {v2}, Ljava/io/File;.exists:()Z // method@f210
+    564e9a: 0a03                                   |0029: move-result v3
+  -- context around line 883930 --
+    5cdb00: 0c00                                   |004a: move-result-object v0
+    5cdb02: 2201 8427                              |004b: new-instance v1, Ljava/io/File; // type@2784
+    5cdb06: 5400 6f47                              |004d: iget-object v0, v0, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5cdb0a: 5400 df47                              |004f: iget-object v0, v0, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5cdb0e: 6e10 6c03 0000                         |0051: invoke-virtual {v0}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5cdb14: 0c00                                   |0054: move-result-object v0
+    5cdb16: 1a04 fa0b                              |0055: const-string v4, "AFRequestCache" // string@0bfa
+    5cdb1a: 7030 06f2 0104                         |0057: invoke-direct {v1, v0, v4}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5cdb20: 6e10 10f2 0100                         |005a: invoke-virtual {v1}, Ljava/io/File;.exists:()Z // method@f210
+    5cdb26: 0a00                                   |005d: move-result v0
+  -- context around line 884702 --
+    5ce3a2: 0c06                                   |00cd: move-result-object v6
+    5ce3a4: 2207 8427                              |00ce: new-instance v7, Ljava/io/File; // type@2784
+    5ce3a8: 546b 6f47                              |00d0: iget-object v11, v6, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5ce3ac: 54bb df47                              |00d2: iget-object v11, v11, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5ce3b0: 6e10 6c03 0b00                         |00d4: invoke-virtual {v11}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5ce3b6: 0c0b                                   |00d7: move-result-object v11
+    5ce3b8: 7030 06f2 b70a                         |00d8: invoke-direct {v7, v11, v10}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5ce3be: 6e10 10f2 0700                         |00db: invoke-virtual {v7}, Ljava/io/File;.exists:()Z // method@f210
+    5ce3c4: 0a07                                   |00de: move-result v7
+    5ce3c6: 3907 1a00                              |00df: if-nez v7, 00f9 // +001a
+  -- context around line 884711 --
+    5ce3c6: 3907 1a00                              |00df: if-nez v7, 00f9 // +001a
+    5ce3ca: 2207 8427                              |00e1: new-instance v7, Ljava/io/File; // type@2784
+    5ce3ce: 5466 6f47                              |00e3: iget-object v6, v6, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5ce3d2: 5466 df47                              |00e5: iget-object v6, v6, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5ce3d6: 6e10 6c03 0600                         |00e7: invoke-virtual {v6}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5ce3dc: 0c06                                   |00ea: move-result-object v6
+    5ce3de: 7030 06f2 670a                         |00eb: invoke-direct {v7, v6, v10}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5ce3e4: 6e10 21f2 0700                         |00ee: invoke-virtual {v7}, Ljava/io/File;.mkdir:()Z // method@f221
+    5ce3ea: 2808                                   |00f1: goto 00f9 // +0008
+    5ce3ec: 0d00                                   |00f2: move-exception v0
+  -- context around line 890289 --
+    5d15f4: 1201                                   |0002: const/4 v1, #int 0 // #0
+    5d15f6: 2202 8427                              |0003: new-instance v2, Ljava/io/File; // type@2784
+    5d15fa: 5463 6f47                              |0005: iget-object v3, v6, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5d15fe: 5433 df47                              |0007: iget-object v3, v3, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5d1602: 6e10 6c03 0300                         |0009: invoke-virtual {v3}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5d1608: 0c03                                   |000c: move-result-object v3
+    5d160a: 7030 06f2 3200                         |000d: invoke-direct {v2, v3, v0}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5d1610: 6e10 10f2 0200                         |0010: invoke-virtual {v2}, Ljava/io/File;.exists:()Z // method@f210
+    5d1616: 0a03                                   |0013: move-result v3
+    5d1618: 3903 0600                              |0014: if-nez v3, 001a // +0006
+  -- context around line 890322 --
+    5d167c: 2203 8427                              |0046: new-instance v3, Ljava/io/File; // type@2784
+    5d1680: 2204 8427                              |0048: new-instance v4, Ljava/io/File; // type@2784
+    5d1684: 5465 6f47                              |004a: iget-object v5, v6, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5d1688: 5455 df47                              |004c: iget-object v5, v5, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5d168c: 6e10 6c03 0500                         |004e: invoke-virtual {v5}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5d1692: 0c05                                   |0051: move-result-object v5
+    5d1694: 7030 06f2 5400                         |0052: invoke-direct {v4, v5, v0}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5d169a: 7030 06f2 4302                         |0055: invoke-direct {v3, v4, v2}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5d16a0: 6e10 0cf2 0300                         |0058: invoke-virtual {v3}, Ljava/io/File;.createNewFile:()Z // method@f20c
+    5d16a6: 2200 9c27                              |005b: new-instance v0, Ljava/io/OutputStreamWriter; // type@279c
+  -- context around line 890477 --
+    5d182c: 7010 f0f5 0000                         |0002: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@f5f0
+    5d1832: 2201 8427                              |0005: new-instance v1, Ljava/io/File; // type@2784
+    5d1836: 5472 6f47                              |0007: iget-object v2, v7, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5d183a: 5422 df47                              |0009: iget-object v2, v2, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5d183e: 6e10 6c03 0200                         |000b: invoke-virtual {v2}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5d1844: 0c02                                   |000e: move-result-object v2
+    5d1846: 1a03 fa0b                              |000f: const-string v3, "AFRequestCache" // string@0bfa
+    5d184a: 7030 06f2 2103                         |0011: invoke-direct {v1, v2, v3}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5d1850: 6e10 10f2 0100                         |0014: invoke-virtual {v1}, Ljava/io/File;.exists:()Z // method@f210
+    5d1856: 0a02                                   |0017: move-result v2
+  -- context around line 890543 --
+    5d18d8:                                        |[5d18d8] com.appsflyer.internal.AFa1lSDK.valueOf:(Ljava/lang/String;)Z
+    5d18e8: 2200 8427                              |0000: new-instance v0, Ljava/io/File; // type@2784
+    5d18ec: 5441 6f47                              |0002: iget-object v1, v4, Lcom/appsflyer/internal/AFa1lSDK;.valueOf:Lcom/appsflyer/internal/AFb1dSDK; // field@476f
+    5d18f0: 5411 df47                              |0004: iget-object v1, v1, Lcom/appsflyer/internal/AFb1dSDK;.values:Landroid/content/Context; // field@47df
+    5d18f4: 6e10 6c03 0100                         |0006: invoke-virtual {v1}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5d18fa: 0c01                                   |0009: move-result-object v1
+    5d18fc: 1a02 fa0b                              |000a: const-string v2, "AFRequestCache" // string@0bfa
+    5d1900: 7030 06f2 1002                         |000c: invoke-direct {v0, v1, v2}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5d1906: 2201 8427                              |000f: new-instance v1, Ljava/io/File; // type@2784
+    5d190a: 7030 06f2 0105                         |0011: invoke-direct {v1, v0, v5}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+  -- context around line 909189 --
+    5dd5ac: 2201 8427                              |002e: new-instance v1, Ljava/io/File; // type@2784
+    5dd5b0: 6e10 80f4 0400                         |0030: invoke-virtual {v4}, Ljava/lang/ref/Reference;.get:()Ljava/lang/Object; // method@f480
+    5dd5b6: 0c02                                   |0033: move-result-object v2
+    5dd5b8: 1f02 9a00                              |0034: check-cast v2, Landroid/content/Context; // type@009a
+    5dd5bc: 6e10 6c03 0200                         |0036: invoke-virtual {v2}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    5dd5c2: 0c02                                   |0039: move-result-object v2
+    5dd5c4: 1a03 fe0b                              |003a: const-string v3, "AF_INSTALLATION" // string@0bfe
+    5dd5c8: 7030 06f2 2103                         |003c: invoke-direct {v1, v2, v3}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    5dd5ce: 6e10 10f2 0100                         |003f: invoke-virtual {v1}, Ljava/io/File;.exists:()Z // method@f210
+    5dd5d4: 0a02                                   |0042: move-result v2
+  -- context around line 948261 --
+    5f22e8: 7140 1b80 0465                         |002e: invoke-static {v4, v0, v5, v6}, Lcom/easytech/android/ew6w/ecNativeLib;.nativeSetPaths:(Landroid/content/Context;Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;)V // method@801b
+    5f22ee: 6e10 5803 0400                         |0031: invoke-virtual {v4}, Landroid/content/Context;.getApplicationContext:()Landroid/content/Context; // method@0358
+    5f22f4: 0c01                                   |0034: move-result-object v1
+    5f22f6: 1202                                   |0035: const/4 v2, #int 0 // #0
+    5f22f8: 6e20 6803 2100                         |0036: invoke-virtual {v1, v2}, Landroid/content/Context;.getExternalFilesDir:(Ljava/lang/String;)Ljava/io/File; // method@0368
+    5f22fe: 0c01                                   |0039: move-result-object v1
+    5f2300: 6e10 12f2 0100                         |003a: invoke-virtual {v1}, Ljava/io/File;.getAbsolutePath:()Ljava/lang/String; // method@f212
+    5f2306: 0c01                                   |003d: move-result-object v1
+    5f2308: 7151 8c7f 0465                         |003e: invoke-static {v4, v0, v5, v6, v1}, Lcom/easytech/android/ew6w/EW6Activity;.nativeNewPath:(Landroid/content/Context;Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V // method@7f8c
+    5f230e: 0e00                                   |0041: return-void
+  -- context around line 968416 --
+          name          : 'jsonVersion'
+          type          : 'I'
+          access        : 0x000a (PRIVATE STATIC)
+        #14              : (in Lcom/easytech/lib/CheckUpdate;)
+          name          : 'mSavePath'
+          type          : 'Ljava/lang/String;'
+          access        : 0x000a (PRIVATE STATIC)
+      Instance fields   -
+        #0              : (in Lcom/easytech/lib/CheckUpdate;)
+          name          : 'CheckUpdateThread'
+  -- context around line 968464 --
+    5f5722: 1a02 1ef3                              |0019: const-string v2, "update.json" // string@f31e
+    5f5726: 6e20 2ef4 2000                         |001b: invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@f42e
+    5f572c: 6e10 40f4 0000                         |001e: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@f440
+    5f5732: 0c02                                   |0021: move-result-object v2
+    5f5734: 6902 1356                              |0022: sput-object v2, Lcom/easytech/lib/CheckUpdate;.mSavePath:Ljava/lang/String; // field@5613
+    5f5738: 6703 1156                              |0024: sput v3, Lcom/easytech/lib/CheckUpdate;.currentVersion:I // field@5611
+    5f573c: 0e00                                   |0026: return-void
+          catches       : (none)
+          positions     :
+            0x0000 line=43
+  -- context around line 968523 --
+    5f57e0: 7110 5d80 0000                         |0048: invoke-static {v0}, Lcom/easytech/lib/CheckUpdate;.convertStreamToString:(Ljava/io/InputStream;)Ljava/lang/String; // method@805d
+    5f57e6: 0c02                                   |004b: move-result-object v2
+    5f57e8: 3802 2b00                              |004c: if-eqz v2, 0077 // +002b
+    5f57ec: 2203 8427                              |004e: new-instance v3, Ljava/io/File; // type@2784
+    5f57f0: 6204 1356                              |0050: sget-object v4, Lcom/easytech/lib/CheckUpdate;.mSavePath:Ljava/lang/String; // field@5613
+    5f57f4: 7020 07f2 4300                         |0052: invoke-direct {v3, v4}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@f207
+    5f57fa: 6e10 10f2 0300                         |0055: invoke-virtual {v3}, Ljava/io/File;.exists:()Z // method@f210
+    5f5800: 0a04                                   |0058: move-result v4
+    5f5802: 3804 0b00                              |0059: if-eqz v4, 0064 // +000b
+    5f5806: 6e10 1af2 0300                         |005b: invoke-virtual {v3}, Ljava/io/File;.isFile:()Z // method@f21a
+  -- context around line 968533 --
+    5f580c: 0a04                                   |005e: move-result v4
+    5f580e: 3804 0500                              |005f: if-eqz v4, 0064 // +0005
+    5f5812: 6e10 0ef2 0300                         |0061: invoke-virtual {v3}, Ljava/io/File;.delete:()Z // method@f20e
+    5f5818: 2203 8927                              |0064: new-instance v3, Ljava/io/FileOutputStream; // type@2789
+    5f581c: 6204 1356                              |0066: sget-object v4, Lcom/easytech/lib/CheckUpdate;.mSavePath:Ljava/lang/String; // field@5613
+    5f5820: 7020 38f2 4300                         |0068: invoke-direct {v3, v4}, Ljava/io/FileOutputStream;.<init>:(Ljava/lang/String;)V // method@f238
+    5f5826: 6e10 f0f3 0200                         |006b: invoke-virtual {v2}, Ljava/lang/String;.getBytes:()[B // method@f3f0
+    5f582c: 0c02                                   |006e: move-result-object v2
+    5f582e: 6e20 3ef2 2300                         |006f: invoke-virtual {v3, v2}, Ljava/io/FileOutputStream;.write:([B)V // method@f23e
+    5f5834: 2805                                   |0072: goto 0077 // +0005
+  -- context around line 968572 --
+    5f5896: 2805                                   |00a3: goto 00a8 // +0005
+    5f5898: 0d00                                   |00a4: move-exception v0
+    5f589a: 6e10 4ff2 0000                         |00a5: invoke-virtual {v0}, Ljava/io/IOException;.printStackTrace:()V // method@f24f
+    5f58a0: 2200 8427                              |00a8: new-instance v0, Ljava/io/File; // type@2784
+    5f58a4: 6201 1356                              |00aa: sget-object v1, Lcom/easytech/lib/CheckUpdate;.mSavePath:Ljava/lang/String; // field@5613
+    5f58a8: 7020 07f2 1000                         |00ac: invoke-direct {v0, v1}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@f207
+    5f58ae: 6e10 10f2 0000                         |00af: invoke-virtual {v0}, Ljava/io/File;.exists:()Z // method@f210
+    5f58b4: 0a01                                   |00b2: move-result v1
+    5f58b6: 3801 5400                              |00b3: if-eqz v1, 0107 // +0054
+    5f58ba: 6e10 1af2 0000                         |00b5: invoke-virtual {v0}, Ljava/io/File;.isFile:()Z // method@f21a
+  -- context around line 968580 --
+    5f58b6: 3801 5400                              |00b3: if-eqz v1, 0107 // +0054
+    5f58ba: 6e10 1af2 0000                         |00b5: invoke-virtual {v0}, Ljava/io/File;.isFile:()Z // method@f21a
+    5f58c0: 0a00                                   |00b8: move-result v0
+    5f58c2: 3800 4e00                              |00b9: if-eqz v0, 0107 // +004e
+    5f58c6: 6200 1356                              |00bb: sget-object v0, Lcom/easytech/lib/CheckUpdate;.mSavePath:Ljava/lang/String; // field@5613
+    5f58ca: 7110 5e80 0000                         |00bd: invoke-static {v0}, Lcom/easytech/lib/CheckUpdate;.getFileContent:(Ljava/lang/String;)Ljava/lang/String; // method@805e
+    5f58d0: 0c00                                   |00c0: move-result-object v0
+    5f58d2: 2201 5829                              |00c1: new-instance v1, Lorg/json/JSONObject; // type@2958
+    5f58d6: 7020 1df9 0100                         |00c3: invoke-direct {v1, v0}, Lorg/json/JSONObject;.<init>:(Ljava/lang/String;)V // method@f91d
+    5f58dc: 1a00 52f6                              |00c6: const-string v0, "version" // string@f652
+  -- context around line 1027940 --
+          insns size    : 90 16-bit code units
+    60f6b4:                                        |[60f6b4] com.facebook.ads.internal.dynamicloading.DynamicLoaderFactory.makeLegacyAdsSdkClassLoader:(Landroid/content/Context;)Ldalvik/system/DexClassLoader;
+    60f6c4: 2200 e827                              |0000: new-instance v0, Ljava/lang/StringBuilder; // type@27e8
+    60f6c8: 7010 23f4 0000                         |0002: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@f423
+    60f6ce: 6e10 6c03 0600                         |0005: invoke-virtual {v6}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    60f6d4: 0c01                                   |0008: move-result-object v1
+    60f6d6: 6e10 17f2 0100                         |0009: invoke-virtual {v1}, Ljava/io/File;.getPath:()Ljava/lang/String; // method@f217
+    60f6dc: 0c01                                   |000c: move-result-object v1
+    60f6de: 6e20 2ef4 1000                         |000d: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@f42e
+    60f6e4: 6201 3b9d                              |0010: sget-object v1, Ljava/io/File;.separator:Ljava/lang/String; // field@9d3b
+  -- context around line 1064994 --
+    621942: 1102                                   |0009: return-object v2
+    621944: 2201 8427                              |000a: new-instance v1, Ljava/io/File; // type@2784
+    621948: 7100 c382 0000                         |000c: invoke-static {}, Lcom/facebook/FacebookSdk;.getApplicationContext:()Landroid/content/Context; // method@82c3
+    62194e: 0c03                                   |000f: move-result-object v3
+    621950: 6e10 6c03 0300                         |0010: invoke-virtual {v3}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    621956: 0c03                                   |0013: move-result-object v3
+    621958: 1a04 e798                              |0014: const-string v4, "facebook_ml/" // string@98e7
+    62195c: 7030 06f2 3104                         |0016: invoke-direct {v1, v3, v4}, Ljava/io/File;.<init>:(Ljava/io/File;Ljava/lang/String;)V // method@f206
+    621962: 6e10 10f2 0100                         |0019: invoke-virtual {v1}, Ljava/io/File;.exists:()Z // method@f210
+    621968: 0a03                                   |001c: move-result v3
+  -- context around line 1607188 --
+    708194: 6000 f200                              |0000: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@00f2
+    708198: 1201                                   |0002: const/4 v1, #int 0 // #0
+    70819a: 1302 1200                              |0003: const/16 v2, #int 18 // #12
+    70819e: 3420 1300                              |0005: if-lt v0, v2, 0018 // +0013
+    7081a2: 6e20 6803 1700                         |0007: invoke-virtual {v7, v1}, Landroid/content/Context;.getExternalFilesDir:(Ljava/lang/String;)Ljava/io/File; // method@0368
+    7081a8: 0c00                                   |000a: move-result-object v0
+    7081aa: 3800 0d00                              |000b: if-eqz v0, 0018 // +000d
+    7081ae: 7110 1ad4 0000                         |000d: invoke-static {v0}, Lcom/tp/adx/sdk/util/FileUtil;.a:(Ljava/io/File;)Ljava/io/File; // method@d41a
+    7081b4: 0c00                                   |0010: move-result-object v0
+    7081b6: 3800 0800                              |0011: if-eqz v0, 0019 // +0008
+  -- context around line 1607232 --
+    708244: 3902 0300                              |0058: if-nez v2, 005b // +0003
+    708248: 2802                                   |005a: goto 005c // +0002
+    70824a: 0701                                   |005b: move-object v1, v0
+    70824c: 3901 1300                              |005c: if-nez v1, 006f // +0013
+    708250: 6e10 6c03 0700                         |005e: invoke-virtual {v7}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    708256: 0c07                                   |0061: move-result-object v7
+    708258: 6e10 11f2 0700                         |0062: invoke-virtual {v7}, Ljava/io/File;.getAbsoluteFile:()Ljava/io/File; // method@f211
+    70825e: 0c07                                   |0065: move-result-object v7
+    708260: 6e10 12f2 0700                         |0066: invoke-virtual {v7}, Ljava/io/File;.getAbsolutePath:()Ljava/lang/String; // method@f212
+    708266: 0c07                                   |0069: move-result-object v7
+  -- context around line 1708448 --
+          ins           : 2
+          outs          : 2
+          insns size    : 44 16-bit code units
+    73a74c:                                        |[73a74c] com.tradplus.ads.base.util.ACache.getEnvironmentCacheDir:(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
+    73a75c: 6e20 6803 2100                         |0000: invoke-virtual {v1, v2}, Landroid/content/Context;.getExternalFilesDir:(Ljava/lang/String;)Ljava/io/File; // method@0368
+    73a762: 0c01                                   |0003: move-result-object v1
+    73a764: 2202 e827                              |0004: new-instance v2, Ljava/lang/StringBuilder; // type@27e8
+    73a768: 1a00 ea03                              |0006: const-string v0, "%%%11111111111111111111111" // string@03ea
+    73a76c: 7020 25f4 0200                         |0008: invoke-direct {v2, v0}, Ljava/lang/StringBuilder;.<init>:(Ljava/lang/String;)V // method@f425
+    73a772: 6e10 0cf2 0100                         |000b: invoke-virtual {v1}, Ljava/io/File;.createNewFile:()Z // method@f20c
+  -- context around line 1848862 --
+    7996f0: 6000 f200                              |0000: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@00f2
+    7996f4: 1201                                   |0002: const/4 v1, #int 0 // #0
+    7996f6: 1302 1200                              |0003: const/16 v2, #int 18 // #12
+    7996fa: 3420 1300                              |0005: if-lt v0, v2, 0018 // +0013
+    7996fe: 6e20 6803 1300                         |0007: invoke-virtual {v3, v1}, Landroid/content/Context;.getExternalFilesDir:(Ljava/lang/String;)Ljava/io/File; // method@0368
+    799704: 0c00                                   |000a: move-result-object v0
+    799706: 3800 0d00                              |000b: if-eqz v0, 0018 // +000d
+    79970a: 7110 5aef 0000                         |000d: invoke-static {v0}, Lcom/tradplus/ads/common/util/FileUtil;.getRandomFileDir:(Ljava/io/File;)Ljava/io/File; // method@ef5a
+    799710: 0c00                                   |0010: move-result-object v0
+    799712: 3800 0800                              |0011: if-eqz v0, 0019 // +0008
+  -- context around line 1848900 --
+    79978c: 3902 0300                              |004e: if-nez v2, 0051 // +0003
+    799790: 2802                                   |0050: goto 0052 // +0002
+    799792: 0701                                   |0051: move-object v1, v0
+    799794: 3901 1300                              |0052: if-nez v1, 0065 // +0013
+    799798: 6e10 6c03 0300                         |0054: invoke-virtual {v3}, Landroid/content/Context;.getFilesDir:()Ljava/io/File; // method@036c
+    79979e: 0c03                                   |0057: move-result-object v3
+    7997a0: 6e10 11f2 0300                         |0058: invoke-virtual {v3}, Ljava/io/File;.getAbsoluteFile:()Ljava/io/File; // method@f211
+    7997a6: 0c03                                   |005b: move-result-object v3
+    7997a8: 6e10 12f2 0300                         |005c: invoke-virtual {v3}, Ljava/io/File;.getAbsolutePath:()Ljava/lang/String; // method@f212
+    7997ae: 0c03                                   |005f: move-result-object v3

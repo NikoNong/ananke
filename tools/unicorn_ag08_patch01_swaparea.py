@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import random
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -302,6 +303,51 @@ class SwapAreaUnicornHarness:
             ret -= 0x100000000
         return ret, list(self.data_writes)
 
+    def call_gb_read_u64_direct(self, base_ptr: int, offset: int) -> int:
+        """Execute real libgreenbox.so 0x00101b5c (Lua_ReadPointerOperation_uint64t core, NOT gb 0x00348800)."""
+        self.mu.reg_write(UC_ARM64_REG_SP, STACK_BASE + 0x38000)
+        self.mu.reg_write(UC_ARM64_REG_LR, STOP_ADDR)
+        self.mu.reg_write(UC_ARM64_REG_X0, base_ptr & 0x00FFFFFFFFFFFFFF)
+        self.mu.reg_write(UC_ARM64_REG_W1, offset & 0xFFFFFFFF)
+        self.mu.emu_start(GB_BASE + 0x00101B5C, STOP_ADDR)
+        return self.mu.reg_read(UC_ARM64_REG_X0)
+
+    def call_ew_get_building_type(self, area_ptr: int) -> int:
+        """Execute real libeuropean-war-6w.so 0x001f0974 (CUnitArea::GetBuildingType)."""
+        self.mu.reg_write(UC_ARM64_REG_SP, STACK_BASE + 0x38000)
+        self.mu.reg_write(UC_ARM64_REG_LR, STOP_ADDR)
+        self.mu.reg_write(UC_ARM64_REG_X0, area_ptr & 0x00FFFFFFFFFFFFFF)
+        self.mu.emu_start(EW_BASE + 0x001F0974, STOP_ADDR)
+        return self.mu.reg_read(UC_ARM64_REG_W0)
+
+
+def dump_ag09_n1_3_0x120_disasm() -> None:
+    ew = parse_elf_image("ew", STOCK_SO_PATH.read_bytes(), 0)
+    lines = [
+        "=== AG09 N1.3.2: SWAPAREA COMMIT BLOCK (+0x120 / +0xe8), 0x001fdb8c, 0x001f1bfc, & STOCK MOVE/TERRITORY DISASSEMBLY ===",
+        "",
+    ]
+    sections = [
+        ("[1] SwapArea Mode 3 / Mode 5 Shared Commit Block (ew 0x0817c2d8..0x0817c384)", 0x0817C2D8, 0x0817C388),
+        ("[2] CCountry::RemoveArea (ew 0x001fdb8c..0x001fdbd4)", 0x001FDB8C, 0x001FDBD8),
+        ("[3] CCountry::AddArea (ew 0x001fdac8..0x001fdb20)", 0x001FDAC8, 0x001FDB24),
+        ("[4] CUnitArea::SetCountry Entry (ew 0x001f1bfc..0x001f1c50)", 0x001F1BFC, 0x001F1C50),
+        ("[5] CUnitArea::SetCountry Tail & Province Center Check [area+0x18]==area (ew 0x001f1df8..0x001f1e6c)", 0x001F1DF8, 0x001F1E70),
+        ("[6] Stock Normal Step Move LeaveUnit #1 & #2 (ew 0x001f144c..0x001f1480 & 0x001f14d4..0x001f14ec)", 0x001F144C, 0x001F1480),
+        ("[7] Stock Normal Step Move LeaveUnit #2 (ew 0x001f14d4..0x001f14ec)", 0x001F14D4, 0x001F14EC),
+        ("[8] Stock CUnitArea::EnterUnit -> SetCountry (ew 0x07c69128..0x07c69138)", 0x07C69128, 0x07C69138),
+        ("[9] Stock Unit Death / Removal Leave Path (ew 0x001f22a8..0x001f22cc)", 0x001F22A8, 0x001F22CC),
+        ("[10] Map Province Territory Color Lookup via [area+0x18]->[center+0x120] (ew 0x001bc91c..0x001bc938)", 0x001BC91C, 0x001BC93C),
+    ]
+    for title, s, e in sections:
+        lines.append(f"--- {title} ---")
+        for va in range(s, e, 4):
+            lines.append("ew " + format_n02_line(ew, va))
+        lines.append("")
+    out_p = ROOT / "reports/ag09_evidence/N1_3_commit_0x120_disasm.txt"
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text("\n".join(lines), encoding="utf-8")
+
 
 def lua_wrapper_swap_area_1hex(h: SwapAreaUnicornHarness, army_ptr: int, start_area_ptr: int, dir_idx: int, is_exec: bool) -> int:
     """Lua wrapper fulfilling N0.A#3 Condition 3:
@@ -328,8 +374,8 @@ class BoardBuilder:
         self.map_ptr = self.alloc(0x300)
         self.c1 = self.make_country(1, 1)
         self.c2 = self.make_country(2, 2)
-        self.land_cfg = self.make_cfg(army_type=2, mob_type=1)  # heavy cavalry / land
-        self.ship_cfg = self.make_cfg(army_type=4, mob_type=2)  # warship
+        self.land_cfg = self.make_cfg(army_type=2, mob_type=1, setting_id=845, def_mode=4)  # heavy cavalry / land
+        self.ship_cfg = self.make_cfg(army_type=4, mob_type=2, setting_id=901, def_mode=2)  # warship
 
     def alloc(self, sz: int) -> int:
         p = self.bump
@@ -344,10 +390,12 @@ class BoardBuilder:
         self.mu.mem_write(cp + 0x50, struct.pack("<QQQ", TAG_B4 | head, TAG_B4 | head, 0))
         return cp
 
-    def make_cfg(self, army_type: int, mob_type: int) -> int:
+    def make_cfg(self, army_type: int, mob_type: int, setting_id: int = 845, def_mode: int = 4) -> int:
         cfg = self.alloc(0x100)
+        self.mu.mem_write(cfg + 0x00, struct.pack("<I", setting_id))
         self.mu.mem_write(cfg + 0x58, struct.pack("<I", mob_type))
         self.mu.mem_write(cfg + 0x60, struct.pack("<I", army_type))
+        self.mu.mem_write(cfg + 0x68, struct.pack("<I", def_mode))
         return cfg
 
     def make_area(
@@ -416,8 +464,12 @@ class BoardBuilder:
         mu = self.mu
         src_occ = struct.unpack("<Q", mu.mem_read(src_ap + 0x128, 8))[0]
         src_cnt = struct.unpack("<i", mu.mem_read(src_ap + 0x130, 4))[0]
+        src_120 = struct.unpack("<Q", mu.mem_read(src_ap + 0x120, 8))[0]
+        src_e8 = struct.unpack("<Q", mu.mem_read(src_ap + 0xE8, 8))[0]
         dst_occ = struct.unpack("<Q", mu.mem_read(dst_ap + 0x128, 8))[0] if dst_ap else 0
         dst_cnt = struct.unpack("<i", mu.mem_read(dst_ap + 0x130, 4))[0] if dst_ap else 0
+        dst_120 = struct.unpack("<Q", mu.mem_read(dst_ap + 0x120, 8))[0] if dst_ap else 0
+        dst_e8 = struct.unpack("<Q", mu.mem_read(dst_ap + 0xE8, 8))[0] if dst_ap else 0
         army_d0 = struct.unpack("<Q", mu.mem_read(army_ap + 0xD0, 8))[0]
         fx, fy = struct.unpack("<ff", mu.mem_read(army_ap + 0xF8, 8))
         mov = struct.unpack("<I", mu.mem_read(army_ap + 0x4C, 4))[0]
@@ -425,8 +477,12 @@ class BoardBuilder:
         return {
             "src_128": f"0x{src_occ:016x}",
             "src_130": src_cnt,
+            "src_120": f"0x{src_120:016x}",
+            "src_e8": f"0x{src_e8:016x}",
             "dst_128": f"0x{dst_occ:016x}",
             "dst_130": dst_cnt,
+            "dst_120": f"0x{dst_120:016x}",
+            "dst_e8": f"0x{dst_e8:016x}",
             "army_d0": f"0x{army_d0:016x}",
             "pos_f8_fc": (round(fx, 2), round(fy, 2)),
             "mov_4c": mov,
@@ -442,13 +498,17 @@ def write_n5_case_file(case_no: int, title: str, m4_ret: int, m5_ret: int, befor
         f"Actual Return   (Mode 4 / Mode 5): {m4_ret} / {m5_ret}",
         "Before State:",
         f"  srcArea (+0x128/+0x130): {before['src_128']} / {before['src_130']}",
+        f"  srcArea (+0x120/+0xe8) : {before['src_120']} / {before['src_e8']}",
         f"  dstArea (+0x128/+0x130): {before['dst_128']} / {before['dst_130']}",
+        f"  dstArea (+0x120/+0xe8) : {before['dst_120']} / {before['dst_e8']}",
         f"  army+0xd0              : {before['army_d0']}",
         f"  army+0xf8/+0xfc (float): {before['pos_f8_fc']}",
         f"  army+0x4c(mov)/+0xf0   : {before['mov_4c']} / {before['active_f0']}",
         "After Mode 5 State:",
         f"  srcArea (+0x128/+0x130): {after['src_128']} / {after['src_130']}",
+        f"  srcArea (+0x120/+0xe8) : {after['src_120']} / {after['src_e8']}",
         f"  dstArea (+0x128/+0x130): {after['dst_128']} / {after['dst_130']}",
+        f"  dstArea (+0x120/+0xe8) : {after['dst_120']} / {after['dst_e8']}",
         f"  army+0xd0              : {after['army_d0']}",
         f"  army+0xf8/+0xfc (float): {after['pos_f8_fc']}",
         f"  army+0x4c(mov)/+0xf0   : {after['mov_4c']} / {after['active_f0']}",
@@ -460,6 +520,7 @@ def write_n5_case_file(case_no: int, title: str, m4_ret: int, m5_ret: int, befor
 
 def main() -> None:
     dump_n1_6_disasm()
+    dump_ag09_n1_3_0x120_disasm()
 
     stock_raw = STOCK_SO_PATH.read_bytes()
     assert md5_bytes(stock_raw) == STOCK_SO_MD5
@@ -802,84 +863,360 @@ def main() -> None:
         diff_mismatches == 0 and caracole_hits > 50 and ally_swap_hits > 50,
     )
 
-    # --- [Part 4] Lua-Layer Knockback Rules & Config Switch Verification (N5.1, N5.4, N5.5#4-5) ---
+    # --- [Part 3B] AG09 N1.3.2: Mode 5 vs Stock Mode 3 Commit Block (+0x120 & +0xe8) Direct Unicorn Comparison ---
     log_lines.append("")
-    log_lines.append("--- [Part 4] Lua 层击退/撞击边界规则与 knockback.enabled 开关验证（直连 Unicorn 补丁①桥接） ---")
+    log_lines.append("--- [Part 3B] 提交块 +0x120 (m_pCountry) 与 +0xe8 (m_pBuilding) 原版 Mode 3 vs 补丁① Mode 5 对照验证（AG09 N1.3.2） ---")
 
-    def simulate_lua_knockback(
-        enabled: bool,
-        target_bldg_type: int,
-        dest_blocked: bool,
-        target_immune: bool,
-        preview_dmg: int = 80,
-    ) -> dict:
-        bb = BoardBuilder(h_patch)
-        s_att = bb.make_area(1, 100, 100, owner_cp=bb.c1)
-        s_def = bb.make_area(2, 160, 100, bldg_type=target_bldg_type, owner_cp=bb.c2)
-        s_behind = bb.make_area(3, 220, 100, terrain=11 if dest_blocked else 0, sea_flag=1 if dest_blocked else 0)
-        bb.link_neighbor(s_att, 1, s_def)
-        bb.link_neighbor(s_def, 1, s_behind)
-        _att = bb.make_army(s_att, bb.c1, bb.land_cfg)
-        dfn = bb.make_army(s_def, bb.c2, bb.land_cfg, hp=200)
-        state = {"pushed": False, "slammed": False, "slam_dmg": 0, "morale_delta": 0, "pursuit_triggered": False, "facing_dir": 4}
-        if not enabled:
-            return state
-        # N5.1: Target standing on City (9), Fortress (6/7/8), or Port (3): neither pushed nor slammed!
-        if target_bldg_type in (3, 6, 7, 8, 9):
-            return state
-        # N5.1: Immune target neither pushed nor slammed!
-        if target_immune:
-            return state
-        can_push = lua_wrapper_swap_area_1hex(h_patch, TAG_B4 | dfn, TAG_B4 | s_def, 1, False) == 1
-        if can_push:
-            did_push = lua_wrapper_swap_area_1hex(h_patch, TAG_B4 | dfn, TAG_B4 | s_def, 1, True) == 1
-            state["pushed"] = did_push
-            # Facing unchanged (remains 4), knockback does NOT trigger pursuit
+    # Subcase A: Open hex ([src+0xe8] == 0) -> both stock Mode 3 (2-hex) and Patch 01 Mode 5 (1-hex) call 0x1fdb8c and clear [src+0x120]=0
+    bb_m3_open = BoardBuilder(h_stock)
+    m3_s = bb_m3_open.make_area(401, 100, 100, owner_cp=bb_m3_open.c1)
+    m3_mid = bb_m3_open.make_area(402, 160, 100)
+    m3_dst = bb_m3_open.make_area(403, 220, 100)
+    bb_m3_open.link_neighbor(m3_s, 1, m3_mid)
+    bb_m3_open.link_neighbor(m3_mid, 1, m3_dst)
+    m3_u = bb_m3_open.make_army(m3_s, bb_m3_open.c1, bb_m3_open.land_cfg)
+    m3_bef = bb_m3_open.snapshot_state(m3_u, m3_s, m3_dst)
+    ret_m3_open, _ = h_stock.call_lua_swap_area(TAG_B4 | m3_u, m3_dst, 3)
+    m3_aft = bb_m3_open.snapshot_state(m3_u, m3_s, m3_dst)
+    m3_ev_open = [ev[0] for ev in h_stock.refresh_events]
+
+    bb_m5_open = BoardBuilder(h_patch)
+    m5_s = bb_m5_open.make_area(411, 100, 100, owner_cp=bb_m5_open.c1)
+    m5_dst = bb_m5_open.make_area(412, 160, 100)
+    bb_m5_open.link_neighbor(m5_s, 1, m5_dst)
+    m5_u = bb_m5_open.make_army(m5_s, bb_m5_open.c1, bb_m5_open.land_cfg)
+    m5_bef = bb_m5_open.snapshot_state(m5_u, m5_s, m5_dst)
+    ret_m5_open = lua_wrapper_swap_area_1hex(h_patch, TAG_B4 | m5_u, TAG_B4 | m5_s, 1, True)
+    m5_aft = bb_m5_open.snapshot_state(m5_u, m5_s, m5_dst)
+    m5_ev_open = [ev[0] for ev in h_patch.refresh_events]
+
+    # Subcase B: Starting hex has an auxiliary building ([src+0xe8] != 0, e.g. bldg_type=1 village/farm) -> BOTH preserve [src+0x120]!
+    bb_m3_bldg = BoardBuilder(h_stock)
+    m3b_s = bb_m3_bldg.make_area(421, 100, 100, bldg_type=1, owner_cp=bb_m3_bldg.c1)
+    m3b_mid = bb_m3_bldg.make_area(422, 160, 100)
+    m3b_dst = bb_m3_bldg.make_area(423, 220, 100)
+    bb_m3_bldg.link_neighbor(m3b_s, 1, m3b_mid)
+    bb_m3_bldg.link_neighbor(m3b_mid, 1, m3b_dst)
+    m3b_u = bb_m3_bldg.make_army(m3b_s, bb_m3_bldg.c1, bb_m3_bldg.land_cfg)
+    ret_m3_bldg, _ = h_stock.call_lua_swap_area(TAG_B4 | m3b_u, m3b_dst, 3)
+    m3b_aft = bb_m3_bldg.snapshot_state(m3b_u, m3b_s, m3b_dst)
+    m3_ev_bldg = [ev[0] for ev in h_stock.refresh_events]
+
+    bb_m5_bldg = BoardBuilder(h_patch)
+    m5b_s = bb_m5_bldg.make_area(431, 100, 100, bldg_type=1, owner_cp=bb_m5_bldg.c1)
+    m5b_dst = bb_m5_bldg.make_area(432, 160, 100)
+    bb_m5_bldg.link_neighbor(m5b_s, 1, m5b_dst)
+    m5b_u = bb_m5_bldg.make_army(m5b_s, bb_m5_bldg.c1, bb_m5_bldg.land_cfg)
+    m5b_bef = bb_m5_bldg.snapshot_state(m5b_u, m5b_s, m5b_dst)
+    ret_m5_bldg = lua_wrapper_swap_area_1hex(h_patch, TAG_B4 | m5b_u, TAG_B4 | m5b_s, 1, True)
+    m5b_aft = bb_m5_bldg.snapshot_state(m5b_u, m5b_s, m5b_dst)
+    m5_ev_bldg = [ev[0] for ev in h_patch.refresh_events]
+
+    ok_c19 = write_n5_case_file(
+        19,
+        "起点有非城防附属建筑([src+0xe8]!=0, type=1)推开后保留起点[src+0x120]归属",
+        1,
+        ret_m5_bldg,
+        m5b_bef,
+        m5b_aft,
+        1,
+    )
+    commit_parity_ok = (
+        ret_m3_open == 1
+        and ret_m5_open == 1
+        and m3_aft["src_120"] == "0x0000000000000000"
+        and m5_aft["src_120"] == "0x0000000000000000"
+        and m3_ev_open == m5_ev_open
+        and ret_m3_bldg == 1
+        and ret_m5_bldg == 1
+        and m3b_aft["src_120"] == f"0x{(TAG_B4 | bb_m3_bldg.c1):016x}"
+        and m5b_aft["src_120"] == f"0x{(TAG_B4 | bb_m5_bldg.c1):016x}"
+        and m3_ev_bldg == m5_ev_bldg
+        and "RemoveAreaFromCountry" not in m5_ev_bldg
+        and ok_c19
+    )
+    record_case(
+        "[C19] 原版 Mode 3 vs 补丁① Mode 5 在 [src+0xe8]==0 与 [src+0xe8]!=0 下的 +0x120 副作用一致性",
+        "无建筑空地离开均调 0x1fdb8c 清零 src+0x120 并登记 dst+0x120；有建筑格离开均跳过 0x1fdb8c 保留 src+0x120；事件序列与原版 Mode 3 一致",
+        f"open(m3_src120={m3_bef['src_120']}->{m3_aft['src_120']}, m5_src120={m5_bef['src_120']}->{m5_aft['src_120']}, ev={m5_ev_open}); "
+        f"bldg(m3_src120->{m3b_aft['src_120']}, m5_src120->{m5b_aft['src_120']}, ev={m5_ev_bldg})",
+        commit_parity_ok,
+    )
+
+    # --- [Part 4] Real /usr/bin/lua5.3 + src/lua/ananke88_knockback.lua -> Unicorn Bridge Verification (AG09 N1.3.1) ---
+    log_lines.append("")
+    log_lines.append("--- [Part 4] 真实 /usr/bin/lua5.3 执行 src/lua/ananke88_knockback.lua 直连 Unicorn 补丁①桥接验证（AG09 N1.3.1） ---")
+
+    lua_log_lines = [
+        "=== AG09 N1.3: REAL /usr/bin/lua5.3 (src/lua/ananke88_knockback.lua) + UNICORN PATCH-01 CO-SIMULATION LOG ===",
+        f"Stock libeuropean-war-6w.so MD5  : {STOCK_SO_MD5}",
+        f"Patch 01 libeuropean-war-6w.so   : {md5_bytes(patched_raw)}",
+        f"Stock libgreenbox.so MD5 (0-mod) : {GB_STOCK_MD5}",
+        "Bridge Targets                   : gb 0x00348800 (Lua_EW6ReadPointer), gb 0x00847000 (Lua_EW6SwapArea -> ew 0x01ddf0dc -> 0x08195400), ew 0x001f0974 (GetBuildingType)",
+        "",
+    ]
+
+    proc = subprocess.Popen(
+        ["/usr/bin/lua5.3", str(ROOT / "tools/run_ag09_n1_3_lua_worker.lua")],
+        cwd=str(ROOT),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+    assert proc.stdin is not None and proc.stdout is not None and proc.stderr is not None
+
+    cur_bb: BoardBuilder | None = None
+    cur_meta: dict = {}
+    lua_cases_count = 0
+    gate_verified = False
+
+    while True:
+        raw_line = proc.stdout.readline()
+        if not raw_line:
+            err_out = proc.stderr.read()
+            raise RuntimeError(f"lua5.3 worker exited prematurely! stderr:\n{err_out}")
+        cmd_line = raw_line.strip()
+        if cmd_line == "ALL_DONE":
+            proc.stdin.write("BYE\n")
+            proc.stdin.flush()
+            break
+
+        parts = cmd_line.split()
+        op = parts[0]
+
+        if op == "SETUP":
+            cid = parts[1]
+            kv = {}
+            for tok in parts[2:]:
+                k, v = tok.split("=", 1)
+                kv[k] = int(v)
+            cur_bb = BoardBuilder(h_patch)
+            s_att = cur_bb.make_area(1, 100, 100, owner_cp=cur_bb.c1)
+            s_def = cur_bb.make_area(2, 160, 100, bldg_type=kv["target_bldg"], owner_cp=cur_bb.c2)
+            s_dst = 0
+            if kv["map_edge"] == 0:
+                s_dst = cur_bb.make_area(
+                    3,
+                    220,
+                    100,
+                    terrain=kv["dest_terrain"],
+                    sea_flag=kv["dest_sea"],
+                    bldg_type=kv["dest_bldg"],
+                )
+                cur_bb.link_neighbor(s_def, kv["dir"], s_dst)
+            cur_bb.link_neighbor(s_att, kv["dir"], s_def)
+            u_att = cur_bb.make_army(s_att, cur_bb.c1, cur_bb.land_cfg, hp=240)
+            u_def = cur_bb.make_army(s_def, cur_bb.c2, cur_bb.land_cfg, hp=kv["def_hp"])
+            u_blk = 0
+            if kv["dest_occ"] == 1 and s_dst != 0:
+                u_blk = cur_bb.make_army(s_dst, cur_bb.c2, cur_bb.land_cfg, hp=180)
+            bef_snap = cur_bb.snapshot_state(u_def, s_def, s_dst)
+            cur_meta = {
+                "id": cid,
+                "kv": kv,
+                "s_att": s_att,
+                "s_def": s_def,
+                "s_dst": s_dst,
+                "u_att": u_att,
+                "u_def": u_def,
+                "u_blk": u_blk,
+                "bef": bef_snap,
+                "morale_delta": 0,
+                "so_calls": [],
+            }
+            proc.stdin.write(
+                f"0x{(TAG_B4 | u_att):016x} 0x{(TAG_B4 | u_def):016x} 0x{(TAG_B4 | s_def):016x} "
+                f"0x{((TAG_B4 | s_dst) if s_dst else 0):016x}\n"
+            )
+            proc.stdin.flush()
+
+        elif op == "READ_PTR":
+            base_ptr = int(parts[1], 16)
+            off = int(parts[2])
+            val = h_patch.call_lua_read_pointer(base_ptr, off)
+            cur_meta["so_calls"].append(f"gb:0x00348800(0x{base_ptr:x},{off})->0x{val:x}")
+            proc.stdin.write(f"0x{val:x}\n")
+            proc.stdin.flush()
+
+        elif op == "READ_U64_DIRECT":
+            base_ptr = int(parts[1], 16)
+            off = int(parts[2])
+            val = h_patch.call_gb_read_u64_direct(base_ptr, off)
+            cur_meta["so_calls"].append(f"gb:0x00101b5c(0x{base_ptr:x},{off})->0x{val:x}")
+            proc.stdin.write(f"0x{val:x}\n")
+            proc.stdin.flush()
+
+        elif op == "SWAP_AREA":
+            army_ptr = int(parts[1], 16)
+            dest_ptr = int(parts[2], 16)
+            mode = int(parts[3])
+            ret, _ = h_patch.call_lua_swap_area(army_ptr, dest_ptr, mode)
+            cur_meta["so_calls"].append(f"gb:0x00847000->ew:0x08195400(army=0x{army_ptr:x},dest=0x{dest_ptr:x},mode={mode})->{ret}")
+            proc.stdin.write(f"{ret}\n")
+            proc.stdin.flush()
+
+        elif op == "READ_U32":
+            base_ptr = int(parts[1], 16) & 0x00FFFFFFFFFFFFFF
+            off = int(parts[2])
+            assert cur_bb is not None
+            val = struct.unpack("<I", cur_bb.mu.mem_read(base_ptr + off, 4))[0]
+            proc.stdin.write(f"{val}\n")
+            proc.stdin.flush()
+
+        elif op == "GET_HP":
+            army_ptr = int(parts[1], 16) & 0x00FFFFFFFFFFFFFF
+            assert cur_bb is not None
+            hp = struct.unpack("<i", cur_bb.mu.mem_read(army_ptr + 0x44, 4))[0]
+            proc.stdin.write(f"{hp}\n")
+            proc.stdin.flush()
+
+        elif op == "GET_BLDG_TYPE":
+            area_ptr = int(parts[1], 16)
+            btype = h_patch.call_ew_get_building_type(area_ptr)
+            cur_meta["so_calls"].append(f"ew:0x001f0974(0x{area_ptr:x})->{btype}")
+            proc.stdin.write(f"{btype}\n")
+            proc.stdin.flush()
+
+        elif op == "CHARGE_GEN":
+            _att_ptr = int(parts[1], 16)
+            cg_op = int(parts[2])
+            area_id = int(parts[3])
+            magic = int(parts[4], 16)
+            assert cur_bb is not None
+            ret_cg = 0
+            if magic == 0x45364135 and area_id == 2:
+                if cg_op == 20:
+                    ret_cg = cur_meta["kv"]["preview"]
+                elif 1001 <= cg_op <= 1001000:
+                    dmg = cg_op - 1000
+                    u_def = cur_meta["u_def"]
+                    old_hp = struct.unpack("<i", cur_bb.mu.mem_read(u_def + 0x44, 4))[0]
+                    new_hp = max(0, old_hp - dmg)
+                    cur_bb.mu.mem_write(u_def + 0x44, struct.pack("<i", new_hp))
+                    ret_cg = (old_hp - new_hp) + 1
+            cur_meta["so_calls"].append(f"ChargeArmyGeneral(op={cg_op},area={area_id},magic=0x{magic:x})->{ret_cg}")
+            proc.stdin.write(f"{ret_cg}\n")
+            proc.stdin.flush()
+
+        elif op == "ADD_MORALE":
+            delta = int(parts[2])
+            cur_meta["morale_delta"] += delta
+            proc.stdin.write("1\n")
+            proc.stdin.flush()
+
+        elif op == "GET_CEMAP":
+            assert cur_bb is not None
+            proc.stdin.write(f"0x{cur_bb.map_ptr:x}\n")
+            proc.stdin.flush()
+
+        elif op == "CASE_DONE":
+            payload = cmd_line[len("CASE_DONE "):]
+            fields = {}
+            for item in payload.split("|"):
+                k, v = item.split("=", 1)
+                fields[k] = v
+            assert cur_bb is not None
+            aft_snap = cur_bb.snapshot_state(cur_meta["u_def"], cur_meta["s_def"], cur_meta["s_dst"])
+            cid = fields["id"]
+            lua_cases_count += 1
+
+            # Validate expected outcome per case
+            kv = cur_meta["kv"]
+            if cid == "L5" or cid == "L17":
+                exp_pushed, exp_slammed = "false", "false"
+            elif kv["target_bldg"] in (3, 6, 7, 8, 9) or cid == "L4":
+                exp_pushed, exp_slammed = "false", "false"
+            elif kv["map_edge"] == 1 or kv["dest_occ"] == 1 or kv["dest_terrain"] in (1, 11) or kv["dest_bldg"] != 0:
+                exp_pushed, exp_slammed = "false", "true"
+            else:
+                exp_pushed, exp_slammed = "true", "false"
+
+            blk_hp_ok = True
+            if cur_meta["u_blk"] != 0:
+                blk_hp = struct.unpack("<i", cur_bb.mu.mem_read(cur_meta["u_blk"] + 0x44, 4))[0]
+                blk_hp_ok = (blk_hp == 180)
+
+            case_ok = (
+                fields["pushed"] == exp_pushed
+                and fields["slammed"] == exp_slammed
+                and fields["f_bef"] == fields["f_aft"]
+                and fields["pursuit"] == "false"
+                and fields["parity"] == "true"
+                and blk_hp_ok
+                and (fields["slam_dmg"] == "20" if exp_slammed == "true" else fields["slam_dmg"] == "0")
+                and (fields["morale"] == "-1" if exp_slammed == "true" else fields["morale"] == "0")
+            )
+            bef = cur_meta["bef"]
+            lua_log_lines.append(f"[{cid}] {fields['desc']}")
+            lua_log_lines.append(
+                f"  Lua 文件:行号 : {fields['line']}"
+            )
+            lua_log_lines.append(
+                f"  so 返回值     : mode4_ret={fields['m4']}, mode5_ret={fields['m5']}, charge_commit_ret={fields['chg']}"
+            )
+            lua_log_lines.append(
+                f"  Lua 结算结果  : outcome={fields['outcome']}, pushed={fields['pushed']}, slammed={fields['slammed']}, "
+                f"slam_dmg={fields['slam_dmg']}, morale_delta={fields['morale']}, facing={fields['f_bef']}->{fields['f_aft']}, "
+                f"pursuit_triggered={fields['pursuit']}, refuge_synced={fields['refuge']}, ran_text={fields['ran']}, "
+                f"offline_vs_unicorn_parity={fields['parity']}"
+            )
+            lua_log_lines.append(
+                f"  +0x120 / +0xe8: before(src_120={bef['src_120']}, src_e8={bef['src_e8']}, dst_120={bef['dst_120']}, dst_e8={bef['dst_e8']}) "
+                f"-> after(src_120={aft_snap['src_120']}, src_e8={aft_snap['src_e8']}, dst_120={aft_snap['dst_120']}, dst_e8={aft_snap['dst_e8']})"
+            )
+            lua_log_lines.append(f"  判定          : {'通过' if case_ok else '不通过'}")
+            lua_log_lines.append("")
+
+            record_case(
+                f"[{cid}] {fields['desc']} ({fields['line']})",
+                f"pushed={exp_pushed}, slammed={exp_slammed}, facing不变({fields['f_bef']}), pursuit=false, offline_parity=true",
+                f"outcome={fields['outcome']}, m4={fields['m4']}, m5={fields['m5']}, chg={fields['chg']}, "
+                f"slam_dmg={fields['slam_dmg']}, morale={fields['morale']}, facing={fields['f_bef']}->{fields['f_aft']}, "
+                f"src_120={bef['src_120']}->{aft_snap['src_120']}, dst_120={bef['dst_120']}->{aft_snap['dst_120']}, parity={fields['parity']}",
+                case_ok,
+            )
+            proc.stdin.write("OK\n")
+            proc.stdin.flush()
+
+        elif op == "GATE_DONE":
+            payload = cmd_line[len("GATE_DONE "):]
+            gparts = dict(item.split("=", 1) for item in payload.split("|"))
+            # r1, r2, r3 MUST be rejected with 0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:<line>
+            # r4 MUST pass with 1:OK@src/lua/ananke88_knockback.lua:<line>
+            g_ok = (
+                gparts["r1"].startswith("0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:")
+                and gparts["r2"].startswith("0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:")
+                and gparts["r3"].startswith("0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:")
+                and gparts["r4"].startswith("1:OK@src/lua/ananke88_knockback.lua:")
+            )
+            gate_verified = g_ok
+            lua_log_lines.append("[L18_GATE] 工单 08 N0.A#3 指针来源门禁反例与正例对照（仅接受 gb 0x00348800 Lua_EW6ReadPointer 返回的指针）")
+            lua_log_lines.append(f"  反例 1（直接传入 0xB4 带标签指针）               : {gparts['r1']} (未进入 .so)")
+            lua_log_lines.append(f"  反例 2（传入自行去标签/伪造的同值 56 位裸整数）  : {gparts['r2']} (未进入 .so)")
+            lua_log_lines.append(f"  反例 3（传入 gb 0x00101b5c 非 ReadPointer 指针） : {gparts['r3']} (未进入 .so)")
+            lua_log_lines.append(f"  正例 4（经 gb 0x00348800 Lua_EW6ReadPointer 取回）: {gparts['r4']} (so 返回 1)")
+            lua_log_lines.append(f"  判定                                              : {'通过' if g_ok else '不通过'}")
+            lua_log_lines.append("")
+
+            record_case(
+                "[L18_GATE] Lua 包装层仅接受 Lua_EW6ReadPointer (gb 0x00348800) 返回指针的门禁与 3 组反例",
+                "3 组非 ReadPointer 来源指针全部在 Lua 层拒绝返回 0；ReadPointer 返回指针正常进 .so 返回 1",
+                f"r1={gparts['r1']}; r2={gparts['r2']}; r3={gparts['r3']}; r4={gparts['r4']}",
+                g_ok,
+            )
+            proc.stdin.write("OK\n")
+            proc.stdin.flush()
+
         else:
-            state["slammed"] = True
-            state["slam_dmg"] = int(preview_dmg * 0.25)
-            state["morale_delta"] = -1
-            # Slam does NOT trigger pursuit
-        return state
+            raise RuntimeError(f"Unknown RPC command from lua5.3 worker: {cmd_line}")
 
-    st_push = simulate_lua_knockback(True, 0, False, False)
-    st_slam = simulate_lua_knockback(True, 0, True, False)
-    st_city = simulate_lua_knockback(True, 9, True, False)
-    st_fort = simulate_lua_knockback(True, 6, False, False)
-    st_port = simulate_lua_knockback(True, 3, True, False)
-    st_imm = simulate_lua_knockback(True, 0, True, True)
-    st_off = simulate_lua_knockback(False, 0, False, False)
+    rc = proc.wait(timeout=10)
+    assert rc == 0 and lua_cases_count == 20 and gate_verified, f"lua5.3 worker rc={rc}, cases={lua_cases_count}"
 
-    record_case(
-        "[L1] 平原近战命中未受阻 -> 推开 1 格、不撞击、不改朝向、不触发追击",
-        "pushed=True, slammed=False, facing_dir=4, pursuit_triggered=False",
-        f"{st_push}",
-        st_push["pushed"] and not st_push["slammed"] and st_push["facing_dir"] == 4 and not st_push["pursuit_triggered"],
-    )
-    record_case(
-        "[L2] 被挡才撞 -> 触发额外伤害与扣士气，且撞击不触发追击",
-        "pushed=False, slammed=True, slam_dmg=20, morale_delta=-1, pursuit_triggered=False",
-        f"{st_slam}",
-        not st_slam["pushed"] and st_slam["slammed"] and st_slam["slam_dmg"] == 20 and st_slam["morale_delta"] == -1 and not st_slam["pursuit_triggered"],
-    )
-    record_case(
-        "[L3] 目标站在城市(9)/要塞(6)/港口(3)上 -> 不推也不撞",
-        "city=(False,False), fort=(False,False), port=(False,False)",
-        f"city=({st_city['pushed']},{st_city['slammed']}), fort=({st_fort['pushed']},{st_fort['slammed']}), port=({st_port['pushed']},{st_port['slammed']})",
-        not any(x["pushed"] or x["slammed"] for x in (st_city, st_fort, st_port)),
-    )
-    record_case(
-        "[L4] 免疫目标（即使背后被挡）-> 连撞击也不吃",
-        "pushed=False, slammed=False, slam_dmg=0",
-        f"{st_imm}",
-        not st_imm["pushed"] and not st_imm["slammed"] and st_imm["slam_dmg"] == 0,
-    )
-    record_case(
-        "[L5] 配置开关 knockback.enabled = false -> 既不推也不撞",
-        "pushed=False, slammed=False",
-        f"{st_off}",
-        not st_off["pushed"] and not st_off["slammed"],
-    )
+    lua_log_lines.append(f"SUMMARY: lua53_cases={lua_cases_count}, pointer_gate_verified={gate_verified}, verdict={'通过' if all_ok else '不通过'}")
+    (ROOT / "reports/offline/AG09_N1_3_lua53_unicorn.log").write_text("\n".join(lua_log_lines) + "\n", encoding="utf-8")
 
     log_lines.append("")
     log_lines.append(f"OVERALL_PATCH01_UNICORN_VERDICT: {'通过' if all_ok else '不通过'}")

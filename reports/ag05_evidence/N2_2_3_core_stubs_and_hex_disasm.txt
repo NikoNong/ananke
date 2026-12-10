@@ -1,0 +1,1347 @@
+=== AG05 N2.2 & N2.3: CORE STUBS & HEX NEIGHBOR BUILDER DISASSEMBLY EVIDENCE ===
+libeuropean-war-6w.so: size=36404778 B, md5=4e44472909398fe43dc3e78858adcd5a, sha256=613c10cfb011dd303c7879a70b8bac174c26b6808111a574c623e89dc0e30075
+libgreenbox.so       : size=9257680 B, md5=a4d433f6c08235c8616e95a50129ce55, sha256=1928b1d8b9e6db8dd0e9f380b4c6ea86082ba8534f46ef0062381de8a814223b
+
+=== [ew] 1. Lua_RandomNum(n) -> returns 0..n-1 [VA 0x36b740..0x36b774, file_off=0x36b740] ===
+  0x0036b740: cbz      w0, #0x36b770
+  0x0036b744: adrp     x8, #0x8f4000
+  0x0036b748: ldr      x9, [x8, #0x160]
+  0x0036b74c: mov      w10, #0x43fd
+  0x0036b750: mov      w11, #0x9ec3
+  0x0036b754: movk     w10, #3, lsl #16
+  0x0036b758: movk     w11, #0x26, lsl #16
+  0x0036b75c: madd     x9, x9, x10, x11
+  0x0036b760: str      x9, [x8, #0x160]
+  0x0036b764: ubfx     w8, w9, #0x10, #0xf
+  0x0036b768: sdiv     w9, w8, w0
+  0x0036b76c: msub     w0, w9, w0, w8
+  0x0036b770: ret      
+
+=== [ew] 2a. Lua_ChargeArmyGeneral entry trampoline -> 0x81bc008 [VA 0x1f61b4..0x1f61d0, file_off=0x1f61b4] ===
+  0x001f61b4: b        #0x81bc008
+  0x001f61b8: stp      x22, x21, [sp, #0x10]
+  0x001f61bc: stp      x20, x19, [sp, #0x20]
+  0x001f61c0: stp      x29, x30, [sp, #0x30]
+  0x001f61c4: add      x29, sp, #0x30
+  0x001f61c8: ldr      x23, [x0, #0x30]
+  0x001f61cc: mov      w20, w3
+
+=== [ew] 2b. Lua_ChargeArmyGeneral magic 0x45364135 (op 20, 21, 1000+amount) [VA 0x6f0ff98..0x6f10204, file_off=0x1ce3f98] ===
+  0x06f0ff98: ands     x9, x0, #0xffffffffffffff
+  0x06f0ff9c: b.eq     #0x6f1017c
+  0x06f0ffa0: sub      sp, sp, #0xc0
+  0x06f0ffa4: stp      x30, x21, [sp, #0xa0]
+  0x06f0ffa8: stp      x20, x19, [sp, #0xb0]
+  0x06f0ffac: ldr      x8, [x9, #8]
+  0x06f0ffb0: tst      x8, #0xffffffffffffff
+  0x06f0ffb4: b.eq     #0x6f101f4
+  0x06f0ffb8: ldrh     w8, [x9, #0x44]
+  0x06f0ffbc: cbz      w8, #0x6f101f4
+  0x06f0ffc0: ldr      x8, [x9, #0xd0]
+  0x06f0ffc4: mov      w0, wzr
+  0x06f0ffc8: ands     x19, x8, #0xffffffffffffff
+  0x06f0ffcc: b.eq     #0x6f101f8
+  0x06f0ffd0: ldr      x8, [x9, #0x28]
+  0x06f0ffd4: and      x10, x8, #0xffffffffffffff
+  0x06f0ffd8: cbz      x10, #0x6f101f8
+  0x06f0ffdc: ldr      x8, [x19, #0x128]
+  0x06f0ffe0: and      x8, x8, #0xffffffffffffff
+  0x06f0ffe4: cmp      x8, x9
+  0x06f0ffe8: b.ne     #0x6f101f4
+  0x06f0ffec: ldr      x8, [x10, #0x3e0]
+  0x06f0fff0: ands     x11, x8, #0xffffffffffffff
+  0x06f0fff4: b.eq     #0x6f101f4
+  0x06f0fff8: mov      w0, wzr
+  0x06f0fffc: tbnz     w2, #0x1f, #0x6f101f8
+  0x06f10000: ldr      x8, [x19, #0x1d0]
+  0x06f10004: and      x8, x8, #0xffffffffffffff
+  0x06f10008: cmp      x8, x11
+  0x06f1000c: b.ne     #0x6f101f8
+  0x06f10010: ldr      x8, [x11, #0x1e0]
+  0x06f10014: ands     x8, x8, #0xffffffffffffff
+  0x06f10018: b.eq     #0x6f101f4
+  0x06f1001c: ldp      x12, x8, [x8, #0x28]
+  0x06f10020: and      x8, x8, #0xffffffffffffff
+  0x06f10024: ands     x13, x12, #0xffffffffffffff
+  0x06f10028: sub      x8, x8, x13
+  0x06f1002c: asr      x13, x8, #3
+  0x06f10030: ands     x8, x12, #0xffffffffffffff
+  0x06f10034: csel     x12, xzr, x13, eq
+  0x06f10038: sub      x13, x12, #0x100, lsl #12
+  0x06f1003c: sub      x13, x13, #1
+  0x06f10040: cmn      x13, #0x100, lsl #12
+  0x06f10044: b.lo     #0x6f101f4
+  0x06f10048: cmp      x12, w2, uxtw
+  0x06f1004c: b.ls     #0x6f101f4
+  0x06f10050: ldr      x12, [x8, w2, uxtw #3]
+  0x06f10054: ands     x13, x12, #0xffffffffffffff
+  0x06f10058: b.eq     #0x6f101f4
+  0x06f1005c: ldr      x8, [x13, #0x1d0]
+  0x06f10060: and      x8, x8, #0xffffffffffffff
+  0x06f10064: cmp      x8, x11
+  0x06f10068: b.ne     #0x6f101f4
+  0x06f1006c: ldr      w8, [x13, #8]
+  0x06f10070: mov      w0, wzr
+  0x06f10074: cmp      w8, w2
+  0x06f10078: b.ne     #0x6f101f8
+  0x06f1007c: ldr      x8, [x13, #0x128]
+  0x06f10080: and      x14, x8, #0xffffffffffffff
+  0x06f10084: cbz      x14, #0x6f101f8
+  0x06f10088: cmp      x14, x9
+  0x06f1008c: b.eq     #0x6f101f8
+  0x06f10090: ldr      x8, [x14, #0xd0]
+  0x06f10094: and      x8, x8, #0xffffffffffffff
+  0x06f10098: cmp      x8, x13
+  0x06f1009c: b.ne     #0x6f101f4
+  0x06f100a0: ldr      x8, [x14, #8]
+  0x06f100a4: tst      x8, #0xffffffffffffff
+  0x06f100a8: b.eq     #0x6f101f4
+  0x06f100ac: ldr      x8, [x14, #0x28]
+  0x06f100b0: ands     x8, x8, #0xffffffffffffff
+  0x06f100b4: b.eq     #0x6f101f4
+  0x06f100b8: stp      x14, x9, [sp, #0x28]
+  0x06f100bc: ldrh     w9, [x14, #0x44]
+  0x06f100c0: stp      x13, x12, [sp, #0x18]
+  0x06f100c4: str      w1, [sp, #0x3c]
+  0x06f100c8: str      w2, [sp, #0x14]
+  0x06f100cc: cbz      w9, #0x6f101f4
+  0x06f100d0: mov      x0, x10
+  0x06f100d4: mov      x1, x8
+  0x06f100d8: mov      x20, x11
+  0x06f100dc: str      x10, [sp, #8]
+  0x06f100e0: bl       #0x6f0fed0
+  0x06f100e4: cmp      w0, #2
+  0x06f100e8: b.ne     #0x6f101f4
+  0x06f100ec: ldr      w8, [sp, #0x3c]
+  0x06f100f0: and      w8, w8, #0xfffffffe
+  0x06f100f4: cmp      w8, #0x14
+  0x06f100f8: b.ne     #0x6f10184
+  0x06f100fc: ldr      x8, [sp, #8]
+  0x06f10100: ldr      x0, [x8, #0x3e8]
+  0x06f10104: ands     x8, x0, #0xffffffffffffff
+  0x06f10108: b.eq     #0x6f101f4
+  0x06f1010c: ldr      x8, [x8, #0x150]
+  0x06f10110: and      x8, x8, #0xffffffffffffff
+  0x06f10114: cmp      x8, x20
+  0x06f10118: b.ne     #0x6f101f4
+  0x06f1011c: movi     v0.2d, #0000000000000000
+  0x06f10120: ldr      w8, [sp, #0x3c]
+  0x06f10124: adrp     x20, #0x709d000
+  0x06f10128: ldr      w2, [sp, #0x14]
+  0x06f1012c: ldr      x21, [x20, #0x1f0]
+  0x06f10130: add      x3, sp, #0x70
+  0x06f10134: cmp      w8, #0x15
+  0x06f10138: ldr      x8, [sp, #0x30]
+  0x06f1013c: add      x4, sp, #0x40
+  0x06f10140: stp      q0, q0, [sp, #0x40]
+  0x06f10144: csel     x8, x8, xzr, eq
+  0x06f10148: stp      q0, q0, [sp, #0x60]
+  0x06f1014c: stp      q0, q0, [sp, #0x80]
+  0x06f10150: ldr      w1, [x19, #8]
+  0x06f10154: str      x8, [x20, #0x1f0]
+  0x06f10158: bl       #0x1c2b000
+  0x06f1015c: ldr      w8, [sp, #0x48]
+  0x06f10160: mov      w9, #0x4240
+  0x06f10164: str      x21, [x20, #0x1f0]
+  0x06f10168: movk     w9, #0xf, lsl #16
+  0x06f1016c: bic      w8, w8, w8, asr #31
+  0x06f10170: cmp      w8, w9
+  0x06f10174: csel     w0, w8, w9, lt
+  0x06f10178: b        #0x6f101f8
+  0x06f1017c: mov      w0, wzr
+  0x06f10180: ret      
+  0x06f10184: ldr      w8, [sp, #0x3c]
+  0x06f10188: mov      w9, #0x423f
+  0x06f1018c: movk     w9, #0xf, lsl #16
+  0x06f10190: sub      w8, w8, #0x3e9
+  0x06f10194: cmp      w8, w9
+  0x06f10198: b.hi     #0x6f101f4
+  0x06f1019c: ldr      x19, [sp, #0x28]
+  0x06f101a0: ldr      w8, [sp, #0x3c]
+  0x06f101a4: ldrh     w20, [x19, #0x44]
+  0x06f101a8: sub      w1, w8, #0x3e8
+  0x06f101ac: mov      x0, x19
+  0x06f101b0: bl       #0x6f02458
+  0x06f101b4: ldr      x8, [sp, #0x30]
+  0x06f101b8: mov      w1, w0
+  0x06f101bc: ldr      x0, [sp, #0x20]
+  0x06f101c0: ldr      x2, [x8, #0x28]
+  0x06f101c4: bl       #0x1f20b4
+  0x06f101c8: ldr      x8, [sp, #0x18]
+  0x06f101cc: ldr      x8, [x8, #0x128]
+  0x06f101d0: and      x8, x8, #0xffffffffffffff
+  0x06f101d4: cmp      x8, x19
+  0x06f101d8: b.ne     #0x6f101ec
+  0x06f101dc: ldr      x8, [sp, #0x28]
+  0x06f101e0: ldrh     w8, [x8, #0x44]
+  0x06f101e4: subs     w8, w20, w8
+  0x06f101e8: csel     w20, wzr, w8, lo
+  0x06f101ec: add      w0, w20, #1
+  0x06f101f0: b        #0x6f101f8
+  0x06f101f4: mov      w0, wzr
+  0x06f101f8: ldp      x20, x19, [sp, #0xb0]
+  0x06f101fc: ldp      x30, x21, [sp, #0xa0]
+  0x06f10200: add      sp, sp, #0xc0
+
+=== [gb] 3a. Lua_EW6SwapArea Lua bridge in libgreenbox.so [VA 0x847000..0x8470dc, file_off=0x83b000] ===
+  0x00847000: sub      sp, sp, #0x40
+  0x00847004: stp      x29, x30, [sp, #0x10]
+  0x00847008: add      x29, sp, #0x10
+  0x0084700c: mov      w1, #1
+  0x00847010: sub      x2, x29, #4
+  0x00847014: stp      x22, x21, [sp, #0x20]
+  0x00847018: stp      x20, x19, [sp, #0x30]
+  0x0084701c: mov      x19, x0
+  0x00847020: stur     wzr, [x29, #-4]
+  0x00847024: bl       #0x8470c8
+  0x00847028: ldur     w8, [x29, #-4]
+  0x0084702c: cbz      w8, #0x8470a4
+  0x00847030: mov      x20, x0
+  0x00847034: sub      x2, x29, #4
+  0x00847038: mov      x0, x19
+  0x0084703c: mov      w1, #2
+  0x00847040: bl       #0x8470c8
+  0x00847044: ldur     w8, [x29, #-4]
+  0x00847048: cbz      w8, #0x8470a4
+  0x0084704c: mov      x21, x0
+  0x00847050: sub      x2, x29, #4
+  0x00847054: mov      x0, x19
+  0x00847058: mov      w1, #3
+  0x0084705c: bl       #0x8470c8
+  0x00847060: ldur     w8, [x29, #-4]
+  0x00847064: mov      x1, xzr
+  0x00847068: cbz      w8, #0x8470a8
+  0x0084706c: mov      x22, x0
+  0x00847070: cmp      x0, #3
+  0x00847074: b.hi     #0x8470a8
+  0x00847078: bl       #0x8470d0
+  0x0084707c: cbz      x0, #0x8470a4
+  0x00847080: mov      w8, #0xf0dc
+  0x00847084: mov      x1, x21
+  0x00847088: mov      w2, w22
+  0x0084708c: movk     w8, #0x1dd, lsl #16
+  0x00847090: add      x8, x0, x8
+  0x00847094: mov      x0, x20
+  0x00847098: blr      x8
+  0x0084709c: sxtw     x1, w0
+  0x008470a0: b        #0x8470a8
+  0x008470a4: mov      x1, xzr
+  0x008470a8: mov      x0, x19
+  0x008470ac: bl       #0x8470cc
+  0x008470b0: ldp      x20, x19, [sp, #0x30]
+  0x008470b4: mov      w0, #1
+  0x008470b8: ldp      x22, x21, [sp, #0x20]
+  0x008470bc: ldp      x29, x30, [sp, #0x10]
+  0x008470c0: add      sp, sp, #0x40
+  0x008470c4: ret      
+  0x008470c8: b        #0xc0ff0
+  0x008470cc: b        #0xc1718
+  0x008470d0: adrp     x8, #0x292000
+  0x008470d4: ldr      x0, [x8, #0x660]
+  0x008470d8: ret      
+
+=== [ew] 3b. Lua_EW6SwapArea mode 0/1 in libeuropean-war-6w.so [VA 0x1ddf0dc..0x1ddf3fc, file_off=0x18830dc] ===
+  0x01ddf0dc: b        #0x817c000
+  0x01ddf0e0: cmp      w2, #1
+  0x01ddf0e4: mov      w0, wzr
+  0x01ddf0e8: b.hi     #0x1ddf178
+  0x01ddf0ec: sub      sp, sp, #0x80
+  0x01ddf0f0: stp      x20, x19, [sp, #0x70]
+  0x01ddf0f4: and      x20, x8, #0xffffffffffffff
+  0x01ddf0f8: and      x19, x1, #0xffffffffffffff
+  0x01ddf0fc: cmp      x20, x19
+  0x01ddf100: stp      x29, x30, [sp, #0x20]
+  0x01ddf104: add      x29, sp, #0x20
+  0x01ddf108: stp      x28, x27, [sp, #0x30]
+  0x01ddf10c: stp      x26, x25, [sp, #0x40]
+  0x01ddf110: stp      x24, x23, [sp, #0x50]
+  0x01ddf114: stp      x22, x21, [sp, #0x60]
+  0x01ddf118: b.eq     #0x1ddf15c
+  0x01ddf11c: mov      w27, w2
+  0x01ddf120: sub      x1, x29, #8
+  0x01ddf124: add      x2, sp, #8
+  0x01ddf128: mov      x0, x20
+  0x01ddf12c: bl       #0x1ddf2e0
+  0x01ddf130: cbz      w0, #0x1ddf15c
+  0x01ddf134: add      x1, sp, #0x10
+  0x01ddf138: mov      x2, sp
+  0x01ddf13c: mov      x0, x19
+  0x01ddf140: bl       #0x1ddf2e0
+  0x01ddf144: cbz      w0, #0x1ddf15c
+  0x01ddf148: ldur     x22, [x29, #-8]
+  0x01ddf14c: ldr      x21, [sp, #0x10]
+  0x01ddf150: cmp      x22, x21
+  0x01ddf154: b.ne     #0x1ddf17c
+  0x01ddf158: mov      w0, wzr
+  0x01ddf15c: ldp      x20, x19, [sp, #0x70]
+  0x01ddf160: ldp      x22, x21, [sp, #0x60]
+  0x01ddf164: ldp      x24, x23, [sp, #0x50]
+  0x01ddf168: ldp      x26, x25, [sp, #0x40]
+  0x01ddf16c: ldp      x28, x27, [sp, #0x30]
+  0x01ddf170: ldp      x29, x30, [sp, #0x20]
+  0x01ddf174: add      sp, sp, #0x80
+  0x01ddf178: ret      
+  0x01ddf17c: ldr      x8, [x22, #0x1d0]
+  0x01ddf180: mov      w0, wzr
+  0x01ddf184: tst      x8, #7
+  0x01ddf188: b.ne     #0x1ddf15c
+  0x01ddf18c: and      x23, x8, #0xffffffffffffff
+  0x01ddf190: mov      x8, #0x1000
+  0x01ddf194: movk     x8, #0xff00, lsl #48
+  0x01ddf198: add      x9, x23, x8
+  0x01ddf19c: orr      x8, x8, #0x10000
+  0x01ddf1a0: cmp      x9, x8
+  0x01ddf1a4: b.lo     #0x1ddf15c
+  0x01ddf1a8: ldr      x8, [x21, #0x1d0]
+  0x01ddf1ac: and      x8, x8, #0xffffffffffffff
+  0x01ddf1b0: cmp      x8, x23
+  0x01ddf1b4: b.ne     #0x1ddf158
+  0x01ddf1b8: ldrb     w8, [x22, #0x6c]
+  0x01ddf1bc: ldrb     w10, [x21, #0x6c]
+  0x01ddf1c0: cmp      w8, #1
+  0x01ddf1c4: cset     w8, eq
+  0x01ddf1c8: cmp      w10, #1
+  0x01ddf1cc: cset     w10, ne
+  0x01ddf1d0: cmp      w8, w10
+  0x01ddf1d4: b.eq     #0x1ddf158
+  0x01ddf1d8: ldp      x25, x24, [sp]
+  0x01ddf1dc: mov      w0, #1
+  0x01ddf1e0: cmp      x24, x25
+  0x01ddf1e4: b.ne     #0x1ddf1f8
+  0x01ddf1e8: mov      w9, w27
+  0x01ddf1ec: mov      x26, xzr
+  0x01ddf1f0: mov      x8, xzr
+  0x01ddf1f4: b        #0x1ddf244
+  0x01ddf1f8: mov      x0, x24
+  0x01ddf1fc: mov      x1, x25
+  0x01ddf200: mov      w26, #1
+  0x01ddf204: bl       #0x1ddf488
+  0x01ddf208: cmp      w0, #0
+  0x01ddf20c: mov      x0, x24
+  0x01ddf210: mov      x1, x22
+  0x01ddf214: cinc     w28, w26, ne
+  0x01ddf218: bl       #0x1ddf3fc
+  0x01ddf21c: mov      x26, x0
+  0x01ddf220: mov      x0, x25
+  0x01ddf224: mov      x1, x21
+  0x01ddf228: bl       #0x1ddf3fc
+  0x01ddf22c: mov      x8, x0
+  0x01ddf230: mov      w0, wzr
+  0x01ddf234: cbz      x26, #0x1ddf15c
+  0x01ddf238: cbz      x8, #0x1ddf15c
+  0x01ddf23c: mov      w9, w27
+  0x01ddf240: mov      w0, w28
+  0x01ddf244: cbz      w9, #0x1ddf15c
+  0x01ddf248: b        #0x1e10700
+  0x01ddf24c: mov      w9, #1
+  0x01ddf250: cmp      x24, x25
+  0x01ddf254: str      x21, [x20, #0xd0]
+  0x01ddf258: str      x22, [x19, #0xd0]
+  0x01ddf25c: str      x19, [x22, #0x128]
+  0x01ddf260: str      x20, [x21, #0x128]
+  0x01ddf264: str      w9, [x22, #0x130]
+  0x01ddf268: str      w9, [x21, #0x130]
+  0x01ddf26c: b.eq     #0x1ddf280
+  0x01ddf270: str      x21, [x26, #0x10]
+  0x01ddf274: str      x22, [x8, #0x10]
+  0x01ddf278: str      x25, [x22, #0x120]
+  0x01ddf27c: str      x24, [x21, #0x120]
+  0x01ddf280: b        #0x6f096c4
+  0x01ddf284: mov      x0, x20
+  0x01ddf288: scvtf    s0, s0
+  0x01ddf28c: str      s0, [x20, #0xf8]
+  0x01ddf290: ldr      s0, [x21, #0x10]
+  0x01ddf294: scvtf    s0, s0
+  0x01ddf298: str      s0, [x20, #0xfc]
+  0x01ddf29c: ldr      s0, [x22, #0xc]
+  0x01ddf2a0: scvtf    s0, s0
+  0x01ddf2a4: str      s0, [x19, #0xf8]
+  0x01ddf2a8: ldr      s0, [x22, #0x10]
+  0x01ddf2ac: scvtf    s0, s0
+  0x01ddf2b0: str      s0, [x19, #0xfc]
+  0x01ddf2b4: bl       #0x1ddf48c
+  0x01ddf2b8: mov      x0, x19
+  0x01ddf2bc: bl       #0x1ddf48c
+  0x01ddf2c0: ldr      w1, [x22, #8]
+  0x01ddf2c4: mov      x0, x23
+  0x01ddf2c8: bl       #0x1ddf490
+  0x01ddf2cc: ldr      w1, [x21, #8]
+  0x01ddf2d0: mov      x0, x23
+  0x01ddf2d4: bl       #0x1ddf490
+  0x01ddf2d8: mov      w0, w27
+  0x01ddf2dc: b        #0x1ddf15c
+  0x01ddf2e0: mov      x10, #0x1000
+  0x01ddf2e4: movk     x10, #0xff00, lsl #48
+  0x01ddf2e8: add      x8, x0, x10
+  0x01ddf2ec: orr      x9, x10, #0x10000
+  0x01ddf2f0: cmp      x8, x9
+  0x01ddf2f4: mov      w8, wzr
+  0x01ddf2f8: b.lo     #0x1ddf3f4
+  0x01ddf2fc: and      x9, x0, #7
+  0x01ddf300: cbnz     x9, #0x1ddf3f4
+  0x01ddf304: ldr      x9, [x0, #8]
+  0x01ddf308: mov      w8, wzr
+  0x01ddf30c: tst      x9, #7
+  0x01ddf310: b.ne     #0x1ddf3f4
+  0x01ddf314: and      x12, x9, #0xffffffffffffff
+  0x01ddf318: add      x11, x10, #0x10, lsl #12
+  0x01ddf31c: add      x9, x12, x10
+  0x01ddf320: cmp      x9, x11
+  0x01ddf324: b.lo     #0x1ddf3f4
+  0x01ddf328: ldr      x9, [x0, #0xd0]
+  0x01ddf32c: mov      w8, wzr
+  0x01ddf330: tst      x9, #7
+  0x01ddf334: b.ne     #0x1ddf3f4
+  0x01ddf338: and      x9, x9, #0xffffffffffffff
+  0x01ddf33c: add      x13, x10, #0x10, lsl #12
+  0x01ddf340: add      x11, x9, x10
+  0x01ddf344: cmp      x11, x13
+  0x01ddf348: b.lo     #0x1ddf3f4
+  0x01ddf34c: ldr      x11, [x0, #0x28]
+  0x01ddf350: mov      w8, wzr
+  0x01ddf354: tst      x11, #7
+  0x01ddf358: b.ne     #0x1ddf3f4
+  0x01ddf35c: and      x11, x11, #0xffffffffffffff
+  0x01ddf360: add      x13, x11, x10
+  0x01ddf364: add      x10, x10, #0x10, lsl #12
+  0x01ddf368: cmp      x13, x10
+  0x01ddf36c: b.lo     #0x1ddf3f4
+  0x01ddf370: ldrh     w8, [x0, #0x44]
+  0x01ddf374: cmp      w8, #1
+  0x01ddf378: b.lt     #0x1ddf3e0
+  0x01ddf37c: nop      
+  0x01ddf380: nop      
+  0x01ddf384: nop      
+  0x01ddf388: ldr      w8, [x12, #0x60]
+  0x01ddf38c: sub      w8, w8, #5
+  0x01ddf390: cmn      w8, #4
+  0x01ddf394: b.lo     #0x1ddf3e0
+  0x01ddf398: ldr      x8, [x9, #0xe8]
+  0x01ddf39c: cbnz     x8, #0x1ddf3e0
+  0x01ddf3a0: ldr      x8, [x9, #0x128]
+  0x01ddf3a4: and      x8, x8, #0xffffffffffffff
+  0x01ddf3a8: cmp      x8, x0
+  0x01ddf3ac: b.ne     #0x1ddf3e0
+  0x01ddf3b0: ldr      w8, [x9, #0x130]
+  0x01ddf3b4: cmp      w8, #1
+  0x01ddf3b8: b.ne     #0x1ddf3e0
+  0x01ddf3bc: ldr      x8, [x9, #0x120]
+  0x01ddf3c0: and      x8, x8, #0xffffffffffffff
+  0x01ddf3c4: cmp      x8, x11
+  0x01ddf3c8: b.ne     #0x1ddf3e0
+  0x01ddf3cc: ldr      w8, [x11, #0x20]
+  0x01ddf3d0: cbz      w8, #0x1ddf3f4
+  0x01ddf3d4: ldr      w8, [x0, #0x64]
+  0x01ddf3d8: cmn      w8, #3
+  0x01ddf3dc: b.ne     #0x1ddf3e8
+  0x01ddf3e0: mov      w0, wzr
+  0x01ddf3e4: ret      
+  0x01ddf3e8: mov      w8, #1
+  0x01ddf3ec: str      x9, [x1]
+  0x01ddf3f0: str      x11, [x2]
+  0x01ddf3f4: mov      w0, w8
+  0x01ddf3f8: ret      
+
+=== [ew] 3c. Lua_EW6SwapArea mode 2/3 (2-hex caracole) in libeuropean-war-6w.so [VA 0x817c000..0x817c384, file_off=0x21f4000] ===
+  0x0817c000: cmp      w2, #2
+  0x0817c004: b.eq     #0x817c018
+  0x0817c008: cmp      w2, #3
+  0x0817c00c: b.eq     #0x817c018
+  0x0817c010: mov      x8, x0
+  0x0817c014: b        #0x1ddf0e0
+  0x0817c018: str      x30, [sp, #-0x50]!
+  0x0817c01c: stp      x20, x19, [sp, #0x40]
+  0x0817c020: and      x20, x0, #0xffffffffffffff
+  0x0817c024: mov      x8, x0
+  0x0817c028: cmp      x20, #0x10, lsl #12
+  0x0817c02c: mov      w0, wzr
+  0x0817c030: stp      x26, x25, [sp, #0x10]
+  0x0817c034: stp      x24, x23, [sp, #0x20]
+  0x0817c038: stp      x22, x21, [sp, #0x30]
+  0x0817c03c: b.lo     #0x817c104
+  0x0817c040: and      x8, x8, #7
+  0x0817c044: cbnz     x8, #0x817c104
+  0x0817c048: and      x19, x1, #0xffffffffffffff
+  0x0817c04c: mov      w0, wzr
+  0x0817c050: cmp      x19, #0x10, lsl #12
+  0x0817c054: b.lo     #0x817c104
+  0x0817c058: and      x8, x1, #7
+  0x0817c05c: cbnz     x8, #0x817c104
+  0x0817c060: ldr      x8, [x20, #0xd0]
+  0x0817c064: mov      w0, wzr
+  0x0817c068: and      x22, x8, #0xffffffffffffff
+  0x0817c06c: cmp      x22, #0x10, lsl #12
+  0x0817c070: b.lo     #0x817c104
+  0x0817c074: and      x8, x8, #7
+  0x0817c078: cbnz     x8, #0x817c104
+  0x0817c07c: cmp      x22, x19
+  0x0817c080: mov      w0, wzr
+  0x0817c084: b.eq     #0x817c104
+  0x0817c088: ldr      x8, [x20, #0x28]
+  0x0817c08c: and      x9, x8, #0xffffffffff0000
+  0x0817c090: cbz      x9, #0x817c104
+  0x0817c094: and      x8, x8, #7
+  0x0817c098: cbnz     x8, #0x817c104
+  0x0817c09c: ldr      x8, [x22, #0x128]
+  0x0817c0a0: and      x8, x8, #0xffffffffffffff
+  0x0817c0a4: cmp      x8, x20
+  0x0817c0a8: b.ne     #0x817c100
+  0x0817c0ac: ldr      w8, [x20, #0x44]
+  0x0817c0b0: cmp      w8, #1
+  0x0817c0b4: b.lt     #0x817c100
+  0x0817c0b8: ldr      x8, [x22, #0x1d0]
+  0x0817c0bc: ands     x8, x8, #0xffffffffffffff
+  0x0817c0c0: b.eq     #0x817c100
+  0x0817c0c4: ldr      x9, [x19, #0x1d0]
+  0x0817c0c8: and      x9, x9, #0xffffffffffffff
+  0x0817c0cc: cmp      x9, x8
+  0x0817c0d0: b.ne     #0x817c100
+  0x0817c0d4: ldrb     w8, [x19, #0x14]
+  0x0817c0d8: cbz      w8, #0x817c100
+  0x0817c0dc: ldrb     w8, [x19, #0x6c]
+  0x0817c0e0: cmp      w8, #8
+  0x0817c0e4: b.eq     #0x817c100
+  0x0817c0e8: ldr      x8, [x19, #0x128]
+  0x0817c0ec: tst      x8, #0xffffffffffffff
+  0x0817c0f0: b.ne     #0x817c100
+  0x0817c0f4: ldr      w8, [x19, #0x130]
+  0x0817c0f8: cmp      w8, #0
+  0x0817c0fc: b.le     #0x817c11c
+  0x0817c100: mov      w0, wzr
+  0x0817c104: ldp      x20, x19, [sp, #0x40]
+  0x0817c108: ldp      x22, x21, [sp, #0x30]
+  0x0817c10c: ldp      x24, x23, [sp, #0x20]
+  0x0817c110: ldp      x26, x25, [sp, #0x10]
+  0x0817c114: ldr      x30, [sp], #0x50
+  0x0817c118: ret      
+  0x0817c11c: mov      w23, #0x77c
+  0x0817c120: mov      w26, w2
+  0x0817c124: movk     w23, #0x1f, lsl #16
+  0x0817c128: bl       #0x8199000
+  0x0817c12c: mov      x21, x0
+  0x0817c130: add      x8, x0, x23
+  0x0817c134: mov      x0, x19
+  0x0817c138: blr      x8
+  0x0817c13c: mov      w8, w0
+  0x0817c140: cmp      w0, #1
+  0x0817c144: mov      w0, wzr
+  0x0817c148: b.eq     #0x817c104
+  0x0817c14c: cmp      w8, #0xb
+  0x0817c150: b.eq     #0x817c104
+  0x0817c154: add      x8, x23, x21
+  0x0817c158: mov      x0, x19
+  0x0817c15c: add      x8, x8, #0x1f8
+  0x0817c160: blr      x8
+  0x0817c164: cmp      w0, #9
+  0x0817c168: b.eq     #0x817c100
+  0x0817c16c: ldr      x8, [x22, #0x20]
+  0x0817c170: mov      x25, x22
+  0x0817c174: ands     x8, x8, #0xffffffffffffff
+  0x0817c178: b.eq     #0x817c198
+  0x0817c17c: ldr      x22, [x8, #0x20]
+  0x0817c180: and      x8, x22, #0xffffffffffffff
+  0x0817c184: cmp      x8, x19
+  0x0817c188: b.ne     #0x817c198
+  0x0817c18c: mov      w8, wzr
+  0x0817c190: mov      w9, #3
+  0x0817c194: b        #0x817c254
+  0x0817c198: ldr      x8, [x25, #0x28]
+  0x0817c19c: ands     x8, x8, #0xffffffffffffff
+  0x0817c1a0: b.eq     #0x817c1c0
+  0x0817c1a4: ldr      x22, [x8, #0x28]
+  0x0817c1a8: and      x8, x22, #0xffffffffffffff
+  0x0817c1ac: cmp      x8, x19
+  0x0817c1b0: b.ne     #0x817c1c0
+  0x0817c1b4: mov      w8, #1
+  0x0817c1b8: mov      w9, #3
+  0x0817c1bc: b        #0x817c254
+  0x0817c1c0: ldr      x8, [x25, #0x30]
+  0x0817c1c4: ands     x8, x8, #0xffffffffffffff
+  0x0817c1c8: b.eq     #0x817c1e8
+  0x0817c1cc: ldr      x22, [x8, #0x30]
+  0x0817c1d0: and      x8, x22, #0xffffffffffffff
+  0x0817c1d4: cmp      x8, x19
+  0x0817c1d8: b.ne     #0x817c1e8
+  0x0817c1dc: mov      w8, #2
+  0x0817c1e0: mov      w9, #3
+  0x0817c1e4: b        #0x817c254
+  0x0817c1e8: ldr      x8, [x25, #0x38]
+  0x0817c1ec: ands     x8, x8, #0xffffffffffffff
+  0x0817c1f0: b.eq     #0x817c20c
+  0x0817c1f4: ldr      x22, [x8, #0x38]
+  0x0817c1f8: and      x8, x22, #0xffffffffffffff
+  0x0817c1fc: cmp      x8, x19
+  0x0817c200: b.ne     #0x817c20c
+  0x0817c204: mov      w8, #3
+  0x0817c208: b        #0x817c250
+  0x0817c20c: ldr      x8, [x25, #0x40]
+  0x0817c210: ands     x8, x8, #0xffffffffffffff
+  0x0817c214: b.eq     #0x817c230
+  0x0817c218: ldr      x22, [x8, #0x40]
+  0x0817c21c: and      x8, x22, #0xffffffffffffff
+  0x0817c220: cmp      x8, x19
+  0x0817c224: b.ne     #0x817c230
+  0x0817c228: mov      w8, #4
+  0x0817c22c: b        #0x817c250
+  0x0817c230: ldr      x8, [x25, #0x48]
+  0x0817c234: ands     x8, x8, #0xffffffffffffff
+  0x0817c238: b.eq     #0x817c100
+  0x0817c23c: ldr      x22, [x8, #0x48]
+  0x0817c240: and      x8, x22, #0xffffffffffffff
+  0x0817c244: cmp      x8, x19
+  0x0817c248: b.ne     #0x817c100
+  0x0817c24c: mov      w8, #5
+  0x0817c250: mov      w9, #-3
+  0x0817c254: adds     w23, w9, w8
+  0x0817c258: b.mi     #0x817c100
+  0x0817c25c: add      x8, x21, #0x1dc, lsl #12
+  0x0817c260: add      x8, x8, #0xb3c
+  0x0817c264: blr      x8
+  0x0817c268: ldr      x8, [x20, #8]
+  0x0817c26c: ldr      x10, [x0, #0x168]
+  0x0817c270: add      x9, x21, #0x19b, lsl #12
+  0x0817c274: and      x8, x8, #0xffffffffffffff
+  0x0817c278: and      x0, x10, #0xffffffffffffff
+  0x0817c27c: ldr      w1, [x8, #0x58]
+  0x0817c280: add      x8, x9, #0xb28
+  0x0817c284: blr      x8
+  0x0817c288: add      x8, x21, #0x1f5, lsl #12
+  0x0817c28c: mov      x24, x0
+  0x0817c290: mov      x0, x20
+  0x0817c294: add      x8, x8, #0x44c
+  0x0817c298: blr      x8
+  0x0817c29c: add      x8, x21, #0x1f2, lsl #12
+  0x0817c2a0: mov      w3, w0
+  0x0817c2a4: mov      x0, x19
+  0x0817c2a8: add      x8, x8, #0xcd4
+  0x0817c2ac: mov      x1, x24
+  0x0817c2b0: mov      w2, w23
+  0x0817c2b4: mov      w4, #1
+  0x0817c2b8: mov      w5, wzr
+  0x0817c2bc: mov      w6, wzr
+  0x0817c2c0: mov      x7, xzr
+  0x0817c2c4: blr      x8
+  0x0817c2c8: tbnz     w0, #0x1f, #0x817c100
+  0x0817c2cc: cmp      w26, #2
+  0x0817c2d0: mov      w0, #1
+  0x0817c2d4: b.eq     #0x817c104
+  0x0817c2d8: ldr      x24, [x25, #0x128]
+  0x0817c2dc: ldr      x1, [x20, #0xd0]
+  0x0817c2e0: mov      x8, x25
+  0x0817c2e4: ldr      x26, [x20, #0x28]
+  0x0817c2e8: str      xzr, [x25, #0x128]
+  0x0817c2ec: ldr      x23, [x25, #0x1d0]
+  0x0817c2f0: str      wzr, [x25, #0x130]
+  0x0817c2f4: str      x24, [x19, #0x128]
+  0x0817c2f8: str      x22, [x20, #0xd0]
+  0x0817c2fc: ldr      s0, [x19, #0xc]
+  0x0817c300: ldr      x8, [x25, #0xe8]
+  0x0817c304: str      w0, [x19, #0x130]
+  0x0817c308: scvtf    s0, s0
+  0x0817c30c: tst      x8, #0xffffffffffffff
+  0x0817c310: str      s0, [x20, #0xf8]
+  0x0817c314: ldr      s0, [x19, #0x10]
+  0x0817c318: scvtf    s0, s0
+  0x0817c31c: str      s0, [x20, #0xfc]
+  0x0817c320: b.ne     #0x817c33c
+  0x0817c324: ldr      x0, [x25, #0x120]
+  0x0817c328: cbz      x0, #0x817c338
+  0x0817c32c: add      x8, x21, #0x1fd, lsl #12
+  0x0817c330: add      x8, x8, #0xb8c
+  0x0817c334: blr      x8
+  0x0817c338: str      xzr, [x25, #0x120]
+  0x0817c33c: add      x8, x21, #0x1f1, lsl #12
+  0x0817c340: mov      x0, x22
+  0x0817c344: mov      x1, x26
+  0x0817c348: add      x8, x8, #0xbfc
+  0x0817c34c: blr      x8
+  0x0817c350: add      x8, x21, #0x195, lsl #12
+  0x0817c354: mov      x0, x24
+  0x0817c358: add      x8, x8, #0x9ec
+  0x0817c35c: blr      x8
+  0x0817c360: add      x8, x21, #0x1bc, lsl #12
+  0x0817c364: ldr      w1, [x25, #8]
+  0x0817c368: mov      x0, x23
+  0x0817c36c: add      x20, x8, #0x2a4
+  0x0817c370: blr      x20
+  0x0817c374: ldr      w1, [x19, #8]
+  0x0817c378: mov      x0, x23
+  0x0817c37c: blr      x20
+  0x0817c380: mov      w0, #1
+
+=== [gb] 4. Lua_EW6CollectAreas (BFS & distance=0 single-record proof) [VA 0x83f134..0x83f498, file_off=0x833134] ===
+  0x0083f134: stp      x29, x30, [sp, #-0x60]!
+  0x0083f138: stp      x28, x27, [sp, #0x10]
+  0x0083f13c: mov      x29, sp
+  0x0083f140: stp      x26, x25, [sp, #0x20]
+  0x0083f144: stp      x24, x23, [sp, #0x30]
+  0x0083f148: stp      x22, x21, [sp, #0x40]
+  0x0083f14c: stp      x20, x19, [sp, #0x50]
+  0x0083f150: sub      sp, sp, #1, lsl #12
+  0x0083f154: sub      sp, sp, #0x50
+  0x0083f158: sub      x2, x29, #0xc
+  0x0083f15c: mov      w1, #1
+  0x0083f160: mov      x20, x0
+  0x0083f164: stur     wzr, [x29, #-0xc]
+  0x0083f168: bl       #0x83f48c
+  0x0083f16c: ldur     w8, [x29, #-0xc]
+  0x0083f170: cbz      w8, #0x83f434
+  0x0083f174: and      x19, x0, #0xffffffffffffff
+  0x0083f178: mov      x22, x0
+  0x0083f17c: cmp      x19, #0x10, lsl #12
+  0x0083f180: b.lo     #0x83f434
+  0x0083f184: and      x8, x22, #7
+  0x0083f188: cbnz     x8, #0x83f434
+  0x0083f18c: mov      x8, #0xffffffffffffc0
+  0x0083f190: cmp      x19, x8
+  0x0083f194: b.hi     #0x83f434
+  0x0083f198: sub      x2, x29, #0xc
+  0x0083f19c: mov      x0, x20
+  0x0083f1a0: mov      w1, #2
+  0x0083f1a4: bl       #0x83f48c
+  0x0083f1a8: ldur     w8, [x29, #-0xc]
+  0x0083f1ac: cbz      w8, #0x83f434
+  0x0083f1b0: mov      x21, x0
+  0x0083f1b4: cmp      x0, #0x1e
+  0x0083f1b8: b.hi     #0x83f434
+  0x0083f1bc: bl       #0x83f498
+  0x0083f1c0: cbz      x0, #0x83f434
+  0x0083f1c4: movi     v0.2d, #0000000000000000
+  0x0083f1c8: mov      x8, xzr
+  0x0083f1cc: add      x9, sp, #0x40
+  0x0083f1d0: str      x20, [sp, #8]
+  0x0083f1d4: add      x10, x9, x8
+  0x0083f1d8: add      x8, x8, #0x20
+  0x0083f1dc: cmp      x8, #0x800
+  0x0083f1e0: stp      q0, q0, [x10]
+  0x0083f1e4: b.ne     #0x83f1d4
+  0x0083f1e8: lsr      x8, x22, #0x1a
+  0x0083f1ec: mov      w9, #0xb1
+  0x0083f1f0: mov      w25, #0x79b1
+  0x0083f1f4: add      x10, x0, #0x159, lsl #12
+  0x0083f1f8: mov      x11, xzr
+  0x0083f1fc: mov      x14, xzr
+  0x0083f200: eor      w8, w8, w22, lsr #3
+  0x0083f204: movk     w25, #0x9e37, lsl #16
+  0x0083f208: add      x27, sp, #0x40
+  0x0083f20c: mov      w15, #1
+  0x0083f210: mov      w26, #0x80
+  0x0083f214: add      x22, sp, #0x840
+  0x0083f218: mul      w8, w8, w9
+  0x0083f21c: add      x9, x0, #0x158, lsl #12
+  0x0083f220: mov      x16, #0xffffffffffffc0
+  0x0083f224: add      x9, x9, #0xee0
+  0x0083f228: str      x19, [sp, #0x840]
+  0x0083f22c: stp      x21, x9, [sp, #0x18]
+  0x0083f230: add      x9, x10, #0xf50
+  0x0083f234: and      x8, x8, #0xff
+  0x0083f238: str      xzr, [sp, #0x848]
+  0x0083f23c: str      x9, [sp, #0x10]
+  0x0083f240: str      x19, [x27, x8, lsl #3]
+  0x0083f244: b        #0x83f260
+  0x0083f248: ldr      x11, [sp, #0x28]
+  0x0083f24c: mov      w8, w15
+  0x0083f250: ldr      x21, [sp, #0x18]
+  0x0083f254: add      x11, x11, #1
+  0x0083f258: cmp      x11, x8
+  0x0083f25c: b.hs     #0x83f464
+  0x0083f260: add      x9, x22, x11, lsl #4
+  0x0083f264: str      x11, [sp, #0x28]
+  0x0083f268: ldr      w8, [x9, #8]
+  0x0083f26c: cmp      w8, w21
+  0x0083f270: b.hs     #0x83f248
+  0x0083f274: ldr      x9, [x9]
+  0x0083f278: mov      x20, xzr
+  0x0083f27c: add      w8, w8, #1
+  0x0083f280: str      w8, [sp, #0x3c]
+  0x0083f284: add      x17, x9, #0x20
+  0x0083f288: str      x17, [sp, #0x30]
+  0x0083f28c: b        #0x83f2b4
+  0x0083f290: add      x9, x22, w15, uxtw #4
+  0x0083f294: ldr      w10, [sp, #0x3c]
+  0x0083f298: add      w15, w15, #1
+  0x0083f29c: str      x24, [x27, x8, lsl #3]
+  0x0083f2a0: str      x24, [x9]
+  0x0083f2a4: stp      w10, wzr, [x9, #8]
+  0x0083f2a8: add      x20, x20, #1
+  0x0083f2ac: cmp      x20, #6
+  0x0083f2b0: b.eq     #0x83f248
+  0x0083f2b4: ldr      x8, [x17, x20, lsl #3]
+  0x0083f2b8: ands     x24, x8, #0xffffffffffffff
+  0x0083f2bc: b.eq     #0x83f2a8
+  0x0083f2c0: cmp      x24, #0x10, lsl #12
+  0x0083f2c4: b.lo     #0x83f420
+  0x0083f2c8: and      x9, x8, #7
+  0x0083f2cc: cbnz     x9, #0x83f420
+  0x0083f2d0: cmp      x24, x16
+  0x0083f2d4: b.hi     #0x83f420
+  0x0083f2d8: lsr      x8, x8, #3
+  0x0083f2dc: lsr      x9, x24, #0x1a
+  0x0083f2e0: lsl      w19, w26, #1
+  0x0083f2e4: eor      w8, w9, w8
+  0x0083f2e8: sub      w9, w19, #1
+  0x0083f2ec: mul      w28, w8, w25
+  0x0083f2f0: mov      w11, w28
+  0x0083f2f4: and      w8, w11, w9
+  0x0083f2f8: ldr      x10, [x27, w8, uxtw #3]
+  0x0083f2fc: cbz      x10, #0x83f30c
+  0x0083f300: cmp      x10, x24
+  0x0083f304: add      w11, w8, #1
+  0x0083f308: b.ne     #0x83f2f4
+  0x0083f30c: cbnz     x10, #0x83f2a8
+  0x0083f310: cmp      w15, w26
+  0x0083f314: b.ne     #0x83f290
+  0x0083f318: cmp      w26, #1, lsl #12
+  0x0083f31c: b.eq     #0x83f420
+  0x0083f320: ubfiz    x0, x19, #5, #0x20
+  0x0083f324: ldr      x8, [sp, #0x20]
+  0x0083f328: mov      x23, x14
+  0x0083f32c: mov      w21, w15
+  0x0083f330: blr      x8
+  0x0083f334: movi     v1.2d, #0000000000000000
+  0x0083f338: ldr      x17, [sp, #0x30]
+  0x0083f33c: mov      x16, #0xffffffffffffc0
+  0x0083f340: mov      x14, x23
+  0x0083f344: cbz      x0, #0x83f420
+  0x0083f348: add      x27, x0, x19, lsl #4
+  0x0083f34c: mov      w15, w21
+  0x0083f350: mov      x23, x0
+  0x0083f354: cbz      w26, #0x83f3e0
+  0x0083f358: mov      w8, w26
+  0x0083f35c: mov      x10, x22
+  0x0083f360: mov      x11, x23
+  0x0083f364: mov      x9, x8
+  0x0083f368: ldr      q0, [x10], #0x10
+  0x0083f36c: subs     x9, x9, #1
+  0x0083f370: str      q0, [x11], #0x10
+  0x0083f374: b.ne     #0x83f368
+  0x0083f378: lsl      w10, w26, #2
+  0x0083f37c: cbz      w10, #0x83f398
+  0x0083f380: add      x9, x27, #0x10
+  0x0083f384: mov      x11, x10
+  0x0083f388: subs     x11, x11, #4
+  0x0083f38c: stp      q1, q1, [x9, #-0x10]
+  0x0083f390: add      x9, x9, #0x20
+  0x0083f394: b.ne     #0x83f388
+  0x0083f398: mov      x9, xzr
+  0x0083f39c: sub      w26, w10, #1
+  0x0083f3a0: lsl      x10, x9, #4
+  0x0083f3a4: ldr      x10, [x22, x10]
+  0x0083f3a8: lsr      x11, x10, #3
+  0x0083f3ac: lsr      x12, x10, #0x1a
+  0x0083f3b0: eor      w11, w11, w12
+  0x0083f3b4: mul      w12, w11, w25
+  0x0083f3b8: and      w11, w12, w26
+  0x0083f3bc: ldr      x13, [x27, w11, uxtw #3]
+  0x0083f3c0: add      w12, w11, #1
+  0x0083f3c4: cbnz     x13, #0x83f3b8
+  0x0083f3c8: add      x9, x9, #1
+  0x0083f3cc: str      x10, [x27, w11, uxtw #3]
+  0x0083f3d0: cmp      x9, x8
+  0x0083f3d4: b.ne     #0x83f3a0
+  0x0083f3d8: cbnz     x14, #0x83f3e8
+  0x0083f3dc: b        #0x83f400
+  0x0083f3e0: mov      w26, #-1
+  0x0083f3e4: cbz      x14, #0x83f400
+  0x0083f3e8: ldr      x8, [sp, #0x10]
+  0x0083f3ec: mov      x0, x14
+  0x0083f3f0: blr      x8
+  0x0083f3f4: ldr      x17, [sp, #0x30]
+  0x0083f3f8: mov      x16, #0xffffffffffffc0
+  0x0083f3fc: mov      w15, w21
+  0x0083f400: and      w8, w28, w26
+  0x0083f404: ldr      x9, [x27, w8, uxtw #3]
+  0x0083f408: add      w28, w8, #1
+  0x0083f40c: cbnz     x9, #0x83f400
+  0x0083f410: mov      w26, w19
+  0x0083f414: mov      x14, x23
+  0x0083f418: mov      x22, x23
+  0x0083f41c: b        #0x83f290
+  0x0083f420: ldr      x20, [sp, #8]
+  0x0083f424: cbz      x14, #0x83f434
+  0x0083f428: ldr      x8, [sp, #0x10]
+  0x0083f42c: mov      x0, x14
+  0x0083f430: blr      x8
+  0x0083f434: mov      x0, x20
+  0x0083f438: bl       #0x83f494
+  0x0083f43c: mov      w0, #1
+  0x0083f440: add      sp, sp, #1, lsl #12
+  0x0083f444: add      sp, sp, #0x50
+  0x0083f448: ldp      x20, x19, [sp, #0x50]
+  0x0083f44c: ldp      x22, x21, [sp, #0x40]
+  0x0083f450: ldp      x24, x23, [sp, #0x30]
+  0x0083f454: ldp      x26, x25, [sp, #0x20]
+  0x0083f458: ldp      x28, x27, [sp, #0x10]
+  0x0083f45c: ldp      x29, x30, [sp], #0x60
+  0x0083f460: ret      
+  0x0083f464: lsl      x2, x8, #4
+  0x0083f468: ldr      x0, [sp, #8]
+  0x0083f46c: mov      x1, x22
+  0x0083f470: mov      x19, x14
+  0x0083f474: bl       #0x83f490
+  0x0083f478: cbz      x19, #0x83f43c
+  0x0083f47c: ldr      x8, [sp, #0x10]
+  0x0083f480: mov      x0, x19
+  0x0083f484: blr      x8
+  0x0083f488: b        #0x83f43c
+  0x0083f48c: b        #0xc0ff0
+  0x0083f490: b        #0xc1738
+  0x0083f494: b        #0xc16e0
+
+=== [ew] 5a. Country TurnBegin/TurnEnd snapshot sweep (ew:0x1e9d100) [VA 0x1e9d100..0x1e9d29c, file_off=0x191d100] ===
+  0x01e9d100: mov      w2, #1
+  0x01e9d104: b        #0x1e9d108
+  0x01e9d108: str      x30, [sp, #-0x50]!
+  0x01e9d10c: stp      x26, x25, [sp, #0x10]
+  0x01e9d110: stp      x24, x23, [sp, #0x20]
+  0x01e9d114: stp      x22, x21, [sp, #0x30]
+  0x01e9d118: stp      x20, x19, [sp, #0x40]
+  0x01e9d11c: and      x23, x0, #0xffffffffffffff
+  0x01e9d120: mov      x8, #-0x2000000000000000
+  0x01e9d124: mov      x9, #-0x1fffffffffffffff
+  0x01e9d128: ldr      x22, [x23, #0x60]
+  0x01e9d12c: add      x8, x22, x8
+  0x01e9d130: cmp      x8, x9
+  0x01e9d134: b.lo     #0x1e9d244
+  0x01e9d138: b        #0x205868
+  0x01e9d13c: mov      w19, w2
+  0x01e9d140: mov      x20, x1
+  0x01e9d144: bl       #0x158ee0
+  0x01e9d148: cbz      x0, #0x1e9d244
+  0x01e9d14c: ldr      x9, [x23, #0x58]
+  0x01e9d150: add      x8, x23, #0x50
+  0x01e9d154: mov      x21, x0
+  0x01e9d158: and      x9, x9, #0xffffffffffffff
+  0x01e9d15c: cmp      x9, x8
+  0x01e9d160: b.eq     #0x1e9d228
+  0x01e9d164: mov      x25, xzr
+  0x01e9d168: and      x24, x21, #0xffffffffffffff
+  0x01e9d16c: ldr      x10, [x9, #0x10]
+  0x01e9d170: str      x10, [x24, x25, lsl #3]
+  0x01e9d174: add      x25, x25, #1
+  0x01e9d178: ldr      x9, [x9, #8]
+  0x01e9d17c: and      x9, x9, #0xffffffffffffff
+  0x01e9d180: cmp      x9, x8
+  0x01e9d184: ccmp     x25, x22, #2, ne
+  0x01e9d188: b.lo     #0x1e9d16c
+  0x01e9d18c: and      x26, x20, #0xffffffffffffff
+  0x01e9d190: ldr      x22, [x24], #8
+  0x01e9d194: cbz      x22, #0x1e9d220
+  0x01e9d198: and      x8, x22, #0xffffffffffffff
+  0x01e9d19c: ldr      x8, [x8, #0x120]
+  0x01e9d1a0: and      x8, x8, #0xffffffffffffff
+  0x01e9d1a4: cmp      x8, x23
+  0x01e9d1a8: b.ne     #0x1e9d220
+  0x01e9d1ac: cbz      w19, #0x1e9d218
+  0x01e9d1b0: mov      x0, x22
+  0x01e9d1b4: bl       #0x1f0974
+  0x01e9d1b8: cmp      w0, #4
+  0x01e9d1bc: b.ne     #0x1e9d20c
+  0x01e9d1c0: mov      x0, x22
+  0x01e9d1c4: bl       #0x1f0774
+  0x01e9d1c8: cbz      x0, #0x1e9d20c
+  0x01e9d1cc: and      x8, x0, #0xffffffffffffff
+  0x01e9d1d0: ldr      w8, [x8, #0x6c]
+  0x01e9d1d4: cmp      w8, #1
+  0x01e9d1d8: b.ne     #0x1e9d20c
+  0x01e9d1dc: mov      w0, #0x18
+  0x01e9d1e0: bl       #0x158ee0
+  0x01e9d1e4: ldr      x8, [x26]
+  0x01e9d1e8: and      x9, x0, #0xffffffffffffff
+  0x01e9d1ec: str      x22, [x9, #0x10]
+  0x01e9d1f0: stp      x8, x20, [x9]
+  0x01e9d1f4: and      x8, x8, #0xffffffffffffff
+  0x01e9d1f8: str      x0, [x8, #8]
+  0x01e9d1fc: ldr      x8, [x26, #0x10]
+  0x01e9d200: str      x0, [x26]
+  0x01e9d204: add      x8, x8, #1
+  0x01e9d208: str      x8, [x26, #0x10]
+  0x01e9d20c: mov      x0, x22
+  0x01e9d210: bl       #0x1f407c
+  0x01e9d214: b        #0x1e9d220
+  0x01e9d218: mov      x0, x22
+  0x01e9d21c: bl       #0x1f40b8
+  0x01e9d220: subs     x25, x25, #1
+  0x01e9d224: b.ne     #0x1e9d190
+  0x01e9d228: b        #0x2058a0
+  0x01e9d22c: ldp      x20, x19, [sp, #0x40]
+  0x01e9d230: ldp      x22, x21, [sp, #0x30]
+  0x01e9d234: ldp      x24, x23, [sp, #0x20]
+  0x01e9d238: ldp      x26, x25, [sp, #0x10]
+  0x01e9d23c: ldr      x30, [sp], #0x50
+  0x01e9d240: b        #0x159f50
+  0x01e9d244: ldp      x20, x19, [sp, #0x40]
+  0x01e9d248: ldp      x22, x21, [sp, #0x30]
+  0x01e9d24c: ldp      x24, x23, [sp, #0x20]
+  0x01e9d250: ldp      x26, x25, [sp, #0x10]
+  0x01e9d254: ldr      x30, [sp], #0x50
+  0x01e9d258: ret      
+  0x01e9d25c: mov      x1, xzr
+  0x01e9d260: mov      w2, wzr
+  0x01e9d264: b        #0x1e9d108
+  0x01e9d268: b        #0x158ee0
+  0x01e9d26c: b        #0x159f50
+  0x01e9d270: b        #0x1f407c
+  0x01e9d274: b        #0x1f40b8
+  0x01e9d278: b        #0x1f0974
+  0x01e9d27c: b        #0x1f0774
+  0x01e9d280: stp      x29, x30, [sp, #-0x10]!
+  0x01e9d284: mov      x0, x19
+  0x01e9d288: bl       #0x1e9d25c
+  0x01e9d28c: ldp      x29, x30, [sp], #0x10
+  0x01e9d290: b        #0x2047bc
+  0x01e9d294: stp      x29, x30, [sp, #-0x10]!
+  0x01e9d298: mov      x0, x19
+
+=== [ew] 5b. CUnitArea::TurnBegin (0x1f407c) & TurnEnd (0x1f40b8) [VA 0x1f407c..0x1f40e4, file_off=0x1f407c] ===
+  0x001f407c: b        #0x1e94d00
+  0x001f4080: stp      x29, x30, [sp, #0x10]
+  0x001f4084: add      x29, sp, #0x10
+  0x001f4088: b        #0x271114
+  0x001f408c: ldr      x0, [x19, #0xe8]
+  0x001f4090: cbz      x0, #0x1f4098
+  0x001f4094: bl       #0x1fafe4
+  0x001f4098: ldr      x0, [x19, #0x128]
+  0x001f409c: cbz      x0, #0x1f40ac
+  0x001f40a0: ldp      x29, x30, [sp, #0x10]
+  0x001f40a4: ldr      x19, [sp], #0x20
+  0x001f40a8: b        #0x1f8620
+  0x001f40ac: ldp      x29, x30, [sp, #0x10]
+  0x001f40b0: ldr      x19, [sp], #0x20
+  0x001f40b4: ret      
+  0x001f40b8: b        #0x1e94d40
+  0x001f40bc: stp      x29, x30, [sp, #0x10]
+  0x001f40c0: add      x29, sp, #0x10
+  0x001f40c4: b        #0x271128
+  0x001f40c8: ldr      x8, [x19, #0x128]
+  0x001f40cc: cbnz     x8, #0x1f40d8
+  0x001f40d0: ldr      x8, [x19, #0xe8]
+  0x001f40d4: cbz      x8, #0x1f4108
+  0x001f40d8: ldr      x8, [x19, #0x18]
+  0x001f40dc: cbz      x8, #0x1f4108
+  0x001f40e0: ldr      x0, [x8, #0xe8]
+
+=== [gb] 5c. LuacCUnitGetAreaTurnEnd (0x1007ac) & TurnBegin (0x100828) Lua invokers [VA 0x1007ac..0x100870, file_off=0x1007ac] ===
+  0x001007ac: sub      sp, sp, #0x30
+  0x001007b0: stp      x29, x30, [sp, #0x10]
+  0x001007b4: stp      x20, x19, [sp, #0x20]
+  0x001007b8: add      x29, sp, #0x10
+  0x001007bc: mrs      x20, tpidr_el0
+  0x001007c0: mov      x19, x0
+  0x001007c4: mov      w0, #0xc
+  0x001007c8: ldr      x8, [x20, #0x28]
+  0x001007cc: str      x8, [sp, #8]
+  0x001007d0: bl       #0xf7fac
+  0x001007d4: cmp      w0, #1
+  0x001007d8: mov      w0, wzr
+  0x001007dc: b.ne     #0x100804
+  0x001007e0: adrp     x8, #0x290000
+  0x001007e4: ldr      w8, [x8, #0xb68]
+  0x001007e8: cmn      w8, #3
+  0x001007ec: b.hi     #0x100804
+  0x001007f0: adrp     x0, #0x290000
+  0x001007f4: add      x0, x0, #0xb68
+  0x001007f8: mov      x1, sp
+  0x001007fc: str      x19, [sp]
+  0x00100800: bl       #0xffdf4
+  0x00100804: ldr      x8, [x20, #0x28]
+  0x00100808: ldr      x9, [sp, #8]
+  0x0010080c: cmp      x8, x9
+  0x00100810: b.ne     #0x100824
+  0x00100814: ldp      x20, x19, [sp, #0x20]
+  0x00100818: ldp      x29, x30, [sp, #0x10]
+  0x0010081c: add      sp, sp, #0x30
+  0x00100820: ret      
+  0x00100824: bl       #0x25a9b0
+  0x00100828: sub      sp, sp, #0x30
+  0x0010082c: stp      x29, x30, [sp, #0x10]
+  0x00100830: stp      x20, x19, [sp, #0x20]
+  0x00100834: add      x29, sp, #0x10
+  0x00100838: mrs      x20, tpidr_el0
+  0x0010083c: mov      x19, x0
+  0x00100840: mov      w0, #0xd
+  0x00100844: ldr      x8, [x20, #0x28]
+  0x00100848: str      x8, [sp, #8]
+  0x0010084c: bl       #0xf7fac
+  0x00100850: cmp      w0, #1
+  0x00100854: mov      w0, wzr
+  0x00100858: b.ne     #0x100880
+  0x0010085c: adrp     x8, #0x290000
+  0x00100860: ldr      w8, [x8, #0xb78]
+  0x00100864: cmn      w8, #3
+  0x00100868: b.hi     #0x100880
+  0x0010086c: adrp     x0, #0x290000
+
+=== [gb] 6. Lua_EW6ReadPointer(ptr, off) alignment & bounds check [VA 0x348800..0x348880, file_off=0x33c800] ===
+  0x00348800: stp      x29, x30, [sp, #-0x20]!
+  0x00348804: stp      x20, x19, [sp, #0x10]
+  0x00348808: mov      x29, sp
+  0x0034880c: mov      x19, x0
+  0x00348810: mov      w1, #1
+  0x00348814: mov      x2, xzr
+  0x00348818: bl       #0xc0ff0
+  0x0034881c: and      x20, x0, #0xffffffffffffff
+  0x00348820: cmp      x20, #0x10, lsl #12
+  0x00348824: b.lo     #0x348864
+  0x00348828: tst      x20, #7
+  0x0034882c: b.ne     #0x348864
+  0x00348830: mov      x0, x19
+  0x00348834: mov      w1, #2
+  0x00348838: mov      x2, xzr
+  0x0034883c: bl       #0xc0ff0
+  0x00348840: cmp      x0, #0
+  0x00348844: b.lt     #0x348864
+  0x00348848: cmp      x0, #1, lsl #12
+  0x0034884c: b.hi     #0x348864
+  0x00348850: tst      x0, #7
+  0x00348854: b.ne     #0x348864
+  0x00348858: ldr      x1, [x20, x0]
+  0x0034885c: and      x1, x1, #0xffffffffffffff
+  0x00348860: b        #0x348868
+  0x00348864: mov      x1, xzr
+  0x00348868: mov      x0, x19
+  0x0034886c: bl       #0xc1718
+  0x00348870: mov      w0, #1
+  0x00348874: ldp      x20, x19, [sp, #0x10]
+  0x00348878: ldp      x29, x30, [sp], #0x20
+  0x0034887c: ret      
+
+=== [ew] 7a. Fast 6-Neighbor Builder [area + 0x20 + dir*8] (ew:0x179c000) [VA 0x179c000..0x179c128, file_off=0x16bc000] ===
+  0x0179c000: and      x22, x8, #0xffffffff
+  0x0179c004: add      x11, x19, #0x170
+  0x0179c008: ldp      w12, w13, [x11, #8]
+  0x0179c00c: cbz      w12, #0x179c128
+  0x0179c010: cbz      w13, #0x179c128
+  0x0179c014: lsr      w11, w12, #0xf
+  0x0179c018: cbnz     w11, #0x179c128
+  0x0179c01c: lsr      w11, w13, #0xf
+  0x0179c020: cbnz     w11, #0x179c128
+  0x0179c024: mul      w11, w12, w13
+  0x0179c028: cmp      w11, w22
+  0x0179c02c: b.ne     #0x179c128
+  0x0179c030: ldp      x7, x11, [x24, #0x28]
+  0x0179c034: cbz      x7, #0x179c128
+  0x0179c038: tst      x7, #7
+  0x0179c03c: b.ne     #0x179c128
+  0x0179c040: sub      x11, x11, x7
+  0x0179c044: cmp      x11, x22, lsl #3
+  0x0179c048: b.ne     #0x179c128
+  0x0179c04c: lsl      x17, x12, #3
+  0x0179c050: mov      w9, wzr
+  0x0179c054: mov      w10, wzr
+  0x0179c058: ldr      x0, [x7]
+  0x0179c05c: sub      x15, x7, x17
+  0x0179c060: add      x16, x7, x17
+  0x0179c064: mov      x1, xzr
+  0x0179c068: mov      x2, xzr
+  0x0179c06c: mov      x3, xzr
+  0x0179c070: mov      x4, xzr
+  0x0179c074: mov      x5, xzr
+  0x0179c078: mov      x6, xzr
+  0x0179c07c: cmp      w10, #0
+  0x0179c080: b.eq     #0x179c088
+  0x0179c084: ldr      x1, [x15]
+  0x0179c088: add      w14, w10, #1
+  0x0179c08c: cmp      w14, w13
+  0x0179c090: b.eq     #0x179c098
+  0x0179c094: ldr      x4, [x16]
+  0x0179c098: tst      w9, #1
+  0x0179c09c: csel     x11, x15, x16, eq
+  0x0179c0a0: csel     w14, w10, w14, eq
+  0x0179c0a4: cmp      w9, #0
+  0x0179c0a8: b.eq     #0x179c0c0
+  0x0179c0ac: ldur     x5, [x7, #-8]
+  0x0179c0b0: cbz      w14, #0x179c0c0
+  0x0179c0b4: cmp      w14, w13
+  0x0179c0b8: b.eq     #0x179c0c0
+  0x0179c0bc: ldur     x6, [x11, #-8]
+  0x0179c0c0: add      w8, w9, #1
+  0x0179c0c4: cmp      w8, w12
+  0x0179c0c8: b.eq     #0x179c0e0
+  0x0179c0cc: ldr      x2, [x7, #8]
+  0x0179c0d0: cbz      w14, #0x179c0e0
+  0x0179c0d4: cmp      w14, w13
+  0x0179c0d8: b.eq     #0x179c0e0
+  0x0179c0dc: ldr      x3, [x11, #8]
+  0x0179c0e0: tst      w9, #1
+  0x0179c0e4: b.ne     #0x179c0f8
+  0x0179c0e8: stp      x1, x3, [x0, #0x20]
+  0x0179c0ec: stp      x2, x4, [x0, #0x30]
+  0x0179c0f0: stp      x5, x6, [x0, #0x40]
+  0x0179c0f4: b        #0x179c104
+  0x0179c0f8: stp      x1, x2, [x0, #0x20]
+  0x0179c0fc: stp      x3, x4, [x0, #0x30]
+  0x0179c100: stp      x6, x5, [x0, #0x40]
+  0x0179c104: add      x7, x7, #8
+  0x0179c108: cmp      w8, w12
+  0x0179c10c: csel     w9, w8, wzr, ne
+  0x0179c110: cinc     w10, w10, eq
+  0x0179c114: cmp      w10, w13
+  0x0179c118: b.ne     #0x179c058
+  0x0179c11c: mov      x21, x22
+  0x0179c120: mov      x23, x0
+  0x0179c124: b        #0x24aa48
+
+=== [ew] 7b. Canonical Neighbor Index Function (ew:0x1baff8) [VA 0x1baff8..0x1bb0dc, file_off=0x1baff8] ===
+  0x001baff8: ldr      w9, [x0, #0x178]
+  0x001baffc: cmp      w2, #4
+  0x001bb000: sdiv     w10, w1, w9
+  0x001bb004: msub     w11, w10, w9, w1
+  0x001bb008: tbnz     w11, #0, #0x1bb038
+  0x001bb00c: b.hi     #0x1bb06c
+  0x001bb010: adrp     x12, #0x6e8000
+  0x001bb014: mov      w8, w2
+  0x001bb018: add      x12, x12, #0x548
+  0x001bb01c: ldrsw    x8, [x12, x8, lsl #2]
+  0x001bb020: add      x8, x8, x12
+  0x001bb024: br       x8
+  0x001bb028: add      w11, w11, #1
+  0x001bb02c: sub      w10, w10, #1
+  0x001bb030: tbz      w10, #0x1f, #0x1bb078
+  0x001bb034: b        #0x1bb0c0
+  0x001bb038: b.hi     #0x1bb060
+  0x001bb03c: adrp     x12, #0x6e8000
+  0x001bb040: mov      w8, w2
+  0x001bb044: add      x12, x12, #0x534
+  0x001bb048: ldrsw    x8, [x12, x8, lsl #2]
+  0x001bb04c: add      x8, x8, x12
+  0x001bb050: br       x8
+  0x001bb054: add      w11, w11, #1
+  0x001bb058: tbz      w10, #0x1f, #0x1bb078
+  0x001bb05c: b        #0x1bb0c0
+  0x001bb060: sub      w11, w11, #1
+  0x001bb064: tbz      w10, #0x1f, #0x1bb078
+  0x001bb068: b        #0x1bb0c0
+  0x001bb06c: sub      w11, w11, #1
+  0x001bb070: sub      w10, w10, #1
+  0x001bb074: tbnz     w10, #0x1f, #0x1bb0c0
+  0x001bb078: lsl      w8, w9, #1
+  0x001bb07c: cmp      w8, w11
+  0x001bb080: mov      w8, #-1
+  0x001bb084: b.le     #0x1bb0ac
+  0x001bb088: orr      w12, w10, w11
+  0x001bb08c: tbnz     w12, #0x1f, #0x1bb0ac
+  0x001bb090: cmp      w11, w9
+  0x001bb094: b.ge     #0x1bb0ac
+  0x001bb098: tbnz     w11, #0x1f, #0x1bb0ac
+  0x001bb09c: ldr      w12, [x0, #0x17c]
+  0x001bb0a0: cmp      w10, w12
+  0x001bb0a4: b.ge     #0x1bb0ac
+  0x001bb0a8: madd     w8, w10, w9, w11
+  0x001bb0ac: mov      w0, w8
+  0x001bb0b0: ret      
+  0x001bb0b4: add      w11, w11, #1
+  0x001bb0b8: add      w10, w10, #1
+  0x001bb0bc: tbz      w10, #0x1f, #0x1bb078
+  0x001bb0c0: mov      w8, #-1
+  0x001bb0c4: mov      w0, w8
+  0x001bb0c8: ret      
+  0x001bb0cc: sub      w11, w11, #1
+  0x001bb0d0: add      w10, w10, #1
+  0x001bb0d4: tbz      w10, #0x1f, #0x1bb078
+  0x001bb0d8: b        #0x1bb0c0
+
+=== 8. All 103 Lua_* Symbol C-String Offsets Verified in Stock 12.9 Binaries ===
+  [001] Lua_EW6ReadCommonRules                   | gb_foff=0x321000   | gb:0x32c800 (reg gb:0x32c634) | gs_greenbox.lua:120-121
+  [002] Lua_EW6DefaultCommonRules                | gb_foff=0x321017   | gb:0x32cc00 (reg gb:0x32c658) | gs_greenbox.lua:127-128
+  [003] Lua_EW6ReadEngineRules                   | gb_foff=0x35d000   | gb:0x368800 (reg gb:0x368630; cap 0x20000 @ gb:0x368850) | gs_greenbox.lua:1158,1169-1170
+  [004] Lua_EW6DefaultEngineRules                | gb_foff=0x35d017   | gb:0x368c00 (reg gb:0x368654) | gs_greenbox.lua:1175-1176
+  [005] Lua_EW6ReadModule                        | gb_foff=0x82d800   | gb:0x83a000 (reg gb:0x839420) | gs_greenbox.lua:83,360,1179,2229
+  [006] Lua_EW6ArchiveVersion                    | gb_foff=0x3322c0   | gb:0x33de00 / 0x33dec4 (reg gb:0x33c654) | ew6_state.lua:304-305
+  [007] Lua_EW6NativeAdapterVersion              | gb_foff=0x389040   | gb:0x394a40 (reg gb:0x394830) | gs_greenbox.lua:3131
+  [008] Lua_LoadELFMemoryBase                    | gb_foff=0x4b6df    | gb:0x10379c (upv2 gb:0x1067f0->0x109748) | gs_greenbox.lua:32,67,515,6295
+  [009] Lua_EW6ReadPointer                       | gb_foff=0x33d000   | gb:0x348800..0x34887c (reg gb:0x348634) | gs_greenbox.lua:39,377,12650 (+128处)
+  [010] Lua_ReadPointerOperation_uint8t          | gb_foff=0x500b1    | gb:0x102084 (upv2 gb:0x10207c) | gs_greenbox.lua:640,2471 (+28处)
+  [011] Lua_ReadPointerOperation_uint16t         | gb_foff=0x55afb    | gb:0x101f3c (upv2 gb:0x101f34) | gs_greenbox.lua:8238,8251
+  [012] Lua_ReadPointerOperation_uint32t         | gb_foff=0x55ada    | gb:0x101df4 (upv2 gb:0x101dec) | gs_greenbox.lua:36,3200,4300 (+136处)
+  [013] Lua_ReadPointerOperation_uint64t         | gb_foff=0x6638a    | gb:0x101b68 (upv2 gb:0x101b5c) | gs_greenbox.lua:594 (+15处)
+  [014] Lua_WritePointerOperation_uint8t         | gb_foff=0x55b1c    | gb:0x1023a8 (upv2 gb:0x102384) | gs_greenbox.lua:1439 (+12处)
+  [015] Lua_WritePointerOperation_uint16t        | gb_foff=0x5d3ea    | gb:0x102728 (upv2 gb:0x102704) | gs_greenbox.lua:1843,7923 (+8处)
+  [016] Lua_WritePointerOperation_uint32t        | gb_foff=0x55b3d    | gb:0x102aa8 (upv2 gb:0x102a84) | gs_greenbox.lua:529,1021 (+10处)
+  [017] Lua_EW6BufferBytes                       | gb_foff=0x332280   | gb:0x33dc00 | ew6_state.lua:323; gs_greenbox.lua:8660
+  [018] Lua_EW6Trace                             | gb_foff=0x343000   | gb:0x34cc00 | gs_greenbox.lua:176,182
+  [019] Lua_ObtainphysicalCEntityMapParmy        | gb_foff=0x4b651    | gb:0x10319c (upv2 gb:0x1032f8->0x344700) | gs_greenbox.lua:750,4229 (+21处)
+  [020] Lua_ObtainphysicalCurCountryParmy        | gb_foff=0x65288    | gb:0x10319c (upv2 gb:0x103328->0x344600) | gs_greenbox.lua:1279,2476,5078 (+12处)
+  [021] Lua_GetCurrentBattleGameRound            | gb_foff=0x5108a    | gb:0x103740 (upv2 gb:0x10373c) | gs_greenbox.lua:565,4254 (+86处)
+  [022] Lua_GetGameGlobalFlag                    | gb_foff=0x5d40c    | gb:0x10379c (upv2 gb:0x103798) | ew6_state.lua:37-38; gs_greenbox.lua:6516
+  [023] Lua_GetValueui32Luaglobal                | gb_foff=0x52d49    | gb:0x10336c (upv2 gb:0x103358) | gs_greenbox.lua:1017,2005
+  [024] Lua_SetValueui32Luaglobal                | gb_foff=0x5112a    | gb:0x106294 (upv2 gb:0x106290) | gs_greenbox.lua:665
+  [025] Lua_SetValueInstancePtr                  | gb_foff=0x5a6e0    | gb:0x106194 (upv2 gb:0x106184) | gs_greenbox.lua:663
+  [026] Lua_SetValueSecurelink                   | gb_foff=0x642ab    | gb:0x106194 (upv2 gb:0x106280) | gs_greenbox.lua:664
+  [027] Lua_LoadJsonFileInit                     | gb_foff=0x5769b    | gb:0x106294 (upv2 gb:0x106318; reg gb:0xfdddc->0x354600) | gs_greenbox.lua:666
+  [028] Lua_SetLuaFCheckSum                      | gb_foff=0x69062    | gb:0x106640 (upv2 gb:0x106628->0x111234) | gs_greenbox.lua:667
+  [029] Lua_EnableSaveGame                       | gb_foff=0x5678e    | gb:0x106124 (upv2 gb:0x106120) | gs_greenbox.lua:668
+  [030] Lua_SetCloudSGame                        | gb_foff=0x52e0b    | gb:0x1065b8 (upv2 gb:0x1065a0->0x111228) | gs_greenbox.lua:669
+  [031] Lua_SetWatermark                         | gb_foff=0x5d46b    | gb:0x1064e8 (upv2 gb:0x1064d0->0x1122cc) | gs_greenbox.lua:670
+  [032] Lua_RandomNum                            | gb_foff=0x671e8    | gb:0x103c0c (upv2 gb:0x103c08->0x11092c) -> ew:0x36b740..0x36b770 | gs_greenbox.lua:1554,2502,6852
+  [033] Lua_EW6BattleFile                        | ew_foff=0x1f5a110  | ew:0x7c69fac (由 ew:0x7c69f70..0x7c69fa8 直接注册) | gs_greenbox.lua:10499,10502,10677,12119
+  [034] Lua_GetCurCountryMaterial                | gb_foff=0x5f1f4    | gb:0x103560 (upv2 gb:0x103dec) | gs_greenbox.lua:2072,2161
+  [035] Lua_GetCurCountryIndustry                | gb_foff=0x587c4    | gb:0x103560 (upv2 gb:0x103df0) | gs_greenbox.lua:2072,2161
+  [036] Lua_GetCurCountryKnowledge               | gb_foff=0x6814f    | gb:0x103560 (upv2 gb:0x103df4) | gs_greenbox.lua:2072,2161
+  [037] Lua_SetCurCountryMaterial                | gb_foff=0x51110    | gb:0x1055e4 (upv2 gb:0x1055e0 -> ew:0x1fcee0) | gs_greenbox.lua:2161,2191
+  [038] Lua_SetCurCountryIndustry                | gb_foff=0x5c4e7    | gb:0x1055e4 (upv2 gb:0x105708 -> ew:0x1fcf40) | gs_greenbox.lua:2161,2183
+  [039] Lua_SetCurCountryKnowledge               | gb_foff=0x5b712    | gb:0x1055e4 (upv2 gb:0x10570c -> ew:0x1fcfa0) | gs_greenbox.lua:2161,2183
+  [040] Lua_CEntityCountryGetAllArmyHGeneral     | gb_foff=0x4d63c    | gb:0x1035f8 (upv2 gb:0x1035f4->0x10f268) | gs_greenbox.lua:2757
+  [041] Lua_CEntityCountryGetArmyAllGeneralNum   | gb_foff=0x587de    | gb:0x103560 (upv2 gb:0x103e00->0x10f2e0) | gs_greenbox.lua:2543
+  [042] Lua_CUnitAreaGetArmyptr                  | gb_foff=0x68137    | gb:0x10319c (upv2 gb:0x103340->0x10ecf4->0x883000) | gs_greenbox.lua:397,3205 (+50处)
+  [043] Lua_GetAreaptrbyArmyptr                  | gb_foff=0x51072    | gb:0x10319c (upv2 gb:0x1032b0->0x10eb34) | gs_greenbox.lua:535,3196 (+62处)
+  [044] Lua_CUintAreaGetTerrainType              | gb_foff=0x56772    | gb:0x103e78 (upv2 gb:0x103e74 -> ew:0x1f077c) | gs_greenbox.lua:2434,2562,3467
+  [045] Lua_CUintAreaGetUpperTerrainType         | gb_foff=0x4b673    | gb:0x103e78 (upv2 gb:0x103f0c) | gs_greenbox.lua:2434,2562,3467
+  [046] Lua_CUnitAreaGetBuildingType             | gb_foff=0x510a8    | gb:0x103560 (upv2 gb:0x1038e8; ew:0x1f0974) | gs_greenbox.lua:2533 (+10处)
+  [047] Lua_CUnitAreaGetBuildingLevel            | gb_foff=0x56738    | gb:0x10319c (upv2 gb:0x1038e4) | gs_greenbox.lua:2609
+  [048] Lua_CUnitAreaGetBuildingptr              | gb_foff=0x55b7e    | gb:0x10319c (upv2 gb:0x1032e0->0x10ecec) | gs_greenbox.lua:2146,5072
+  [049] Lua_CheckMyArmyByMyArea                  | gb_foff=0x60431    | gb:0x103560 (upv2 gb:0x103bc0->0x10ef4c) | gs_greenbox.lua:2147,2545,2684,5077
+  [050] Lua_CUnitGetDoubleArmyDistance           | gb_foff=0x52da5    | gb:0x103cac (upv2 gb:0x103ca8->0x10b46c) | gs_greenbox.lua:2542,3209 (+5处)
+  [051] Lua_EW6CollectAreas                      | gb_foff=0x832800   | gb:0x83f134..0x83f4a0 (reg gb:0x83e020) | gs_greenbox.lua:392,4584,6840
+  [052] Lua_GetFriendCountWithinRange            | gb_foff=0x64235    | gb:0x1038fc (upv2 gb:0x103a84->0x10bb88) | gs_greenbox.lua:493,495
+  [053] Lua_GetEnemyCountWithinRange             | gb_foff=0x5d422    | gb:0x1038fc (upv2 gb:0x1038f8->0x10b850) | gs_greenbox.lua:494,496
+  [054] Lua_wai_CUnitAreaCheckPincer             | gb_foff=0x51f2f    | gb:0x103560 (upv2 gb:0x104078->0x11024c -> ew:0x1f25a4) | gs_greenbox.lua:537
+  [055] Lua_wai_CUnitAreaCheckEncirclement       | gb_foff=0x652f1    | gb:0x103560 (upv2 gb:0x104074->0x110234 -> ew:0x1f26b0) | gs_greenbox.lua:544
+  [056] Lua_CUnitArmyGetArmyType                 | gb_foff=0x53e1b    | gb:0x103560 (upv2 gb:0x1038f4->0x10ec68) | gs_greenbox.lua:142 (+20处)
+  [057] Lua_CUnitArmyGetArmyArmy                 | gb_foff=0x4c624    | gb:0x103560 (upv2 gb:0x103ca4->0x10ec9c) | gs_greenbox.lua:1114 (+3处)
+  [058] Lua_CUnitArmyGetArmyLevel                | gb_foff=0x57656    | gb:0x103560 (upv2 gb:0x103ca0->0x10ec90) | gs_greenbox.lua:2518-2519
+  [059] Lua_CUnitArmyGetAttack                   | gb_foff=0x5e43e    | gb:0x103560 (upv2 gb:0x103df8->0x10fff4 -> ew:0x1f74dc) | gs_greenbox.lua:1508,2669
+  [060] Lua_CUnitArmyGetDefense                  | gb_foff=0x5a68b    | gb:0x103560 (upv2 gb:0x103dfc->0x11001c -> ew:0x1f7888) | gs_greenbox.lua:1508,2605
+  [061] Lua_CUnitArmyGetGeneral                  | gb_foff=0x615c8    | gb:0x10319c (upv2 gb:0x103190) | gs_greenbox.lua:233 (+13处); ew6_state.lua:119
+  [062] Lua_CUnitArmyGetGeneralID                | gb_foff=0x4c60a    | gb:0x10319c (upv2 gb:0x1038f0->0x10ec74->0x10ec08) | gs_greenbox.lua:1289,9649,12381
+  [063] Lua_CUnitArmyGetMaxAttackRange           | gb_foff=0x5761c    | gb:0x103850 (upv2 gb:0x10384c->0x10f058) | gs_greenbox.lua:2605,4415,7886
+  [064] Lua_CUnitArmyGetMovement                 | gb_foff=0x5e40f    | gb:0x103560 (upv2 gb:0x103738) | gs_greenbox.lua:1433 (+12处)
+  [065] Lua_CUnitArmyGetStrength                 | gb_foff=0x587ab    | gb:0x103a8c (upv2 gb:0x103a88) | gs_greenbox.lua:400,5037 (+77处)
+  [066] Lua_CUnitArmyGetStrengthMax              | gb_foff=0x510c5    | gb:0x103a8c (upv2 gb:0x103b20) | gs_greenbox.lua:1837 (+11处)
+  [067] Lua_GetStrengthCurrentPercent            | gb_foff=0x5f1d6    | gb:0x103850 (upv2 gb:0x103bc4->0x10eacc) | gs_greenbox.lua:2520,2682
+  [068] Lua_CurrentLossStrength                  | gb_foff=0x615e0    | gb:0x103a8c (upv2 gb:0x103bc8->0x10eaac) | gs_greenbox.lua:1733 (+13处)
+  [069] Lua_CUnitArmyRecStrengthNum              | gb_foff=0x5c4cb    | gb:0x104ab4 (upv2 gb:0x104e94->0x110cf4) | gs_greenbox.lua:1737 (+7处)
+  [070] Lua_CUnitArmyRecStrengthPresent          | gb_foff=0x52dc4    | gb:0x104d54 (upv2 gb:0x104d50->0x110bc4) | gs_greenbox.lua:1884,1952,2121
+  [071] Lua_CUnitArmyGetMoralePn                 | gb_foff=0x510e1    | gb:0x103560 (upv2 gb:0x103bbc->0x10ed10) | gs_greenbox.lua:2527,2530,6664
+  [072] Lua_CUnitArmyArmySetMorale               | gb_foff=0x4b694    | gb:0x104be0 (upv2 gb:0x104bdc -> ew:0x1e72240) | gs_greenbox.lua:2143,6666
+  [073] Lua_CUnitArmyGetArmyAddMorale            | gb_foff=0x65314    | gb:0x104be0 (upv2 gb:0x105054 -> ew:0x1e72268) | gs_greenbox.lua:1754,1998,2139
+  [074] Lua_CUnitArmySetArmyActive               | gb_foff=0x5d43f    | gb:0x105728 (upv2 gb:0x105710->0x110adc) | gs_greenbox.lua:1773,1784,2173
+  [075] Lua_CUnitArmySetAttackEffect             | gb_foff=0x5f20e    | gb:0x104be0 (upv2 gb:0x105048) | gs_greenbox.lua:1756,2176
+  [076] Lua_CUnitArmySetDefenseEffect            | gb_foff=0x500f2    | gb:0x104be0 (upv2 gb:0x10504c) | gs_greenbox.lua:1757,2176,12869
+  [077] Lua_CUnitArmySetDecStrengthRound         | gb_foff=0x500d1    | gb:0x104e9c (upv2 gb:0x104e98->0x10b0d8) | gs_greenbox.lua:1755,2167
+  [078] Lua_CUnitArmySetMovementEffect           | gb_foff=0x59724    | gb:0x104ab4 (upv2 gb:0x105050) | gs_greenbox.lua:2169,3833,3860
+  [079] Lua_CUnitArmy_IsInSea                    | gb_foff=0x5e428    | gb:0x103b28 (upv2 gb:0x103b24) | gs_greenbox.lua:78,1428,2510
+  [080] Lua_CUnitBuildingAddCityStrengthfactor   | gb_foff=0x52de4    | gb:0x104080 (upv2 gb:0x105868->0x111858) | gs_greenbox.lua:2151
+  [081] Lua_CausedFire                           | gb_foff=0x57670    | gb:0x1043a0 (upv2 gb:0x10439c->0x10b230) | gs_greenbox.lua:2025,7829
+  [082] Lua_IgnoreTerrainMovement                | gb_foff=0x5b6d6    | gb:0x1041d8 (upv2 gb:0x1041c0->0x10d278) | gs_greenbox.lua:2924
+  [083] Lua_waiGetGeneralFindBuff                | gb_foff=0x680fb    | gb:0x101b68 (upv2 gb:0x103178->0x327200) | gs_greenbox.lua:237,624 (+10处)
+  [084] Lua_CUnitArmyoGenFindBuff                | gb_foff=0x5a671    | gb:0x102fdc (upv2 gb:0x102fc4->0x327000) | gs_greenbox.lua:239,244,628 (+19处)
+  [085] Lua_CUnitGeneralFindEquipmentBuff        | gb_foff=0x671c6    | gb:0x101b68 (upv2 gb:0x103298->0x327400) | gs_greenbox.lua:249,2447,5590
+  [086] Lua_CUnitCountryFindTechBuffByArmy       | gb_foff=0x52d63    | gb:0x1033f0 (upv2 gb:0x103544->0x327800) | gs_greenbox.lua:252 (+17处)
+  [087] Lua_CUnitArmyFindWonderBuffByArmy        | gb_foff=0x5c48d    | gb:0x1033f0 (upv2 gb:0x1033d8->0x327600) | gs_greenbox.lua:254 (+17处)
+  [088] Lua_EW6ExtraSources                      | gb_foff=0x80f000   | gb:0x81a000 (-> ew:0x1c31088) | gs_greenbox.lua:210-211
+  [089] Lua_EW6CollectEffectIds                  | gb_foff=0x6b3000   | gb:0x6b983c | ew6_queries.lua:56,61,66; gs_greenbox.lua:3790,4927,5039
+  [090] Lua_EW6CooperationIds                    | gb_foff=0x70f000   | gb:0x71a000 (-> ew:0x1b41e3c) | gs_greenbox.lua:2260-2261
+  [091] Lua_EW6ActiveCatalog                     | gb_foff=0x380c00   | gb:0x38c800 (-> ew:0x17e8000) | gs_greenbox.lua:3993,3995
+  [092] Lua_EW6JsonGetJsonValueById              | gb_foff=0x5c4af    | gb:0x103c0c (upv2 gb:0x103f14->0xf7e24) | gs_greenbox.lua:1111,1134,2458
+  [093] Lua_EW6CommitContext                     | gb_foff=0x329c00   | gb:0x335600 | gs_greenbox.lua:502-503,4856
+  [094] Lua_EW6CommitOutcome                     | gb_foff=0x34aa00   | gb:0x356000 | gs_greenbox.lua:153-154
+  [095] Lua_EW6NormalDamage                      | gb_foff=0x7d1000   | gb:0x7dc000 | gs_greenbox.lua:1629,1651
+  [096] Lua_EW6AreaDamage                        | gb_foff=0x355800   | gb:0x361000 | gs_greenbox.lua:1606,1610
+  [097] Lua_EW6SwapArea                          | gb_foff=0x83a800   | gb:0x847000 -> ew:0x1ddf0dc / ew:0x817c000..0x817c384 | gs_greenbox.lua:1973,2844,4164,12645-12716
+  [098] Lua_ChargeArmyGeneral                    | gb_foff=0x510fa    | gb:0x1048d8 (upv2 gb:0x1048d4->0x10fe34) -> ew:0x1f61b4 -> ew:0x81bc008 | gs_greenbox.lua:49,51,134,418,1966,6795,7647,7815,8094 (+64处)
+  [099] Lua_CEntityFightAddBuffEffectAnim        | gb_foff=0x5b6f0    | gb:0x1052a4 (upv2 gb:0x1052a0 -> ew:0x1dfa04) | gs_greenbox.lua:735,4232 (+8处)
+  [100] Lua_CEntityFightAddBuffAnim              | gb_foff=0x6428f    | gb:0x105130 (upv2 gb:0x10512c) | gs_greenbox.lua:2903
+  [101] Lua_CEntityFightAddDymnaicTextAnim       | gb_foff=0x4e4e1    | gb:0x105130 (upv2 gb:0x10541c -> ew:0x1dfa04) | gs_greenbox.lua:733,4231,7927
+  [102] Lua_CEntityFightAddRanTextAnim           | gb_foff=0x5a6a3    | gb:0x105424 (upv2 gb:0x105420 -> gb:0x112054 -> ew:0x1dfa04 -> ew:0x1f42700) | ew6_greenbox.lua:89 (+14处)
+  [103] Lua_CSoundRaiseSoundWav                  | gb_foff=0x4b6af    | gb:0x10379c (upv2 gb:0x105058) | gs_greenbox.lua:12856

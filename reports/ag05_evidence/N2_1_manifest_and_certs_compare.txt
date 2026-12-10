@@ -1,0 +1,90 @@
+=== AG05 N2.1: STOCK 12.9 APK vs ROUND-TRIP 12.9 APK MANIFEST & CERTIFICATE COMPARISON ===
+
+--- [1] Stock 12.9 APK: apksigner verify --verbose --print-certs ---
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=CN
+Signer #1 certificate SHA-256 digest: 6bd00cb101c71c0287a64652dc8e1f53f0074e0c570368ea928060ac47cd9ab0
+Signer #1 certificate SHA-1 digest: 7d391808169b53330b737aa0250f2da9c66213ef
+Signer #1 certificate MD5 digest: 6a88a2fbfbaf8504ab77925901e3e39c
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 12359c3571e0fd7cde52c4078efce3dd7306be82633ba3a5c3776149a9193165
+Signer #1 public key SHA-1 digest: 7b25593a8743adf105028dcaf1c754c3bdaf2d23
+Signer #1 public key MD5 digest: dec10ee8410095553fa53e5124ed54c8
+
+--- [2] Round-Trip 12.9 APK (Rotated Keystore): apksigner verify --verbose --print-certs ---
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=ANANKE Dev, OU=Engineering, O=ANANKE, L=Unknown, ST=Unknown, C=XX
+Signer #1 certificate SHA-256 digest: bf3ccdb52dfd62f084c82d55690aa3fac7f4712cf45f2690e2284432c8609729
+Signer #1 certificate SHA-1 digest: 4a495df5aedbe430e03a208ab8bdf925e7b6cddd
+Signer #1 certificate MD5 digest: d31ba0b84718b62b46fe7719685ca57f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8c946dbbed477ecbd0f8e6c911fa8357782048efbe30bd265f0066119341a8e4
+Signer #1 public key SHA-1 digest: 87ed89a6e38b6c3a6eed17ba7af453111135d77b
+Signer #1 public key MD5 digest: b688e2a7fd9f777f9c3c0e4546acb933
+
+--- [3] Stock 12.9 APK: aapt dump badging (top 20 lines) ---
+package: name='com.easytech.androidttzldomesday.ew6w3' versionCode='194' versionName='2.9.7' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'
+install-location:'auto'
+sdkVersion:'21'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='com.android.vending.BILLING'
+uses-permission: name='com.easytech.androidttzldomesday.ew6w3_com.google.android.gms.permission.AD_ID'
+uses-permission: name='com.easytech.androidttzldomesday.ew6w3_com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.MANAGE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.GET_PACKAGE_SIZE'
+uses-permission: name='com.easytech.androidttzldomesday.ew6w3_com.google.android.c2dm.permission.RECEIVE'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_AD_ID'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_ATTRIBUTION'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_TOPICS'
+
+--- [4] Round-Trip 12.9 APK: aapt dump badging (top 20 lines) ---
+package: name='com.easytech.androidttzldomesday.ew6w3' versionCode='194' versionName='2.9.7' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'
+install-location:'auto'
+sdkVersion:'21'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='com.android.vending.BILLING'
+uses-permission: name='com.easytech.androidttzldomesday.ew6w3_com.google.android.gms.permission.AD_ID'
+uses-permission: name='com.easytech.androidttzldomesday.ew6w3_com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.MANAGE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.GET_PACKAGE_SIZE'
+uses-permission: name='com.easytech.androidttzldomesday.ew6w3_com.google.android.c2dm.permission.RECEIVE'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_AD_ID'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_ATTRIBUTION'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_TOPICS'
+
+--- [5] AndroidManifest XML Tree Equality Check ---
+AndroidManifest xmltree exact byte match: True (stock=48814 B, roundtrip=48814 B)
+  A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=194
+  A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="2.9.7" (Raw: "2.9.7")
+  A: package="com.easytech.androidttzldomesday.ew6w3" (Raw: "com.easytech.androidttzldomesday.ew6w3")
+  A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=true

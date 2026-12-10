@@ -1,0 +1,10 @@
+=== AG05 N3.6: op 20 CONSISTENCY CHECK (ew:0x6f100fc..0x6f10118) IN RETREATING TURN-END HOOK ===
+Active turn country: c_retreat (0x10010000); Pursuer country: c_pursuer (0x10011000)
+
+[Case 1] Enemy pursuer op 20 on distant retreated target (tile=43): pass=true, preview_dmg=73 -> PASS
+[Case 2] Commit 35% pursuit dmg (26) via op 1000+amount          : ret=27, hp 240 -> 214 -> PASS
+[Case 3] Non-hostile ally calling op 20 (0x6f0fed0 != 2)         : pass=false, ret=0 -> PASS
+[Case 4] Empty vacated start tile (tile=41, [area+0x128]==0)     : pass=false, ret=0 -> PASS
+[Case 5] Mismatched [fightScene+0x150] != [country+0x3e0]        : pass=false, reason=map_mismatch_0x6f10114 -> PASS
+
+N3.6 OFFLINE VERIFICATION: PASS (5/5)

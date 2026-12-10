@@ -1,0 +1,116 @@
+=== POST-REMEDIATION GITHUB RELEASES & LIVE HTTP 200 / SHA-256 AUDIT ===
+
+--- /usr/bin/gh release list -R NikoNong/ananke ---
+Purgatory 12.9 Phase 0 核查报告（工单 02 / 03 / 04）	Pre-release	phase0-12.9-reports	2026-12-09T18:16:18Z
+v1.0.0-alpha3 — ANANKE Alpha 3 — Stock UI Restore, Crisp 9-Slice Save Modal, Option B 10 Ancient Conquests & Dual-Tab Installer	Pre-release	v1.0.0-alpha3	2026-12-06T22:04:22Z
+v1.0.0-alpha2 — ANANKE Alpha 2	Pre-release	v1.0.0-alpha2	2026-12-06T20:51:54Z
+v1.0.0-alpha1 — ANANKE Alpha 1	Pre-release	v1.0.0-alpha1	2026-12-06T18:37:14Z
+
+--- Live HTTP 200 & Asset Inventory (After Remediation): tag | filename | http_status | bytes | sha256 ---
+phase0-12.9-reports	ANANKE-12.9-Phase0-Reports-And-Evidence.zip	HTTP_200	711786	c4be45bd08031fb0afd84abf0107034c5e4d6569c2c9698b3c6153c457fe1398
+phase0-12.9-reports	ANANKE-12.9-Phase0-Reports-Only.zip	HTTP_200	129747	5115eb1f60424bd746b379b5fefd93136b779ac22c35c80918f594bf94e47e9f
+phase0-12.9-reports	SHA256SUMS.txt	HTTP_200	999	683d3ca596fba3216fb81b909599e76b76b304a8fa0f0cf58f41e99ab765c0c1
+v1.0.0-alpha3	ANANKE-Complete-Project-1.0.0-alpha3.zip	HTTP_200	22245972	f43fe974b0ac37febd8d262c539c11bd3a210a123b64f4fcdf5bcb05ae099126
+v1.0.0-alpha3	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip	HTTP_200	1944	3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002
+v1.0.0-alpha3	ANANKE-Installer-1.0.0-alpha3.apk	HTTP_200	258712826	f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5
+v1.0.0-alpha3	ANANKE-Installer-1.0.0-alpha3.apk.zip	HTTP_200	258712990	bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe
+v1.0.0-alpha3	SHA256SUMS.txt	HTTP_200	518	0b4733cd101bca2580a64cc36e1d328073371c5ed6d47b77a5d4fe44e6686978
+v1.0.0-alpha2	ANANKE-Complete-Project-1.0.0-alpha2.zip	HTTP_200	22138717	0ab154196b4a2305a5dd04a609167e1295bc2482e006a079d49405b283122cec
+v1.0.0-alpha2	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip	HTTP_200	1822	177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b
+v1.0.0-alpha2	SHA256SUMS.txt	HTTP_200	314	bec8b1c181ea991d6719585528d77bfc50ba827a0fc09957241fe5b1900cd394
+v1.0.0-alpha1	ANANKE-Complete-Project-1.0.0-alpha1.zip	HTTP_200	22091725	f9e7cd5cd2c0768ace3f37e7d1b315dca954a48a500d00e459aef5cbe455b81d
+v1.0.0-alpha1	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip	HTTP_200	1823	45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e
+v1.0.0-alpha1	SHA256SUMS.txt	HTTP_200	314	c680cdefd280d71e3182f3d45b3159c5c5da8f1c69bd7b493fff7716059bd080
+
+--- GitHub Pages Live URL Verification ---
+https://nikonong.github.io/ananke/	HTTP_200	32228	902aeebd0efc622649f47e978ab688f93ebabee1d69b24fd5d631a185c54183d	MATCH
+https://nikonong.github.io/ananke/releases.json	HTTP_200	16348	52e00e798b7a814f233df518fc03dd4cebeaeb989bc9a117c78930ddb3f0fa91	MATCH
+https://nikonong.github.io/ananke/phase0/SHA256SUMS.txt	HTTP_200	999	683d3ca596fba3216fb81b909599e76b76b304a8fa0f0cf58f41e99ab765c0c1	MATCH
+https://nikonong.github.io/ananke/phase0/AG04_N1_phase0.md	HTTP_200	94799	951ba1f0f20ae8609857f2f8246b4bed8f01c5eb90f1b32979853fa30a6f3689	MATCH
+https://nikonong.github.io/ananke/phase0/AG03_N1_phase0.md	HTTP_200	42819	02cb7873c3a56d3f37c92cfb28f8a0f335f9b9dab25617fd7978c1d3a41d9cfa	MATCH
+https://nikonong.github.io/ananke/phase0/N1_phase0.md	HTTP_200	30094	86215e7d55fefdbd6aaeb1ee628112145b77e435899242eff6cc6297d526e783	MATCH
+
+--- /usr/bin/gh release view phase0-12.9-reports -R NikoNong/ananke ---
+title:	Purgatory 12.9 Phase 0 核查报告（工单 02 / 03 / 04）
+tag:	phase0-12.9-reports
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-07T04:31:22Z
+published:	2026-12-09T18:16:18Z
+url:	https://github.com/NikoNong/ananke/releases/tag/phase0-12.9-reports
+asset:	ANANKE-12.9-Phase0-Reports-And-Evidence.zip
+asset:	ANANKE-12.9-Phase0-Reports-Only.zip
+asset:	SHA256SUMS.txt
+--
+## Purgatory 12.9 Phase 0 工程核查报告与完整证据包
+
+收录基于原版 Purgatory 12.9 基底完成的工单 02 / 03 / 04 只读 Phase 0 核查报告、三份兵种清单 CSV、离线验证脚本与 29 项原始取证归档。
+
+- 在线阅读与单文件下载：https://nikonong.github.io/ananke/#phase0-reports
+
+--- /usr/bin/gh release view v1.0.0-alpha3 -R NikoNong/ananke ---
+title:	v1.0.0-alpha3 — ANANKE Alpha 3 — Stock UI Restore, Crisp 9-Slice Save Modal, Option B 10 Ancient Conquests & Dual-Tab Installer
+tag:	v1.0.0-alpha3
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-06T22:03:28Z
+published:	2026-12-06T22:04:22Z
+url:	https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha3
+asset:	ANANKE-Complete-Project-1.0.0-alpha3.zip
+asset:	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip
+asset:	ANANKE-Installer-1.0.0-alpha3.apk
+asset:	ANANKE-Installer-1.0.0-alpha3.apk.zip
+asset:	SHA256SUMS.txt
+--
+## ANANKE v1.0.0-alpha3
+
+- 双 Tab 卡片架构安装器：`ANANKE-Installer-1.0.0-alpha3.apk`（`versionCode=10004`，证书 SHA-256 `bf3ccdb52dfd62f084c82d55690aa3fac7f4712cf45f2690e2284432c8609729`，原 `alpha3` 用户可直接覆盖安装）
+- **早期测试机（`alpha1` / `alpha2`）升级步骤**：先导出存档，再安装新包（若系统提示旧游戏本体签名不同则先卸载旧游戏包后安装新合成包），最后导回存档。
+- 独立全解锁测试存档：`ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip`
+- 完整工程源码归档（普通 ZIP，不含签名私钥）：`ANANKE-Complete-Project-1.0.0-alpha3.zip`
+
+--- /usr/bin/gh release view v1.0.0-alpha2 -R NikoNong/ananke ---
+title:	v1.0.0-alpha2 — ANANKE Alpha 2
+tag:	v1.0.0-alpha2
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-06T20:51:06Z
+published:	2026-12-06T20:51:54Z
+url:	https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha2
+asset:	ANANKE-Complete-Project-1.0.0-alpha2.zip
+asset:	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip
+asset:	SHA256SUMS.txt
+--
+## ANANKE v1.0.0-alpha2
+
+> **提示：安装包已撤下，请使用 `v1.0.0-alpha3`。**
+
+- 独立全解锁测试存档：`ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip`
+- 完整工程源码归档（普通 ZIP，不含签名私钥）：`ANANKE-Complete-Project-1.0.0-alpha2.zip`
+
+--- /usr/bin/gh release view v1.0.0-alpha1 -R NikoNong/ananke ---
+title:	v1.0.0-alpha1 — ANANKE Alpha 1
+tag:	v1.0.0-alpha1
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-06T18:36:01Z
+published:	2026-12-06T18:37:14Z
+url:	https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha1
+asset:	ANANKE-Complete-Project-1.0.0-alpha1.zip
+asset:	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip
+asset:	SHA256SUMS.txt
+--
+## ANANKE v1.0.0-alpha1
+
+> **提示：安装包已撤下，请使用 `v1.0.0-alpha3`。**
+
+- 独立全解锁测试存档：`ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip`
+- 完整工程源码归档（普通 ZIP，不含签名私钥）：`ANANKE-Complete-Project-1.0.0-alpha1.zip`

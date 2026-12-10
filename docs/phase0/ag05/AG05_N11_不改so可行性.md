@@ -1,4 +1,4 @@
-# AG05 N11.2：主菜单循环视频「完全不改 `libeuropean-war-6w.so`」8 步可行性逐项核查报告
+# AG05 N11.2：主菜单循环视频「不修改 `libeuropean-war-6w.so`」8 步可行性逐项核查报告
 
 ## 1. 总结论与基线说明
 
@@ -21,7 +21,7 @@
    - `0x016e4000..0x016e4168` 拼接 `"audio/begin.mp3"` 后调用 `CApp::PlayMusic`（`0x001df248`）→ `CSoundSystem::PlayMusic`（`ew:0x00242b68..0x00242d5c`）。
    - `CSoundSystem::PlayMusic` 先将请求曲目路径与当前正在播放路径 **`this->m_currentMusicPath`（`[x21 + 0x28]`）做字符串相等比较**（`ew:0x00242c0c..0x00242d30`）；**仅当曲目发生变化（`w24 == 0`）时**，才调用 `SimpleAudioEngine::preloadBackgroundMusic`（`0x003c56d8 -> 0x0030134c`）与 `playBackgroundMusic`（`0x003c56e4 -> 0x00301404`）进入 Java 层 `com.easytech.lib.ecNative` → `ecMusic`。
 2. **玩家把音乐关掉（`MusicVol = 0`）时是否仍有 `begin.mp3` 事件？—— 实证：仍有！**
-   - 反汇编 `0x016e4000`、`0x00242b68` 与音量设置 `ew:0x003c56f8..0x003c5718`（`N11_2_menu_audio_gl_save_disasm.txt:245-265`）证实：关闭音乐只是将 `MusicVol = 0`（`global_data.xml:45`）除以 `100.0f` 后通过 JNI 调用 `ecNative.setBackgroundMusicVolume(0.0f)` 将 Java `MediaPlayer` 静音，**并不会拦截 `playBackgroundMusic("audio/begin.mp3", true)` 的 JNI 调用**。
+   - 反汇编 `0x016e4000`、`0x00242b68` 与音量设置 `ew:0x003c56f8..0x003c5718`（`N11_2_menu_audio_gl_save_disasm.txt:245-265`）证实：关闭音乐只是将 `MusicVol = 0`（原版 `global_data.xml` 第 45 行（包内摘录 `reports/ag09_evidence/N1_8_stock_lua_excerpts.txt:3-14`））除以 `100.0f` 后通过 JNI 调用 `ecNative.setBackgroundMusicVolume(0.0f)` 将 Java `MediaPlayer` 静音，**并不会拦截 `playBackgroundMusic("audio/begin.mp3", true)` 的 JNI 调用**。
 3. **真正导致不改 `.so` 下 `begin.mp3` 判断失效的硬阻塞（无切歌的全屏子界面盲区）**：
    - 枚举 `0x016e4000` 在全 `.so` 的全部 13 处调用点发现：`"begin.mp3"` 仅 `form_main`（`0x00254320`）1 处；`"bgm.mp3"` 分布在 `form_battle`、`form_scenarioMap`（战役大地图）、`SceneConquest`（王国会战/酒馆/科技）、`form_multiplayer` 等 10 处。
    - 各路径下 Java 层能观察到的 `ecMusic` 事件序列：
@@ -47,7 +47,7 @@
 
 - 全量检索原版 `assets/layout.xml`（`reports/ag05_evidence/N15_1_layout_diff_report.txt:578-581`）证实：`texture="image/tex_mainbg.png"`（实载 `tex_mainbg.webp`）被 **`9` 个界面共 `44` 处 `<Image>` 共享引用**（含王国会战选国窗 `form_selectcountry` 9 处、军团 `form_dominationMap` 3 处、多人 29 处等）。
 - **因此严禁把 `tex_mainbg.webp` 改成透明图**（否则选国窗等 8 个界面背景全黑）。
-- **正确做法**：仅在 `assets/layout.xml` 的 `<Form id="form_main">` 内为 `<Image id="img_background" ...>` 增加属性 **`visible="false"`**（严禁删除该节点，因 `ew:0x00254178..0x0025420c` 未判空直接解引用 `img_background`），同时把 `<Animation id="anim_mainui" ...>` 设为 `visible="false" play="false"`。视频未就绪或失败时由 GL 下方的首帧静图 `ImageView` 兜底显示，完全不影响其他 8 个界面。
+- **正确做法**：仅在 `assets/layout.xml` 的 `<Form id="form_main">` 内为 `<Image id="img_background" ...>` 增加属性 **`visible="false"`**（严禁删除该节点，因 `ew:0x00254178..0x0025420c` 未判空直接解引用 `img_background`），同时把 `<Animation id="anim_mainui" ...>` 设为 `visible="false" play="false"`。视频未就绪或失败时由 GL 下方的首帧静图 `ImageView` 兜底显示，全部不影响其他 8 个界面。
 
 ---
 
@@ -55,11 +55,11 @@
 
 1. **`glClearColor` 的 Alpha 地址证据与 `CGOverlay` 污染阻塞**：
    - 启动初始化 `CRenderSystem::Init`（`ew:0x0016d9bc..0x0016d9cc`，`reports/ag05_evidence/N11_2_menu_audio_gl_save_disasm.txt:271-278`）确实调用了一次 `glClearColor(0.0f, 0.0f, 0.0f, 0.0f)`（`fmov s0..s3, wzr; bl #0x160400`），而每帧开头 `CRenderSystem::BeginFrame`（`ew:0x0016e070`，`N11_2_menu_audio_gl_save_disasm.txt:289-295`）只调 `glClear(0x4000)` **不重设 `glClearColor`**。
-   - **硬阻塞 4A**：12.9 新增的 `CGOverlay` 渲染钩子在 **`ew:0x017a0a54..0x017a0a64`** 与 **`ew:0x017a0b5c..0x017a0b6c`**（`N11_2_menu_audio_gl_save_disasm.txt:320-346`）显式执行 `fmov s3, #1.0; bl glClearColor` 将清屏色永久改写为 **`(0, 0, 0, 1.0f)` 不透明黑**，且全 `.so` 无任何位置将其恢复为 `alpha = 0.0f`！一旦触发过任何 CG 逻辑，此后每帧清屏都会把整个 GL 缓冲清成 `alpha = 1.0` 纯黑，彻底遮死底层视频。
+   - **硬阻塞 4A**：12.9 新增的 `CGOverlay` 渲染钩子在 **`ew:0x017a0a54..0x017a0a64`** 与 **`ew:0x017a0b5c..0x017a0b6c`**（`N11_2_menu_audio_gl_save_disasm.txt:320-346`）显式执行 `fmov s3, #1.0; bl glClearColor` 将清屏色永久改写为 **`(0, 0, 0, 1.0f)` 不透明黑**，且全 `.so` 无任何位置将其恢复为 `alpha = 0.0f`！一旦触发过任何 CG 逻辑，此后每帧清屏都会把整个 GL 缓冲清成 `alpha = 1.0` 纯黑，全部遮死底层视频。
 2. **`glBlendFunc` 参数地址证据与未分离 Alpha 导致的预乘合成偏亮误差**：
    - 全 `.so` 动态导入表**不含 `glBlendFuncSeparate`**。常规 UI 混合在 `ew:0x0016d9e0` 与 `CRenderSystem::SetBlendMode` `ew:0x0016e318`（`N11_2_menu_audio_gl_save_disasm.txt:280-283,297-318`）固定调用 **`glBlendFunc(0x0302, 0x0303)` = `glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)`**。
    - 在清屏 `(0,0,0,0)` 上绘制半透明 UI 像素 $(C_s, \alpha_s)$ 时，帧缓冲写入 $C_{fb} = \alpha_s C_s$、**$\alpha_{fb} = \alpha_s^2$**（而非 $\alpha_s$）；经 Android SurfaceFlinger 预乘公式 $C_{out} = C_{fb} + (1 - \alpha_{fb})C_{video}$ 叠到底层视频帧后，产生亮度泄漏误差 $\Delta C = \alpha_s(1 - \alpha_s)C_{video}$（在 $\alpha_s = 0.5$ 时背景视频多透出 $+25\%$，多层半透明叠加时误差达 $+38.4\%$）。
-   - **离线渲染与逐像素平均绝对差（MAD）实测**（完整数据见 `reports/offline/AG05_N11_blend_mad_report.txt:1-38`，并排对比图见 `reports/offline/AG05_N11_blend_compare.png`）：
+   - **离线渲染与逐像素平均绝对差（MAD）实测**（完整数据见 `reports/offline/AG05_N11_blend_mad_report.txt:3-32`，并排对比图见 `reports/offline/AG05_N11_blend_compare.png`）：
      - 对全部 14 套 `16:9`（`1332×750` 逻辑画布）主菜单首帧合成实测：**半透明 UI 区域 14 套平均 `MAD = 19.622 / 255`**，其中 `alpha = 0.50` 半透明暗底按钮区 **14 套平均 `MAD = 37.994 / 255`**（明亮背景如第 02 套 `archaic` 达 **`57.360 / 255`**、第 10 套 `early_medieval` 达 **`53.960 / 255`**，单像素最大偏差 **`94.33 / 255`**），暗金半透明按钮底板明显发白泛灰、Logo 边缘阴影消失并出现亮边。
    - **Java 侧能否缓解？—— 不能**：误差发生在 OpenGL 帧缓冲内部逐像素写入的 $\alpha_{fb} = \alpha_s^2$ 上，Java 层无论在 `GLSurfaceView` 下方叠加全局暗色遮罩（会连无 UI 的纯净视频画面一起压暗）还是调整 View `alpha`，都无法修正 GL 帧缓冲内局部半透明控件与抗锯齿文字边缘的 Alpha 平方衰减。必须通过 `.so`（或 native GL 拦截）将常规混合改为 `glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA)` 并恢复 `glClearColor(0,0,0,0)`，属于 **N11.4 须先报告的情形**。
 
@@ -68,9 +68,9 @@
 ### 第 5 步：标题 `img_title`（`763×351`，`scale=1.0`）在 14 套首帧上的占位与主体重叠核查 —— 结论：**已完成 14 套离线合成报告**
 
 - 在 `16:9` 逻辑画布（`1332×750`）下，`img_title` 位于 `(40, 18)`，可见区 `(46,24)–(666,261)` 落在屏幕像素 **`(86, 42)–(706, 279)`**（占屏宽 `6.5%–53.0%`、屏高 `5.6%–37.2%`，较原 V4 `40%×33%` 向右多探出 `13.0%` 屏宽、向下多探出 `4.2%` 屏高）。
-- **14 套首帧离线叠图逐套检查结果**（单图 `reports/offline/AG05_N11_title_overlay_set01..14.png`、总览图 `reports/offline/AG05_N11_title_overlay_14sets_grid.png`、边缘能量表 `reports/offline/AG05_N11_title_overlay_report.txt:1-25`）：
+- **14 套首帧离线叠图逐套检查结果**（单图 `reports/offline/AG05_N11_title_overlay_set01..14.png`、总览图 `reports/offline/AG05_N11_title_overlay_14sets_grid.png`、边缘能量表 `reports/offline/AG05_N11_title_overlay_report.txt:3-20`）：
   - **14 套全部 0 人脸/前景主角躯干遮挡**（所有前景人物头顶均位于 `y >= 38%` 以下）；
-  - **完全落在天空/烟云留白区（9 套无建筑主体重叠）**：`Set 01 (epic)`（仅底线轻触矛尖与远城左檐）、`Set 04 (hellenistic)`（仅轻触旗尖，灯塔完全无遮）、`Set 06 (empire)`、`Set 08 (late_roman)`（仅轻触旗顶徽记）、`Set 10 (early_medieval)`、`Set 11 (high_medieval)`、`Set 12 (late_medieval)`、`Set 13 (early_modern)`、`Set 14 (heroes)`（仅轻触两面高旗顶端）；
+  - **全部落在天空/烟云留白区（9 套无建筑主体重叠）**：`Set 01 (epic)`（仅底线轻触矛尖与远城左檐）、`Set 04 (hellenistic)`（仅轻触旗尖，灯塔无遮挡）、`Set 06 (empire)`、`Set 08 (late_roman)`（仅轻触旗顶徽记）、`Set 10 (early_medieval)`、`Set 11 (high_medieval)`、`Set 12 (late_medieval)`、`Set 13 (early_modern)`、`Set 14 (heroes)`（仅轻触两面高旗顶端）；
   - **在超出 V4 的右下角区域（`x: 40%–53%, y: 27%–37%`）擦到远景建筑屋顶/山脊线的有 5 套**：`Set 02 (archaic)`（压到远景卫城神庙屋顶）、`Set 03 (classical)`（右下角擦到帕特农神庙左上山花与猫头鹰旗顶）、`Set 05 (republic)`（右下角轻擦神庙左檐）、`Set 07 (crisis)`（底部分割线压在夜景要塞上城垛线）、`Set 09 (late_antiquity)`（压在远景山城宫殿天际线上）。按工单规定仅如实报告重叠情况，不自行改图或改 `scale`。
 
 ---
@@ -78,11 +78,11 @@
 ### 第 6 步：「最近玩的剧本」能否不改 `.so` 在 Java 层拿到 —— 结论：**进入战局后能（靠 Lua `io.open` 写出）；仅在选关界面浏览未开战时不能**
 
 1. **原版现成文件与 `SharedPreferences` 排查**：
-   - `SharedPreferences`：仅存 `FormatFa/HasShow` 与广告 SDK 标记，**完全不存剧本/章节 ID**；
+   - `SharedPreferences`：仅存 `FormatFa/HasShow` 与广告 SDK 标记，**不存储剧本/章节 ID**；
    - `other.sav`（`global_data.xml`，见 `reports/ag05_evidence/N11_2_menu_audio_gl_save_disasm.txt:610-629`）：仅持久化 10 个带 `save="true"` 的设置项（`Language`、`MusicVol` 等）；**`BattleMode`、`BattleIdent`、`BattleAge` 均无 `save="true"`，不写入 `other.sav`**；
    - `conquest<ID>.sav` / `campaign.sav`（`ew:0x00196490`，`N11_2_menu_audio_gl_save_disasm.txt:348-440`）：王国会战存档可按 `conquest<ID>.sav` 修改时间识别，但**全部普通战役关卡共用单一文件名 `campaign.sav` 且通关/放弃即被 `DeleteBattleSave`（`0x001969bc`）删除**，原版磁盘文件无法区分刚通关的是哪一章。
 2. **Lua 层写出能力实证（两套 Lua 5.3 VM 均已开启标准 `io` 库！）**：
-   - 反汇编 `ew:0x0039e578` 与 `gb:0x000fa208`（`N11_2_menu_audio_gl_save_disasm.txt:442-534`）以及原版 `assets/lua/ew6_state.lua:43-69` 证实：**`libgreenbox.so` 的 Lua 环境原生已加载 `luaopen_io`（`io.open` 可直接读写 `/data/user/0/<pkg>/files/`）**，且可通过 `Lua_GetGameGlobalFlag("BattleMode")` 与 `Lua_GetGameGlobalFlag("BattleIdent")` 拿到当前进入战斗的剧本或关卡 ID！
+   - 反汇编 `ew:0x0039e578` 与 `gb:0x000fa208`（`N11_2_menu_audio_gl_save_disasm.txt:442-534`）以及原版 原版 `ew6_state.lua` 第 43–69 行（包内摘录 `reports/ag09_evidence/N1_8_stock_lua_excerpts.txt:16-43`） 证实：**`libgreenbox.so` 的 Lua 环境原生已加载 `luaopen_io`（`io.open` 可直接读写 `/data/user/0/<pkg>/files/`）**，且可通过 `Lua_GetGameGlobalFlag("BattleMode")` 与 `Lua_GetGameGlobalFlag("BattleIdent")` 拿到当前进入战斗的剧本或关卡 ID！
    - **边界**：不改 `.so`、仅在 `gs_greenbox.lua`（`-- ANANKE88 BEGIN/END`）加 10 行代码，即可在**每次实际进入任何战役关卡或王国会战战局时**将对应 `era_key` / 剧本 ID 写入应用私有目录 `files/ananke_last_era.txt` 供 Java 读取；但若玩家只点进王国会战/战役列表浏览而未开局进入战场，则不触发战斗 Lua，无法更新记录。
 
 ---

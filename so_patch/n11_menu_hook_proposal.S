@@ -1,6 +1,7 @@
 /*
  * so_patch/n11_menu_hook_proposal.S
- * AG08 N1.7 / 工单 05 N11.4: Main Menu Video Hook Proposal (DESIGN & UNICORN TEST ONLY — NOT APPLIED TO .SO)
+ * AG09 N1.1 / 工单 08 N1.7 / 工单 05 N11.4: Main Menu Video Hook Proposal
+ * (DESIGN & UNICORN TEST ONLY — NOT APPLIED TO ANY DELIVERED .SO)
  *
  * Target binary: Purgatory 12.9 libeuropean-war-6w.so (MD5 4e44472909398fe43dc3e78858adcd5a)
  * Code cave segment: LOAD[vaddr 0x01e5c000..0x01e6c000, file_off 0x018e8000..0x018f8000, RX]
@@ -24,6 +25,7 @@
     .text
     .global cave_hook1_beginframe
     .global cave_hook2_applyblend
+    .global cave_rodata_start
     .global cave_rodata_end
 
 /* ============================================================================
@@ -45,54 +47,57 @@ cave_hook1_beginframe:
     /* 1. Execute original displaced instruction: blr x8 (ecGraphicsGL::BeginFrame) */
     blr     x8
 
-    /* 2. Determine whether current active top scene is pure CSceneMain (form_main without lg_panel/lc_cover_panel) */
+    /* 2. Real stock .so detection chain for pure CSceneMain (form_main visible & no fullscreen child panel) */
     mov     w20, wzr                    /* w20 = is_main_menu = 0 */
     cbz     x19, .Lstore_menu_state
-    ldr     x0, [x19, #0x180]           /* x0 = CSceneManager* sm */
+    ldr     x0, [x19, #0x180]           /* x0 = [CGameApp + 0x180] = CSceneManager* (0x001dd44c) */
     cbz     x0, .Lstore_menu_state
-    ldr     x8, [x0, #0x78]             /* [sm + 0x78] = transition overlay */
+    ldp     x8, x9, [x0, #0x78]         /* +0x78 m_pTransitionScene (0x001eaf88), +0x80 m_pLoadingScene (0x001eaed8) */
+    orr     x8, x8, x9
     cbnz    x8, .Lstore_menu_state
-    bl      fn_CSceneMgr_GetTopScene    /* 0x001ebd14 -> returns x0 = top CScene* */
+    bl      fn_CSceneMgr_GetActiveScene /* 0x001ebd14 -> checks +0x60..0x68 queue then +0x28..0x38 list */
     cbz     x0, .Lstore_menu_state
-    mov     x21, x0                     /* x21 = top CScene* */
+    mov     x21, x0                     /* x21 = active top CScene* */
 
     ldr     x8, [x21, #0x00]            /* [top + 0x00] = vptr */
-    adrp    x9, sym_vtable_CSceneMain   /* 0x008c2cc8 */
+    adrp    x9, sym_vtable_CSceneMain   /* 0x008c2cc8 (set in CSceneMain::CSceneMain at 0x00251f98..0x00251fa0) */
     add     x9, x9, :lo12:sym_vtable_CSceneMain
     cmp     x8, x9
     b.ne    .Lstore_menu_state
 
-    ldr     x22, [x21, #0x60]           /* x22 = [CSceneMain + 0x60] = form_main CControl* */
+    ldr     x22, [x21, #0x60]           /* x22 = [CScene + 0x60] = form_main CControl* (set at 0x001e69e4) */
     cbz     x22, .Lstore_menu_state
+    ldr     w8, [x22, #0x54]            /* [CControl + 0x54] = int32 m_bVisible (set in SetVisible 0x002e5c24) */
+    cbz     w8, .Lstore_menu_state
 
-    /* Check child "lg_panel" (0x016edba2) is absent or invisible ([ctrl + 0x154] == 0) */
+    /* Check child "lg_panel" (0x016edba2) is absent or invisible ([ctrl + 0x54] == 0) */
     mov     x0, x22
     adrp    x1, str_lg_panel
     add     x1, x1, :lo12:str_lg_panel
-    bl      fn_CControl_GetChildByName  /* 0x002e51c4 */
+    bl      fn_CControl_GetChildByName  /* 0x002e51c4 -> 0x07280c94 -> 0x07c73220 -> 0x01f42000 */
     cbz     x0, .Lcheck_lc_cover
-    ldrb    w8, [x0, #0x154]
+    ldr     w8, [x0, #0x54]
     cbnz    w8, .Lstore_menu_state
 
 .Lcheck_lc_cover:
-    /* Check child "lc_cover_panel" (0x07f71c3a) is absent or invisible ([ctrl + 0x154] == 0) */
+    /* Check child "lc_cover_panel" (0x07f71c3a) is absent or invisible ([ctrl + 0x54] == 0) */
     mov     x0, x22
     adrp    x1, str_lc_cover_panel
     add     x1, x1, :lo12:str_lc_cover_panel
     bl      fn_CControl_GetChildByName  /* 0x002e51c4 */
     cbz     x0, .Lmenu_confirmed
-    ldrb    w8, [x0, #0x154]
+    ldr     w8, [x0, #0x54]
     cbnz    w8, .Lstore_menu_state
 
 .Lmenu_confirmed:
     mov     w20, #1
 
-    /* Re-clear color buffer to transparent (0, 0, 0, 0) overriding CGOverlay's alpha=1.0 clear */
+    /* Re-clear color buffer to transparent (0, 0, 0, 0) overriding BeginFrame's alpha=1.0 clear */
     fmov    s0, wzr
     fmov    s1, wzr
     fmov    s2, wzr
     fmov    s3, wzr
-    bl      plt_glClearColor            /* 0x00160400 */
+    bl      plt_glClearColor            /* 0x00160400 (GOT 0x008f0668) */
     mov     w0, #0x4000                 /* GL_COLOR_BUFFER_BIT */
     bl      plt_glClear                 /* 0x00156960 */
 
@@ -100,20 +105,20 @@ cave_hook1_beginframe:
     adrp    x23, rw_state_01e6f000
     str     w20, [x23, #0x04]           /* state.is_main_menu = w20 */
 
-    /* Read BattleMode ("BattleMode" 0x017a1b24) & BattleIdent ("BattleIdent" 0x017a1ac6) when CGameApp* valid */
+    /* Read BattleMode ("BattleMode" 0x017a1b24) & BattleIdent ("BattleIdent" 0x017a1ac6) via 0x001ddc9c -> 0x00369684 */
     mov     w21, wzr
     mov     w22, wzr
     cbz     x19, .Lcheck_notify
     mov     x0, x19
     adrp    x1, str_BattleMode
     add     x1, x1, :lo12:str_BattleMode
-    bl      fn_CGameApp_GetIntVar       /* 0x001ddc9c */
+    bl      fn_CGameApp_GetIntVar       /* 0x001ddc9c -> b #0x369684 */
     mov     w21, w0
 
     mov     x0, x19
     adrp    x1, str_BattleIdent
     add     x1, x1, :lo12:str_BattleIdent
-    bl      fn_CGameApp_GetIntVar       /* 0x001ddc9c */
+    bl      fn_CGameApp_GetIntVar       /* 0x001ddc9c -> b #0x369684 */
     mov     w22, w0
 
 .Lcheck_notify:
@@ -150,7 +155,7 @@ cave_hook1_beginframe:
     mov     w3, w20                     /* arg1: active (0/1) */
     mov     w4, w21                     /* arg2: battleMode */
     mov     w5, w22                     /* arg3: battleIdent */
-    bl      fn_Jni_CallStaticVoid       /* 0x002ca93c */
+    bl      fn_Jni_CallStaticVoid       /* 0x002ca93c (vtable +0x470 CallStaticVoidMethodV) */
 
     /* DeleteLocalRef(env, jclass) via (*env)->DeleteLocalRef ([vtable + 0xb8]) */
     ldp     x0, x1, [sp, #0x50]
@@ -197,13 +202,13 @@ cave_hook2_applyblend:
 
     mov     x0, xzr                     /* RTLD_DEFAULT == 0 on Android LP64 Bionic */
     adr     x1, .Lstr_glBlendFuncSep
-    bl      plt_dlsym                   /* 0x00164000 */
+    bl      plt_dlsym                   /* 0x00164000 (GOT 0x008f2468) */
     cbnz    x0, .Lresolved_ok
 
     adrp    x0, str_libGLESv2           /* "libGLESv2.so" in .dynstr at 0x00047e6b */
     add     x0, x0, :lo12:str_libGLESv2
     mov     w1, #2                      /* RTLD_NOW */
-    bl      plt_dlopen                  /* 0x001629b0 */
+    bl      plt_dlopen                  /* 0x001629b0 (GOT 0x008f1940) */
     cbz     x0, .Lresolved_fail
     adr     x1, .Lstr_glBlendFuncSep
     bl      plt_dlsym
@@ -254,7 +259,6 @@ cave_hook2_applyblend:
     b       orig_applyblend_01e9c6b8
 
 /* Inline read-only C-strings inside the code cave (padded to 4-byte boundary) */
-    .global cave_rodata_start
 cave_rodata_start:
 .Lstr_glBlendFuncSep:
     .asciz  "glBlendFuncSeparate"

@@ -1,0 +1,20 @@
+=== AG09 N1.8 GIT REV-LIST SNAPSHOT (WITH COLLECTION TIMESTAMP & HEAD SHA) ===
+CollectedAtUTC: 2026-12-10T09:09:22Z
+Branch: main
+HEAD_FullSHA: e7514a652a92ab9df01c0c91fe69a6be18727c48
+HEAD_ShortSHA: e7514a6
+git rev-list --count main: 11
+
+--- git log --oneline main ---
+e7514a6 AG08: batch-1 rework (N1.1-N1.9), authorized 12.9 so patches 01/02/03 & Pages sync
+6138899 docs & audit: publish Work Order 05 Batch 1 audit package & Work Order 06/07 security reports
+9d5a63e docs: sync sanitized release checksums and withdrawal notes (AG06/AG07)
+732b3fb security: remove hardcoded passwords, retire p12 migration literal, add scan_secrets.py
+c9b824e docs: publish Purgatory 12.9 Phase 0 audit reports (AG02/AG03/AG04) and evidence links
+42db20e ANANKE v1.0.0-alpha3: revert stock UI atlas reskin, crisp 9-slice save modal, Option B 10 conquests + 91 flags + 7 native ARM64 fixes
+fdef977 Sync docs/releases.json timestamp for v1.0.0-alpha3
+02a5e9c ANANKE v1.0.0-alpha3: dual-Tab ANANKE Installer, SaveBridge & full verification
+0a7faf1 ANANKE v1.0.0-alpha2: full 5-pillar remediation, hard gates & release portal
+aaf6ab3 Sync docs/releases.json timestamp for v1.0.0-alpha1
+a968ba8 Release v1.0.0-alpha1: ANANKE 12.5 baseline, Grok v2 assets, bold CJK fonts, SAF save UI, and GitHub Pages portal
+=== END SNAPSHOT ===

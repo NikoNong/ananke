@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=ANANKE Dev, OU=Engineering, O=ANANKE, L=Unknown, ST=Unknown, C=XX
+Signer #1 certificate SHA-256 digest: bf3ccdb52dfd62f084c82d55690aa3fac7f4712cf45f2690e2284432c8609729
+Signer #1 certificate SHA-1 digest: 4a495df5aedbe430e03a208ab8bdf925e7b6cddd
+Signer #1 certificate MD5 digest: d31ba0b84718b62b46fe7719685ca57f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8c946dbbed477ecbd0f8e6c911fa8357782048efbe30bd265f0066119341a8e4
+Signer #1 public key SHA-1 digest: 87ed89a6e38b6c3a6eed17ba7af453111135d77b
+Signer #1 public key MD5 digest: b688e2a7fd9f777f9c3c0e4546acb933

@@ -1,0 +1,30 @@
+=== AG09 N1.5.3 & N1.5.4: PATCH 03 1,200 NON-EMPTY-FRAME REGRESSION & LUA 'FACE' WRITER UNICORN LOG ===
+Stock libeuropean-war-6w.so MD5    : 4e44472909398fe43dc3e78858adcd5a
+Patch 03 libeuropean-war-6w.so MD5 : f7c98fc1ba42b0b96949ad5ed74e70d2
+Stock libgreenbox.so MD5 (0-mod)   : a4d433f6c08235c8616e95a50129ce55
+Real Unstubbed Engine Functions    : CEMap::Render slice (0x001b9688..0x001b9698), CLayerOutline::Render (0x001e2d8c),
+                                     CLayerOutline::DrawWedge (0x001e3090), TerritoryColor (0x001bc918),
+                                     CAreaManager::GetAreaById (0x0024aa90), ecSprite::SetZ (0x003cfe68),
+                                     ecSprite::SetColor (0x003d1f2c), gb raw store (0x00109a10)
+GL Submission Leaf Hooks Only      : SetShader (0x1742bc), SetBlendMode (0x173448), SetTexture (0x1735bc),
+                                     RenderTri (0x174cf4), ecSprite::Render (0x3cff2c), ecSprite::RenderEx (0x3d002c)
+
+--- [1] Real /usr/bin/lua5.3 (src/lua/ananke88_facing_overlay.lua:63-98) -> gb 0x00109a10 Bridge Test ---
+  Result : DONE ok=true cnt=4, gb_0x109a10_writes=13, buf_hdr=(0x46414345,cnt=4,flags=3), overlay_draws=4 (1 RenderEx + 3 Render), stock_outline_tris=10
+  判定   : 通过
+
+--- [2] 1,200 Non-Empty-Frame Overlay -> Next-Frame Stock CLayerOutline::Render Differential Regression ---
+  Non-empty frames executed        : 1200 (every frame has count >= 2 and >= 1 active overlay draw)
+  Total Patch-03 overlay draws     : 7726
+  Total next-frame RenderTri calls : 21086 (each comparing bound_tex + 3 vertices x (x, y, z, color, u, v))
+  Stock vs Patch-03 mismatches     : 0
+  Sample Frame Pairs:
+  [FramePair #0001] flags=3, face_items=6, active_overlay_draws=6, next_frame_RenderTri=27, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc338c26, xy0=(390.0,152.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0002] flags=2, face_items=8, active_overlay_draws=6, next_frame_RenderTri=4, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc2640b3, xy0=(336.0,376.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0003] flags=1, face_items=9, active_overlay_draws=7, next_frame_RenderTri=13, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc2640b3, xy0=(174.0,472.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0004] flags=1, face_items=9, active_overlay_draws=4, next_frame_RenderTri=26, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdcb37319, xy0=(390.0,344.0)), stock_vs_patch3_diff=NONE
+  [FramePair #0005] flags=1, face_items=11, active_overlay_draws=6, next_frame_RenderTri=32, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc7333a6, xy0=(174.0,536.0)), stock_vs_patch3_diff=NONE
+  [FramePair #1200] flags=1, face_items=11, active_overlay_draws=7, next_frame_RenderTri=16, sample_tri0=(tex=0xbeef0070, z0=0.0, col0=0xdc2640b3, xy0=(444.0,248.0)), stock_vs_patch3_diff=NONE
+  判定                             : 通过
+
+OVERALL_AG09_N1_5_VERDICT: 通过

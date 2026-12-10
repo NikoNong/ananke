@@ -189,6 +189,44 @@ def parse_md5sums(path: Path) -> list[tuple[str, str]]:
     return rows
 
 
+HOUSES_APK_PATH = "assets/ew7_visuals/towns/houses.png"
+EW_SO_APK_PATH = "lib/arm64-v8a/libeuropean-war-6w.so"
+PATCH02_UV_FILE_OFF = 0x0191D4EC
+PATCH02_UV_1024_LE = b"\x08\x50\xa7\x52"  # mov w8, #0x3a800000 (1/1024)
+PATCH02_UV_2048_LE = b"\x08\x40\xa7\x52"  # mov w8, #0x3a000000 (1/2048)
+
+
+def enforce_patch02_houses_2048_pairing(ew_so_bytes: bytes, houses_png_bytes: bytes) -> tuple[int, int]:
+    """AG09 N1.4.2 hard pairing gate:
+    Patch 02 changes the shared UV scale constant at vaddr 0x01e9d4ec (file_off 0x0191d4ec) from
+    1/1024 (0x3a800000) to 1/2048 (0x3a000000), affecting ALL TownVisual style entries (including stock 1..5).
+    Therefore:
+      - If ew_so_bytes has Patch 02 UV (1/2048), houses.png MUST be a 2048x2048 PNG;
+      - If ew_so_bytes has stock UV (1/1024), houses.png MUST be a 1024x1024 PNG.
+    """
+    if len(ew_so_bytes) < PATCH02_UV_FILE_OFF + 4:
+        raise ValueError("libeuropean-war-6w.so truncated before 0x0191d4ec")
+    if houses_png_bytes[:8] != b"\x89PNG\r\n\x1a\n" or houses_png_bytes[12:16] != b"IHDR":
+        raise ValueError("assets/ew7_visuals/towns/houses.png is not a valid PNG with IHDR")
+    width, height = struct.unpack(">II", houses_png_bytes[16:24])
+    uv_insn = ew_so_bytes[PATCH02_UV_FILE_OFF : PATCH02_UV_FILE_OFF + 4]
+    if uv_insn == PATCH02_UV_2048_LE:
+        if (width, height) != (2048, 2048):
+            raise ValueError(
+                f"FATAL [AG09 N1.4.2]: Patch-02 libeuropean-war-6w.so (UV=1/2048 at file_off 0x0191d4ec) "
+                f"MUST NOT be packaged with {width}x{height} houses.png (expected 2048x2048)!"
+            )
+    elif uv_insn == PATCH02_UV_1024_LE:
+        if (width, height) != (1024, 1024):
+            raise ValueError(
+                f"FATAL [AG09 N1.4.2]: Stock-UV libeuropean-war-6w.so (UV=1/1024 at file_off 0x0191d4ec) "
+                f"MUST NOT be packaged with {width}x{height} houses.png (expected 1024x1024)!"
+            )
+    else:
+        raise ValueError(f"Unexpected instruction {uv_insn.hex()} at file_off 0x0191d4ec")
+    return width, height
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stock", type=Path, default=ROOT / "vendor/stock/ttzl12.9_stock.apk")
@@ -223,6 +261,9 @@ def main() -> int:
     with ZipFile(args.stock) as sz:
         stock_gidx = sz.read(INDEX_PATH)
         stock_guard = sz.read(GUARD_PATH)
+        eff_ew_so = overrides.get(EW_SO_APK_PATH) or sz.read(EW_SO_APK_PATH)
+        eff_houses = overrides.get(HOUSES_APK_PATH) or sz.read(HOUSES_APK_PATH)
+        enforce_patch02_houses_2048_pairing(eff_ew_so, eff_houses)
         chacha_key = elf_va(stock_guard, 0x12A0, 16) + elf_va(stock_guard, 0x1310, 16)
 
     guard_tmpl = args.guard_template.read_bytes()

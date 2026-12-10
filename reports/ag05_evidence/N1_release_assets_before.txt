@@ -1,0 +1,192 @@
+=== PRE-REMEDIATION GITHUB RELEASES SNAPSHOT ===
+
+--- /usr/bin/gh release list -R NikoNong/ananke ---
+Purgatory 12.9 Phase 0 核查报告（工单 02 / 03 / 04）	Pre-release	phase0-12.9-reports	2026-12-09T18:16:18Z
+v1.0.0-alpha3 — ANANKE Alpha 3 — Stock UI Restore, Crisp 9-Slice Save Modal, Option B 10 Ancient Conquests & Dual-Tab Installer	Pre-release	v1.0.0-alpha3	2026-12-06T22:04:22Z
+v1.0.0-alpha2 — ANANKE Alpha 2	Pre-release	v1.0.0-alpha2	2026-12-06T20:51:54Z
+v1.0.0-alpha1 — ANANKE Alpha 1	Pre-release	v1.0.0-alpha1	2026-12-06T18:37:14Z
+
+--- Asset Inventory (Before Deletion): tag | filename | bytes | sha256 ---
+phase0-12.9-reports	ANANKE-12.9-Phase0-Reports-And-Evidence.zip	711731	67538d6181b0499d5dc1be3b6f5cdb7db0a007620e0991798bea77b836086aa5
+phase0-12.9-reports	ANANKE-12.9-Phase0-Reports-Only.zip	129691	54cb04975116ae8c0f4ccc6a92d0106763792375ea494ea669e4235941ef37d3
+phase0-12.9-reports	SHA256SUMS.txt	999	378307144b583a56b03b298f261e666d83f2aa52cf3cea1491b5903b30e15644
+v1.0.0-alpha3	ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip	22187094	4d3ffa65a53661bc403e4fd05db9f01904a4580d5ff1a25ab5b8b5f0f4191a22
+v1.0.0-alpha3	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip	1944	3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002
+v1.0.0-alpha3	ANANKE-Installer-1.0.0-alpha3.apk	258712826	768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73
+v1.0.0-alpha3	ANANKE-Installer-1.0.0-alpha3.apk.zip	258712990	75262daba684c1d8964aaac39533a9267c34627e99fa0b89f33009be210e2c94
+v1.0.0-alpha3	SHA256SUMS.txt	631	6b1267241055a38769a323ec25df8ed778a262bb7891341f59a55856efcde876
+v1.0.0-alpha2	ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip	22198862	d0f9195381af6ce2edeb3b0dcf6f2b043aa62298b881f828eb9e1bf6e46fe061
+v1.0.0-alpha2	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip	1822	177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b
+v1.0.0-alpha2	ANANKE-Installer-1.0.0-alpha2.apk	272209146	d8eeaa95dd5acd5b176e5994df05b523a38484be53f07d88a86d2b57000f0545
+v1.0.0-alpha2	ANANKE-Installer-1.0.0-alpha2.apk.zip	272209310	255463c848dff884d9f55513b3547adf9a603ef34171cb8683a8e87a205216a8
+v1.0.0-alpha2	SHA256SUMS.txt	631	6b1267241055a38769a323ec25df8ed778a262bb7891341f59a55856efcde876
+v1.0.0-alpha1	ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip	22152911	a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e
+v1.0.0-alpha1	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip	1823	45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e
+v1.0.0-alpha1	ANANKE-Installer-1.0.0-alpha1.apk	251131130	0f64412d0b751f9760b6894557ec9b7ec6c631d6940f926c679c395134b00af1
+v1.0.0-alpha1	ANANKE-Installer-1.0.0-alpha1.apk.zip	251131294	26c329a4e8ccde7f75be5ca56608e8b4a13dc35fa3930ee691ffa7cde1e8875a
+v1.0.0-alpha1	SHA256SUMS.txt	631	6b1267241055a38769a323ec25df8ed778a262bb7891341f59a55856efcde876
+
+--- /usr/bin/gh release view phase0-12.9-reports -R NikoNong/ananke ---
+title:	Purgatory 12.9 Phase 0 核查报告（工单 02 / 03 / 04）
+tag:	phase0-12.9-reports
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-07T04:31:22Z
+published:	2026-12-09T18:16:18Z
+url:	https://github.com/NikoNong/ananke/releases/tag/phase0-12.9-reports
+asset:	ANANKE-12.9-Phase0-Reports-And-Evidence.zip
+asset:	ANANKE-12.9-Phase0-Reports-Only.zip
+asset:	SHA256SUMS.txt
+--
+## Purgatory 12.9 Phase 0 工程核查报告与完整证据包
+
+本归档收录基于精确原版 **Purgatory 12.9** 基底完成的全部三份只读 Phase 0 核查交付（未改动任何游戏源码或工程文件）：
+
+1. **工单 04（美术接入核查 · N1.1–N1.18）**：`reports/AG04_N1_phase0.md` + `reports/ag04_evidence/`（29 项 `.so` / DEX / XML 取证文本与 `SHA256SUMS.txt`）
+2. **工单 03（新机制核查 · N1.1–N1.18）**：`reports/AG03_N1_phase0.md` + 3 份完整兵种清单 CSV（`large_units.csv`、`pursuit_units.csv`、`knockback_units.csv`）
+3. **工单 02（12.9 往返与离线验证）**：`reports/N1_phase0.md` + `tests/offline_harness/` + `reports/logs/`
+
+### 在线阅读与单文件下载
+- 下载页直达：https://nikonong.github.io/ananke/#phase0-reports
+
+
+--- /usr/bin/gh release view v1.0.0-alpha3 -R NikoNong/ananke ---
+title:	v1.0.0-alpha3 — ANANKE Alpha 3 — Stock UI Restore, Crisp 9-Slice Save Modal, Option B 10 Ancient Conquests & Dual-Tab Installer
+tag:	v1.0.0-alpha3
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-06T22:03:28Z
+published:	2026-12-06T22:04:22Z
+url:	https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha3
+asset:	ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip
+asset:	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip
+asset:	ANANKE-Installer-1.0.0-alpha3.apk
+asset:	ANANKE-Installer-1.0.0-alpha3.apk.zip
+asset:	SHA256SUMS.txt
+--
+# ANANKE Alpha 3 — Stock UI Restore, Crisp 9-Slice Save Modal, Option B 10 Ancient Conquests & Dual-Tab Installer (`v1.0.0-alpha3`)
+
+- **永久发布下载站（GitHub Pages）**：https://nikonong.github.io/ananke/
+- **引擎与基底**：`Purgatory 12.5 ARM64 + EW6GRD1 + Grok v2`
+- **发布时间 (UTC)**：`2026-12-07T04:30:11Z`
+
+## 更新内容
+- 第1项根治：彻底回滚 54 处共享 UI 图集覆写，assets/image/image_ui_hd*.png 100% 逐字节恢复 Purgatory 12.5 原版高对比度清晰画面（设置界、LOADING 条、返回箭头、关闭 X 与物品按钮全恢复正常），保留 6 张主菜单专用切图与 18 张 ad124
+- 第2项根治：重做 ananke_save_ui.c 本地存档与导入前备份弹窗为原版九宫格（win_background + gen_frame1 extend 模式 + #F2E9D6E6 浅底深墨字 + 对称 124px 标题与 X 键间距），彻底消灭 slot_equip_9s 模糊拉伸马赛克与压字，5 比例 40/40 检查 PASS
+- 第3项（方案 B）全面落盘：7 项 ARM64 原生修复（0x2b3bf0 按 def->Id 载封面、0x19eb24 GetConquerDefByIndex 全 7 调用点按 ID 匹配、0x2b2d54 首开同步 Id=101、0x2b2c88 战后返回槽位与模式修复、0x2b2738 点击映射槽位、0x2b4120 越界钳制旁路、0x2bdba8 相机坐标防越界 + ui55.c scene+0x280 同步）、补齐 91 面古代国旗 (image_flags_ananke.png/.xml + image_resource.xml)、def_tacticalmap.xml 101..110、清洗 2072-2076 政权名并二分之一对照重写 conquest101..110.btl 与 410 条全覆盖 ConquerCountrySettings
+- 第4项整合：重打最新双 Tab 卡片 ANANKE Installer (258,712,826 B) 与主机合成 Purgatory 12.5 基底 ANANKE-Game-1.0.0-alpha3.apk (3,202,272,126 B)，全部 8 套主机自动化门禁（含 Alpha 2 Gate 6 与 Java/SaveValidator 单测）100% PASS
+
+## 本版交付清单与 SHA-256 校验
+
+| 资产 | 大小 | 托管状态 | SHA-256 |
+| --- | --- | --- | --- |
+| `ANANKE-Installer-1.0.0-alpha3.apk` | 246.73 MiB (258,712,826 B) | GitHub Release 直传 | `768200c22bab7d9c4258c1af6bb674ec8c99d87777e5d4b8e1c26ff35ff83f73` |
+| `ANANKE-Installer-1.0.0-alpha3.apk.zip` | 246.73 MiB (258,712,990 B) | GitHub Release 直传 | `75262daba684c1d8964aaac39533a9267c34627e99fa0b89f33009be210e2c94` |
+| `ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip` | 1.9 KiB (1,944 B) | GitHub Release 直传 | `3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002` |
+| `ANANKE-Complete-Project-With-Keystore-1.0.0-alpha3.zip` | 21.16 MiB (22,187,094 B) | GitHub Release 直传 | `4d3ffa65a53661bc403e4fd05db9f01904a4580d5ff1a25ab5b8b5f0f4191a22` |
+| `SHA256SUMS.txt` | 631 B (631 B) | GitHub Release 直传 | `6b1267241055a38769a323ec25df8ed778a262bb7891341f59a55856efcde876` |
+| `ANANKE-Game-1.0.0-alpha3.apk` | 2.98 GiB (3,202,272,126 B) | 超 GitHub 2 GiB 上限，由 Installer 合成 | `8227fe49b92a6db3a423cca85b88482d7b8151d2ed1070a6bd7b1380e3533fe0` |
+| `ANANKE-Game-1.0.0-alpha3.apk.zip` | 2.98 GiB (3,202,272,396 B) | 超 GitHub 2 GiB 上限，由 Installer 合成 | `f804dd6416e45c5da61e7cf5915f6b9f8218652639248ca705316e004b41c2ab` |
+
+> **说明**：
+> 1. 因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`3,202,272,126` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。
+> 2. `ANANKE-Complete-Project-With-Keystore-*.zip` 解压密码为 `<REDACTED>`。
+> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，可在游戏主界面右下角「本地存档」或 Installer「存档管理」直接导入。
+
+
+--- /usr/bin/gh release view v1.0.0-alpha2 -R NikoNong/ananke ---
+title:	v1.0.0-alpha2 — ANANKE Alpha 2
+tag:	v1.0.0-alpha2
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-06T20:51:06Z
+published:	2026-12-06T20:51:54Z
+url:	https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha2
+asset:	ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip
+asset:	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip
+asset:	ANANKE-Installer-1.0.0-alpha2.apk
+asset:	ANANKE-Installer-1.0.0-alpha2.apk.zip
+asset:	SHA256SUMS.txt
+--
+# ANANKE Alpha 2 (`v1.0.0-alpha2`)
+
+- **永久发布下载站（GitHub Pages）**：https://nikonong.github.io/ananke/
+- **引擎与基底**：`Purgatory 12.5 ARM64 + EW6GRD1 + Grok v2`
+- **发布时间 (UTC)**：`2026-12-06T20:51:31Z`
+
+## 更新内容
+- 全面修复「本地存档」与「导入前备份确认」弹窗贴图丢失（修正 SetTexture/SetDrawMode 调用与 block.png 遮罩），就地换肤 12.5 原版 UI 图集（54 处图元 + 18 张 ui/ad124 面板 + 12 张主菜单/弹窗切片，清理全部死文件）并补齐编年史底部「征    召」文案、截断酒馆 lbl_name 消除右下角杂字“A”。
+- 采纳方案 B 重排编年史（英雄与城邦 201–206、罗马崛起 207–209、帝国盛世 210、帝国黄昏 211–212 置于原版 AD 451 之前）与 10 大王国会战（BC 1185 青铜落日..AD 395 东西分治置于原版 AD 452 之前），全量清理「ANANKE 前传 / Prequel / 前传」文案。
+- 将领表 59001–59097 全量改写 Name=EName=中文名，严格按原版 1金/2紫/3蓝/4绿 四阶差异化（22金/30紫/28蓝/17绿，被动组合重复 ≤1，无主动技能），20 个兵种使用 20 种独立古风原生 Model 与纯净中文文案。
+- 清零粗糙文字方块与绿三角占位图：97 位将领均采用 512×512 RGBA 透明圆角/羽化圆形肖像（Ch1 6 将实装 Grok 立绘，其余 91 将为古典半身像剪影），20 枚兵种采用 458×150 等比卡图，并基于 Grok 14 套 2560×1440 母版实机渲染 12 章封面、10 张圆角高清王国会战卡片与 48 关缩略图。
+- 新增 verify_alpha2_gates.py 五大防偷懒硬门禁对成品 APK 逐项解包核验（0 缺字粗体字库、16KB 页对齐、v1/v2/v3 签名、26,628 行 gidx/BLAKE2b 校验、0 json_e 修改、0 测试档混入）。
+
+## 本版交付清单与 SHA-256 校验
+
+| 资产 | 大小 | 托管状态 | SHA-256 |
+| --- | --- | --- | --- |
+| `ANANKE-Installer-1.0.0-alpha2.apk` | 259.60 MiB (272,209,146 B) | GitHub Release 直传 | `d8eeaa95dd5acd5b176e5994df05b523a38484be53f07d88a86d2b57000f0545` |
+| `ANANKE-Installer-1.0.0-alpha2.apk.zip` | 259.60 MiB (272,209,310 B) | GitHub Release 直传 | `255463c848dff884d9f55513b3547adf9a603ef34171cb8683a8e87a205216a8` |
+| `ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip` | 1.8 KiB (1,822 B) | GitHub Release 直传 | `177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b` |
+| `ANANKE-Complete-Project-With-Keystore-1.0.0-alpha2.zip` | 21.17 MiB (22,198,862 B) | GitHub Release 直传 | `d0f9195381af6ce2edeb3b0dcf6f2b043aa62298b881f828eb9e1bf6e46fe061` |
+| `SHA256SUMS.txt` | 631 B (631 B) | GitHub Release 直传 | `ac50ba8f8103fbf062f01932abd681c02bd8fd527cde6e0404503e67a767a48c` |
+| `ANANKE-Game-1.0.0-alpha2.apk` | 2.98 GiB (3,202,075,875 B) | 超 GitHub 2 GiB 上限，由 Installer 合成 | `34f87c7ad1776e185772e5860d3f293511e4158832e1684ec818c09dd07e3aaf` |
+| `ANANKE-Game-1.0.0-alpha2.apk.zip` | 2.98 GiB (3,202,076,145 B) | 超 GitHub 2 GiB 上限，由 Installer 合成 | `29c9e901678f0e7c696262f553d2c4bd67ab29e3c26cf9801503bf838086e209` |
+
+> **说明**：
+> 1.因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`3,194,835,165` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。
+> 2. `ANANKE-Complete-Project-With-Keystore-*.zip` 解压密码为 `<REDACTED>`。
+> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，请在游戏主界面右下角「本地存档」图标直接导入。
+
+
+--- /usr/bin/gh release view v1.0.0-alpha1 -R NikoNong/ananke ---
+title:	v1.0.0-alpha1 — ANANKE Alpha 1
+tag:	v1.0.0-alpha1
+draft:	false
+prerelease:	true
+immutable:	false
+author:	NikoNong
+created:	2026-12-06T18:36:01Z
+published:	2026-12-06T18:37:14Z
+url:	https://github.com/NikoNong/ananke/releases/tag/v1.0.0-alpha1
+asset:	ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip
+asset:	ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip
+asset:	ANANKE-Installer-1.0.0-alpha1.apk
+asset:	ANANKE-Installer-1.0.0-alpha1.apk.zip
+asset:	SHA256SUMS.txt
+--
+# ANANKE Alpha 1 (`v1.0.0-alpha1`)
+
+- **永久发布下载站（GitHub Pages）**：https://nikonong.github.io/ananke/
+- **引擎与基底**：`Purgatory 12.5 ARM64 + EW6GRD1 + Grok v2`
+- **发布时间 (UTC)**：`2026-12-06T18:36:47Z`
+
+## 更新内容
+- 完成 Purgatory 12.5 基底 ARM64 原生引擎重链（574 钩点、16KB 页对齐、v1+v2+v3 签名），严格剥离国策、active92 战法、快捷栏、手动 UI 缩放与 27401–27964 关卡。
+- 全面修复 12.5 内置粗体字库缺字问题：重建 noto_black_cn.otf 与 noto_black_tw.otf，自动化字形门禁实测 3,442 中文字形 + 104 英文字符 0 缺字。
+- 正式合入 Grok v2 首期美术与逐章短文本：纯英文透明底 Logo、14 套分层时代动态主菜单、99 张 UI 切图、首章 6 将立绘、3 枚迈锡尼兵种与 12 章 48 关 432 条对白 + 97 名将短传，同时完整保留原版 52 章 437 关与双轨王国会战读档（conquest<ID>.sav + mcs1–6.sav）。
+- 新增 classes7.dex SAF 存档桥梁与主界面右下角纯图标双圆钮本地存档弹窗（自由选路径提取/导入、导入前自选路径备份确认与异常自动回滚），严禁测试存档内置正式包并独立提供全解锁测试档与加密完整工程包。
+
+## 本版交付清单与 SHA-256 校验
+
+| 资产 | 大小 | 托管状态 | SHA-256 |
+| --- | --- | --- | --- |
+| `ANANKE-Installer-1.0.0-alpha1.apk` | 239.50 MiB (251,131,130 B) | GitHub Release 直传 | `0f64412d0b751f9760b6894557ec9b7ec6c631d6940f926c679c395134b00af1` |
+| `ANANKE-Installer-1.0.0-alpha1.apk.zip` | 239.50 MiB (251,131,294 B) | GitHub Release 直传 | `26c329a4e8ccde7f75be5ca56608e8b4a13dc35fa3930ee691ffa7cde1e8875a` |
+| `ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip` | 1.8 KiB (1,823 B) | GitHub Release 直传 | `45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e` |
+| `ANANKE-Complete-Project-With-Keystore-1.0.0-alpha1.zip` | 21.13 MiB (22,152,911 B) | GitHub Release 直传 | `a1ef291ad3fe7d0e1feb3fd8b673c204af49cbf7bdf23b8a8bbe4f3a58f2388e` |
+| `SHA256SUMS.txt` | 631 B (631 B) | GitHub Release 直传 | `bc45cf323049aa6c9556736cddb1e215ac01fbe3e0ce2b2cd613a8fd4d21a3ca` |
+| `ANANKE-Game-1.0.0-alpha1.apk` | 2.98 GiB (3,194,835,165 B) | 超 GitHub 2 GiB 上限，由 Installer 合成 | `e0b21be803905cbce619d7112e65ab7a538b9d7da7bffb9950b15d06ff7eeca1` |
+| `ANANKE-Game-1.0.0-alpha1.apk.zip` | 2.98 GiB (3,194,835,435 B) | 超 GitHub 2 GiB 上限，由 Installer 合成 | `bbba14a0bd9157620aa11e889b2935fc416a0d8091b54c93a842d662ff1835db` |
+
+> **说明**：
+> 1.因原版基底 `ttzl12.5_sign.apk.1`（`2,994,926,102` B）已接近 2.8 GiB，完整游戏包 `ANANKE-Game-*.apk`（`3,194,835,165` B）物理超出 GitHub Releases 单文件 2 GiB 上限。请下载 **ANANKE Installer** 搭配原版 `ttzl12.5_sign.apk.1` 在手机端本地合成，产物与上表 SHA-256 逐字节一致。
+> 2. `ANANKE-Complete-Project-With-Keystore-*.zip` 解压密码为 `<REDACTED>`。
+> 3. `ANANKE-Full-Unlock-Test-Save-*.zip` 为独立全解锁测试存档，严禁内置正式包，请在游戏主界面右下角「本地存档」图标直接导入。
+

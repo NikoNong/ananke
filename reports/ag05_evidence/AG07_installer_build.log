@@ -1,0 +1,54 @@
+Command: ANANKE_KS_PASS=<env> python3 tools/build_installer.py
+[stage_payload] overlay=111 content=1352 supersededPlaceholders=0
+{
+  "schema": 1,
+  "status": "PASS",
+  "apkPath": "build/dist/ANANKE-Installer-1.0.0-alpha3.apk",
+  "apkBytes": 258712826,
+  "apkSHA256": "f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5",
+  "outerZipPath": "build/dist/ANANKE-Installer-1.0.0-alpha3.apk.zip",
+  "outerZipBytes": 258712990,
+  "outerZipSHA256": "bfc595319b0a9bc01f9fe225dca0a7cbf90d4a6fb301cb12a8260474f4c9cbbe",
+  "applicationId": "cn.lucian.ananke.installer",
+  "applicationLabel": "ANANKE Installer",
+  "versionName": "1.0.0-alpha3",
+  "versionCode": "10004",
+  "dexCount": 1,
+  "dexFiles": [
+    "classes.dex"
+  ],
+  "payload": {
+    "overlayEntries": 111,
+    "contentEntries": 1352,
+    "deltaBytes": 3705224,
+    "overlayZipBytes": 68533272,
+    "contentZipBytes": 186484029,
+    "props": {
+      "profile": "ananke-12.5",
+      "original": "6332a3c5a1ace0f17f4db477297b54a5c6e9cc219264aaf3638d76b53fd91cb8",
+      "originalBytes": "2994926102",
+      "engineBase": "6ca51cec0d6c15d48120d7edebe2f0e982e9975ad743c508d0d935454c4d4e02",
+      "engineBytes": "36865480",
+      "engineResult": "de60ac587d68b03aa3a06eb608754c81a6028d06cea8b4013b7a7d93a5b0b736",
+      "overlay": "b753c2673e6b01ecbe752d574b4df6f2858ddc0e21c01e9f2714bf20b63b19d8",
+      "content": "af6a5b4e9b9a12ebd918622edfab9da1de60b2765dcecccf208d58962b6ad1c6",
+      "delta": "e6bb0d7b575aca4fc6657860d20359f89b115c11d7be16e048c2b86ba0a36cb4",
+      "guardTemplate": "81224407e9f41e3dfe7e8092e5ee72fb47c26f124dd6f04fadf66cac7bfccbc7",
+      "certificateEnvelope": "04bdb4e026a3b8b97df19547369dba6c1dceb2ea5393e9e66c86970c735412e5",
+      "manifest": "36cc7cc5a1a0adfaac4de89ef605b3daef05a4a8d195dd9c023e70aae6dcfb3d",
+      "resources": "c2cbd9bdaa0ab5f0a617475d857dc40b4afc6320ef891bd2e28ab1687755d862"
+    }
+  },
+  "zipalignP16Verified": true,
+  "apksignerVerified": true,
+  "badgingHead": [
+    "package: name='cn.lucian.ananke.installer' versionCode='10004' versionName='1.0.0-alpha3' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "minSdkVersion:'26'",
+    "targetSdkVersion:'34'",
+    "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'",
+    "application-label:'ANANKE Installer'",
+    "application-icon-160:'res/mipmap-mdpi-v4/ic_launcher.png'"
+  ]
+}
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

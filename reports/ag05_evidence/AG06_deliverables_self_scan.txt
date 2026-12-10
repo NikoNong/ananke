@@ -1,0 +1,14 @@
+=== ANANKE SECRET & KEY-FILE SCAN REPORT ===
+Scopes: target(/home/antigravity/reports/AG05_N1_安全整改.md), target(/home/antigravity/reports/AG05_N1_script.diff), target(/home/antigravity/reports/AG06_安全处置.md), target(/home/antigravity/reports/AG06_N2_p12迁移口令.md), target(/home/antigravity/reports/AG06_N4_GitHub_Support申请.md), target(/home/antigravity/tools/scan_secrets.py), target(/home/antigravity/reports/ag05_evidence)
+PasswordCategoriesLoaded: CLASS1_OLD_KS_PASS, CLASS1_NEW_KS_PASS, CLASS2_OLD_ZIP_PASS, CLASS3_OLD_P12_PASS
+FilesOrBlobsScanned: 26
+ArchivesUnpacked: 0
+KeyFileHitsCount: 0
+PasswordHitLocationsCount: 0
+PasswordTotalOccurrences: 0
+
+--- Key File Hits ---
+(none)
+
+--- Password Hits (scope | path_or_commit | category | count) ---
+(none)

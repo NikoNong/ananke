@@ -6,7 +6,7 @@
     "Google Antigravity",
     "OpenAI Codex"
   ],
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "statusScale": [
     "planned",
     "coded",
@@ -290,6 +290,46 @@
         "KEYS.md"
       ],
       "summary": "Completed Work Order 08 rework (N1.1-N1.11) and implemented + Unicorn-verified the 3 authorized Purgatory 12.9 native patches (Patch 01 SwapArea knockback Modes 4/5 + Scheme A 4 conditions, Patch 02 TownVisual 512/2048/Style 17..24->6..13, Patch 03 map-layer facing overlay hook; libgreenbox.so & libew6buff.so untouched; pursuit N8 unimplemented; N11 hook delivered as approval proposal only without modifying .so; runtime.gidx & 12.9 APK re-sign verified; 0 whole-file citations, 0 secret scan hits); phone validation pending Lucian testing per N1.9."
+    },
+    "ag09Rework_129": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "releaseTag": "ag09-rework",
+      "threeSoPatchesBytesUntouched": true,
+      "combined123SoMd5": "e4b1faa6f1215d165d278937d85bb929",
+      "n02CheckedCount": 3832,
+      "n02MismatchCount": 0,
+      "pagesComparedCount": 69,
+      "pagesMismatchCount": 0,
+      "cleanDirReproStepsPassed": 14,
+      "reworkPackage": {
+        "path": "build/dist/ANANKE_AG_09_Rework.zip",
+        "bytes": 9382269,
+        "sha256": "af4a4d79182ebea4a78be481dfb4d34af6edcc25171c1eeaecaecf2d7a285685",
+        "finalZipSecretScanLog": "build/dist/AG09_final_zip_secret_scan.log",
+        "finalZipSecretScanBytes": 620,
+        "finalZipSecretScanSHA256": "e9131eab5a43607f9898ef4cb76d651a42fe64cc95abc4ecbbe45090050f9204",
+        "sha256SumsBytes": 187,
+        "sha256SumsDigest": "4c9e9502073c8da218596f646a7124fd498c9234924c65da577531f5a9370665"
+      },
+      "artifacts": [
+        "reports/AG09_自检表.csv",
+        "reports/AG09_N11_钩子审批单.md",
+        "reports/AG09_N1_3_提交块0x120副作用分析.md",
+        "reports/AG09_N1_6_layout覆盖路径.md",
+        "reports/AG09_N1_7_全解锁测试存档说明.md",
+        "reports/ag09_evidence/N1_2_check_n02_evidence.log",
+        "reports/ag09_evidence/N1_9_clean_dir_repro.log",
+        "reports/ag09_evidence/N1_10_pages_vs_pkg_sha256.txt",
+        "src/lua/ANANKE88_config.lua",
+        "src/lua/ananke88_knockback.lua",
+        "src/lua/ananke88_facing_overlay.lua",
+        "assets_patch02/CHECKSUMS.md",
+        "tools/check_n02_evidence.py",
+        "docs/ag09_rework/ANANKE_AG_09_Rework.zip"
+      ],
+      "summary": "Completed Supplemental Work Order 09 rework (N1.1-N1.11) with zero changes to the 3 approved .so patches: reworked N11 approval proposal from real stock .so bytes (720B cave, 19 external import stubs, 9/9 Unicorn paths, .so untouched), verified 3,832 N0.2 disassembly 4-tuples across full package (0 mismatches), bridged real lua5.3 + ananke88_knockback.lua to Unicorn Patch 01 + proved +0x120/+0xe8 ownership invariance, packaged houses 2048 placeholder calibration atlas & pairing guard + expanded replaced=4, proved Patch 03 boundary_inner.png DrawWedge per-frame Z/RGBA reset + ran 1,200 non-empty-frame regressions (0 diffs), proved assets/assets/layout.xml (7ee9ac3b) unreachable, rewrote phone-actionable test save guide, ran 14-step clean-directory standalone reproduction, synced 69 Pages docs (0 mismatches), scanned exact final ANANKE_AG_09_Rework.zip (0 hits), and published Release ag09-rework + Pages; device validation pending Lucian phone testing."
     }
   }
 }

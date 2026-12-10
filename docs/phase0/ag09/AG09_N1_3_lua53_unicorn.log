@@ -1,0 +1,154 @@
+=== AG09 N1.3: REAL /usr/bin/lua5.3 (src/lua/ananke88_knockback.lua) + UNICORN PATCH-01 CO-SIMULATION LOG ===
+Stock libeuropean-war-6w.so MD5  : 4e44472909398fe43dc3e78858adcd5a
+Patch 01 libeuropean-war-6w.so   : 31d1f7e026af5274aa3b20465a85ff76
+Stock libgreenbox.so MD5 (0-mod) : a4d433f6c08235c8616e95a50129ce55
+Bridge Targets                   : gb 0x00348800 (Lua_EW6ReadPointer), gb 0x00847000 (Lua_EW6SwapArea -> ew 0x01ddf0dc -> 0x08195400), ew 0x001f0974 (GetBuildingType)
+
+[L1] 平原近战命中未受阻 -> 推开 1 格、同步 Refuge40、朝向不变、不触发追击
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=4->4, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L2] 背后礁石阻挡 -> 被挡改撞击（1000+20 提交伤害、扣士气 -1、朝向不变、不触发追击）
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:362
+  so 返回值     : mode4_ret=0, mode5_ret=nil, charge_commit_ret=21
+  Lua 结算结果  : outcome=slammed, pushed=false, slammed=true, slam_dmg=20, morale_delta=-1, facing=4->4, pursuit_triggered=false, refuge_synced=false, ran_text=撞击, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L3a] 目标站在城市(9)上 -> 不推也不撞
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:288
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=standing_building_skip, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=2->2, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L3b] 目标站在要塞(6)上 -> 不推也不撞
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:288
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=standing_building_skip, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=2->2, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L3c] 目标站在大型要塞(7)/海岸要塞(8)上 -> 不推也不撞
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:288
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=standing_building_skip, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=2->2, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L3d] 目标站在港口(3)上 -> 不推也不撞
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:288
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=standing_building_skip, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=2->2, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000060001d80, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L4] 免疫目标（26108 knockback_immune88，即使背后被挡）-> 连撞击也不吃
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:296
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=immune_skip, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=3->3, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L5] 配置开关 knockback.enabled = false -> 既不推也不撞
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:237
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=disabled, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=5->5, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L6] 六向推开+朝向保持 dir=0 (N)，守方原朝向=5 推后仍为 5
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=5->5, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L7] 六向推开+朝向保持 dir=1 (NE)，守方原朝向=4 推后仍为 4
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=4->4, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L8] 六向推开+朝向保持 dir=2 (SE)，守方原朝向=3 推后仍为 3
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=3->3, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L9] 六向推开+朝向保持 dir=3 (S)，守方原朝向=2 推后仍为 2
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=2->2, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L10] 六向推开+朝向保持 dir=4 (SW)，守方原朝向=1 推后仍为 1
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=1->1, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L11] 六向推开+朝向保持 dir=5 (NW)，守方原朝向=0 推后仍为 0
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=0->0, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L12] 地图边缘无邻格 ([def+32+dir*8]==0) -> 被挡改撞击
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:362
+  so 返回值     : mode4_ret=0, mode5_ret=nil, charge_commit_ret=21
+  Lua 结算结果  : outcome=slammed, pushed=false, slammed=true, slam_dmg=20, morale_delta=-1, facing=3->3, pursuit_triggered=false, refuge_synced=false, ran_text=撞击, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L13] 目的格已有其他单位占格 -> mode4=0 被挡改撞击（挡路单位不受伤）
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:362
+  so 返回值     : mode4_ret=0, mode5_ret=nil, charge_commit_ret=21
+  Lua 结算结果  : outcome=slammed, pushed=false, slammed=true, slam_dmg=20, morale_delta=-1, facing=1->1, pursuit_triggered=false, refuge_synced=false, ran_text=撞击, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L14] 陆军被推向海岸海格 (terrain=1, sea=1) -> mode4=0 被挡改撞击
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:362
+  so 返回值     : mode4_ret=0, mode5_ret=nil, charge_commit_ret=21
+  Lua 结算结果  : outcome=slammed, pushed=false, slammed=true, slam_dmg=20, morale_delta=-1, facing=2->2, pursuit_triggered=false, refuge_synced=false, ran_text=撞击, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L15] 陆军被推向河流格 (terrain=9, sea=0) -> mode4=1, mode5=1 正常推入河流
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:131
+  so 返回值     : mode4_ret=1, mode5_ret=1, charge_commit_ret=nil
+  Lua 结算结果  : outcome=pushed, pushed=true, slammed=false, slam_dmg=0, morale_delta=0, facing=0->0, pursuit_triggered=false, refuge_synced=true, ran_text=击退, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0x0000000000000000, src_e8=0x0000000000000000, dst_120=0xb400000060001500, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L16] 目的格有城市建筑 (dest_bldg=9) -> mode4=0 被挡改撞击
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:362
+  so 返回值     : mode4_ret=0, mode5_ret=nil, charge_commit_ret=21
+  Lua 结算结果  : outcome=slammed, pushed=false, slammed=true, slam_dmg=20, morale_delta=-1, facing=4->4, pursuit_triggered=false, refuge_synced=false, ran_text=撞击, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000060001f80) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000060001f80)
+  判定          : 通过
+
+[L17] 反击阶段 (is_counter=true) -> 不触发击退也不触发撞击
+  Lua 文件:行号 : src/lua/ananke88_knockback.lua:244
+  so 返回值     : mode4_ret=nil, mode5_ret=nil, charge_commit_ret=nil
+  Lua 结算结果  : outcome=not_active_melee, pushed=false, slammed=false, slam_dmg=0, morale_delta=0, facing=4->4, pursuit_triggered=false, refuge_synced=false, ran_text=none, offline_vs_unicorn_parity=true
+  +0x120 / +0xe8: before(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000) -> after(src_120=0xb400000060001500, src_e8=0x0000000000000000, dst_120=0x0000000000000000, dst_e8=0x0000000000000000)
+  判定          : 通过
+
+[L18_GATE] 工单 08 N0.A#3 指针来源门禁反例与正例对照（仅接受 gb 0x00348800 Lua_EW6ReadPointer 返回的指针）
+  反例 1（直接传入 0xB4 带标签指针）               : 0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121 (未进入 .so)
+  反例 2（传入自行去标签/伪造的同值 56 位裸整数）  : 0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121 (未进入 .so)
+  反例 3（传入 gb 0x00101b5c 非 ReadPointer 指针） : 0:REJECTED_NOT_FROM_READ_POINTER@src/lua/ananke88_knockback.lua:121 (未进入 .so)
+  正例 4（经 gb 0x00348800 Lua_EW6ReadPointer 取回）: 1:OK@src/lua/ananke88_knockback.lua:131 (so 返回 1)
+  判定                                              : 通过
+
+SUMMARY: lua53_cases=20, pointer_gate_verified=True, verdict=通过

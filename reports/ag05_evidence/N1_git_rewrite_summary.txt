@@ -1,0 +1,21 @@
+=== GIT HISTORY REWRITE & FORCE-PUSH SUMMARY ===
+Commits before remediation commit : 7
+Commits pre-filter (with fix)     : 8
+Commits after git filter-repo     : 8
+Mirror backup created UTC         : 2026-12-09T19:44:54.265102+00:00 (/var/tmp/_ananke_repo_mirror_backup.git)
+Temp rules file deleted UTC       : 2026-12-09T19:44:59.130649+00:00 (/tmp/_ananke_filter_rules.txt, exists=False)
+
+--- git ls-remote --tags origin (BEFORE) ---
+1eb2fd072ef33fc69bd5746abc33784b93a68f47	refs/tags/phase0-12.9-reports
+24df82d8920815ef69fa184e22c855871401f841	refs/tags/v1.0.0-alpha1
+4dbadb6d654cc15ef93cf0099fe0857f15c2c2a6	refs/tags/v1.0.0-alpha2
+9a53d53b36ff9cebb456ae582f3bc805db6e369a	refs/tags/v1.0.0-alpha3
+
+--- git ls-remote --tags origin (AFTER) ---
+42db20e095e4e1c6b079ed1fe684333d233a344d	refs/tags/phase0-12.9-reports
+a968ba8c1d63e5cefa2c42014e1499492f15b27e	refs/tags/v1.0.0-alpha1
+0a7faf193e47570460267142356ae6b57508283b	refs/tags/v1.0.0-alpha2
+02a5e9caf403ea0328730ffd843a91910ed8fbe9	refs/tags/v1.0.0-alpha3
+
+--- git ls-remote --heads origin (AFTER) ---
+f425cf825a32f7d73ca5369bfba546af011e977e	refs/heads/main
