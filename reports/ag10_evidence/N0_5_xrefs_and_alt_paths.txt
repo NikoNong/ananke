@@ -1,0 +1,606 @@
+=== AG10 N0.5.1: COMPLETE XREF ENUMERATION & >=3 ALTERNATIVE-PATH 4-TUPLE PROOFS (N3.1 / N3.2 / N11.2 / N7.2 / N6.3) ===
+Command: python3 tools/generate_ag10_n05_xrefs.py
+
+--- N3.1-XREF-1: ew CUnitArmy::ChargeArmyGeneral (0x001f61b4) | scanned_exec_segments=187 | code_xrefs=5 | ptr_table_xrefs=0 ---
+  ew vaddr 0x0020327c | file_off 0x0020327c | raw_le cecbff97 | bl #0x1f61b4
+  ew vaddr 0x002331c8 | file_off 0x002331c8 | raw_le fb0bff97 | bl #0x1f61b4
+  ew vaddr 0x0028b680 | file_off 0x0028b680 | raw_le cdaafd97 | bl #0x1f61b4
+  ew vaddr 0x07c6d4c0 | file_off 0x01f5d4c0 | raw_le 3d231696 | bl #0x1f61b4
+  ew vaddr 0x08130778 | file_off 0x022b0778 | raw_le 8f160396 | bl #0x1f61b4
+
+--- N3.1-XREF-2: ew ChargeArmyGeneral Magic Bus Entry (0x081bc008) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x001f61b4 | file_off 0x001f61b4 | raw_le 9517ff15 | b #0x81bc008
+
+--- N3.1-XREF-3: ew SwapArea Mode 0/1 Entry (0x01ddf0dc) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=0 ---
+
+--- N3.1-XREF-4: ew SwapArea Mode 2/3 Entry (0x0817c000) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x01ddf0dc | file_off 0x018830dc | raw_le c9738e15 | b #0x817c000
+
+--- N3.1-XREF-5: gb Lua_EW6SwapArea Native Bridge (0x00847000) | scanned_exec_segments=92 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  gb vaddr 0x00846008 | file_off 0x0083a008 | raw_le 21000091 | add x1, x1, #0
+
+--- N3.2-XREF-1: ew CCountry::TurnEnd (0x00204714) | scanned_exec_segments=187 | code_xrefs=2 | ptr_table_xrefs=0 ---
+  ew vaddr 0x001a0988 | file_off 0x001a0988 | raw_le 638f0194 | bl #0x204714
+  ew vaddr 0x001b3fec | file_off 0x001b3fec | raw_le ca410194 | bl #0x204714
+
+--- N3.2-XREF-2: ew Mod Country TurnBegin Snapshot Loop (0x01e9d100) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x01e9d2a0 | file_off 0x0191d2a0 | raw_le 98ffff97 | bl #0x1e9d100
+
+--- N3.2-XREF-3: ew Mod Country TurnEnd Snapshot Loop (0x01e9d108) | scanned_exec_segments=187 | code_xrefs=2 | ptr_table_xrefs=0 ---
+  ew vaddr 0x01e9d104 | file_off 0x0191d104 | raw_le 01000014 | b #0x1e9d108
+  ew vaddr 0x01e9d264 | file_off 0x0191d264 | raw_le a9ffff17 | b #0x1e9d108
+
+--- N3.2-XREF-4: ew Mod TurnEnd Wrapper (0x01e9d25c) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x01e9d288 | file_off 0x0191d288 | raw_le f5ffff97 | bl #0x1e9d25c
+
+--- N3.2-XREF-5: ew CUnitArea::TurnEnd (0x001f40b8) | scanned_exec_segments=187 | code_xrefs=3 | ptr_table_xrefs=0 ---
+  ew vaddr 0x002047ac | file_off 0x002047ac | raw_le 43beff97 | bl #0x1f40b8
+  ew vaddr 0x01e9d21c | file_off 0x0191d21c | raw_le a75b8d97 | bl #0x1f40b8
+  ew vaddr 0x01e9d274 | file_off 0x0191d274 | raw_le 915b8d17 | b #0x1f40b8
+
+--- N3.2-XREF-6: gb LuacCUnitGetAreaTurnEnd (0x001007ac) | scanned_exec_segments=92 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  gb vaddr 0x00112918 | file_off 0x00112918 | raw_le a5b7ff97 | bl #0x1007ac
+
+--- N11.2-XREF-1: ew PlayMusicWrapper (0x016e4000) | scanned_exec_segments=187 | code_xrefs=13 | ptr_table_xrefs=177 ---
+  ew vaddr 0x001e8ca8 | file_off 0x001e8ca8 | raw_le d6ec5394 | bl #0x16e4000
+  ew vaddr 0x001eacb0 | file_off 0x001eacb0 | raw_le d4e45394 | bl #0x16e4000
+  ew vaddr 0x00254320 | file_off 0x00254320 | raw_le 383f5294 | bl #0x16e4000
+  ew vaddr 0x00290b40 | file_off 0x00290b40 | raw_le 304d5194 | bl #0x16e4000
+  ew vaddr 0x0029be14 | file_off 0x0029be14 | raw_le 7b205194 | bl #0x16e4000
+  ew vaddr 0x002b0218 | file_off 0x002b0218 | raw_le 7acf5094 | bl #0x16e4000
+  ew vaddr 0x002b31ac | file_off 0x002b31ac | raw_le 95c35094 | bl #0x16e4000
+  ew vaddr 0x002bdc4c | file_off 0x002bdc4c | raw_le ed985094 | bl #0x16e4000
+  ew vaddr 0x016e45dc | file_off 0x016045dc | raw_le 89feff97 | bl #0x16e4000
+  ew vaddr 0x016e47b4 | file_off 0x016047b4 | raw_le 13feff97 | bl #0x16e4000
+  ew vaddr 0x016e4918 | file_off 0x01604918 | raw_le bafdff97 | bl #0x16e4000
+  ew vaddr 0x016e5734 | file_off 0x01605734 | raw_le 33faff17 | b #0x16e4000
+  ew vaddr 0x016e6b4c | file_off 0x01606b4c | raw_le 2df5ff97 | bl #0x16e4000
+  [ew ptr_slot] data_vaddr=0x017c4008 file_off=0x016e4008 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017c4318 file_off=0x016e4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017c8318 file_off=0x016e8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017d0318 file_off=0x016f0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017d4318 file_off=0x016f4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017d8318 file_off=0x016f8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017dc318 file_off=0x016fc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017e0318 file_off=0x01700318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x017e4318 file_off=0x01704318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0183c318 file_off=0x01708318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01840318 file_off=0x0170c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01898318 file_off=0x01758318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x018a4318 file_off=0x01764318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01aaa318 file_off=0x0176a318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ab2318 file_off=0x01772318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ab8318 file_off=0x01778318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01abc318 file_off=0x0177c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ac0318 file_off=0x01780318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01acc318 file_off=0x01788318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ad0318 file_off=0x0178c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ad4318 file_off=0x01790318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ad8318 file_off=0x01794318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01adc318 file_off=0x01798318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ae4318 file_off=0x017a0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01aec318 file_off=0x017a8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01af4318 file_off=0x017b0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01af8318 file_off=0x017b4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b00318 file_off=0x017bc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b04318 file_off=0x017c0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b08318 file_off=0x017c4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b0c318 file_off=0x017c8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b10318 file_off=0x017cc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b14318 file_off=0x017d0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b18318 file_off=0x017d4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b1c318 file_off=0x017d8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b20318 file_off=0x017dc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b24318 file_off=0x017e0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b28318 file_off=0x017e4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b2c318 file_off=0x017e8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b30318 file_off=0x017ec318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b34318 file_off=0x017f0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b38318 file_off=0x017f4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b3c318 file_off=0x017f8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01b40318 file_off=0x017fc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01bd0318 file_off=0x0180c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01be4318 file_off=0x0181c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01bf8318 file_off=0x0182c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c00318 file_off=0x01834318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c08318 file_off=0x0183c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c10318 file_off=0x01844318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c18318 file_off=0x0184c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c20318 file_off=0x01854318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c28318 file_off=0x0185c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01c2c318 file_off=0x01860318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01dbc318 file_off=0x01870318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ddc318 file_off=0x01880318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01de4318 file_off=0x01888318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01dec318 file_off=0x01890318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01dfc318 file_off=0x018a0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01e0c318 file_off=0x018b0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01e30318 file_off=0x018bc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01e48318 file_off=0x018d4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01e5c318 file_off=0x018e8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01e70318 file_off=0x018fc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01e90318 file_off=0x01910318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ea4318 file_off=0x01924318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ec0318 file_off=0x01938318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01ef0318 file_off=0x01968318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f00318 file_off=0x01978318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f10318 file_off=0x01988318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f40318 file_off=0x019ac318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f44318 file_off=0x019b0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f48318 file_off=0x019b4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f4c318 file_off=0x019b8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f51318 file_off=0x019bd318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x01f61318 file_off=0x019c1318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0208e318 file_off=0x01a52318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x04ba9318 file_off=0x01a55318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x04bae318 file_off=0x01a5a318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x04bd5318 file_off=0x01a5d318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x04c02318 file_off=0x01a62318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05301318 file_off=0x01a65318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05322318 file_off=0x01a6a318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05332318 file_off=0x01a6e318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05342318 file_off=0x01a72318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05351318 file_off=0x01a75318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05364318 file_off=0x01a7c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05389318 file_off=0x01a8d318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x053a9318 file_off=0x01a9d318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x053c9318 file_off=0x01aad318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x053e9318 file_off=0x01abd318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05409318 file_off=0x01acd318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0542a318 file_off=0x01ade318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05441318 file_off=0x01ae5318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05580318 file_off=0x01b60318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05640318 file_off=0x01b68318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x056c0318 file_off=0x01b70318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05780318 file_off=0x01b80318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05880318 file_off=0x01b8c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05980318 file_off=0x01b9c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05b00318 file_off=0x01bf4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05d00318 file_off=0x01c20318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x05f00318 file_off=0x01c2c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06040318 file_off=0x01c34318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06180318 file_off=0x01c40318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x062c0318 file_off=0x01c50318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x063c0318 file_off=0x01c5c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x064c0318 file_off=0x01c68318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x065c0318 file_off=0x01c74318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x067c0318 file_off=0x01c7c318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x068f0318 file_off=0x01c88318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06900bd8 file_off=0x01c90bd8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06a20318 file_off=0x01ca8318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06b20318 file_off=0x01cb4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06c20318 file_off=0x01cbc318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06d20318 file_off=0x01cc4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x06e20318 file_off=0x01cd0318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07100318 file_off=0x01d20318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x071203d8 file_off=0x01d243d8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x071405b8 file_off=0x01d285b8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07180b98 file_off=0x01d2cb98 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07220ac8 file_off=0x01d30ac8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07281948 file_off=0x01d35948 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0732d528 file_off=0x01d69528 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07380d88 file_off=0x01d70d88 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07400e58 file_off=0x01d74e58 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x074870e8 file_off=0x01d7f0e8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x075481e8 file_off=0x01d8c1e8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x075c8468 file_off=0x01d98468 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0764b5c8 file_off=0x01da75c8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07740de8 file_off=0x01dacde8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x077cc2f8 file_off=0x01dbc2f8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07842c38 file_off=0x01dc2c38 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x078c2cc8 file_off=0x01dcacc8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x079409b8 file_off=0x01dd09b8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x079c4988 file_off=0x01dd8988 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07a44458 file_off=0x01de0458 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07b00778 file_off=0x01de4778 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07b80f68 file_off=0x01de8f68 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07c00358 file_off=0x01df0358 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07d025b8 file_off=0x01df65b8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07e00cd8 file_off=0x01dfccd8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f007f8 file_off=0x01e047f8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08000f08 file_off=0x01e08f08 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08100a68 file_off=0x01e10a68 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f40818 file_off=0x01e14818 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07e41648 file_off=0x01e19648 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f81a58 file_off=0x01e21a58 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08041148 file_off=0x01e29148 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07e94eb8 file_off=0x01e34eb8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07ed0c28 file_off=0x01e3cc28 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08119458 file_off=0x01e4d458 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0812b7e8 file_off=0x01e5f7e8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0814d508 file_off=0x01e71508 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0806ddc8 file_off=0x01e85dc8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x0809c948 file_off=0x01e98948 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08022278 file_off=0x01eb2278 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f913a8 file_off=0x01eb93a8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07fa0508 file_off=0x01ec0508 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07fb0738 file_off=0x01ec4738 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x080b08b8 file_off=0x01ecc8b8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07fd0318 file_off=0x01ed4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07fe0318 file_off=0x01ee4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08030318 file_off=0x01ef4318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07c64318 file_off=0x01f54318 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x080e1a78 file_off=0x01f71a78 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08170438 file_off=0x021e8438 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x081319b8 file_off=0x022b19b8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08104368 file_off=0x022a4368 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x080e83f8 file_off=0x01f903f8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07ef1f88 file_off=0x01f99f88 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f510a8 file_off=0x01fa10a8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f608e8 file_off=0x01fa88e8 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x07f72398 file_off=0x01fda398 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x08181698 file_off=0x02285698 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x081c0368 file_off=0x020ec368 u64_le=00406e0100000000 -> 0x016e4000
+  [ew ptr_slot] data_vaddr=0x081a1b88 file_off=0x01ff1b88 u64_le=00406e0100000000 -> 0x016e4000
+
+--- N11.2-XREF-2: ew CSoundSystem::PlayMusic (0x00242b68) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x001df394 | file_off 0x001df394 | raw_le f58d0194 | bl #0x242b68
+
+--- N11.2-XREF-3: ew glClearColor@PLT (0x00160400) | scanned_exec_segments=187 | code_xrefs=3 | ptr_table_xrefs=0 ---
+  ew vaddr 0x0016d9cc | file_off 0x0016d9cc | raw_le 8dcaff97 | bl #0x160400
+  ew vaddr 0x017a0a64 | file_off 0x016c0a64 | raw_le 67fea697 | bl #0x160400
+  ew vaddr 0x017a0b6c | file_off 0x016c0b6c | raw_le 25fea697 | bl #0x160400
+
+--- N11.2-XREF-4: ew glBlendFunc@PLT (0x0015ae20) | scanned_exec_segments=187 | code_xrefs=9 | ptr_table_xrefs=0 ---
+  ew vaddr 0x0016d9e8 | file_off 0x0016d9e8 | raw_le 0eb5ff97 | bl #0x15ae20
+  ew vaddr 0x0016e30c | file_off 0x0016e30c | raw_le c5b2ff17 | b #0x15ae20
+  ew vaddr 0x0016e31c | file_off 0x0016e31c | raw_le c1b2ff17 | b #0x15ae20
+  ew vaddr 0x0016e328 | file_off 0x0016e328 | raw_le beb2ff17 | b #0x15ae20
+  ew vaddr 0x0016e334 | file_off 0x0016e334 | raw_le bbb2ff17 | b #0x15ae20
+  ew vaddr 0x0016e340 | file_off 0x0016e340 | raw_le b8b2ff17 | b #0x15ae20
+  ew vaddr 0x01e9c6e0 | file_off 0x0191c6e0 | raw_le d0f98a17 | b #0x15ae20
+  ew vaddr 0x01e9c6ec | file_off 0x0191c6ec | raw_le cdf98a17 | b #0x15ae20
+  ew vaddr 0x01e9c6f8 | file_off 0x0191c6f8 | raw_le caf98a17 | b #0x15ae20
+
+--- N11.2-XREF-5: ew CSceneMain::OnEnter (0x00254104) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=2 ---
+  [ew ptr_slot] data_vaddr=0x000c4e70 file_off=0x000c4e70 u64_le=0441250000000000 -> 0x00254104
+  [ew ptr_slot] data_vaddr=0x008c2d00 file_off=0x008b2d00 u64_le=0441250000000000 -> 0x00254104
+
+--- N11.2-XREF-6: ew CSceneMain::OnExit (0x002543e0) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=0 ---
+
+--- N7.2-XREF-1: ew TownVisual::LoadSettings (0x01e9dc78) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x01e9d658 | file_off 0x0191d658 | raw_le 88010094 | bl #0x1e9dc78
+
+--- N7.2-XREF-2: ew TownVisual::RebuildStyleGrid (0x01e9df58) | scanned_exec_segments=187 | code_xrefs=1 | ptr_table_xrefs=0 ---
+  ew vaddr 0x01e9d918 | file_off 0x0191d918 | raw_le 90010094 | bl #0x1e9df58
+
+--- N7.2-XREF-3: ew TownVisual::Render (0x01e9d404) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=0 ---
+
+--- N6.3-XREF-1: ew CEntityMap::Render (0x001b9570) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=0 ---
+
+--- N6.3-XREF-2: ew CLayerOutline::Update (0x001e2a8c) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=2 ---
+  [ew ptr_slot] data_vaddr=0x000bffe0 file_off=0x000bffe0 u64_le=8c2a1e0000000000 -> 0x001e2a8c
+  [ew ptr_slot] data_vaddr=0x008c0d28 file_off=0x008b0d28 u64_le=8c2a1e0000000000 -> 0x001e2a8c
+
+--- N6.3-XREF-3: ew CLayerOutline::Render (0x001e2d8c) | scanned_exec_segments=187 | code_xrefs=0 | ptr_table_xrefs=2 ---
+  [ew ptr_slot] data_vaddr=0x000bfff8 file_off=0x000bfff8 u64_le=8c2d1e0000000000 -> 0x001e2d8c
+  [ew ptr_slot] data_vaddr=0x008c0d30 file_off=0x008b0d30 u64_le=8c2d1e0000000000 -> 0x001e2d8c
+
+--- N6.3-XREF-4: ew ecSprite::SetZ (0x003cfe68) | scanned_exec_segments=187 | code_xrefs=34 | ptr_table_xrefs=0 ---
+  ew vaddr 0x001b9788 | file_off 0x001b9788 | raw_le b8590894 | bl #0x3cfe68
+  ew vaddr 0x001e24d4 | file_off 0x001e24d4 | raw_le 65b60794 | bl #0x3cfe68
+  ew vaddr 0x001f3834 | file_off 0x001f3834 | raw_le 8d710794 | bl #0x3cfe68
+  ew vaddr 0x001f38b0 | file_off 0x001f38b0 | raw_le 6e710794 | bl #0x3cfe68
+  ew vaddr 0x001f392c | file_off 0x001f392c | raw_le 4f710794 | bl #0x3cfe68
+  ew vaddr 0x001f3a28 | file_off 0x001f3a28 | raw_le 10710794 | bl #0x3cfe68
+  ew vaddr 0x001f3aac | file_off 0x001f3aac | raw_le ef700794 | bl #0x3cfe68
+  ew vaddr 0x0020b9a4 | file_off 0x0020b9a4 | raw_le 31110794 | bl #0x3cfe68
+  ew vaddr 0x00245f74 | file_off 0x00245f74 | raw_le bd270694 | bl #0x3cfe68
+  ew vaddr 0x00246024 | file_off 0x00246024 | raw_le 91270694 | bl #0x3cfe68
+  ew vaddr 0x002460ac | file_off 0x002460ac | raw_le 6f270694 | bl #0x3cfe68
+  ew vaddr 0x002460d0 | file_off 0x002460d0 | raw_le 66270694 | bl #0x3cfe68
+  ew vaddr 0x002460fc | file_off 0x002460fc | raw_le 5b270694 | bl #0x3cfe68
+  ew vaddr 0x00246124 | file_off 0x00246124 | raw_le 51270694 | bl #0x3cfe68
+  ew vaddr 0x002461ec | file_off 0x002461ec | raw_le 1f270694 | bl #0x3cfe68
+  ew vaddr 0x002462a8 | file_off 0x002462a8 | raw_le f0260694 | bl #0x3cfe68
+  ew vaddr 0x00246350 | file_off 0x00246350 | raw_le c6260694 | bl #0x3cfe68
+  ew vaddr 0x00246420 | file_off 0x00246420 | raw_le 92260694 | bl #0x3cfe68
+  ew vaddr 0x0024643c | file_off 0x0024643c | raw_le 8b260694 | bl #0x3cfe68
+  ew vaddr 0x00246848 | file_off 0x00246848 | raw_le 88250694 | bl #0x3cfe68
+  ew vaddr 0x00246c3c | file_off 0x00246c3c | raw_le 8b240694 | bl #0x3cfe68
+  ew vaddr 0x00246d04 | file_off 0x00246d04 | raw_le 59240694 | bl #0x3cfe68
+  ew vaddr 0x00247210 | file_off 0x00247210 | raw_le 16230694 | bl #0x3cfe68
+  ew vaddr 0x003d822c | file_off 0x003d822c | raw_le 0fdfff97 | bl #0x3cfe68
+  ew vaddr 0x003d846c | file_off 0x003d846c | raw_le 7fdeff97 | bl #0x3cfe68
+  ew vaddr 0x003d89ec | file_off 0x003d89ec | raw_le 1fddff97 | bl #0x3cfe68
+  ew vaddr 0x003d8c40 | file_off 0x003d8c40 | raw_le 8adcff97 | bl #0x3cfe68
+  ew vaddr 0x003d907c | file_off 0x003d907c | raw_le 7bdbff97 | bl #0x3cfe68
+  ew vaddr 0x003d9258 | file_off 0x003d9258 | raw_le 04dbff97 | bl #0x3cfe68
+  ew vaddr 0x0176c350 | file_off 0x0168c350 | raw_le c68eb197 | bl #0x3cfe68
+  ew vaddr 0x06100270 | file_off 0x01c38270 | raw_le fe3e8b96 | bl #0x3cfe68
+  ew vaddr 0x06200560 | file_off 0x01c44560 | raw_le 423e8796 | bl #0x3cfe68
+  ew vaddr 0x063001c0 | file_off 0x01c541c0 | raw_le 2a3f8396 | bl #0x3cfe68
+  ew vaddr 0x06300548 | file_off 0x01c54548 | raw_le 483e8396 | bl #0x3cfe68
+
+--- N6.3-XREF-5: ew ecSprite::Render (0x003cff2c) | scanned_exec_segments=187 | code_xrefs=44 | ptr_table_xrefs=0 ---
+  ew vaddr 0x001b979c | file_off 0x001b979c | raw_le e4590894 | bl #0x3cff2c
+  ew vaddr 0x001f3868 | file_off 0x001f3868 | raw_le b1710794 | bl #0x3cff2c
+  ew vaddr 0x001f38e4 | file_off 0x001f38e4 | raw_le 92710794 | bl #0x3cff2c
+  ew vaddr 0x001f3960 | file_off 0x001f3960 | raw_le 73710794 | bl #0x3cff2c
+  ew vaddr 0x001f3a50 | file_off 0x001f3a50 | raw_le 37710794 | bl #0x3cff2c
+  ew vaddr 0x001f3ad4 | file_off 0x001f3ad4 | raw_le 16710794 | bl #0x3cff2c
+  ew vaddr 0x00245f94 | file_off 0x00245f94 | raw_le e6270694 | bl #0x3cff2c
+  ew vaddr 0x002460c0 | file_off 0x002460c0 | raw_le 9b270694 | bl #0x3cff2c
+  ew vaddr 0x00246114 | file_off 0x00246114 | raw_le 86270694 | bl #0x3cff2c
+  ew vaddr 0x00246160 | file_off 0x00246160 | raw_le 73270614 | b #0x3cff2c
+  ew vaddr 0x00246430 | file_off 0x00246430 | raw_le bf260694 | bl #0x3cff2c
+  ew vaddr 0x002464a8 | file_off 0x002464a8 | raw_le a1260614 | b #0x3cff2c
+  ew vaddr 0x00246878 | file_off 0x00246878 | raw_le ad250614 | b #0x3cff2c
+  ew vaddr 0x00246a10 | file_off 0x00246a10 | raw_le 47250694 | bl #0x3cff2c
+  ew vaddr 0x00246b08 | file_off 0x00246b08 | raw_le 09250694 | bl #0x3cff2c
+  ew vaddr 0x00246b34 | file_off 0x00246b34 | raw_le fe240694 | bl #0x3cff2c
+  ew vaddr 0x00246b70 | file_off 0x00246b70 | raw_le ef240694 | bl #0x3cff2c
+  ew vaddr 0x00246ba0 | file_off 0x00246ba0 | raw_le e3240694 | bl #0x3cff2c
+  ew vaddr 0x00246bf8 | file_off 0x00246bf8 | raw_le cd240694 | bl #0x3cff2c
+  ew vaddr 0x00246c8c | file_off 0x00246c8c | raw_le a8240614 | b #0x3cff2c
+  ew vaddr 0x00246cb0 | file_off 0x00246cb0 | raw_le 9f240614 | b #0x3cff2c
+  ew vaddr 0x00246d20 | file_off 0x00246d20 | raw_le 83240614 | b #0x3cff2c
+  ew vaddr 0x00246df0 | file_off 0x00246df0 | raw_le 4f240614 | b #0x3cff2c
+  ew vaddr 0x00246e4c | file_off 0x00246e4c | raw_le 38240614 | b #0x3cff2c
+  ew vaddr 0x00247238 | file_off 0x00247238 | raw_le 3d230694 | bl #0x3cff2c
+  ew vaddr 0x00247280 | file_off 0x00247280 | raw_le 2b230614 | b #0x3cff2c
+  ew vaddr 0x002bd9bc | file_off 0x002bd9bc | raw_le 5c490494 | bl #0x3cff2c
+  ew vaddr 0x002bd9cc | file_off 0x002bd9cc | raw_le 58490494 | bl #0x3cff2c
+  ew vaddr 0x002e24a8 | file_off 0x002e24a8 | raw_le a1b60394 | bl #0x3cff2c
+  ew vaddr 0x002ead9c | file_off 0x002ead9c | raw_le 64940314 | b #0x3cff2c
+  ew vaddr 0x002f0e54 | file_off 0x002f0e54 | raw_le 367c0314 | b #0x3cff2c
+  ew vaddr 0x002f2c3c | file_off 0x002f2c3c | raw_le bc740394 | bl #0x3cff2c
+  ew vaddr 0x002f4514 | file_off 0x002f4514 | raw_le 866e0394 | bl #0x3cff2c
+  ew vaddr 0x003d0ff8 | file_off 0x003d0ff8 | raw_le cdfbff97 | bl #0x3cff2c
+  ew vaddr 0x003d242c | file_off 0x003d242c | raw_le c0f6ff17 | b #0x3cff2c
+  ew vaddr 0x003d8240 | file_off 0x003d8240 | raw_le 3bdfff97 | bl #0x3cff2c
+  ew vaddr 0x003d847c | file_off 0x003d847c | raw_le acdeff97 | bl #0x3cff2c
+  ew vaddr 0x00a08608 | file_off 0x00938608 | raw_le 491ee797 | bl #0x3cff2c
+  ew vaddr 0x00a08614 | file_off 0x00938614 | raw_le 461ee797 | bl #0x3cff2c
+  ew vaddr 0x0176c3d4 | file_off 0x0168c3d4 | raw_le d68eb197 | bl #0x3cff2c
+  ew vaddr 0x06100280 | file_off 0x01c38280 | raw_le 2b3f8b96 | bl #0x3cff2c
+  ew vaddr 0x06200570 | file_off 0x01c44570 | raw_le 6f3e8796 | bl #0x3cff2c
+  ew vaddr 0x063001d8 | file_off 0x01c541d8 | raw_le 553f8396 | bl #0x3cff2c
+  ew vaddr 0x06300558 | file_off 0x01c54558 | raw_le 753e8396 | bl #0x3cff2c
+
+--- N6.3-XREF-6: ew ecSprite::RenderEx (0x003d002c) | scanned_exec_segments=187 | code_xrefs=38 | ptr_table_xrefs=0 ---
+  ew vaddr 0x001e45a4 | file_off 0x001e45a4 | raw_le a2ae0794 | bl #0x3d002c
+  ew vaddr 0x001e45e4 | file_off 0x001e45e4 | raw_le 92ae0794 | bl #0x3d002c
+  ew vaddr 0x001e461c | file_off 0x001e461c | raw_le 84ae0794 | bl #0x3d002c
+  ew vaddr 0x001e465c | file_off 0x001e465c | raw_le 74ae0794 | bl #0x3d002c
+  ew vaddr 0x001e469c | file_off 0x001e469c | raw_le 64ae0794 | bl #0x3d002c
+  ew vaddr 0x001e46cc | file_off 0x001e46cc | raw_le 58ae0794 | bl #0x3d002c
+  ew vaddr 0x0020b9d0 | file_off 0x0020b9d0 | raw_le 97110794 | bl #0x3d002c
+  ew vaddr 0x00246218 | file_off 0x00246218 | raw_le 85270694 | bl #0x3d002c
+  ew vaddr 0x00246390 | file_off 0x00246390 | raw_le 27270614 | b #0x3d002c
+  ew vaddr 0x00246480 | file_off 0x00246480 | raw_le eb260614 | b #0x3d002c
+  ew vaddr 0x002465d4 | file_off 0x002465d4 | raw_le 96260694 | bl #0x3d002c
+  ew vaddr 0x00246600 | file_off 0x00246600 | raw_le 8b260694 | bl #0x3d002c
+  ew vaddr 0x00246754 | file_off 0x00246754 | raw_le 36260694 | bl #0x3d002c
+  ew vaddr 0x00246780 | file_off 0x00246780 | raw_le 2b260694 | bl #0x3d002c
+  ew vaddr 0x00246acc | file_off 0x00246acc | raw_le 58250694 | bl #0x3d002c
+  ew vaddr 0x00246cd8 | file_off 0x00246cd8 | raw_le d5240614 | b #0x3d002c
+  ew vaddr 0x00247308 | file_off 0x00247308 | raw_le 49230694 | bl #0x3d002c
+  ew vaddr 0x002db818 | file_off 0x002db818 | raw_le 05d20394 | bl #0x3d002c
+  ew vaddr 0x002de29c | file_off 0x002de29c | raw_le 64c70394 | bl #0x3d002c
+  ew vaddr 0x002de318 | file_off 0x002de318 | raw_le 45c70394 | bl #0x3d002c
+  ew vaddr 0x002de348 | file_off 0x002de348 | raw_le 39c70394 | bl #0x3d002c
+  ew vaddr 0x002de390 | file_off 0x002de390 | raw_le 27c70394 | bl #0x3d002c
+  ew vaddr 0x002de3ec | file_off 0x002de3ec | raw_le 10c70394 | bl #0x3d002c
+  ew vaddr 0x002de438 | file_off 0x002de438 | raw_le fdc60394 | bl #0x3d002c
+  ew vaddr 0x002dee00 | file_off 0x002dee00 | raw_le 8bc40394 | bl #0x3d002c
+  ew vaddr 0x002deeb4 | file_off 0x002deeb4 | raw_le 5ec40394 | bl #0x3d002c
+  ew vaddr 0x002def40 | file_off 0x002def40 | raw_le 3bc40394 | bl #0x3d002c
+  ew vaddr 0x002def60 | file_off 0x002def60 | raw_le 33c40394 | bl #0x3d002c
+  ew vaddr 0x002defac | file_off 0x002defac | raw_le 20c40394 | bl #0x3d002c
+  ew vaddr 0x002df200 | file_off 0x002df200 | raw_le 8bc30314 | b #0x3d002c
+  ew vaddr 0x002df568 | file_off 0x002df568 | raw_le b1c20394 | bl #0x3d002c
+  ew vaddr 0x002df598 | file_off 0x002df598 | raw_le a5c20394 | bl #0x3d002c
+  ew vaddr 0x002f2edc | file_off 0x002f2edc | raw_le 54740394 | bl #0x3d002c
+  ew vaddr 0x003d0688 | file_off 0x003d0688 | raw_le 69feff97 | bl #0x3d002c
+  ew vaddr 0x003d0da4 | file_off 0x003d0da4 | raw_le a2fcff97 | bl #0x3d002c
+  ew vaddr 0x003d29a0 | file_off 0x003d29a0 | raw_le a3f5ff97 | bl #0x3d002c
+  ew vaddr 0x003d8a0c | file_off 0x003d8a0c | raw_le 88ddff97 | bl #0x3d002c
+  ew vaddr 0x003d8c5c | file_off 0x003d8c5c | raw_le f4dcff97 | bl #0x3d002c
+
+=== N3.1-ALT-1: SwapArea mode 0/1 requires occupied friendly target [dest+0x128]!=0 (cannot push into empty tile) ===
+  ew vaddr 0x01ddf144 | file_off 0x01883144 | raw_le c0000034 | cbz w0, #0x1ddf15c
+  ew vaddr 0x01ddf148 | file_off 0x01883148 | raw_le b6835ff8 | ldur x22, [x29, #-8]
+  ew vaddr 0x01ddf14c | file_off 0x0188314c | raw_le f50b40f9 | ldr x21, [sp, #0x10]
+  ew vaddr 0x01ddf150 | file_off 0x01883150 | raw_le df0215eb | cmp x22, x21
+  ew vaddr 0x01ddf154 | file_off 0x01883154 | raw_le 41010054 | b.ne #0x1ddf17c
+  ew vaddr 0x01ddf158 | file_off 0x01883158 | raw_le e0031f2a | mov w0, wzr
+  ew vaddr 0x01ddf15c | file_off 0x0188315c | raw_le f44f47a9 | ldp x20, x19, [sp, #0x70]
+  ew vaddr 0x01ddf160 | file_off 0x01883160 | raw_le f65746a9 | ldp x22, x21, [sp, #0x60]
+  ew vaddr 0x01ddf164 | file_off 0x01883164 | raw_le f85f45a9 | ldp x24, x23, [sp, #0x50]
+  ew vaddr 0x01ddf168 | file_off 0x01883168 | raw_le fa6744a9 | ldp x26, x25, [sp, #0x40]
+  ew vaddr 0x01ddf16c | file_off 0x0188316c | raw_le fc6f43a9 | ldp x28, x27, [sp, #0x30]
+  ew vaddr 0x01ddf170 | file_off 0x01883170 | raw_le fd7b42a9 | ldp x29, x30, [sp, #0x20]
+
+=== N3.1-ALT-2: SwapArea mode 2/3 requires 2-step collinear neighbor (rejects 1-hex adjacent knockback) ===
+  ew vaddr 0x0817c16c | file_off 0x021f416c | raw_le c81240f9 | ldr x8, [x22, #0x20]
+  ew vaddr 0x0817c170 | file_off 0x021f4170 | raw_le f90316aa | mov x25, x22
+  ew vaddr 0x0817c174 | file_off 0x021f4174 | raw_le 08dd40f2 | ands x8, x8, #0xffffffffffffff
+  ew vaddr 0x0817c178 | file_off 0x021f4178 | raw_le 00010054 | b.eq #0x817c198
+  ew vaddr 0x0817c17c | file_off 0x021f417c | raw_le 161140f9 | ldr x22, [x8, #0x20]
+  ew vaddr 0x0817c180 | file_off 0x021f4180 | raw_le c8de4092 | and x8, x22, #0xffffffffffffff
+  ew vaddr 0x0817c184 | file_off 0x021f4184 | raw_le 1f0113eb | cmp x8, x19
+  ew vaddr 0x0817c188 | file_off 0x021f4188 | raw_le 81000054 | b.ne #0x817c198
+  ew vaddr 0x0817c18c | file_off 0x021f418c | raw_le e8031f2a | mov w8, wzr
+  ew vaddr 0x0817c190 | file_off 0x021f4190 | raw_le 69008052 | mov w9, #3
+  ew vaddr 0x0817c194 | file_off 0x021f4194 | raw_le 30000014 | b #0x817c254
+  ew vaddr 0x0817c198 | file_off 0x021f4198 | raw_le 281740f9 | ldr x8, [x25, #0x28]
+  ew vaddr 0x0817c19c | file_off 0x021f419c | raw_le 08dd40f2 | ands x8, x8, #0xffffffffffffff
+  ew vaddr 0x0817c1a0 | file_off 0x021f41a0 | raw_le 00010054 | b.eq #0x817c1c0
+  ew vaddr 0x0817c1a4 | file_off 0x021f41a4 | raw_le 161540f9 | ldr x22, [x8, #0x28]
+  ew vaddr 0x0817c1a8 | file_off 0x021f41a8 | raw_le c8de4092 | and x8, x22, #0xffffffffffffff
+  ew vaddr 0x0817c1ac | file_off 0x021f41ac | raw_le 1f0113eb | cmp x8, x19
+  ew vaddr 0x0817c1b0 | file_off 0x021f41b0 | raw_le 81000054 | b.ne #0x817c1c0
+  ew vaddr 0x0817c1b4 | file_off 0x021f41b4 | raw_le 28008052 | mov w8, #1
+  ew vaddr 0x0817c1b8 | file_off 0x021f41b8 | raw_le 69008052 | mov w9, #3
+  ew vaddr 0x0817c1bc | file_off 0x021f41bc | raw_le 26000014 | b #0x817c254
+  ew vaddr 0x0817c1c0 | file_off 0x021f41c0 | raw_le 281b40f9 | ldr x8, [x25, #0x30]
+  ew vaddr 0x0817c1c4 | file_off 0x021f41c4 | raw_le 08dd40f2 | ands x8, x8, #0xffffffffffffff
+
+=== N3.1-ALT-3: ChargeArmyGeneral magic 0x57553231 ('WU21') spawns new whitelist reinforcement via 0x1f1114 instead of moving existing army ===
+  ew vaddr 0x05680150 | file_off 0x01b6c150 | raw_le 2800a072 | movk w8, #1, lsl #16
+  ew vaddr 0x05680154 | file_off 0x01b6c154 | raw_le 7f02086b | cmp w19, w8
+  ew vaddr 0x05680158 | file_off 0x01b6c158 | raw_le ec010054 | b.gt #0x5680194
+  ew vaddr 0x0568015c | file_off 0x01b6c15c | raw_le 93010034 | cbz w19, #0x568018c
+  ew vaddr 0x05680160 | file_off 0x01b6c160 | raw_le 7fb20671 | cmp w19, #0x1ac
+  ew vaddr 0x05680164 | file_off 0x01b6c164 | raw_le 80020054 | b.eq #0x56801b4
+  ew vaddr 0x05680168 | file_off 0x01b6c168 | raw_le 88318452 | mov w8, #0x218c
+  ew vaddr 0x0568016c | file_off 0x01b6c16c | raw_le 10000014 | b #0x56801ac
+  ew vaddr 0x05680170 | file_off 0x01b6c170 | raw_le 084c40b9 | ldr w8, [x0, #0x4c]
+  ew vaddr 0x05680174 | file_off 0x01b6c174 | raw_le 1f010071 | cmp w8, #0
+  ew vaddr 0x05680178 | file_off 0x01b6c178 | raw_le 8cf6ff54 | b.gt #0x5680048
+  ew vaddr 0x0568017c | file_off 0x01b6c17c | raw_le 61008052 | mov w1, #3
+  ew vaddr 0x05680180 | file_off 0x01b6c180 | raw_le f30300aa | mov x19, x0
+  ew vaddr 0x05680184 | file_off 0x01b6c184 | raw_le 04e1ad96 | bl #0x1f8594
+  ew vaddr 0x05680188 | file_off 0x01b6c188 | raw_le 7f920239 | strb wzr, [x19, #0xa4]
+
+=== N3.1-ALT-4: gb Lua_WritePointerOperation exports max 32-bit writes (0x102a84) without country territory list (0x1f1bfc) or sprite/map refresh ===
+  gb vaddr 0x00102a84 | file_off 0x00102a84 | raw_le fd7bbea9 | stp x29, x30, [sp, #-0x20]!
+  gb vaddr 0x00102a88 | file_off 0x00102a88 | raw_le f30b00f9 | str x19, [sp, #0x10]
+  gb vaddr 0x00102a8c | file_off 0x00102a8c | raw_le fd030091 | mov x29, sp
+  gb vaddr 0x00102a90 | file_off 0x00102a90 | raw_le f30301aa | mov x19, x1
+  gb vaddr 0x00102a94 | file_off 0x00102a94 | raw_le df1b0094 | bl #0x109a10
+  gb vaddr 0x00102a98 | file_off 0x00102a98 | raw_le e00313aa | mov x0, x19
+  gb vaddr 0x00102a9c | file_off 0x00102a9c | raw_le f30b40f9 | ldr x19, [sp, #0x10]
+  gb vaddr 0x00102aa0 | file_off 0x00102aa0 | raw_le fd7bc2a8 | ldp x29, x30, [sp], #0x20
+  gb vaddr 0x00102aa4 | file_off 0x00102aa4 | raw_le c0035fd6 | ret
+  gb vaddr 0x00102aa8 | file_off 0x00102aa8 | raw_le 1f2003d5 | nop
+  gb vaddr 0x00102aac | file_off 0x00102aac | raw_le 41000010 | adr x1, #0x102ab4
+
+=== N3.2-ALT-1: Stock CCountry::TurnEnd loop 0x20479c..0x2047b8 is bypassed by unconditional b #0x1e9d280 at 0x204798 ===
+  ew vaddr 0x00204794 | file_off 0x00204794 | raw_le 68da00b9 | str w8, [x19, #0xd8]
+  ew vaddr 0x00204798 | file_off 0x00204798 | raw_le ba627214 | b #0x1e9d280
+  ew vaddr 0x0020479c | file_off 0x0020479c | raw_le 75420191 | add x21, x19, #0x50
+  ew vaddr 0x002047a0 | file_off 0x002047a0 | raw_le bf0214eb | cmp x21, x20
+  ew vaddr 0x002047a4 | file_off 0x002047a4 | raw_le c0000054 | b.eq #0x2047bc
+  ew vaddr 0x002047a8 | file_off 0x002047a8 | raw_le 800a40f9 | ldr x0, [x20, #0x10]
+  ew vaddr 0x002047ac | file_off 0x002047ac | raw_le 43beff97 | bl #0x1f40b8
+  ew vaddr 0x002047b0 | file_off 0x002047b0 | raw_le 940640f9 | ldr x20, [x20, #8]
+  ew vaddr 0x002047b4 | file_off 0x002047b4 | raw_le bf0214eb | cmp x21, x20
+  ew vaddr 0x002047b8 | file_off 0x002047b8 | raw_le 81ffff54 | b.ne #0x2047a8
+  ew vaddr 0x002047bc | file_off 0x002047bc | raw_le 7f4200b9 | str wzr, [x19, #0x40]
+
+=== N3.2-ALT-2: ArriveArmy (0x1f1708 -> 0x2047c98) intentionally skips 0x1f1bfc on allied city territory in conquest mode ===
+  ew vaddr 0x001f1728 | file_off 0x001f1728 | raw_le 42b7ff97 | bl #0x1df430
+  ew vaddr 0x001f172c | file_off 0x001f172c | raw_le 60ea40f9 | ldr x0, [x19, #0x1d0]
+  ew vaddr 0x001f1730 | file_off 0x001f1730 | raw_le eb2bff97 | bl #0x1bc6dc
+  ew vaddr 0x001f1734 | file_off 0x001f1734 | raw_le 769240f9 | ldr x22, [x19, #0x120]
+  ew vaddr 0x001f1738 | file_off 0x001f1738 | raw_le a81640f9 | ldr x8, [x21, #0x28]
+  ew vaddr 0x001f173c | file_off 0x001f173c | raw_le 1f0116eb | cmp x8, x22
+  ew vaddr 0x001f1740 | file_off 0x001f1740 | raw_le 00010054 | b.eq #0x1f1760
+  ew vaddr 0x001f1744 | file_off 0x001f1744 | raw_le 60ea40f9 | ldr x0, [x19, #0x1d0]
+
+=== N3.2-ALT-3: 0x1e9d108 filters solely by [area+0x120]==country without checking [army+0x28], skipping own unit on foreign tile ===
+  ew vaddr 0x01e9d198 | file_off 0x0191d198 | raw_le c8de4092 | and x8, x22, #0xffffffffffffff
+  ew vaddr 0x01e9d19c | file_off 0x0191d19c | raw_le 089140f9 | ldr x8, [x8, #0x120]
+  ew vaddr 0x01e9d1a0 | file_off 0x0191d1a0 | raw_le 08dd4092 | and x8, x8, #0xffffffffffffff
+  ew vaddr 0x01e9d1a4 | file_off 0x0191d1a4 | raw_le 1f0117eb | cmp x8, x23
+  ew vaddr 0x01e9d1a8 | file_off 0x0191d1a8 | raw_le c1030054 | b.ne #0x1e9d220
+  ew vaddr 0x01e9d1ac | file_off 0x0191d1ac | raw_le 73030034 | cbz w19, #0x1e9d218
+  ew vaddr 0x01e9d1b0 | file_off 0x0191d1b0 | raw_le e00316aa | mov x0, x22
+  ew vaddr 0x01e9d1b4 | file_off 0x0191d1b4 | raw_le f04d8d97 | bl #0x1f0974
+  ew vaddr 0x01e9d1b8 | file_off 0x0191d1b8 | raw_le 1f100071 | cmp w0, #4
+  ew vaddr 0x01e9d1bc | file_off 0x0191d1bc | raw_le 81020054 | b.ne #0x1e9d20c
+  ew vaddr 0x01e9d1c0 | file_off 0x0191d1c0 | raw_le e00316aa | mov x0, x22
+
+=== N11.2-ALT-1: CSoundSystem::PlayMusic (0x242d10..0x242d34) early-exits when m_currentMusicPath already equals 'audio/begin.mp3' ===
+  ew vaddr 0x00242d10 | file_off 0x00242d10 | raw_le 06000014 | b #0x242d28
+  ew vaddr 0x00242d14 | file_off 0x00242d14 | raw_le f8030032 | mov w24, #1
+  ew vaddr 0x00242d18 | file_off 0x00242d18 | raw_le 97f90736 | tbz w23, #0, #0x242c48
+  ew vaddr 0x00242d1c | file_off 0x00242d1c | raw_le 03000014 | b #0x242d28
+  ew vaddr 0x00242d20 | file_off 0x00242d20 | raw_le f8031f2a | mov w24, wzr
+  ew vaddr 0x00242d24 | file_off 0x00242d24 | raw_le 37f90736 | tbz w23, #0, #0x242c48
+  ew vaddr 0x00242d28 | file_off 0x00242d28 | raw_le e00b40f9 | ldr x0, [sp, #0x10]
+  ew vaddr 0x00242d2c | file_off 0x00242d2c | raw_le 895cfc97 | bl #0x159f50
+  ew vaddr 0x00242d30 | file_off 0x00242d30 | raw_le f8f80736 | tbz w24, #0, #0x242c4c
+  ew vaddr 0x00242d34 | file_off 0x00242d34 | raw_le 281740f9 | ldr x8, [x25, #0x28]
+
+=== N11.2-ALT-2: CGOverlay (0x17a0a54..0x17a0a68 & 0x17a0b5c..0x17a0b70) overwrites glClearColor alpha to 1.0f while BeginFrame (0x16e070) never resets it ===
+  ew vaddr 0x017a0a54 | file_off 0x016c0a54 | raw_le 00e4002f | movi d0, #0000000000000000
+  ew vaddr 0x017a0a58 | file_off 0x016c0a58 | raw_le 01e4002f | movi d1, #0000000000000000
+  ew vaddr 0x017a0a5c | file_off 0x016c0a5c | raw_le 02e4002f | movi d2, #0000000000000000
+  ew vaddr 0x017a0a60 | file_off 0x016c0a60 | raw_le 03102e1e | fmov s3, #1.00000000
+  ew vaddr 0x017a0a64 | file_off 0x016c0a64 | raw_le 67fea697 | bl #0x160400
+  ew vaddr 0x017a0a68 | file_off 0x016c0a68 | raw_le 00208852 | mov w0, #0x4100
+
+=== N11.2-ALT-2b: CRenderSystem::BeginFrame (0x16e070..0x16e094) calls glClear(0x4000) without glClearColor(0,0,0,0) ===
+  ew vaddr 0x0016e070 | file_off 0x0016e070 | raw_le fd7bbfa9 | stp x29, x30, [sp, #-0x10]!
+  ew vaddr 0x0016e074 | file_off 0x0016e074 | raw_le fd030091 | mov x29, sp
+  ew vaddr 0x0016e078 | file_off 0x0016e078 | raw_le d0140094 | bl #0x1733b8
+  ew vaddr 0x0016e07c | file_off 0x0016e07c | raw_le e0031232 | mov w0, #0x4000
+  ew vaddr 0x0016e080 | file_off 0x0016e080 | raw_le fd7bc1a8 | ldp x29, x30, [sp], #0x10
+  ew vaddr 0x0016e084 | file_off 0x0016e084 | raw_le 37a2ff17 | b #0x156960
+  ew vaddr 0x0016e088 | file_off 0x0016e088 | raw_le d1140014 | b #0x1733cc
+  ew vaddr 0x0016e08c | file_off 0x0016e08c | raw_le f657bda9 | stp x22, x21, [sp, #-0x30]!
+  ew vaddr 0x0016e090 | file_off 0x0016e090 | raw_le f44f01a9 | stp x20, x19, [sp, #0x10]
+
+=== N11.2-ALT-3: CRenderSystem::SetBlendMode (0x16e308..0x16e320) uses non-separate glBlendFunc(0x302, 0x303), squaring framebuffer alpha ===
+  ew vaddr 0x0016e308 | file_off 0x0016e308 | raw_le e1030032 | mov w1, #1
+  ew vaddr 0x0016e30c | file_off 0x0016e30c | raw_le c5b2ff17 | b #0x15ae20
+  ew vaddr 0x0016e310 | file_off 0x0016e310 | raw_le c0035fd6 | ret
+  ew vaddr 0x0016e314 | file_off 0x0016e314 | raw_le 40608052 | mov w0, #0x302
+  ew vaddr 0x0016e318 | file_off 0x0016e318 | raw_le 61608052 | mov w1, #0x303
+  ew vaddr 0x0016e31c | file_off 0x0016e31c | raw_le c1b2ff17 | b #0x15ae20
+  ew vaddr 0x0016e320 | file_off 0x0016e320 | raw_le c0608052 | mov w0, #0x306
+
+=== N7.2-ALT-1: TownVisual::LoadSettings (0x1e9dcf8..0x1e9dd04) rejects JSON array count > 128 ===
+  ew vaddr 0x01e9dcf4 | file_off 0x0191dcf4 | raw_le 2f939497 | bl #0x3c29b0
+  ew vaddr 0x01e9dcf8 | file_off 0x0191dcf8 | raw_le 08040051 | sub w8, w0, #1
+  ew vaddr 0x01e9dcfc | file_off 0x0191dcfc | raw_le 1ffd0171 | cmp w8, #0x7f
+  ew vaddr 0x01e9dd00 | file_off 0x0191dd00 | raw_le c80c0054 | b.hi #0x1e9de98
+  ew vaddr 0x01e9dd04 | file_off 0x0191dd04 | raw_le 08641a53 | lsl w8, w0, #6
+
+=== N7.2-ALT-2: TownVisual::LoadSettings (0x1e9de24..0x1e9de3c) rejects X/Y > 1024 and Render (0x1e9d4ec) hardcodes UV 1/1024 ===
+  ew vaddr 0x01e9de24 | file_off 0x0191de24 | raw_le 4901090b | add w9, w10, w9
+  ew vaddr 0x01e9de28 | file_off 0x0191de28 | raw_le 3f011071 | cmp w9, #0x400
+  ew vaddr 0x01e9de2c | file_off 0x0191de2c | raw_le e8010054 | b.hi #0x1e9de68
+  ew vaddr 0x01e9de30 | file_off 0x0191de30 | raw_le 6801080b | add w8, w11, w8
+  ew vaddr 0x01e9de34 | file_off 0x0191de34 | raw_le 1f011071 | cmp w8, #0x400
+  ew vaddr 0x01e9de38 | file_off 0x0191de38 | raw_le 8c010054 | b.gt #0x1e9de68
+
+=== N7.2-ALT-2b: TownVisual::Render (0x1e9d4e8..0x1e9d4f8) hardcodes mov w8, #0x3a800000 (1/1024.0f) ===
+  ew vaddr 0x01e9d4e8 | file_off 0x0191d4e8 | raw_le 095147bd | ldr s9, [x8, #0x750]
+  ew vaddr 0x01e9d4ec | file_off 0x0191d4ec | raw_le 0850a752 | mov w8, #0x3a800000
+  ew vaddr 0x01e9d4f0 | file_off 0x0191d4f0 | raw_le 0d102c1e | fmov s13, #0.50000000
+  ew vaddr 0x01e9d4f4 | file_off 0x0191d4f4 | raw_le 0b0d040e | dup v11.2s, w8
+
+=== N7.2-ALT-3: TownVisual::RebuildStyleGrid (0x1e9e18c..0x1e9e1a0) & outer ring (0x81c47dc..0x81c47ec) clamp any Style outside 1..5 to 1 ===
+  ew vaddr 0x01e9e18c | file_off 0x0191e18c | raw_le 081140b9 | ldr w8, [x8, #0x10]
+  ew vaddr 0x01e9e190 | file_off 0x0191e190 | raw_le 09190051 | sub w9, w8, #6
+  ew vaddr 0x01e9e194 | file_off 0x0191e194 | raw_le 3f150031 | cmn w9, #5
+  ew vaddr 0x01e9e198 | file_off 0x0191e198 | raw_le 89008052 | mov w9, #4
+  ew vaddr 0x01e9e19c | file_off 0x0191e19c | raw_le 1b259f1a | csinc w27, w8, wzr, hs
+
+=== N6.3-ALT-1: ChargeArmyGeneral 'EWFX' (0x5800034..0x5800058) accepts only integer op/anim_id without arbitrary rotation angle or selection-instant toggle ===
+  ew vaddr 0x05800034 | file_off 0x01b84034 | raw_le ff8301d1 | sub sp, sp, #0x60
+  ew vaddr 0x05800038 | file_off 0x01b84038 | raw_le fd7b01a9 | stp x29, x30, [sp, #0x10]
+  ew vaddr 0x0580003c | file_off 0x01b8403c | raw_le fa6702a9 | stp x26, x25, [sp, #0x20]
+  ew vaddr 0x05800040 | file_off 0x01b84040 | raw_le f85f03a9 | stp x24, x23, [sp, #0x30]
+  ew vaddr 0x05800044 | file_off 0x01b84044 | raw_le f65704a9 | stp x22, x21, [sp, #0x40]
+  ew vaddr 0x05800048 | file_off 0x01b84048 | raw_le f44f05a9 | stp x20, x19, [sp, #0x50]
+  ew vaddr 0x0580004c | file_off 0x01b8404c | raw_le fd430091 | add x29, sp, #0x10
+  ew vaddr 0x05800050 | file_off 0x01b84050 | raw_le 3f3c0071 | cmp w1, #0xf
+  ew vaddr 0x05800054 | file_off 0x01b84054 | raw_le 80030054 | b.eq #0x58000c4
+
+=== N6.3-ALT-2: CLayerOutline::Update (0x1e2a8c..0x1e2ab4) wipes border hash tables and rebuilds country borders from [area+0x120] ===
+  ew vaddr 0x001e2a8c | file_off 0x001e2a8c | raw_le f85fbca9 | stp x24, x23, [sp, #-0x40]!
+  ew vaddr 0x001e2a90 | file_off 0x001e2a90 | raw_le f65701a9 | stp x22, x21, [sp, #0x10]
+  ew vaddr 0x001e2a94 | file_off 0x001e2a94 | raw_le f44f02a9 | stp x20, x19, [sp, #0x20]
+  ew vaddr 0x001e2a98 | file_off 0x001e2a98 | raw_le fd7b03a9 | stp x29, x30, [sp, #0x30]
+  ew vaddr 0x001e2a9c | file_off 0x001e2a9c | raw_le fdc30091 | add x29, sp, #0x30
+  ew vaddr 0x001e2aa0 | file_off 0x001e2aa0 | raw_le 084c40f9 | ldr x8, [x0, #0x98]
+  ew vaddr 0x001e2aa4 | file_off 0x001e2aa4 | raw_le f303052a | mov w19, w5
+  ew vaddr 0x001e2aa8 | file_off 0x001e2aa8 | raw_le f403042a | mov w20, w4
+  ew vaddr 0x001e2aac | file_off 0x001e2aac | raw_le f503032a | mov w21, w3
+  ew vaddr 0x001e2ab0 | file_off 0x001e2ab0 | raw_le f60300aa | mov x22, x0
+
+=== N6.3-ALT-3: CEntityCamera::ApplyGroundMatrix (0x1b5f54..0x1b5f78) & CEntityMap::Render (0x1b968c..0x1b96a0) separate 3D ground layer from 2D UI layer ===
+  ew vaddr 0x001b5f54 | file_off 0x001b5f54 | raw_le f30f1ef8 | str x19, [sp, #-0x20]!
+  ew vaddr 0x001b5f58 | file_off 0x001b5f58 | raw_le fd7b01a9 | stp x29, x30, [sp, #0x10]
+  ew vaddr 0x001b5f5c | file_off 0x001b5f5c | raw_le fd430091 | add x29, sp, #0x10
+  ew vaddr 0x001b5f60 | file_off 0x001b5f60 | raw_le f30300aa | mov x19, x0
+  ew vaddr 0x001b5f64 | file_off 0x001b5f64 | raw_le 62defe97 | bl #0x16d8ec
+  ew vaddr 0x001b5f68 | file_off 0x001b5f68 | raw_le 080040f9 | ldr x8, [x0]
+  ew vaddr 0x001b5f6c | file_off 0x001b5f6c | raw_le fd7b41a9 | ldp x29, x30, [sp, #0x10]
+  ew vaddr 0x001b5f70 | file_off 0x001b5f70 | raw_le 61320291 | add x1, x19, #0x8c
+  ew vaddr 0x001b5f74 | file_off 0x001b5f74 | raw_le 021d40f9 | ldr x2, [x8, #0x38]

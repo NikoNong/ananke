@@ -1,0 +1,7 @@
+资源族类别,命名模式,原版枚举依据,状态,落点或回退及理由,离线渲染图
+equipment_item_gallery,EW6Bag2_<EquipId>.png (200x200),image_item_new_*.xml,已提供,"assets/image/image_ananke_sprites_hd.xml -> EW6Bag2_26201..26203, 26501..26504",reports/renders/asset_families/family_equipment_item_gallery_EW6Bag2__EquipId_png_200x.png
+equipment_item_gallery,assets/image/ew6_bag_items/<ItemKey>.png (200x200),APK(ew6_bag_items),已提供,"itm_evt_xmas_sigilla.png, itm_evt_souls_lucerna.png 及青铜锭/推罗紫/阿基米德章",reports/renders/asset_families/family_equipment_item_gallery_assets_image_ew6_bag_item.png
+equipment_item_gallery,assets/image/collections/collection_<Key>.png (768x768),APK(image/collections),已提供,居鲁士圆柱、安提基特拉机械及双节日纪念章 768x768 RGBA,reports/renders/asset_families/family_equipment_item_gallery_assets_image_collections_.png
+equipment_item_gallery,assets/image/collection/gazette_<Key>.png (1024x1536),APK(image/collection),已提供,gazette_evt_xmas_01.png 与 gazette_evt_souls_01.png,reports/renders/asset_families/family_equipment_item_gallery_assets_image_collection_g.png
+equipment_item_gallery,wonder_<Id>.png & history_b_<Id>.png,image_wonder_hd.xml+image_history_hd.xml,已提供,image_ananke_sprites_hd.xml -> wonder_30012.png 与 ananke_history_b_1..9.png,reports/renders/asset_families/family_equipment_item_gallery_wonder__Id_png_history_b_.png
+equipment_item_gallery,批次1未放量装备/道具图标,EquipmentSettings/ItemSettings,回退到 stock:assets/image/ew6_bag_items/item_6601.png,待Gemini批次1放量前绑定原版同档图标帧防空缺,不适用（非本批新供图元）

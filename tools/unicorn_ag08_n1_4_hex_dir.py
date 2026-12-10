@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""AG08 N1.4 (N2.3 Rework): Non-circular proof of Purgatory 12.9 hex direction table [area+32+dir*8].
+"""AG10 N0.4 / N0.6.2 / AG08 N1.4: Non-circular Unicorn proof of Purgatory 12.9 hex direction table
+`[area + 32 + dir*8]` (`ew 0x0179c000..0x0179c124`) across ALL maps in `config/def_map.xml` (all 27
+stock map IDs plus any newly added maps such as extended world map 92 and custom tactical maps).
 
-1. Dumps complete N0.2 4-tuple disassembly of ew 0x0179c000..0x0179c128 and caller context.
-2. Executes the real ARM64 binary instructions of ew 0x0179c000..0x0179c124 inside Unicorn on 3 real
-   Purgatory 12.9 maps (recording filename, byte count, SHA-256, width, height).
-3. Runs actual lua5.3 against tests/offline_harness/ew6_offline_env.lua (createArea + linkHexGrid)
-   for the exact same (width, height) grids and compares Unicorn's [area+32+dir*8] output cell-by-cell
-   and direction-by-direction against ew6_offline_env.lua.
+Compliance with N0.2 / N0.4 / N0.6.2:
+- Zero hooks (`hook_add`) or writes (`mem_write`) inside `ew` mapped segments;
+- Logs external `SHN_UNDEF` import stubs via `STUB|ew|...` lines;
+- Prints the full parsed `def_map.xml` map `Id` list at the top of the log and reports cell count
+  and mismatch count per map;
+- Labels simulation verdict `模拟` (never `通过`).
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import re
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from zipfile import ZipFile
 
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from unicorn import UC_PROT_ALL
 from unicorn.arm64_const import (
     UC_ARM64_REG_PC,
@@ -30,18 +33,17 @@ from unicorn.arm64_const import (
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from unicorn_ew6_helper import align_up, create_arm64_uc, format_n02_line, map_elf_into_uc, parse_elf_image
-from unseal_ew6grd1 import decrypt_ew6grd1, elf_va
-
-REAL_MAPS = [
-    "assets/stage/stage10102.btl",
-    "assets/biography/993001.btl",
-    "assets/stage/conquest6982.btl",
-]
+from unicorn_ew6_helper import (
+    align_up,
+    create_arm64_uc,
+    format_n02_line,
+    map_elf_into_uc,
+    parse_elf_image,
+)
 
 
 def query_lua_offline_env_grid(width: int, height: int) -> list[list[tuple[int, int] | None]]:
-    """Invoke actual lua5.3 + tests/offline_harness/ew6_offline_env.lua for a width x height grid."""
+    """Invoke actual `lua5.3` + `tests/offline_harness/ew6_offline_env.lua` for a `width x height` grid."""
     lua_code = f"""
 local Env = dofile("tests/offline_harness/ew6_offline_env.lua")
 local env = Env.new()
@@ -60,7 +62,6 @@ end
 env:linkHexGrid()
 for idx = 0, W * H - 1 do
     local p = xy_to_ptr[idx]
-    local a = env.areas[p]
     local parts = {{}}
     for d = 0, 5 do
         local nbp = env.mem_u64[p + 32 + d * 8] or 0
@@ -91,14 +92,15 @@ end
     return res
 
 
-def run_unicorn_179c000(ew_img, width: int, height: int) -> tuple[int, list[list[tuple[int, int] | None]]]:
-    """Execute actual ew 0x0179c000..0x0179c124 ARM64 machine code in Unicorn."""
+def run_unicorn_179c000(ew_img, width: int, height: int) -> tuple[int, list[str], list[list[tuple[int, int] | None]]]:
+    """Execute actual `ew 0x0179c000..0x0179c124` ARM64 machine code in Unicorn with 0 internal hooks."""
     mu = create_arm64_uc()
     STUB_PAGE = 0x50000000
     mu.mem_map(STUB_PAGE, 0x20000, UC_PROT_ALL)
     stub_alloc = [STUB_PAGE]
     stub_syms: dict[int, str] = {}
     map_elf_into_uc(mu, ew_img, stub_alloc, stub_syms)
+    stub_lines = [f"STUB|ew|0x{addr:08x}|{sym.split('!', 1)[-1]}" for addr, sym in sorted(stub_syms.items())] or ["STUB|NONE"]
 
     STACK_BASE = 0x70000000
     mu.mem_map(STACK_BASE, 0x20000, UC_PROT_ALL)
@@ -120,9 +122,7 @@ def run_unicorn_179c000(ew_img, width: int, height: int) -> tuple[int, list[list
     vec_end = vec_begin + n * 8
     areas_base = HEAP_BASE + areas_offset
 
-    # Populate [x19 + 0x178] = width (u32), [x19 + 0x17c] = height (u32)
     mu.mem_write(x19_addr + 0x178, struct.pack("<II", width, height))
-    # Populate [x24 + 0x28] = vec_begin (u64), [x24 + 0x30] = vec_end (u64)
     mu.mem_write(x24_addr + 0x28, struct.pack("<QQ", vec_begin, vec_end))
 
     ptr_to_xy: dict[int, tuple[int, int]] = {}
@@ -140,22 +140,12 @@ def run_unicorn_179c000(ew_img, width: int, height: int) -> tuple[int, list[list
 
     start_va = ew_img.base + 0x0179C000
     stop_ok = ew_img.base + 0x0179C124
-    stop_fail = ew_img.base + 0x0179C128
-
-    # Stop immediately upon reaching either branch exit 0x0179c124 or 0x0179c128
-    from unicorn import UC_HOOK_CODE
-
-    def stop_on_exit(uc, address, size, user_data):
-        if address in (stop_ok, stop_fail):
-            uc.emu_stop()
-
-    mu.hook_add(UC_HOOK_CODE, stop_on_exit, begin=stop_ok, end=stop_fail)
-    mu.emu_start(start_va, ew_img.base + 0x0179C12C)
+    # Unicorn natively stops when PC == `until` (`stop_ok`), requiring zero UC_HOOK_CODE on `ew`!
+    mu.emu_start(start_va, stop_ok, count=50_000_000)
     end_pc = mu.reg_read(UC_ARM64_REG_PC) - ew_img.base
     if end_pc != 0x0179C124:
-        raise RuntimeError(f"Unicorn 0x0179c000 exited via fallback PC 0x{end_pc:08x}")
+        raise RuntimeError(f"Unicorn 0x0179c000 exited via unexpected PC 0x{end_pc:08x}")
 
-    # Read back [area + 0x20 .. + 0x48] written by Unicorn
     areas_dump = mu.mem_read(areas_base, n * AREA_STRIDE)
     out_grid: list[list[tuple[int, int] | None]] = []
     for idx in range(n):
@@ -170,12 +160,55 @@ def run_unicorn_179c000(ew_img, width: int, height: int) -> tuple[int, list[list
                     raise RuntimeError(f"Unicorn wrote unknown neighbor pointer 0x{p:x}")
                 row_nbs.append(ptr_to_xy[p])
         out_grid.append(row_nbs)
-    return end_pc, out_grid
+    return end_pc, stub_lines, out_grid
+
+
+def parse_def_map_entries(def_map_xml: Path) -> list[dict]:
+    txt = def_map_xml.read_text(encoding="utf-8", errors="replace")
+    # Strip XML comments and parse <map .../> attributes cleanly
+    txt_clean = re.sub(r"<!--.*?-->", "", txt, flags=re.S)
+    root = ET.fromstring(txt_clean)
+    entries = []
+    for elem in root.findall("map"):
+        entries.append(
+            {
+                "id": int(elem.attrib["id"]),
+                "name": elem.attrib.get("name", ""),
+                "file": elem.attrib.get("file", ""),
+                "px_w": int(elem.attrib.get("w", "0")),
+                "px_h": int(elem.attrib.get("h", "0")),
+            }
+        )
+    return entries
+
+
+def resolve_world_bin(fname: str, search_roots: list[Path]) -> Path | None:
+    if not fname:
+        return None
+    for sr in search_roots:
+        for rel in (fname, f"stage/{fname}", f"map/{fname}"):
+            cand = sr / rel
+            if cand.is_file():
+                return cand
+    return None
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--assets-dir",
+        type=Path,
+        default=None,
+        help="Optional merged ANANKE assets directory (containing updated config/def_map.xml and new worldN.bin files)",
+    )
+    args = ap.parse_args()
+
+    stock_assets = ROOT / "build/stock_129_unsealed/assets"
+    merged_default = ROOT / "build/ag10_new_assets/assets"
+    active_assets = args.assets_dir or (merged_default if (merged_default / "config/def_map.xml").is_file() else stock_assets)
+    search_roots = [active_assets] if active_assets == stock_assets else [active_assets, stock_assets]
+
     so_path = ROOT / "vendor/engine_baseline_12.9/so/libeuropean-war-6w.so"
-    apk_path = ROOT / "vendor/stock/ttzl12.9_stock.apk"
     raw_so = so_path.read_bytes()
     so_md5 = hashlib.md5(raw_so).hexdigest()
     ew = parse_elf_image("libeuropean-war-6w.so", raw_so, 0x10000000)
@@ -185,131 +218,97 @@ def main() -> None:
     ev_dir.mkdir(parents=True, exist_ok=True)
     off_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. N0.2 disassembly file
     dis_lines = [
-        "=== AG08 N1.4: libeuropean-war-6w.so 0x0179c000 HEX ADJACENCY BUILDER DISASSEMBLY (N0.2 FORMAT) ===",
+        "=== AG08 N1.4: libeuropean-war-6w.so 0x0179c000 HEX ADJACENCY BUILDER DISASSEMBLY (N0.3 FORMAT) ===",
         f"Binary: so/libeuropean-war-6w.so (md5={so_md5})",
-        f"Segment for 0x0179c000: {ew.segment_desc_for_vaddr(0x0179c000)}",
-        f"Segment for caller 0x0024a8a4: {ew.segment_desc_for_vaddr(0x0024a8a4)}",
         "",
         "--- Caller Entry at 0x0024a894..0x0024a8bc ---",
     ]
     for va in range(0x0024A894, 0x0024A8C0, 4):
-        dis_lines.append(format_n02_line(ew, va))
+        dis_lines.append("ew " + format_n02_line(ew, va))
     dis_lines.append("")
     dis_lines.append("--- Complete Adjacency Builder 0x0179c000..0x0179c128 ---")
     for va in range(0x0179C000, 0x0179C12C, 4):
-        dis_lines.append(format_n02_line(ew, va))
+        dis_lines.append("ew " + format_n02_line(ew, va))
     (ev_dir / "N1_4_179c000_disasm.txt").write_text("\n".join(dis_lines) + "\n", encoding="utf-8")
 
-    # 2. Run Unicorn vs Lua offline harness across 3 real 12.9 maps
-    apk_sha256 = hashlib.sha256(apk_path.read_bytes()).hexdigest()
-    log_lines = [
-        "=== AG08 N1.4: UNICORN EXECUTION OF ew 0x0179c000 vs ew6_offline_env.lua DIRECTION TABLE ===",
-        f"Engine Binary  : so/libeuropean-war-6w.so (md5={so_md5})",
-        f"Stock APK      : ttzl12.9_stock.apk (sha256={apk_sha256})",
-        "Emulated Range : vaddr 0x0179c000 -> exit vaddr 0x0179c124",
-        "Lua Target     : tests/offline_harness/ew6_offline_env.lua (HEX_DIRS + linkHexGrid via lua5.3)",
-        "",
-    ]
+    def_map_path = active_assets / "config/def_map.xml"
+    map_entries = parse_def_map_entries(def_map_path)
+    parsed_ids = [m["id"] for m in map_entries]
+
+    lua_cache: dict[tuple[int, int], list[list[tuple[int, int] | None]]] = {}
+    stub_lines_logged = False
+    stub_header: list[str] = []
+    map_rows_log: list[str] = []
 
     total_cells_all = 0
     total_dirs_all = 0
     total_mismatches_all = 0
-    map_summaries = []
 
-    with ZipFile(apk_path, "r") as zf:
-        guard = zf.read("lib/arm64-v8a/libew6guard.so")
-        chacha_key = elf_va(guard, 0x12A0, 16) + elf_va(guard, 0x1310, 16)
-        stock_pub = Ed25519PublicKey.from_public_bytes(elf_va(guard, 0x13B0, 32))
-        names_set = set(zf.namelist())
-
-        def read_plain_and_raw_sha(entry: str) -> tuple[bytes, str, str]:
-            raw = zf.read(entry)
-            raw_sha = hashlib.sha256(raw).hexdigest()
-            plain = (
-                decrypt_ew6grd1(raw, entry[len("assets/") :], chacha_key, stock_pub)
-                if raw.startswith(b"EW6GRD1\x00")
-                else raw
-            )
-            plain_sha = hashlib.sha256(plain).hexdigest()
-            return plain, raw_sha, plain_sha
-
-        for btl_entry in REAL_MAPS:
-            btl_plain, btl_raw_sha, btl_plain_sha = read_plain_and_raw_sha(btl_entry)
-            ver, world_id, crop_x, crop_y, crop_w, crop_h = struct.unpack_from("<6I", btl_plain, 0)
-            w_entry = f"assets/world{world_id}.bin"
-            if w_entry not in names_set:
-                w_entry = f"assets/stage/world{world_id}.bin"
-            w_plain, w_raw_sha, w_plain_sha = read_plain_and_raw_sha(w_entry)
-            magic, w_ver, width, height = struct.unpack_from("<4s3I", w_plain, 0)
+    for m in map_entries:
+        mid = m["id"]
+        wfile = m["file"]
+        wpath = resolve_world_bin(wfile, search_roots)
+        if wpath is not None:
+            wbytes = wpath.read_bytes()
+            wsha = hashlib.sha256(wbytes).hexdigest()
+            magic, _wver, width, height = struct.unpack_from("<4s3I", wbytes, 0)
             if magic != b"YSAE":
-                raise RuntimeError(f"Unexpected world magic {magic!r}")
+                raise RuntimeError(f"Unexpected world magic {magic!r} in {wpath}")
+            src_desc = f"{wfile} (sha256={wsha})"
+        else:
+            # stock map id=43 (`manila_opening_43`) has no world43.bin in stock ttzl12.9.apk;
+            # derive grid (W, H) from def_map.xml pixel formula w=54*W+18, h=64*H-32
+            width = max(1, (m["px_w"] - 18) // 54)
+            height = max(1, (m["px_h"] + 32) // 64)
+            src_desc = f"{wfile} (absent in stock APK; derived from def_map.xml w={m['px_w']},h={m['px_h']})"
 
-            end_pc, uc_grid = run_unicorn_179c000(ew, width, height)
-            lua_grid = query_lua_offline_env_grid(width, height)
+        end_pc, st_lines, uc_grid = run_unicorn_179c000(ew, width, height)
+        if not stub_lines_logged:
+            stub_header = st_lines
+            stub_lines_logged = True
 
-            cell_mismatches = 0
-            dir_mismatches = 0
-            for idx in range(width * height):
-                if uc_grid[idx] != lua_grid[idx]:
-                    cell_mismatches += 1
-                    for d in range(6):
-                        if uc_grid[idx][d] != lua_grid[idx][d]:
-                            dir_mismatches += 1
+        if (width, height) not in lua_cache:
+            lua_cache[(width, height)] = query_lua_offline_env_grid(width, height)
+        lua_grid = lua_cache[(width, height)]
 
-            total_cells_all += width * height
-            total_dirs_all += width * height * 6
-            total_mismatches_all += cell_mismatches
-            map_summaries.append(
-                {
-                    "btl": btl_entry,
-                    "btl_raw_sha256": btl_raw_sha,
-                    "btl_unsealed_sha256": btl_plain_sha,
-                    "world": w_entry,
-                    "world_raw_sha256": w_raw_sha,
-                    "world_unsealed_sha256": w_plain_sha,
-                    "width": width,
-                    "height": height,
-                    "cells": width * height,
-                    "end_pc": f"0x{end_pc:08x}",
-                    "cell_mismatches": cell_mismatches,
-                    "dir_mismatches": dir_mismatches,
-                }
-            )
+        cell_mismatches = 0
+        dir_mismatches = 0
+        for idx in range(width * height):
+            if uc_grid[idx] != lua_grid[idx]:
+                cell_mismatches += 1
+                for d in range(6):
+                    if uc_grid[idx][d] != lua_grid[idx][d]:
+                        dir_mismatches += 1
 
-            log_lines.extend(
-                [
-                    f"[Map] {btl_entry}",
-                    f"  btl_apk_entry_sha256      : {btl_raw_sha}",
-                    f"  btl_unsealed_sha256       : {btl_plain_sha}",
-                    f"  world_bin_entry           : {w_entry}",
-                    f"  world_apk_entry_sha256    : {w_raw_sha}",
-                    f"  world_unsealed_sha256     : {w_plain_sha}",
-                    f"  dimensions (width*height) : {width} * {height} = {width * height} cells (crop={crop_w}*{crop_h})",
-                    f"  unicorn_exit_vaddr        : 0x{end_pc:08x} (expected 0x0179c124)",
-                    f"  compared_cells            : {width * height}",
-                    f"  compared_direction_slots  : {width * height * 6}",
-                    f"  inconsistent_cells        : {cell_mismatches}",
-                    f"  inconsistent_dir_slots    : {dir_mismatches}",
-                    "  sample_even_col (2,2)     : " + json.dumps(uc_grid[2 * width + 2]),
-                    "  sample_odd_col  (3,2)     : " + json.dumps(uc_grid[2 * width + 3]),
-                    "",
-                ]
-            )
+        total_cells_all += width * height
+        total_dirs_all += width * height * 6
+        total_mismatches_all += cell_mismatches
+        map_rows_log.append(
+            f"[Map Id={mid:<4d}] name={m['name']:<20s} source={src_desc} | grid={width}x{height} "
+            f"| cells={width * height:<6d} | dir_slots={width * height * 6:<6d} "
+            f"| exit=0x{end_pc:08x} | inconsistent_cells={cell_mismatches} | inconsistent_dirs={dir_mismatches} | 结论=模拟"
+        )
 
-    log_lines.extend(
-        [
-            "=== SUMMARY ===",
-            f"MapsVerified           : {len(map_summaries)}",
-            f"TotalComparedCells     : {total_cells_all}",
-            f"TotalComparedDirSlots  : {total_dirs_all}",
-            f"TotalInconsistentCells : {total_mismatches_all}",
-            f"Verdict                : {'通过' if total_mismatches_all == 0 else '不通过'}",
-        ]
-    )
+    log_lines = [
+        "=== AG10 N0.6.2 / AG08 N1.4: UNICORN EXECUTION OF ew 0x0179c000 vs ew6_offline_env.lua ACROSS ALL def_map.xml MAPS (结论: 模拟) ===",
+        f"Parsed def_map.xml ({len(parsed_ids)} maps): {parsed_ids}",
+        f"Engine Binary  : so/libeuropean-war-6w.so (md5={so_md5})",
+        f"def_map_source : {def_map_path.relative_to(ROOT) if def_map_path.is_relative_to(ROOT) else def_map_path}",
+        "Emulated Range : vaddr 0x0179c000 -> exit vaddr 0x0179c124 (0 internal hooks, 0 writes to ew)",
+        *stub_header,
+        "",
+        *map_rows_log,
+        "",
+        "=== SUMMARY ===",
+        f"MapsVerified           : {len(map_entries)} (IDs={parsed_ids})",
+        f"TotalComparedCells     : {total_cells_all}",
+        f"TotalComparedDirSlots  : {total_dirs_all}",
+        f"TotalInconsistentCells : {total_mismatches_all}",
+        f"Verdict                : {'模拟' if total_mismatches_all == 0 else '失败'}",
+    ]
     (off_dir / "AG08_N1_4_unicorn_hex_dir.log").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
-    print("\n".join(log_lines))
+    print(f"[OK] Verified {len(map_entries)} maps ({total_cells_all} cells, {total_mismatches_all} mismatches) -> reports/offline/AG08_N1_4_unicorn_hex_dir.log")
     if total_mismatches_all != 0:
         raise SystemExit(1)
 

@@ -346,17 +346,17 @@ libeuropean-war-6w.so md5=4e44472909398fe43dc3e78858adcd5a
   0x00278e70 (foff 0x00278e70): c3c50194  bl       #0x2ea57c
 
 === 7. Unsealed assets/zh_TW.lproj/locstrings.xml ===
-  zh_TW.lproj/locstrings.xml:1: ﻿<?xml version="1.0" encoding="UTF-8"?>
-  zh_TW.lproj/locstrings.xml:2: <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-  zh_TW.lproj/locstrings.xml:3: <plist version="1.0">
-  zh_TW.lproj/locstrings.xml:4: 	<dict>
-  zh_TW.lproj/locstrings.xml:5: 		<key>language</key>
-  zh_TW.lproj/locstrings.xml:6: 		<string>tw</string>
-  zh_TW.lproj/locstrings.xml:7: 		
-  zh_TW.lproj/locstrings.xml:8: 		<key>stringtable</key>
-  zh_TW.lproj/locstrings.xml:9: 		<string>stringtable_tw.ini</string>
-  zh_TW.lproj/locstrings.xml:10: 	</dict>
-  zh_TW.lproj/locstrings.xml:11: </plist>
+  stock:assets/zh_TW.lproj/locstrings.xml:1: ﻿<?xml version="1.0" encoding="UTF-8"?>
+  stock:assets/zh_TW.lproj/locstrings.xml:2: <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+  stock:assets/zh_TW.lproj/locstrings.xml:3: <plist version="1.0">
+  stock:assets/zh_TW.lproj/locstrings.xml:4: 	<dict>
+  stock:assets/zh_TW.lproj/locstrings.xml:5: 		<key>language</key>
+  stock:assets/zh_TW.lproj/locstrings.xml:6: 		<string>tw</string>
+  stock:assets/zh_TW.lproj/locstrings.xml:7: 		
+  stock:assets/zh_TW.lproj/locstrings.xml:8: 		<key>stringtable</key>
+  stock:assets/zh_TW.lproj/locstrings.xml:9: 		<string>stringtable_tw.ini</string>
+  stock:assets/zh_TW.lproj/locstrings.xml:10: 	</dict>
+  stock:assets/zh_TW.lproj/locstrings.xml:11: </plist>
 
 === 8. Stock 4 Title Texture Files Binary Container & Codec Header Audit ===
   assets/image/tex_title_hd_tw.png: zip_method=0, bytes=153111, sha256=bd26001f163fb2e23bf2e1e2f636a796c0bf5da1ac89658a9ecd415c49375cd4, PNG IHDR 763x351 bit_depth=8 color_type=6 (8-bit RGBA straight alpha)

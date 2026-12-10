@@ -1,0 +1,299 @@
+=== AG10 N0.12.3 STOCK ASSET FAMILY NAMING PATTERN ENUMERATION (RAW OUTPUT) ===
+Stock APK total entries scanned       : 22411
+Stock libeuropean-war-6w.so string hits: 919
+Stock assets/lua/*.lua string hits     : 6
+
+--- [1] Stock .so Asset Format Strings ---
+%d.mp3
+%s/%s.pkm
+%s/%s.png
+%s1.png
+.webp
+/data/user/0/com.easytech.android.ew6w/files/.ew6_bgm_cache0.mp3
+/data/user/0/com.easytech.android.ew6w/files/.ew6_bgm_cache1.mp3
+/sdcard/a.png
+007.png
+11.png
+2@2x.png
+3.png
+7.png
+@2x.pkm
+@2x.png
+@2x.webp
+Bflag_frame.png
+EW6Bag2_
+EW6Bag2_%d.png
+EW6Bag2_%u.png
+EW6BagNew_
+EW6BagNew_%d.png
+EW6BagNew_%u.png
+EW6Gear_%u.png
+Equipment_%d.png
+Equipment_%u.png
+Equipment_303.png
+Equipment_3104.png
+Equipment_6500.png
+Equipment_8401.png
+Item_%d.png
+Skill_%d.png
+Skill_10001.png
+Skill_2028.png
+Skill_2031.png
+_%u.png
+act_artillery.png
+act_calvary.png
+act_infantry.png
+act_navy.png
+add_equip.png
+ai_stage_not_selected
+area_%d.png
+area_%dsel.png
+area_boreal_forest.png
+area_building_%d.png
+area_building_%d_%d.png
+area_city_%d.png
+area_desert.png
+area_desert_bush.png
+area_factory.png
+area_fort_1.png
+area_fort_2.png
+area_fort_3.png
+area_icon_%d.png
+area_icon_3.png
+area_mapterrain_%d.png
+area_mapterrain_%d_%d.png
+area_montane_forest.png
+area_mountain.png
+area_name_bg.png
+area_plain.png
+area_plain_forest.png
+area_pop.png
+area_port.png
+area_reef.png
+area_res_ind.png
+area_res_knw.png
+area_res_mat.png
+area_road.png
+area_road_bridge.png
+area_rome_farm.png
+area_rome_farm_idle.png
+area_rome_fishery.png
+area_rome_fishery_idle.png
+area_rome_mine.png
+area_rome_mine_idle.png
+area_rome_whirlpool.png
+area_sea.png
+area_sea_coast.png
+area_sea_deep.png
+area_sea_shallow.png
+area_snowfield.png
+area_stable.png
+area_temple_%d.png
+area_terrain_%d.png
+area_terrain_%d_%d.png
+area_wonder.png
+arena.stage_score
+arena_map.btl
+army_board.png
+army_hp.png
+arrow_blue.png
+arrow_red.png
+arrow_shadow.png
+atk_navy.png
+attack_type_%d.png
+attr_attack.png
+attr_defense.png
+attr_hp.png
+attr_move.png
+attr_range.png
+attr_time.png
+audio/defeat.wav
+audio/sfx_airgun.wav
+audio/sfx_airship.wav
+audio/sfx_armour.wav
+audio/sfx_block1.wav
+audio/sfx_blunt.wav
+audio/sfx_bomber.wav
+audio/sfx_build.wav
+audio/sfx_cancel.wav
+audio/sfx_cannon.wav
+audio/sfx_card_interface.wav
+audio/sfx_cavalrymove.wav
+audio/sfx_chaos.wav
+audio/sfx_click.wav
+audio/sfx_conquest.wav
+audio/sfx_destroy.wav
+audio/sfx_dfire.wav
+audio/sfx_down.wav
+audio/sfx_draft.wav
+audio/sfx_exp.wav
+audio/sfx_explode.wav
+audio/sfx_fire.wav
+audio/sfx_fire1.wav
+audio/sfx_flame.wav
+audio/sfx_flip.wav
+audio/sfx_general.wav
+audio/sfx_golddrop.wav
+audio/sfx_guided.wav
+audio/sfx_gunfire.wav
+audio/sfx_gunfire1.wav
+audio/sfx_gunfire2.wav
+audio/sfx_horse.wav
+audio/sfx_knife.wav
+audio/sfx_knife1.wav
+audio/sfx_knife2.wav
+audio/sfx_knife3.wav
+audio/sfx_knifestrike1.wav
+audio/sfx_knifestrike2.wav
+audio/sfx_leg.wav
+audio/sfx_lvup.wav
+audio/sfx_lvup2.wav
+audio/sfx_lvup3.wav
+audio/sfx_machine_gun.wav
+audio/sfx_miss.wav
+audio/sfx_mortar.wav
+audio/sfx_naval.wav
+audio/sfx_naval_gun.wav
+audio/sfx_occupy.wav
+audio/sfx_pop.wav
+audio/sfx_rain_loop.wav
+audio/sfx_rocket.wav
+audio/sfx_select.wav
+audio/sfx_slide.wav
+audio/sfx_snow.wav
+audio/sfx_strike.wav
+audio/sfx_tank.wav
+audio/sfx_thunder_1.wav
+audio/sfx_up.wav
+audio/victory.wav
+auto_off.png
+auto_on.png
+battle%d.mp3
+battle_ability.png
+battle_ability_%d.png
+begin.mp3
+bg_conquest_top.png
+bg_country_tech_1.png
+bg_country_tech_2.png
+bg_country_tech_3.png
+bg_general_name_%d.png
+bg_general_name_0.png
+bg_item_num.png
+bg_itemnum.png
+bg_load%d.png
+bg_load2.png
+bg_load3.png
+bg_round_star.png
+
+--- [2] Stock Lua Asset Format Strings ---
+gs_greenbox.lua:.png
+gs_greenbox.lua:elephant49_ccb.wav
+gs_greenbox.lua:icon_res_medal.png
+gs_greenbox.lua:image/units/unit_%d.png
+gs_greenbox.lua:ui_ico_star.png
+gs_greenbox.lua:ui_ico_supply_troop.png
+
+--- [3] Stock APK Asset Directory Prefix Summary ---
+  assets                                   :  1656 files
+  assets/Base.lproj                        :     2 files
+  assets/arena                             :     1 files
+  assets/arena/maps                        :    10 files
+  assets/assets                            :     1 files
+  assets/audio                             :   130 files
+  assets/audio/1                           :     2 files
+  assets/audio/2                           :     2 files
+  assets/audio/3                           :     2 files
+  assets/audio/4                           :     5 files
+  assets/audio/5                           :     3 files
+  assets/audio/6                           :     4 files
+  assets/audio/gallery_bgm                 :     1 files
+  assets/biography                         :    16 files
+  assets/cg                                :     5 files
+  assets/cg/fonts                          :     2 files
+  assets/challenge                         :     4 files
+  assets/collections                       :     2 files
+  assets/config                            :    18 files
+  assets/config_e                          :    14 files
+  assets/data                              :    32 files
+  assets/data/collections                  :     2 files
+  assets/data/ew7_visuals                  :    48 files
+  assets/diplomacy                         :     6 files
+  assets/diplomacy/ui_ew7                  :    15 files
+  assets/effect                            :     3 files
+  assets/en.lproj                          :     2 files
+  assets/ew6_paper                         :     1 files
+  assets/ew6guard                          :     1 files
+  assets/ew7_visuals                       :     1 files
+  assets/ew7_visuals/clouds                :     7 files
+  assets/ew7_visuals/maps                  :     6 files
+  assets/ew7_visuals/ocean                 :     4 files
+  assets/ew7_visuals/portraits             :    19 files
+  assets/ew7_visuals/rome                  :     1 files
+  assets/ew7_visuals/source                :    87 files
+  assets/ew7_visuals/towns                 :     1 files
+  assets/ew7fx                             :   322 files
+  assets/font                              :    35 files
+  assets/image                             :   150 files
+  assets/image/avatars                     :     2 files
+  assets/image/bg                          :     8 files
+  assets/image/bgs                         :    26 files
+  assets/image/biography                   :     3 files
+  assets/image/campaign_background         :     1 files
+  assets/image/campaign_chapters           :    54 files
+  assets/image/cg                          :    15 files
+  assets/image/collection                  :     3 files
+  assets/image/collections                 :    25 files
+  assets/image/ew6_bag_items               :     2 files
+  assets/image/ew6_bag_quality             :    11 files
+  assets/image/ew6_gear_attrs              :    26 files
+  assets/image/ew6_luckthumb               :     1 files
+  assets/image/gacha_target                :     1 files
+  assets/image/gallery                     :   116 files
+  assets/image/gear_category               :     6 files
+  assets/image/generalphoto                :  4662 files
+  assets/image/illustrations               :    37 files
+  assets/image/legion_cover                :     4 files
+  assets/image/museum_radar                :  2311 files
+  assets/image/princess                    :    42 files
+  assets/image/purchase                    :     7 files
+  assets/image/senate                      :     8 files
+  assets/image/shareapp                    :     4 files
+  assets/image/skinluck                    :     2 files
+  assets/image/smallheads                  :    19 files
+  assets/image/stage                       :   373 files
+  assets/image/units                       :  1125 files
+  assets/image/upgrade                     :     1 files
+  assets/invasion                          :   150 files
+  assets/invasion/legacy                   :   150 files
+  assets/ja.lproj                          :     2 files
+  assets/json                              :   125 files
+  assets/json/ew7_visuals                  :     7 files
+  assets/json_e                            :    41 files
+  assets/ko.lproj                          :     2 files
+  assets/language                          :     1 files
+  assets/legion                            :     1 files
+  assets/legion/6101                       :   130 files
+  assets/legion/6102                       :     5 files
+  assets/legion/6103                       :     5 files
+  assets/legion/6104                       :     5 files
+  assets/legion/6106                       :     4 files
+  assets/legion/battles                    :     8 files
+  assets/legion/ew7                        :    18 files
+  assets/legion/flags                      :     6 files
+  assets/legion/muster                     :    10 files
+  assets/legion/r23                        :     1 files
+  assets/legion/shop13                     :     4 files
+  assets/localization                      :     2 files
+  assets/lua                               :    15 files
+  assets/map                               :  6692 files
+  assets/recommend                         :    19 files
+  assets/rogue                             :     4 files
+  assets/shader                            :    48 files
+  assets/stage                             :   564 files
+  assets/tr.lproj                          :     2 files
+  assets/tutorials                         :     4 files
+  assets/ui                                :     1 files
+  assets/ui/images                         :  2263 files
+  assets/ui/mail102                        :     9 files
+  assets/zh_CN.lproj                       :     2 files
+  assets/zh_TW.lproj                       :     2 files

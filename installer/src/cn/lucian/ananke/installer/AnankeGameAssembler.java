@@ -50,7 +50,7 @@ public final class AnankeGameAssembler {
             throw new IOException("Failed to create output dir: " + outParent);
         }
 
-        report(listener, InstallProgressState.Stage.VERIFYING_STOCK, 0, 1, "正在核验 Purgatory 12.5 原版 APK...");
+        report(listener, InstallProgressState.Stage.VERIFYING_STOCK, 0, 1, "正在核验 Purgatory 12.9 原版 APK...");
         Properties plan = new Properties();
         try (ZipFile toolZip = new ZipFile(installerApkFile);
              ZipFile stockZip = new ZipFile(stockApkFile)) {
@@ -85,7 +85,7 @@ public final class AnankeGameAssembler {
 
                     writePatchEntry(tailRaf, directory, runtimeIndex, ENGINE_PATH, engineBytes, false);
 
-                    report(listener, InstallProgressState.Stage.APPLYING_OVERLAY, 2, 4, "正在合入 12.5 EW6GRD1 加密数据与清单...");
+                    report(listener, InstallProgressState.Stage.APPLYING_OVERLAY, 2, 4, "正在合入 12.9 EW6GRD1 加密数据与清单...");
                     streamPayloadArchive(toolZip, stockZip, PAYLOAD_DIR + "overlay.zip", tailRaf, directory, runtimeIndex);
                     streamPayloadArchive(toolZip, stockZip, PAYLOAD_DIR + "content.zip", tailRaf, directory, runtimeIndex);
 
@@ -153,6 +153,8 @@ public final class AnankeGameAssembler {
                             + " v2=" + vr.isVerifiedUsingV2Scheme() + " v3=" + vr.isVerifiedUsingV3Scheme()
                             + " errors=" + vr.getErrors());
                 }
+
+                verifyPostPackPatch02Pairing(tempSigned);
 
                 if (outputApkFile.exists() && !outputApkFile.delete()) {
                     throw new IOException("Cannot overwrite output APK: " + outputApkFile);
@@ -248,8 +250,8 @@ public final class AnankeGameAssembler {
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 int n;
                 while ((n = zis.read(buf)) != -1) {
-                    if (baos.size() + n > 32 * MIB) {
-                        throw new IOException("Entry exceeds 32 MiB budget: " + path);
+                    if (baos.size() + n > 256 * MIB) {
+                        throw new IOException("Entry exceeds 256 MiB budget: " + path);
                     }
                     baos.write(buf, 0, n);
                 }
@@ -259,6 +261,43 @@ public final class AnankeGameAssembler {
                         ? stockEntry.getMethod() == ZipEntry.DEFLATED
                         : (item.getMethod() == ZipEntry.DEFLATED);
                 writePatchEntry(tailRaf, directory, runtimeIndex, path, data, compress);
+            }
+        }
+    }
+
+    private static void verifyPostPackPatch02Pairing(File signedApkFile) throws IOException {
+        try (ZipFile zf = new ZipFile(signedApkFile)) {
+            byte[] so = readLimited(openEntry(zf, ENGINE_PATH), 64 * MIB);
+            int uvOff = 0x0191D4EC;
+            if (so.length < uvOff + 4) {
+                throw new IOException("Post-pack gate: libeuropean-war-6w.so truncated before 0x191d4ec");
+            }
+            byte[] houses = readLimited(openEntry(zf, "assets/ew7_visuals/towns/houses.png"), 32 * MIB);
+            if (houses.length < 24
+                    || (houses[0] & 0xff) != 0x89 || houses[1] != 'P' || houses[2] != 'N' || houses[3] != 'G'
+                    || houses[12] != 'I' || houses[13] != 'H' || houses[14] != 'D' || houses[15] != 'R') {
+                throw new IOException("Post-pack gate: invalid PNG header on assets/ew7_visuals/towns/houses.png");
+            }
+            int w = ((houses[16] & 0xff) << 24) | ((houses[17] & 0xff) << 16) | ((houses[18] & 0xff) << 8) | (houses[19] & 0xff);
+            int h = ((houses[20] & 0xff) << 24) | ((houses[21] & 0xff) << 16) | ((houses[22] & 0xff) << 8) | (houses[23] & 0xff);
+            ZipEntry tvEntry = zf.getEntry("assets/json/ew7_visuals/TownVisualSettings.json");
+            if (tvEntry == null || tvEntry.getSize() <= 0) {
+                throw new IOException("Post-pack gate: missing assets/json/ew7_visuals/TownVisualSettings.json in APK");
+            }
+            int b0 = so[uvOff] & 0xff;
+            int b1 = so[uvOff + 1] & 0xff;
+            int b2 = so[uvOff + 2] & 0xff;
+            int b3 = so[uvOff + 3] & 0xff;
+            if (b0 == 0x08 && b1 == 0x40 && b2 == 0xa7 && b3 == 0x52) {
+                if (w != 2048 || h != 2048) {
+                    throw new IOException("Post-pack gate FAIL (N1.3.1): Patch-02 UV=1/2048 paired with " + w + "x" + h + " houses.png");
+                }
+            } else if (b0 == 0x08 && b1 == 0x50 && b2 == 0xa7 && b3 == 0x52) {
+                if (w != 1024 || h != 1024) {
+                    throw new IOException("Post-pack gate FAIL (N1.3.1): Stock UV=1/1024 paired with " + w + "x" + h + " houses.png");
+                }
+            } else {
+                throw new IOException("Post-pack gate FAIL: unexpected bytes at 0x191d4ec in libeuropean-war-6w.so");
             }
         }
     }

@@ -1,0 +1,423 @@
+PASS Y1 UTF-8 带 BOM
+FAIL Y1 列名和顺序与模板一致：多出 {'完整实装SkillId（含原创主动技890xxx）', '存在止年', '主动技能Id', '卒年', '原文摘句', '生年', '生卒出处', '存在起年'}，缺少 set()
+PASS Y1b UTF-8 带 BOM
+PASS Y1b 列名和顺序与模板一致
+PASS Y1c UTF-8 带 BOM
+PASS Y1c 列名和顺序与模板一致
+PASS Y2 UTF-8 带 BOM
+PASS Y2 列名和顺序与模板一致
+PASS Y3 UTF-8 带 BOM
+PASS Y3 列名和顺序与模板一致
+PASS Y4a UTF-8 带 BOM
+PASS Y4a 列名和顺序与模板一致
+PASS Y4b UTF-8 带 BOM
+PASS Y4b 列名和顺序与模板一致
+PASS Y5 UTF-8 带 BOM
+PASS Y5 列名和顺序与模板一致
+PASS Y5b UTF-8 带 BOM
+PASS Y5b 列名和顺序与模板一致
+PASS Y6a UTF-8 带 BOM
+PASS Y6a 列名和顺序与模板一致
+PASS Y6b UTF-8 带 BOM
+PASS Y6b 列名和顺序与模板一致
+PASS Y6c UTF-8 带 BOM
+PASS Y6c 列名和顺序与模板一致
+PASS Y7 UTF-8 带 BOM
+PASS Y7 列名和顺序与模板一致
+PASS Y8 UTF-8 带 BOM
+PASS Y8 列名和顺序与模板一致
+PASS Y9 UTF-8 带 BOM
+PASS Y9 列名和顺序与模板一致
+PASS Y9b UTF-8 带 BOM
+PASS Y9b 列名和顺序与模板一致
+PASS Y10a UTF-8 带 BOM
+PASS Y10a 列名和顺序与模板一致
+PASS Y10b UTF-8 带 BOM
+PASS Y10b 列名和顺序与模板一致
+PASS Y11a UTF-8 带 BOM
+PASS Y11a 列名和顺序与模板一致
+PASS Y11b UTF-8 带 BOM
+PASS Y11b 列名和顺序与模板一致
+PASS Y11c UTF-8 带 BOM
+PASS Y11c 列名和顺序与模板一致
+PASS Y11d UTF-8 带 BOM
+PASS Y11d 列名和顺序与模板一致
+PASS Y12a UTF-8 带 BOM
+PASS Y12a 列名和顺序与模板一致
+PASS Y12b UTF-8 带 BOM
+PASS Y12b 列名和顺序与模板一致
+PASS Y12c UTF-8 带 BOM
+PASS Y12c 列名和顺序与模板一致
+PASS Y12d UTF-8 带 BOM
+PASS Y12d 列名和顺序与模板一致
+PASS Y13a UTF-8 带 BOM
+PASS Y13a 列名和顺序与模板一致
+PASS Y14a UTF-8 带 BOM
+FAIL Y14a 列名和顺序与模板一致：多出 {'数量依据'}，缺少 set()
+PASS Y14b UTF-8 带 BOM
+PASS Y14b 列名和顺序与模板一致
+PASS Y14c UTF-8 带 BOM
+PASS Y14c 列名和顺序与模板一致
+PASS Y14d UTF-8 带 BOM
+PASS Y14d 列名和顺序与模板一致
+PASS Y14e UTF-8 带 BOM
+PASS Y14e 列名和顺序与模板一致
+PASS Y14f UTF-8 带 BOM
+PASS Y14f 列名和顺序与模板一致
+PASS Y14g UTF-8 带 BOM
+PASS Y14g 列名和顺序与模板一致
+PASS Y14h UTF-8 带 BOM
+PASS Y14h 列名和顺序与模板一致
+PASS Y14i UTF-8 带 BOM
+PASS Y14i 列名和顺序与模板一致
+PASS Y14j UTF-8 带 BOM
+PASS Y14j 列名和顺序与模板一致
+PASS Y15a UTF-8 带 BOM
+PASS Y15a 列名和顺序与模板一致
+PASS Y15b UTF-8 带 BOM
+PASS Y15b 列名和顺序与模板一致
+PASS Y15c UTF-8 带 BOM
+PASS Y15c 列名和顺序与模板一致
+PASS Y15d UTF-8 带 BOM
+PASS Y15d 列名和顺序与模板一致
+PASS Y15e UTF-8 带 BOM
+PASS Y15e 列名和顺序与模板一致
+PASS Y15f UTF-8 带 BOM
+PASS Y15f 列名和顺序与模板一致
+PASS Y15g UTF-8 带 BOM
+PASS Y15g 列名和顺序与模板一致
+PASS Y16 UTF-8 带 BOM
+PASS Y16 列名和顺序与模板一致
+FAIL Y1 行数与 Id（59001–59097 全部在）
+FAIL Y1 只读列和行序没有改动：行数 0，模板 97
+PASS Y1 必填格不空、不写待定/同上
+PASS Y1 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y1 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y1 没有禁用说法
+PASS Y1 字段取值与渠道一致
+PASS Y1b 只针对 G4 将领表的数值列提建议
+PASS Y1b 必填格不空、不写待定/同上
+PASS Y1b 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y1b 没有禁用说法
+PASS Y1c 必填格不空、不写待定/同上
+PASS Y1c 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y1c 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y1c 没有禁用说法
+PASS Y6a 行数与关卡 Id（28001–28048）
+FAIL Y6a 只读列和行序没有改动：2行关卡键；3行关卡键；4行关卡键；5行关卡键；6行关卡键；7行关卡键；8行关卡键；9行关卡键；10行关卡键；11行关卡键；12行关卡键；13行关卡键；14行关卡键；15行关卡键；16行关卡键
+PASS Y6a 必填格不空、不写待定/同上
+PASS Y6a 没有禁用说法
+PASS Y6b 只读列和行序没有改动
+PASS Y6c 只读列和行序没有改动
+PASS Y6a 奖励格式与对象
+PASS Y6b 章节成就
+PASS Y6c 王国会战奖励
+PASS Y2 行数与 Id（26101–26197 全部在）
+PASS Y2 只读列和行序没有改动
+PASS Y2 必填格不空、不写待定/同上
+PASS Y2 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y2 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y2 没有禁用说法
+PASS Y2 渠道、价格、奖励表一致
+PASS Y1 与 Y6a 交叉一致（不重复发放、渠道有着落）
+PASS Y3 至少提出一件新增普通装备
+PASS Y3 必填格不空、不写待定/同上
+PASS Y3 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y3 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y3 没有禁用说法
+PASS Y3 编号、格式、可获得
+PASS Y4a 行数与 Id
+PASS Y4a 逐项判断
+PASS Y4a 判「不够」的，Y4b 有补充
+PASS Y4b 必填格不空、不写待定/同上
+PASS Y4b 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y4b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y4b 没有禁用说法
+PASS Y4b 键名、对标、可获得
+PASS Y5 只读列和行序没有改动
+PASS Y5 四十位顾问全部在（名单、档位、槽位按美术补充单 04）：40 行
+PASS Y5 必填格不空、不写待定/同上
+PASS Y5 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y5 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y5 没有禁用说法
+PASS Y5 档位、槽位、对标、技能、价格、恰好发放一次
+FAIL Y5b 只读列和行序没有改动：24行原版数据备注；25行原版数据备注；32行原版数据备注；33行原版数据备注
+PASS Y5b 必填格不空、不写待定/同上
+PASS Y5b 没有禁用说法
+PASS Y5b 四档十槽逐格对照
+PASS Y7 参数键与模板一致
+PASS Y7 必填格不空、不写待定/同上
+PASS Y7 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y7 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y7 没有禁用说法
+PASS Y7 建议值在可调范围内
+PASS Y8 模板指标全部保留（可以在后面加行）
+PASS Y8 必填格不空、不写待定/同上
+PASS Y8 没有禁用说法
+PASS Y9 必填格不空、不写待定/同上
+PASS Y9 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y9 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y9 没有禁用说法
+PASS Y9 新对象都有美术需求、框用原版
+PASS Y10a 行数与 Id
+PASS Y10a 只读列和行序没有改动
+PASS Y10a 必填格不空、不写待定/同上
+PASS Y10a 没有禁用说法
+PASS Y10a 逐项判断格式
+PASS Y10b 必填格不空、不写待定/同上
+PASS Y10b 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y10b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y10b 没有禁用说法
+PASS Y10b 键名 trn_anc_…
+PASS 参考文件夹里有 Yr12_原版美术规格实测.csv
+PASS Y11a 必填格不空、不写待定/同上
+PASS Y11a 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y11a 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y11a 没有禁用说法
+PASS Y11a 主题史实依据写了具体史实
+PASS Y11a 键名 pay_anc_…
+PASS Y11a 键不重复
+PASS Y11a 对标原版Id 在 Yr13_PaySettings.csv 里
+PASS Y11a 分组、零价格、付费入口处理、对象
+PASS Y11a 数值列写数字
+PASS Y11a ShopTab 0 不少于 1 条：1 条
+PASS Y11a ShopTab 1 不少于 3 条：3 条
+PASS Y11a ShopTab 2 不少于 2 条：2 条
+PASS Y11a ShopTab 3 不少于 1 条：1 条
+PASS Y11b 必填格不空、不写待定/同上
+PASS Y11b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y11b 没有禁用说法
+PASS Y11b 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）
+PASS Y11b 键名 pass_anc_…
+PASS Y11b 键不重复
+PASS Y11b 对标原版Id 在 Yr13_PassSettings.csv 里
+PASS Y11b 条目数不少于 17：20 条
+PASS Y11b 等级、积分、对象
+PASS Y11b 数值列写数字
+PASS Y11c 必填格不空、不写待定/同上
+PASS Y11c 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y11c 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y11c 没有禁用说法
+PASS Y11c 只有一行赛季设定
+PASS Y11c 方案写「A：理由」或「B：理由」
+PASS Y11c 等级数与 Y11b 行数一致
+PASS Y11c 高级通行证解锁方式写 A／B／C 加理由
+PASS Y11d 必填格不空、不写待定/同上
+PASS Y11d 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y11d 没有禁用说法
+PASS Y11d 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）
+PASS Y11d 键名 lgs_anc_…
+PASS Y11d 键不重复
+PASS Y11d 对标原版Id 在 Yr13_LegionShopSettings.csv 里
+PASS Y11d 条目数不少于 3：5 条
+PASS Y11d 军团商店对象
+PASS Y11d 数值列写数字
+PASS Y12a 必填格不空、不写待定/同上
+PASS Y12a 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y12a 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y12a 没有禁用说法
+PASS Y12a 键名 skn_anc_…
+PASS Y12a 键不重复
+PASS Y12a 对标原版Id 在 Yr13_原版皮肤行_GeneralSettings.csv 里
+PASS Y12a 条目数不少于 14：17 条
+PASS Y12a SkinQuality 1–5 每档至少一款：{'5': 5, '4': 4, '3': 4, '2': 3, '1': 1}
+PASS Y12a 本体、固定列、获取方式
+PASS Y12a 数值列写数字
+PASS Y12b 必填格不空、不写待定/同上
+PASS Y12b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y12b 没有禁用说法
+PASS Y12b 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）
+PASS Y12b 键名 sks_anc_…
+PASS Y12b 键不重复
+PASS Y12b 对标原版Id 在 Yr13_SkinShopSettings.csv 里
+PASS Y12b 条目数不少于 5：5 条
+PASS Y12b SkinId 是 Y12a 键
+PASS Y12b 数值列写数字
+PASS Y12b 列表列写成 JSON 列表
+PASS Y12c 必填格不空、不写待定/同上
+PASS Y12c 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y12c 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y12c 没有禁用说法
+PASS Y12c 键名 skp_anc_…
+PASS Y12c 键不重复
+PASS Y12c 对标原版Id 在 Yr13_SkinLuckPools.csv 里
+PASS Y12c 条目数不少于 1：6 条
+PASS Y12c 卡池对象
+PASS Y12c 数值列写数字
+PASS Y12d 必填格不空、不写待定/同上
+PASS Y12d 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y12d 没有禁用说法
+PASS Y12d 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）
+PASS Y12d 键名 skr_anc_…
+PASS Y12d 键不重复
+PASS Y12d 对标原版Id 在 Yr13_SkinLuckRewards.csv 里
+PASS Y12d 条目数不少于 10：12 条
+PASS Y12d 卡池奖励对象
+PASS Y12d 数值列写数字
+PASS Y13a 必填格不空、不写待定/同上
+PASS Y13a 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y13a 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y13a 没有禁用说法
+PASS Y13a 键名 his_anc_…
+PASS Y13a 键不重复
+PASS Y13a 对标原版Id 在 Yr13_HistorySettings.csv 里
+PASS Y13a 条目数不少于 25：26 条
+PASS Y13a 关卡、年份、PayId
+FAIL Y14a 条目数不少于 1：0 条
+PASS Y14a 书目对象
+PASS Y14b 必填格不空、不写待定/同上
+PASS Y14b 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y14b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14b 没有禁用说法
+PASS Y14b 史实事件写了具体史实
+PASS Y14b 键名 bioc_anc_…
+PASS Y14b 键不重复
+PASS Y14b 对标原版Id 在 Yr13_SenateBiographySettings.csv 里
+PASS Y14b 条目数不少于 6：24 条
+PASS Y14b 每本 6 章、插图尺寸
+PASS Y14c 必填格不空、不写待定/同上
+PASS Y14c 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14c 没有禁用说法
+FAIL Y14c 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）：2行；3行；4行；5行；6行；7行；8行；9行；10行；11行；12行；13行
+PASS Y14c 键名 bior_anc_…
+PASS Y14c 键不重复
+PASS Y14c 对标原版Id 在 Yr13_SenateBiographyRewards.csv 里
+PASS Y14c 条目数不少于 3：12 条
+PASS Y14c 每本 2、4、6 章奖励
+PASS Y14d 必填格不空、不写待定/同上
+PASS Y14d 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y14d 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14d 没有禁用说法
+PASS Y14d 史实战例写了具体史实
+PASS Y14d 键名 inv_anc_…
+PASS Y14d 键不重复
+PASS Y14d 条目数不少于 35：35 条
+PASS Y14d 每个兵种组每一步都有地图、对标原版地图号
+PASS Y14d 数值列写数字
+PASS Y14e 必填格不空、不写待定/同上
+PASS Y14e 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14e 没有禁用说法
+PASS Y14e 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）
+PASS Y14e 键名 ivs_anc_…
+PASS Y14e 键不重复
+PASS Y14e 对标原版Id 在 Yr13_SenateInvasionShop.csv 里
+PASS Y14e 条目数不少于 48（或全部 ANANKE 装备件数）：49 条
+PASS Y14e 入侵商店对象与原版价格阶梯
+PASS Y14f 必填格不空、不写待定/同上
+PASS Y14f 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y14f 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14f 没有禁用说法
+PASS Y14f 史实战例写了具体史实
+PASS Y14f 键名 chl_anc_…
+PASS Y14f 键不重复
+PASS Y14f 对标原版Id 在 Yr13_SenateChallengeSettings.csv 里
+PASS Y14f 条目数不少于 1：1 条
+PASS Y14f 挑战赛季 4 关
+PASS Y14g 必填格不空、不写待定/同上
+PASS Y14g 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14g 没有禁用说法
+PASS Y14g 出处可追溯（链接、《书名》加卷章页，或「引用：Y表:键」指向已交的对象）
+PASS Y14g 键名 chr_anc_…
+PASS Y14g 键不重复
+PASS Y14g 对标原版Id 在 Yr13_SenateChallengeRewards.csv 里
+PASS Y14g 条目数不少于 4：4 条
+PASS Y14g 每个赛季 4 档奖励
+PASS Y14g 列表列写成 JSON 列表
+PASS Y14h 必填格不空、不写待定/同上
+PASS Y14h 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y14h 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14h 没有禁用说法
+PASS Y14h 史实依据写了具体史实
+PASS Y14h 键名 smt_anc_…
+PASS Y14h 键不重复
+PASS Y14h 对标原版Id 在 Yr13_SenateMissionTemplates.csv 里
+PASS Y14h 条目数不少于 5：5 条
+PASS Y14h 任务模板
+PASS Y14i 必填格不空、不写待定/同上
+PASS Y14i 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y14i 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14i 没有禁用说法
+PASS Y14i 史实依据写了具体史实
+PASS Y14i 键名 sml_anc_…
+PASS Y14i 键不重复
+PASS Y14i 条目数不少于 4：6 条
+PASS Y14j 必填格不空、不写待定/同上
+PASS Y14j 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y14j 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y14j 没有禁用说法
+PASS Y14j 史实依据写了具体史实
+PASS Y14j 键名 sen_anc_…
+PASS Y14j 键不重复
+PASS Y14j 邮件、公告各至少一条，表名只写两种之一
+PASS Y14j 邮件奖励对象
+PASS Y15a 必填格不空、不写待定/同上
+PASS Y15a 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15a 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15a 没有禁用说法
+PASS Y15a 收集主题史实依据写了具体史实
+PASS Y15a 键名 mus_anc_…
+PASS Y15a 键不重复
+PASS Y15a 对标原版Id 在 Yr13_MuseumCollectionSettings.csv 里
+PASS Y15a 条目数不少于 5：6 条
+PASS Y15a 收集组对象
+PASS Y15b 必填格不空、不写待定/同上
+PASS Y15b 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15b 没有禁用说法
+PASS Y15b 史实依据写了具体史实
+PASS Y15b 键名 gal_anc_…
+PASS Y15b 键不重复
+PASS Y15b 章不少于 2、节不少于 1、小节不少于 2：{'Chapter': 3, 'Section': 10, 'Subsection': 16}
+PASS Y15b 章、节、小节层级（原版：章下分节，节下分小节）
+PASS Y15c 必填格不空、不写待定/同上
+PASS Y15c 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15c 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15c 没有禁用说法
+PASS Y15c 键名 gpg_anc_…
+PASS Y15c 键不重复
+PASS Y15c 对标原版Id 在 Yr13_GalleryPageSettings.csv 里
+PASS Y15c 条目数不少于 30：32 条
+PASS Y15c 目录键、将领
+PASS Y15d 必填格不空、不写待定/同上
+PASS Y15d 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15d 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15d 没有禁用说法
+PASS Y15d 键名 gyb_anc_…
+PASS Y15d 键不重复
+PASS Y15d 条目数不少于 56：60 条
+PASS Y15d 年鉴挂在 Y15b 的章下
+PASS Y15d 数值列写数字
+PASS Y15e 必填格不空、不写待定/同上
+PASS Y15e 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15e 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15e 没有禁用说法
+PASS Y15e 只读列和行序没有改动
+PASS Y15f 必填格不空、不写待定/同上
+PASS Y15f 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15f 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15f 没有禁用说法
+PASS Y15f 史实依据写了具体史实
+PASS Y15f 键名 gmd_anc_…
+PASS Y15f 键不重复
+PASS Y15f CG 不少于 3 张：{'GalleryCG': 4, 'GalleryMusic': 2}
+PASS Y15g 必填格不空、不写待定/同上
+PASS Y15g 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y15g 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y15g 没有禁用说法
+PASS Y15g 史实依据写了具体史实
+PASS Y15g 键名 gaz_anc_…
+PASS Y15g 键不重复
+PASS Y15g 条目数不少于 1：3 条
+PASS Y4b 收藏品（IsCollectible=1）不少于 6 件
+PASS Y9b 条目数不少于 1：94 条
+PASS Y9b 必填格不空、不写待定/同上
+PASS Y9b 出处可追溯（链接，或《书名》加卷章页；百科正文不能单独作出处）
+PASS Y9b 争议标注写「无争议」或「争议：…；采用：…」
+PASS Y9b 没有禁用说法
+PASS Y9b 新系统美术需求齐全、规格与原版实测一致
+FAIL Y16 只读列和行序没有改动：2行为什么是 BUG（只读）；3行为什么是 BUG（只读）；4行为什么是 BUG（只读）；5行为什么是 BUG（只读）
+PASS Y16 每条 BUG 写了核对结论和依据
+PASS Y1 获取方式与军团商店、名将馆收集组一致
+PASS Y2 获取方式与入侵商店、名将馆收集组一致
+PASS Y12a 每款皮肤在所写渠道里能拿到
+合计 FAIL 9 条

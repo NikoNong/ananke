@@ -6,248 +6,390 @@
 - **补丁编号**：`ANANKE88 SO-PATCH 01`（补丁①）
 - **标题**：`SwapArea` 新增 1 格击退检查模式（模式 4）与执行模式（模式 5），并在不修改 `libgreenbox.so` 的前提下实现受约束的方案 A `bit 56` Lua 通道。
 
-## 2. 地址范围（虚拟地址与文件偏移）
-1. **分发入口钩子（4 字节 / 1 条指令）**：
-   - `vaddr`：`0x0817c000..0x0817c004`
-   - `file_off`：`0x021f4000..0x021f4004`
-   - 所属可执行段：`LOAD[vaddr 0x08170000..0x0817c388, file_off 0x021e8000..0x021f4388, RX]`
-2. **模式 4/5 代码洞（684 字节 / 171 条指令）**：
-   - `vaddr`：`0x08195400..0x081956ac`
-   - `file_off`：`0x02299400..0x022996ac`
-   - 所属可执行段：`LOAD[vaddr 0x08180000..0x0819ec4d, file_off 0x02284000..0x022a2c4d, RX]`
+## 2. 地址范围与实际汇编字节数（对应 N0.12 第 1 条）
+1. **分发入口钩子（`4` 字节 / `1` 条指令）**：
+   - `vaddr`：`0x0817c000`（下一条原分支指令 `0x0817c004`）
+2. **模式 4/5 代码洞（实编 `684` 字节 / `171` 条指令）**：
+   - `vaddr`：`0x08195400` 至 `0x081956a8`（共 `684` 字节）
 
-## 3. 改动目的与方案 A 四项硬性条件落实位置（对应工单 05 `N5`、工单 08 `N0.A#3` & `N1.6.2`）
+## 3. 改动目的与方案 A 四项硬性条件落实位置（对应工单 05 `N5`、工单 08 `N0.A#3`、补充工单 10 `N1.2`）
 - **改动目的**：为近战主动攻击命中后的 1 格击退机制提供原生检查（模式 4，返回 `1`=可推、`0`=被挡）与原生位移刷新（模式 5，通过检查后移入邻格并刷新占格、归属 `0x001f1bfc`、单位视觉 `0x001959ec` 与双格地图 `0x001bc2a4`，不扣行动力、不改已行动状态、不改朝向），同时保持原有模式 `0..3`（含 2 格直线半回旋 `canCaracole`）行为零变化，且 `libgreenbox.so`（MD5 `a4d433f6c08235c8616e95a50129ce55`）零字节改动。
-- **反汇编核实字段说明（工单 05 `N5.2`）**：
-  - 地图归属一致：`[area + 0x1d0]` 非空且起点格与目的格相等；
-  - 格子有效：`ldrb [dest + 0x14] != 0` 且 `ldrb [dest + 0x6c] != 8`（`8` 为地图外圈不可进入哨兵格）；
-  - 目的格无单位：`[dest + 0x128]` 低 56 位为 `0`，且 `ldr w8, [dest + 0x130] <= 0`；
-  - 目的格无建筑：`[dest + 0xe8]` 低 56 位为 `0`，且调用 `GetBuildingType(dest)`（`ew_base + 0x001f0974`）返回 `w0 == 0`（城市 `9`、要塞 `6`、港口 `3` 等非零建筑类型一律判被挡返回 `0`）；
-  - 海陆/礁石/河流相符：调用 `GetTerrainType(dest)`（`ew_base + 0x001f077c`），地形 `11`（礁石）对舰船与陆军一律阻挡；`ArmyType == 4`（海军战舰，读自 `[[army+8]+0x60]`）或起点 `[start+0x6c] == 1`（海上状态）要求目的格 `destTerrain == 1` 且 `[dest+0x6c] == 1`；陆地陆军拒绝 `destTerrain == 1` 或 `[dest+0x6c] == 1`，而河流（地形 `9`，`[dest+0x6c] == 0`）按陆地通行；
-  - 地形通行耗费：调用 `GetMoveCost`（`ew_base + 0x001f2cd4`），仅用 `tbnz w0, #0x1f` 排除负值不可通行地形，不改写行动力字段 `[army + 0x4c]`。
-- **工单 08 `N0.A#3` & `N1.6.2` 四项条件在代码中的逐条落实地址（N0.2 四项格式）**：
-  1. **比较或解引用之前先清掉 `bit 56`**：
-     - `ew_p1 vaddr 0x08195468 | file_off 0x02299468 | raw_le 21f84792 | and x1, x1, #0xfeffffffffffffff`
-     - `ew_p1 vaddr 0x0819546c | file_off 0x0229946c | raw_le 29dc4092 | and x9, x1, #0xffffffffffffff`
-     - `ew_p1 vaddr 0x08195470 | file_off 0x02299470 | raw_le e1031faa | mov x1, xzr`（清位后立即清零 `x1`）。
-  2. **目标格从起点格的邻接表 `[area + 32 + dir*8]` 取，不使用 Lua 传进来的值**：
-     - `ew_p1 vaddr 0x081954e8 | file_off 0x022994e8 | raw_le 2a830091 | add x10, x25, #0x20`
-     - `ew_p1 vaddr 0x081954f0 | file_off 0x022994f0 | raw_le 567978f8 | ldr x22, [x10, x24, lsl #3]`
-     - `ew_p1 vaddr 0x081954f4 | file_off 0x022994f4 | raw_le d3de40f2 | ands x19, x22, #0xffffffffffffff`
-     - `ew_p1 vaddr 0x08195514 | file_off 0x02299514 | raw_le e9031faa | mov x9, xzr`（匹配命中后连查找键 `x9` 一并清零，后续只用邻接表取出的 `x22` / `x19`）。
-  3. **Lua 包装层只接受 `Lua_EW6ReadPointer`（`gb 0x00348800`）返回的指针，且代码洞入口校验顶字节精确为 `0x01`**：
-     - Lua 包装层（`src/lua/ananke88_knockback.lua:27-39`、`src/lua/ananke88_knockback.lua:113-132`）用私有词法闭包表 `minted_read_pointers` 仅登记 `Lua_EW6ReadPointer` 返回值，非该接口返回的指针在 `src/lua/ananke88_knockback.lua:120-122` 直接拒绝返回 `0`（反例日志见 `reports/offline/AG09_N1_3_lua53_unicorn.log:129-135`）；
-     - 代码洞入口：`ew_p1 vaddr 0x08195410 | file_off 0x02299410 | raw_le 6101c0b6 | tbz x1, #0x38, #0x819543c`，配合 `ew_p1 vaddr 0x08195424 | file_off 0x02299424 | raw_le 29fc79d3 | lsr x9, x1, #0x39` 与 `ew_p1 vaddr 0x08195428 | file_off 0x02299428 | raw_le a90000b5 | cbnz x9, #0x819543c`（及 `mode=2` 分支 `0x08195430..0x08195434`），拒绝任何 `bits 63:57 != 0` 的未去标记 MTE 指针（如 `0xB100...`）。
-  4. **模式 5 提交与模式 3（`str x22, [x20, #0xd0]`）合并（含 `+0x120` 副作用核实）**：
-     - 模式 5 的 `x22`（起点格邻接表读出的原生带标签目标格指针）与模式 3 的 `x22` 一致，由 `ew_p1 vaddr 0x081956a0 | file_off 0x022996a0 | raw_le 0e9bff17 | b #0x817c2d8` 直接跳入原版模式 3 提交块复用 `0x0817c2d8..0x0817c384`（`+0x120` 与 `+0xe8` 副作用逐指令证明见 `reports/AG09_N1_3_提交块0x120副作用分析.md:1-78`）。
+- **反汇编核实字段说明与调用函数四段式**：
+  - 地图归属一致：`[area + 0x1d0]` 非空且起点格与目的格相等；格子有效：`ldrb [dest + 0x14] != 0` 且 `ldrb [dest + 0x6c] != 8`；
+  - 目的格无单位（`[dest + 0x128]` 低 56 位为 `0` 且 `[dest + 0x130] <= 0`）、无建筑（`[dest + 0xe8]` 低 56 位为 `0` 且 `GetBuildingType` `0x001f0974` 返回 `0`）；
+  - 海陆/礁石/河流相符：调 `GetTerrainType`（`0x001f077c`）与 `GetMoveCost`（`0x001f2cd4`），由 `SwapArea` 外层 `0x001fdb8c` 与伤害结算 `0x0019bb28` 配合运行：
+  - `ew vaddr 0x001959ec | file_off 0x001959ec | raw_le ff4300d1 | sub sp, sp, #0x10`
+  - `ew vaddr 0x0019bb28 | file_off 0x0019bb28 | raw_le 088849f9 | ldr x8, [x0, #0x1310]`
+  - `ew vaddr 0x001bc2a4 | file_off 0x001bc2a4 | raw_le f50f1df8 | str x21, [sp, #-0x30]!`
+  - `ew vaddr 0x001f077c | file_off 0x001f077c | raw_le 864fff15 | b #0x81c4594`
+  - `ew vaddr 0x001f0974 | file_off 0x001f0974 | raw_le 087440f9 | ldr x8, [x0, #0xe8]`
+  - `ew vaddr 0x001f1bfc | file_off 0x001f1bfc | raw_le ffc301d1 | sub sp, sp, #0x70`
+  - `ew vaddr 0x001f2cd4 | file_off 0x001f2cd4 | raw_le a6b6c015 | b #0x722076c`
+  - `ew vaddr 0x001fdb8c | file_off 0x001fdb8c | raw_le ffc300d1 | sub sp, sp, #0x30`
+  - `ew vaddr 0x0817c000 | file_off 0x021f4000 | raw_le 5f080071 | cmp w2, #2`
+  - `ew vaddr 0x0817c004 | file_off 0x021f4004 | raw_le a0000054 | b.eq #0x817c018`
+  - `ew vaddr 0x0817c2d8 | file_off 0x021f42d8 | raw_le 389740f9 | ldr x24, [x25, #0x128]`
+  - `ew vaddr 0x0817c384 | file_off 0x021f4384 | raw_le 60ffff17 | b #0x817c104`
+  - `gb vaddr 0x00348800 | file_off 0x0033c800 | raw_le fd7bbea9 | stp x29, x30, [sp, #-0x20]!`
+- **方案 A 四项硬性条件在代码洞中的落实位置**：
+  1. **比较或解引用之前先清掉 `bit 56`**：`0x08195468`..`0x08195470`；
+  2. **目标格仅从起点格邻接表 `[area + 32 + dir*8]` 取出**：`0x081954e8`..`0x08195514`；
+  3. **Lua 包装层（`src/lua/ananke88_knockback.lua:27-39`、`src/lua/ananke88_knockback.lua:113-132`）只接受 `Lua_EW6ReadPointer`（`gb 0x00348800`）返回值，代码洞入口 `0x08195410`..`0x08195434` 校验顶字节精确为 `0x01`**；
+  4. **模式 5 提交在 `0x081956a0` 直接跳回原版模式 3 提交块 `0x0817c2d8`..`0x0817c384`**（`[ap + 0x120]` 副作用分析见 `reports/AG09_N1_3_提交块0x120副作用分析.md:1-75`）。
 
 ## 4. 改前字节和改后字节（十六进制）
-- **钩子点 `vaddr 0x0817c000`（`file_off 0x021f4000`，4 字节）**：
-  - 改前：`5f080071`
-  - 改后：`00650014`
-- **代码洞 `vaddr 0x08195400..0x081956ac`（`file_off 0x02299400..0x022996ac`，684 字节）**：
-  - 改前：684 字节全 `00`（`00` × 684）
-  - 改后：`5f100071000200545f140071000200546101c0b65f080071c00000545f0c0071e100005429fc79d3a90000b50800001429fc79d3490000b5030000145f080071f19aff17ea031f2a020000142a008052fe0f1bf8fa6701a9f85f02a9f65703a9f44f04a9fa030a2a21f8479229dc4092e1031faa3f4140f1631100543f0940f22111005414dc40929f4240f1c31000541f0840f281100054886a40f919dd40923f4340f1031000541f0940f2c10f00543f0309eb800f0054881640f90a9d70922a0f00b41f0940f2e10e0054289740f908dd40921f0114eb610e0054884640b91f0500710b0e00542a830091f8031f2a567978f8d3de40f2600000547f0209eba0000054180700111f1b007123ffff5465000014e9031faa7f4240f1430c0054df0a40f2010c0054170f0011ff1a0071e81a00511721971a28eb40f908dd40f2200b005469ea40f929dd40923f0108eba10a005468524039680a003468b241391f210071000a0054689640f91fdd40f2a1090054683241b91f0100714c090054687640f91fdd40f2e10800549d0e0094f50300aa882e8152e803a072a802088be00313aa00013fd6e007003588ef8052e803a072a802088be00313aa00013fd6f803002a1f2f0071e0060054880640f908dd40f2800600540c6140b929b341396ab241399f110071000100543f050071c00000541f070071600500545f05007120050054050000141f070071c10400545f0500718104005488679952a803a072a802088b00013fd600dc40f2c00300540ab440f940dd40f260030054880640f908dd4092015940b9086597522803a072a802088b00013fd601dc40f240020054880640f908dd4092036140b9e00313aae203172a24008052e5031f2ae6031f2ae7031faa889a8552e803a072a802088b00013fd68000f837200080527a0000340e9bff17e0031f2a979aff17`
+- **钩子点 `0x0817c000`（`4` 字节）**：`5f080071` → `00650014`
+- **代码洞 `0x08195400`..`0x081956a8`（`684` 字节）**：`00` × `684` → `5f100071000200545f140071000200546101c0b65f080071c00000545f0c0071e100005429fc79d3a90000b50800001429fc79d3490000b5030000145f080071f19aff17ea031f2a020000142a008052fe0f1bf8fa6701a9f85f02a9f65703a9f44f04a9fa030a2a21f8479229dc4092e1031faa3f4140f1631100543f0940f22111005414dc40929f4240f1c31000541f0840f281100054886a40f919dd40923f4340f1031000541f0940f2c10f00543f0309eb800f0054881640f90a9d70922a0f00b41f0940f2e10e0054289740f908dd40921f0114eb610e0054884640b91f0500710b0e00542a830091f8031f2a567978f8d3de40f2600000547f0209eba0000054180700111f1b007123ffff5465000014e9031faa7f4240f1430c0054df0a40f2010c0054170f0011ff1a0071e81a00511721971a28eb40f908dd40f2200b005469ea40f929dd40923f0108eba10a005468524039680a003468b241391f210071000a0054689640f91fdd40f2a1090054683241b91f0100714c090054687640f91fdd40f2e10800549d0e0094f50300aa882e8152e803a072a802088be00313aa00013fd6e007003588ef8052e803a072a802088be00313aa00013fd6f803002a1f2f0071e0060054880640f908dd40f2800600540c6140b929b341396ab241399f110071000100543f050071c00000541f070071600500545f05007120050054050000141f070071c10400545f0500718104005488679952a803a072a802088b00013fd600dc40f2c00300540ab440f940dd40f260030054880640f908dd4092015940b9086597522803a072a802088b00013fd601dc40f240020054880640f908dd4092036140b9e00313aae203172a24008052e5031f2ae6031f2ae7031faa889a8552e803a072a802088b00013fd68000f837200080527a0000340e9bff17e0031f2a979aff17`
 
-## 5. 改前和改后的反汇编对比（Capstone 逐条指令）
+## 5. 改前（`ew`）与改后（`ew_p1`）逐指令四段式证据（共 `172` 处指令位）
+- `ew vaddr 0x0817c000 | file_off 0x021f4000 | raw_le 5f080071 | cmp w2, #2`
+- `ew_p1 vaddr 0x0817c000 | file_off 0x021f4000 | raw_le 00650014 | b #0x8195400`
+- `ew vaddr 0x08195400 | file_off 0x02299400 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195400 | file_off 0x02299400 | raw_le 5f100071 | cmp w2, #4`
+- `ew vaddr 0x08195404 | file_off 0x02299404 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195404 | file_off 0x02299404 | raw_le 00020054 | b.eq #0x8195444`
+- `ew vaddr 0x08195408 | file_off 0x02299408 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195408 | file_off 0x02299408 | raw_le 5f140071 | cmp w2, #5`
+- `ew vaddr 0x0819540c | file_off 0x0229940c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819540c | file_off 0x0229940c | raw_le 00020054 | b.eq #0x819544c`
+- `ew vaddr 0x08195410 | file_off 0x02299410 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195410 | file_off 0x02299410 | raw_le 6101c0b6 | tbz x1, #0x38, #0x819543c`
+- `ew vaddr 0x08195414 | file_off 0x02299414 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195414 | file_off 0x02299414 | raw_le 5f080071 | cmp w2, #2`
+- `ew vaddr 0x08195418 | file_off 0x02299418 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195418 | file_off 0x02299418 | raw_le c0000054 | b.eq #0x8195430`
+- `ew vaddr 0x0819541c | file_off 0x0229941c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819541c | file_off 0x0229941c | raw_le 5f0c0071 | cmp w2, #3`
+- `ew vaddr 0x08195420 | file_off 0x02299420 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195420 | file_off 0x02299420 | raw_le e1000054 | b.ne #0x819543c`
+- `ew vaddr 0x08195424 | file_off 0x02299424 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195424 | file_off 0x02299424 | raw_le 29fc79d3 | lsr x9, x1, #0x39`
+- `ew vaddr 0x08195428 | file_off 0x02299428 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195428 | file_off 0x02299428 | raw_le a90000b5 | cbnz x9, #0x819543c`
+- `ew vaddr 0x0819542c | file_off 0x0229942c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819542c | file_off 0x0229942c | raw_le 08000014 | b #0x819544c`
+- `ew vaddr 0x08195430 | file_off 0x02299430 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195430 | file_off 0x02299430 | raw_le 29fc79d3 | lsr x9, x1, #0x39`
+- `ew vaddr 0x08195434 | file_off 0x02299434 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195434 | file_off 0x02299434 | raw_le 490000b5 | cbnz x9, #0x819543c`
+- `ew vaddr 0x08195438 | file_off 0x02299438 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195438 | file_off 0x02299438 | raw_le 03000014 | b #0x8195444`
+- `ew vaddr 0x0819543c | file_off 0x0229943c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819543c | file_off 0x0229943c | raw_le 5f080071 | cmp w2, #2`
+- `ew vaddr 0x08195440 | file_off 0x02299440 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195440 | file_off 0x02299440 | raw_le f19aff17 | b #0x817c004`
+- `ew vaddr 0x08195444 | file_off 0x02299444 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195444 | file_off 0x02299444 | raw_le ea031f2a | mov w10, wzr`
+- `ew vaddr 0x08195448 | file_off 0x02299448 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195448 | file_off 0x02299448 | raw_le 02000014 | b #0x8195450`
+- `ew vaddr 0x0819544c | file_off 0x0229944c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819544c | file_off 0x0229944c | raw_le 2a008052 | mov w10, #1`
+- `ew vaddr 0x08195450 | file_off 0x02299450 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195450 | file_off 0x02299450 | raw_le fe0f1bf8 | str x30, [sp, #-0x50]!`
+- `ew vaddr 0x08195454 | file_off 0x02299454 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195454 | file_off 0x02299454 | raw_le fa6701a9 | stp x26, x25, [sp, #0x10]`
+- `ew vaddr 0x08195458 | file_off 0x02299458 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195458 | file_off 0x02299458 | raw_le f85f02a9 | stp x24, x23, [sp, #0x20]`
+- `ew vaddr 0x0819545c | file_off 0x0229945c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819545c | file_off 0x0229945c | raw_le f65703a9 | stp x22, x21, [sp, #0x30]`
+- `ew vaddr 0x08195460 | file_off 0x02299460 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195460 | file_off 0x02299460 | raw_le f44f04a9 | stp x20, x19, [sp, #0x40]`
+- `ew vaddr 0x08195464 | file_off 0x02299464 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195464 | file_off 0x02299464 | raw_le fa030a2a | mov w26, w10`
+- `ew vaddr 0x08195468 | file_off 0x02299468 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195468 | file_off 0x02299468 | raw_le 21f84792 | and x1, x1, #0xfeffffffffffffff`
+- `ew vaddr 0x0819546c | file_off 0x0229946c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819546c | file_off 0x0229946c | raw_le 29dc4092 | and x9, x1, #0xffffffffffffff`
+- `ew vaddr 0x08195470 | file_off 0x02299470 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195470 | file_off 0x02299470 | raw_le e1031faa | mov x1, xzr`
+- `ew vaddr 0x08195474 | file_off 0x02299474 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195474 | file_off 0x02299474 | raw_le 3f4140f1 | cmp x9, #0x10, lsl #12`
+- `ew vaddr 0x08195478 | file_off 0x02299478 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195478 | file_off 0x02299478 | raw_le 63110054 | b.lo #0x81956a4`
+- `ew vaddr 0x0819547c | file_off 0x0229947c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819547c | file_off 0x0229947c | raw_le 3f0940f2 | tst x9, #7`
+- `ew vaddr 0x08195480 | file_off 0x02299480 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195480 | file_off 0x02299480 | raw_le 21110054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195484 | file_off 0x02299484 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195484 | file_off 0x02299484 | raw_le 14dc4092 | and x20, x0, #0xffffffffffffff`
+- `ew vaddr 0x08195488 | file_off 0x02299488 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195488 | file_off 0x02299488 | raw_le 9f4240f1 | cmp x20, #0x10, lsl #12`
+- `ew vaddr 0x0819548c | file_off 0x0229948c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819548c | file_off 0x0229948c | raw_le c3100054 | b.lo #0x81956a4`
+- `ew vaddr 0x08195490 | file_off 0x02299490 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195490 | file_off 0x02299490 | raw_le 1f0840f2 | tst x0, #7`
+- `ew vaddr 0x08195494 | file_off 0x02299494 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195494 | file_off 0x02299494 | raw_le 81100054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195498 | file_off 0x02299498 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195498 | file_off 0x02299498 | raw_le 886a40f9 | ldr x8, [x20, #0xd0]`
+- `ew vaddr 0x0819549c | file_off 0x0229949c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819549c | file_off 0x0229949c | raw_le 19dd4092 | and x25, x8, #0xffffffffffffff`
+- `ew vaddr 0x081954a0 | file_off 0x022994a0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954a0 | file_off 0x022994a0 | raw_le 3f4340f1 | cmp x25, #0x10, lsl #12`
+- `ew vaddr 0x081954a4 | file_off 0x022994a4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954a4 | file_off 0x022994a4 | raw_le 03100054 | b.lo #0x81956a4`
+- `ew vaddr 0x081954a8 | file_off 0x022994a8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954a8 | file_off 0x022994a8 | raw_le 1f0940f2 | tst x8, #7`
+- `ew vaddr 0x081954ac | file_off 0x022994ac | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954ac | file_off 0x022994ac | raw_le c10f0054 | b.ne #0x81956a4`
+- `ew vaddr 0x081954b0 | file_off 0x022994b0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954b0 | file_off 0x022994b0 | raw_le 3f0309eb | cmp x25, x9`
+- `ew vaddr 0x081954b4 | file_off 0x022994b4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954b4 | file_off 0x022994b4 | raw_le 800f0054 | b.eq #0x81956a4`
+- `ew vaddr 0x081954b8 | file_off 0x022994b8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954b8 | file_off 0x022994b8 | raw_le 881640f9 | ldr x8, [x20, #0x28]`
+- `ew vaddr 0x081954bc | file_off 0x022994bc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954bc | file_off 0x022994bc | raw_le 0a9d7092 | and x10, x8, #0xffffffffff0000`
+- `ew vaddr 0x081954c0 | file_off 0x022994c0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954c0 | file_off 0x022994c0 | raw_le 2a0f00b4 | cbz x10, #0x81956a4`
+- `ew vaddr 0x081954c4 | file_off 0x022994c4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954c4 | file_off 0x022994c4 | raw_le 1f0940f2 | tst x8, #7`
+- `ew vaddr 0x081954c8 | file_off 0x022994c8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954c8 | file_off 0x022994c8 | raw_le e10e0054 | b.ne #0x81956a4`
+- `ew vaddr 0x081954cc | file_off 0x022994cc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954cc | file_off 0x022994cc | raw_le 289740f9 | ldr x8, [x25, #0x128]`
+- `ew vaddr 0x081954d0 | file_off 0x022994d0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954d0 | file_off 0x022994d0 | raw_le 08dd4092 | and x8, x8, #0xffffffffffffff`
+- `ew vaddr 0x081954d4 | file_off 0x022994d4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954d4 | file_off 0x022994d4 | raw_le 1f0114eb | cmp x8, x20`
+- `ew vaddr 0x081954d8 | file_off 0x022994d8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954d8 | file_off 0x022994d8 | raw_le 610e0054 | b.ne #0x81956a4`
+- `ew vaddr 0x081954dc | file_off 0x022994dc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954dc | file_off 0x022994dc | raw_le 884640b9 | ldr w8, [x20, #0x44]`
+- `ew vaddr 0x081954e0 | file_off 0x022994e0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954e0 | file_off 0x022994e0 | raw_le 1f050071 | cmp w8, #1`
+- `ew vaddr 0x081954e4 | file_off 0x022994e4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954e4 | file_off 0x022994e4 | raw_le 0b0e0054 | b.lt #0x81956a4`
+- `ew vaddr 0x081954e8 | file_off 0x022994e8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954e8 | file_off 0x022994e8 | raw_le 2a830091 | add x10, x25, #0x20`
+- `ew vaddr 0x081954ec | file_off 0x022994ec | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954ec | file_off 0x022994ec | raw_le f8031f2a | mov w24, wzr`
+- `ew vaddr 0x081954f0 | file_off 0x022994f0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954f0 | file_off 0x022994f0 | raw_le 567978f8 | ldr x22, [x10, x24, lsl #3]`
+- `ew vaddr 0x081954f4 | file_off 0x022994f4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954f4 | file_off 0x022994f4 | raw_le d3de40f2 | ands x19, x22, #0xffffffffffffff`
+- `ew vaddr 0x081954f8 | file_off 0x022994f8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954f8 | file_off 0x022994f8 | raw_le 60000054 | b.eq #0x8195504`
+- `ew vaddr 0x081954fc | file_off 0x022994fc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081954fc | file_off 0x022994fc | raw_le 7f0209eb | cmp x19, x9`
+- `ew vaddr 0x08195500 | file_off 0x02299500 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195500 | file_off 0x02299500 | raw_le a0000054 | b.eq #0x8195514`
+- `ew vaddr 0x08195504 | file_off 0x02299504 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195504 | file_off 0x02299504 | raw_le 18070011 | add w24, w24, #1`
+- `ew vaddr 0x08195508 | file_off 0x02299508 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195508 | file_off 0x02299508 | raw_le 1f1b0071 | cmp w24, #6`
+- `ew vaddr 0x0819550c | file_off 0x0229950c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819550c | file_off 0x0229950c | raw_le 23ffff54 | b.lo #0x81954f0`
+- `ew vaddr 0x08195510 | file_off 0x02299510 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195510 | file_off 0x02299510 | raw_le 65000014 | b #0x81956a4`
+- `ew vaddr 0x08195514 | file_off 0x02299514 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195514 | file_off 0x02299514 | raw_le e9031faa | mov x9, xzr`
+- `ew vaddr 0x08195518 | file_off 0x02299518 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195518 | file_off 0x02299518 | raw_le 7f4240f1 | cmp x19, #0x10, lsl #12`
+- `ew vaddr 0x0819551c | file_off 0x0229951c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819551c | file_off 0x0229951c | raw_le 430c0054 | b.lo #0x81956a4`
+- `ew vaddr 0x08195520 | file_off 0x02299520 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195520 | file_off 0x02299520 | raw_le df0a40f2 | tst x22, #7`
+- `ew vaddr 0x08195524 | file_off 0x02299524 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195524 | file_off 0x02299524 | raw_le 010c0054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195528 | file_off 0x02299528 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195528 | file_off 0x02299528 | raw_le 170f0011 | add w23, w24, #3`
+- `ew vaddr 0x0819552c | file_off 0x0229952c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819552c | file_off 0x0229952c | raw_le ff1a0071 | cmp w23, #6`
+- `ew vaddr 0x08195530 | file_off 0x02299530 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195530 | file_off 0x02299530 | raw_le e81a0051 | sub w8, w23, #6`
+- `ew vaddr 0x08195534 | file_off 0x02299534 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195534 | file_off 0x02299534 | raw_le 1721971a | csel w23, w8, w23, hs`
+- `ew vaddr 0x08195538 | file_off 0x02299538 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195538 | file_off 0x02299538 | raw_le 28eb40f9 | ldr x8, [x25, #0x1d0]`
+- `ew vaddr 0x0819553c | file_off 0x0229953c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819553c | file_off 0x0229953c | raw_le 08dd40f2 | ands x8, x8, #0xffffffffffffff`
+- `ew vaddr 0x08195540 | file_off 0x02299540 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195540 | file_off 0x02299540 | raw_le 200b0054 | b.eq #0x81956a4`
+- `ew vaddr 0x08195544 | file_off 0x02299544 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195544 | file_off 0x02299544 | raw_le 69ea40f9 | ldr x9, [x19, #0x1d0]`
+- `ew vaddr 0x08195548 | file_off 0x02299548 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195548 | file_off 0x02299548 | raw_le 29dd4092 | and x9, x9, #0xffffffffffffff`
+- `ew vaddr 0x0819554c | file_off 0x0229954c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819554c | file_off 0x0229954c | raw_le 3f0108eb | cmp x9, x8`
+- `ew vaddr 0x08195550 | file_off 0x02299550 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195550 | file_off 0x02299550 | raw_le a10a0054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195554 | file_off 0x02299554 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195554 | file_off 0x02299554 | raw_le 68524039 | ldrb w8, [x19, #0x14]`
+- `ew vaddr 0x08195558 | file_off 0x02299558 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195558 | file_off 0x02299558 | raw_le 680a0034 | cbz w8, #0x81956a4`
+- `ew vaddr 0x0819555c | file_off 0x0229955c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819555c | file_off 0x0229955c | raw_le 68b24139 | ldrb w8, [x19, #0x6c]`
+- `ew vaddr 0x08195560 | file_off 0x02299560 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195560 | file_off 0x02299560 | raw_le 1f210071 | cmp w8, #8`
+- `ew vaddr 0x08195564 | file_off 0x02299564 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195564 | file_off 0x02299564 | raw_le 000a0054 | b.eq #0x81956a4`
+- `ew vaddr 0x08195568 | file_off 0x02299568 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195568 | file_off 0x02299568 | raw_le 689640f9 | ldr x8, [x19, #0x128]`
+- `ew vaddr 0x0819556c | file_off 0x0229956c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819556c | file_off 0x0229956c | raw_le 1fdd40f2 | tst x8, #0xffffffffffffff`
+- `ew vaddr 0x08195570 | file_off 0x02299570 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195570 | file_off 0x02299570 | raw_le a1090054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195574 | file_off 0x02299574 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195574 | file_off 0x02299574 | raw_le 683241b9 | ldr w8, [x19, #0x130]`
+- `ew vaddr 0x08195578 | file_off 0x02299578 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195578 | file_off 0x02299578 | raw_le 1f010071 | cmp w8, #0`
+- `ew vaddr 0x0819557c | file_off 0x0229957c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819557c | file_off 0x0229957c | raw_le 4c090054 | b.gt #0x81956a4`
+- `ew vaddr 0x08195580 | file_off 0x02299580 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195580 | file_off 0x02299580 | raw_le 687640f9 | ldr x8, [x19, #0xe8]`
+- `ew vaddr 0x08195584 | file_off 0x02299584 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195584 | file_off 0x02299584 | raw_le 1fdd40f2 | tst x8, #0xffffffffffffff`
+- `ew vaddr 0x08195588 | file_off 0x02299588 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195588 | file_off 0x02299588 | raw_le e1080054 | b.ne #0x81956a4`
+- `ew vaddr 0x0819558c | file_off 0x0229958c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819558c | file_off 0x0229958c | raw_le 9d0e0094 | bl #0x8199000`
+- `ew vaddr 0x08195590 | file_off 0x02299590 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195590 | file_off 0x02299590 | raw_le f50300aa | mov x21, x0`
+- `ew vaddr 0x08195594 | file_off 0x02299594 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195594 | file_off 0x02299594 | raw_le 882e8152 | mov w8, #0x974`
+- `ew vaddr 0x08195598 | file_off 0x02299598 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195598 | file_off 0x02299598 | raw_le e803a072 | movk w8, #0x1f, lsl #16`
+- `ew vaddr 0x0819559c | file_off 0x0229959c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819559c | file_off 0x0229959c | raw_le a802088b | add x8, x21, x8`
+- `ew vaddr 0x081955a0 | file_off 0x022995a0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955a0 | file_off 0x022995a0 | raw_le e00313aa | mov x0, x19`
+- `ew vaddr 0x081955a4 | file_off 0x022995a4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955a4 | file_off 0x022995a4 | raw_le 00013fd6 | blr x8`
+- `ew vaddr 0x081955a8 | file_off 0x022995a8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955a8 | file_off 0x022995a8 | raw_le e0070035 | cbnz w0, #0x81956a4`
+- `ew vaddr 0x081955ac | file_off 0x022995ac | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955ac | file_off 0x022995ac | raw_le 88ef8052 | mov w8, #0x77c`
+- `ew vaddr 0x081955b0 | file_off 0x022995b0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955b0 | file_off 0x022995b0 | raw_le e803a072 | movk w8, #0x1f, lsl #16`
+- `ew vaddr 0x081955b4 | file_off 0x022995b4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955b4 | file_off 0x022995b4 | raw_le a802088b | add x8, x21, x8`
+- `ew vaddr 0x081955b8 | file_off 0x022995b8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955b8 | file_off 0x022995b8 | raw_le e00313aa | mov x0, x19`
+- `ew vaddr 0x081955bc | file_off 0x022995bc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955bc | file_off 0x022995bc | raw_le 00013fd6 | blr x8`
+- `ew vaddr 0x081955c0 | file_off 0x022995c0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955c0 | file_off 0x022995c0 | raw_le f803002a | mov w24, w0`
+- `ew vaddr 0x081955c4 | file_off 0x022995c4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955c4 | file_off 0x022995c4 | raw_le 1f2f0071 | cmp w24, #0xb`
+- `ew vaddr 0x081955c8 | file_off 0x022995c8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955c8 | file_off 0x022995c8 | raw_le e0060054 | b.eq #0x81956a4`
+- `ew vaddr 0x081955cc | file_off 0x022995cc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955cc | file_off 0x022995cc | raw_le 880640f9 | ldr x8, [x20, #8]`
+- `ew vaddr 0x081955d0 | file_off 0x022995d0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955d0 | file_off 0x022995d0 | raw_le 08dd40f2 | ands x8, x8, #0xffffffffffffff`
+- `ew vaddr 0x081955d4 | file_off 0x022995d4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955d4 | file_off 0x022995d4 | raw_le 80060054 | b.eq #0x81956a4`
+- `ew vaddr 0x081955d8 | file_off 0x022995d8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955d8 | file_off 0x022995d8 | raw_le 0c6140b9 | ldr w12, [x8, #0x60]`
+- `ew vaddr 0x081955dc | file_off 0x022995dc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955dc | file_off 0x022995dc | raw_le 29b34139 | ldrb w9, [x25, #0x6c]`
+- `ew vaddr 0x081955e0 | file_off 0x022995e0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955e0 | file_off 0x022995e0 | raw_le 6ab24139 | ldrb w10, [x19, #0x6c]`
+- `ew vaddr 0x081955e4 | file_off 0x022995e4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955e4 | file_off 0x022995e4 | raw_le 9f110071 | cmp w12, #4`
+- `ew vaddr 0x081955e8 | file_off 0x022995e8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955e8 | file_off 0x022995e8 | raw_le 00010054 | b.eq #0x8195608`
+- `ew vaddr 0x081955ec | file_off 0x022995ec | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955ec | file_off 0x022995ec | raw_le 3f050071 | cmp w9, #1`
+- `ew vaddr 0x081955f0 | file_off 0x022995f0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955f0 | file_off 0x022995f0 | raw_le c0000054 | b.eq #0x8195608`
+- `ew vaddr 0x081955f4 | file_off 0x022995f4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955f4 | file_off 0x022995f4 | raw_le 1f070071 | cmp w24, #1`
+- `ew vaddr 0x081955f8 | file_off 0x022995f8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955f8 | file_off 0x022995f8 | raw_le 60050054 | b.eq #0x81956a4`
+- `ew vaddr 0x081955fc | file_off 0x022995fc | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081955fc | file_off 0x022995fc | raw_le 5f050071 | cmp w10, #1`
+- `ew vaddr 0x08195600 | file_off 0x02299600 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195600 | file_off 0x02299600 | raw_le 20050054 | b.eq #0x81956a4`
+- `ew vaddr 0x08195604 | file_off 0x02299604 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195604 | file_off 0x02299604 | raw_le 05000014 | b #0x8195618`
+- `ew vaddr 0x08195608 | file_off 0x02299608 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195608 | file_off 0x02299608 | raw_le 1f070071 | cmp w24, #1`
+- `ew vaddr 0x0819560c | file_off 0x0229960c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819560c | file_off 0x0229960c | raw_le c1040054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195610 | file_off 0x02299610 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195610 | file_off 0x02299610 | raw_le 5f050071 | cmp w10, #1`
+- `ew vaddr 0x08195614 | file_off 0x02299614 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195614 | file_off 0x02299614 | raw_le 81040054 | b.ne #0x81956a4`
+- `ew vaddr 0x08195618 | file_off 0x02299618 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195618 | file_off 0x02299618 | raw_le 88679952 | mov w8, #0xcb3c`
+- `ew vaddr 0x0819561c | file_off 0x0229961c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819561c | file_off 0x0229961c | raw_le a803a072 | movk w8, #0x1d, lsl #16`
+- `ew vaddr 0x08195620 | file_off 0x02299620 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195620 | file_off 0x02299620 | raw_le a802088b | add x8, x21, x8`
+- `ew vaddr 0x08195624 | file_off 0x02299624 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195624 | file_off 0x02299624 | raw_le 00013fd6 | blr x8`
+- `ew vaddr 0x08195628 | file_off 0x02299628 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195628 | file_off 0x02299628 | raw_le 00dc40f2 | ands x0, x0, #0xffffffffffffff`
+- `ew vaddr 0x0819562c | file_off 0x0229962c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819562c | file_off 0x0229962c | raw_le c0030054 | b.eq #0x81956a4`
+- `ew vaddr 0x08195630 | file_off 0x02299630 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195630 | file_off 0x02299630 | raw_le 0ab440f9 | ldr x10, [x0, #0x168]`
+- `ew vaddr 0x08195634 | file_off 0x02299634 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195634 | file_off 0x02299634 | raw_le 40dd40f2 | ands x0, x10, #0xffffffffffffff`
+- `ew vaddr 0x08195638 | file_off 0x02299638 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195638 | file_off 0x02299638 | raw_le 60030054 | b.eq #0x81956a4`
+- `ew vaddr 0x0819563c | file_off 0x0229963c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819563c | file_off 0x0229963c | raw_le 880640f9 | ldr x8, [x20, #8]`
+- `ew vaddr 0x08195640 | file_off 0x02299640 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195640 | file_off 0x02299640 | raw_le 08dd4092 | and x8, x8, #0xffffffffffffff`
+- `ew vaddr 0x08195644 | file_off 0x02299644 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195644 | file_off 0x02299644 | raw_le 015940b9 | ldr w1, [x8, #0x58]`
+- `ew vaddr 0x08195648 | file_off 0x02299648 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195648 | file_off 0x02299648 | raw_le 08659752 | mov w8, #0xbb28`
+- `ew vaddr 0x0819564c | file_off 0x0229964c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819564c | file_off 0x0229964c | raw_le 2803a072 | movk w8, #0x19, lsl #16`
+- `ew vaddr 0x08195650 | file_off 0x02299650 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195650 | file_off 0x02299650 | raw_le a802088b | add x8, x21, x8`
+- `ew vaddr 0x08195654 | file_off 0x02299654 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195654 | file_off 0x02299654 | raw_le 00013fd6 | blr x8`
+- `ew vaddr 0x08195658 | file_off 0x02299658 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195658 | file_off 0x02299658 | raw_le 01dc40f2 | ands x1, x0, #0xffffffffffffff`
+- `ew vaddr 0x0819565c | file_off 0x0229965c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819565c | file_off 0x0229965c | raw_le 40020054 | b.eq #0x81956a4`
+- `ew vaddr 0x08195660 | file_off 0x02299660 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195660 | file_off 0x02299660 | raw_le 880640f9 | ldr x8, [x20, #8]`
+- `ew vaddr 0x08195664 | file_off 0x02299664 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195664 | file_off 0x02299664 | raw_le 08dd4092 | and x8, x8, #0xffffffffffffff`
+- `ew vaddr 0x08195668 | file_off 0x02299668 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195668 | file_off 0x02299668 | raw_le 036140b9 | ldr w3, [x8, #0x60]`
+- `ew vaddr 0x0819566c | file_off 0x0229966c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819566c | file_off 0x0229966c | raw_le e00313aa | mov x0, x19`
+- `ew vaddr 0x08195670 | file_off 0x02299670 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195670 | file_off 0x02299670 | raw_le e203172a | mov w2, w23`
+- `ew vaddr 0x08195674 | file_off 0x02299674 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195674 | file_off 0x02299674 | raw_le 24008052 | mov w4, #1`
+- `ew vaddr 0x08195678 | file_off 0x02299678 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195678 | file_off 0x02299678 | raw_le e5031f2a | mov w5, wzr`
+- `ew vaddr 0x0819567c | file_off 0x0229967c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819567c | file_off 0x0229967c | raw_le e6031f2a | mov w6, wzr`
+- `ew vaddr 0x08195680 | file_off 0x02299680 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195680 | file_off 0x02299680 | raw_le e7031faa | mov x7, xzr`
+- `ew vaddr 0x08195684 | file_off 0x02299684 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195684 | file_off 0x02299684 | raw_le 889a8552 | mov w8, #0x2cd4`
+- `ew vaddr 0x08195688 | file_off 0x02299688 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195688 | file_off 0x02299688 | raw_le e803a072 | movk w8, #0x1f, lsl #16`
+- `ew vaddr 0x0819568c | file_off 0x0229968c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819568c | file_off 0x0229968c | raw_le a802088b | add x8, x21, x8`
+- `ew vaddr 0x08195690 | file_off 0x02299690 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195690 | file_off 0x02299690 | raw_le 00013fd6 | blr x8`
+- `ew vaddr 0x08195694 | file_off 0x02299694 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195694 | file_off 0x02299694 | raw_le 8000f837 | tbnz w0, #0x1f, #0x81956a4`
+- `ew vaddr 0x08195698 | file_off 0x02299698 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x08195698 | file_off 0x02299698 | raw_le 20008052 | mov w0, #1`
+- `ew vaddr 0x0819569c | file_off 0x0229969c | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x0819569c | file_off 0x0229969c | raw_le 7a000034 | cbz w26, #0x81956a8`
+- `ew vaddr 0x081956a0 | file_off 0x022996a0 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081956a0 | file_off 0x022996a0 | raw_le 0e9bff17 | b #0x817c2d8`
+- `ew vaddr 0x081956a4 | file_off 0x022996a4 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081956a4 | file_off 0x022996a4 | raw_le e0031f2a | mov w0, wzr`
+- `ew vaddr 0x081956a8 | file_off 0x022996a8 | raw_le 00000000 | udf #0`
+- `ew_p1 vaddr 0x081956a8 | file_off 0x022996a8 | raw_le 979aff17 | b #0x817c104`
 
-| vaddr | file_off | 改前原始 4 字节 (小端) | 改前反汇编 (Capstone) | 改后 4 字节 (小端) | 改后反汇编 (Capstone) | 补丁 |
-|---|---|---|---|---|---|---|
-| `0x0817c000` | `0x021f4000` | `5f080071` | `cmp w2, #2` | `00650014` | `b #0x8195400` | ① |
-| `0x08195400` | `0x02299400` | `00000000` | `udf #0` | `5f100071` | `cmp w2, #4` | ① |
-| `0x08195404` | `0x02299404` | `00000000` | `udf #0` | `00020054` | `b.eq #0x8195444` | ① |
-| `0x08195408` | `0x02299408` | `00000000` | `udf #0` | `5f140071` | `cmp w2, #5` | ① |
-| `0x0819540c` | `0x0229940c` | `00000000` | `udf #0` | `00020054` | `b.eq #0x819544c` | ① |
-| `0x08195410` | `0x02299410` | `00000000` | `udf #0` | `6101c0b6` | `tbz x1, #0x38, #0x819543c` | ① |
-| `0x08195414` | `0x02299414` | `00000000` | `udf #0` | `5f080071` | `cmp w2, #2` | ① |
-| `0x08195418` | `0x02299418` | `00000000` | `udf #0` | `c0000054` | `b.eq #0x8195430` | ① |
-| `0x0819541c` | `0x0229941c` | `00000000` | `udf #0` | `5f0c0071` | `cmp w2, #3` | ① |
-| `0x08195420` | `0x02299420` | `00000000` | `udf #0` | `e1000054` | `b.ne #0x819543c` | ① |
-| `0x08195424` | `0x02299424` | `00000000` | `udf #0` | `29fc79d3` | `lsr x9, x1, #0x39` | ① |
-| `0x08195428` | `0x02299428` | `00000000` | `udf #0` | `a90000b5` | `cbnz x9, #0x819543c` | ① |
-| `0x0819542c` | `0x0229942c` | `00000000` | `udf #0` | `08000014` | `b #0x819544c` | ① |
-| `0x08195430` | `0x02299430` | `00000000` | `udf #0` | `29fc79d3` | `lsr x9, x1, #0x39` | ① |
-| `0x08195434` | `0x02299434` | `00000000` | `udf #0` | `490000b5` | `cbnz x9, #0x819543c` | ① |
-| `0x08195438` | `0x02299438` | `00000000` | `udf #0` | `03000014` | `b #0x8195444` | ① |
-| `0x0819543c` | `0x0229943c` | `00000000` | `udf #0` | `5f080071` | `cmp w2, #2` | ① |
-| `0x08195440` | `0x02299440` | `00000000` | `udf #0` | `f19aff17` | `b #0x817c004` | ① |
-| `0x08195444` | `0x02299444` | `00000000` | `udf #0` | `ea031f2a` | `mov w10, wzr` | ① |
-| `0x08195448` | `0x02299448` | `00000000` | `udf #0` | `02000014` | `b #0x8195450` | ① |
-| `0x0819544c` | `0x0229944c` | `00000000` | `udf #0` | `2a008052` | `mov w10, #1` | ① |
-| `0x08195450` | `0x02299450` | `00000000` | `udf #0` | `fe0f1bf8` | `str x30, [sp, #-0x50]!` | ① |
-| `0x08195454` | `0x02299454` | `00000000` | `udf #0` | `fa6701a9` | `stp x26, x25, [sp, #0x10]` | ① |
-| `0x08195458` | `0x02299458` | `00000000` | `udf #0` | `f85f02a9` | `stp x24, x23, [sp, #0x20]` | ① |
-| `0x0819545c` | `0x0229945c` | `00000000` | `udf #0` | `f65703a9` | `stp x22, x21, [sp, #0x30]` | ① |
-| `0x08195460` | `0x02299460` | `00000000` | `udf #0` | `f44f04a9` | `stp x20, x19, [sp, #0x40]` | ① |
-| `0x08195464` | `0x02299464` | `00000000` | `udf #0` | `fa030a2a` | `mov w26, w10` | ① |
-| `0x08195468` | `0x02299468` | `00000000` | `udf #0` | `21f84792` | `and x1, x1, #0xfeffffffffffffff` | ① |
-| `0x0819546c` | `0x0229946c` | `00000000` | `udf #0` | `29dc4092` | `and x9, x1, #0xffffffffffffff` | ① |
-| `0x08195470` | `0x02299470` | `00000000` | `udf #0` | `e1031faa` | `mov x1, xzr` | ① |
-| `0x08195474` | `0x02299474` | `00000000` | `udf #0` | `3f4140f1` | `cmp x9, #0x10, lsl #12` | ① |
-| `0x08195478` | `0x02299478` | `00000000` | `udf #0` | `63110054` | `b.lo #0x81956a4` | ① |
-| `0x0819547c` | `0x0229947c` | `00000000` | `udf #0` | `3f0940f2` | `tst x9, #7` | ① |
-| `0x08195480` | `0x02299480` | `00000000` | `udf #0` | `21110054` | `b.ne #0x81956a4` | ① |
-| `0x08195484` | `0x02299484` | `00000000` | `udf #0` | `14dc4092` | `and x20, x0, #0xffffffffffffff` | ① |
-| `0x08195488` | `0x02299488` | `00000000` | `udf #0` | `9f4240f1` | `cmp x20, #0x10, lsl #12` | ① |
-| `0x0819548c` | `0x0229948c` | `00000000` | `udf #0` | `c3100054` | `b.lo #0x81956a4` | ① |
-| `0x08195490` | `0x02299490` | `00000000` | `udf #0` | `1f0840f2` | `tst x0, #7` | ① |
-| `0x08195494` | `0x02299494` | `00000000` | `udf #0` | `81100054` | `b.ne #0x81956a4` | ① |
-| `0x08195498` | `0x02299498` | `00000000` | `udf #0` | `886a40f9` | `ldr x8, [x20, #0xd0]` | ① |
-| `0x0819549c` | `0x0229949c` | `00000000` | `udf #0` | `19dd4092` | `and x25, x8, #0xffffffffffffff` | ① |
-| `0x081954a0` | `0x022994a0` | `00000000` | `udf #0` | `3f4340f1` | `cmp x25, #0x10, lsl #12` | ① |
-| `0x081954a4` | `0x022994a4` | `00000000` | `udf #0` | `03100054` | `b.lo #0x81956a4` | ① |
-| `0x081954a8` | `0x022994a8` | `00000000` | `udf #0` | `1f0940f2` | `tst x8, #7` | ① |
-| `0x081954ac` | `0x022994ac` | `00000000` | `udf #0` | `c10f0054` | `b.ne #0x81956a4` | ① |
-| `0x081954b0` | `0x022994b0` | `00000000` | `udf #0` | `3f0309eb` | `cmp x25, x9` | ① |
-| `0x081954b4` | `0x022994b4` | `00000000` | `udf #0` | `800f0054` | `b.eq #0x81956a4` | ① |
-| `0x081954b8` | `0x022994b8` | `00000000` | `udf #0` | `881640f9` | `ldr x8, [x20, #0x28]` | ① |
-| `0x081954bc` | `0x022994bc` | `00000000` | `udf #0` | `0a9d7092` | `and x10, x8, #0xffffffffff0000` | ① |
-| `0x081954c0` | `0x022994c0` | `00000000` | `udf #0` | `2a0f00b4` | `cbz x10, #0x81956a4` | ① |
-| `0x081954c4` | `0x022994c4` | `00000000` | `udf #0` | `1f0940f2` | `tst x8, #7` | ① |
-| `0x081954c8` | `0x022994c8` | `00000000` | `udf #0` | `e10e0054` | `b.ne #0x81956a4` | ① |
-| `0x081954cc` | `0x022994cc` | `00000000` | `udf #0` | `289740f9` | `ldr x8, [x25, #0x128]` | ① |
-| `0x081954d0` | `0x022994d0` | `00000000` | `udf #0` | `08dd4092` | `and x8, x8, #0xffffffffffffff` | ① |
-| `0x081954d4` | `0x022994d4` | `00000000` | `udf #0` | `1f0114eb` | `cmp x8, x20` | ① |
-| `0x081954d8` | `0x022994d8` | `00000000` | `udf #0` | `610e0054` | `b.ne #0x81956a4` | ① |
-| `0x081954dc` | `0x022994dc` | `00000000` | `udf #0` | `884640b9` | `ldr w8, [x20, #0x44]` | ① |
-| `0x081954e0` | `0x022994e0` | `00000000` | `udf #0` | `1f050071` | `cmp w8, #1` | ① |
-| `0x081954e4` | `0x022994e4` | `00000000` | `udf #0` | `0b0e0054` | `b.lt #0x81956a4` | ① |
-| `0x081954e8` | `0x022994e8` | `00000000` | `udf #0` | `2a830091` | `add x10, x25, #0x20` | ① |
-| `0x081954ec` | `0x022994ec` | `00000000` | `udf #0` | `f8031f2a` | `mov w24, wzr` | ① |
-| `0x081954f0` | `0x022994f0` | `00000000` | `udf #0` | `567978f8` | `ldr x22, [x10, x24, lsl #3]` | ① |
-| `0x081954f4` | `0x022994f4` | `00000000` | `udf #0` | `d3de40f2` | `ands x19, x22, #0xffffffffffffff` | ① |
-| `0x081954f8` | `0x022994f8` | `00000000` | `udf #0` | `60000054` | `b.eq #0x8195504` | ① |
-| `0x081954fc` | `0x022994fc` | `00000000` | `udf #0` | `7f0209eb` | `cmp x19, x9` | ① |
-| `0x08195500` | `0x02299500` | `00000000` | `udf #0` | `a0000054` | `b.eq #0x8195514` | ① |
-| `0x08195504` | `0x02299504` | `00000000` | `udf #0` | `18070011` | `add w24, w24, #1` | ① |
-| `0x08195508` | `0x02299508` | `00000000` | `udf #0` | `1f1b0071` | `cmp w24, #6` | ① |
-| `0x0819550c` | `0x0229950c` | `00000000` | `udf #0` | `23ffff54` | `b.lo #0x81954f0` | ① |
-| `0x08195510` | `0x02299510` | `00000000` | `udf #0` | `65000014` | `b #0x81956a4` | ① |
-| `0x08195514` | `0x02299514` | `00000000` | `udf #0` | `e9031faa` | `mov x9, xzr` | ① |
-| `0x08195518` | `0x02299518` | `00000000` | `udf #0` | `7f4240f1` | `cmp x19, #0x10, lsl #12` | ① |
-| `0x0819551c` | `0x0229951c` | `00000000` | `udf #0` | `430c0054` | `b.lo #0x81956a4` | ① |
-| `0x08195520` | `0x02299520` | `00000000` | `udf #0` | `df0a40f2` | `tst x22, #7` | ① |
-| `0x08195524` | `0x02299524` | `00000000` | `udf #0` | `010c0054` | `b.ne #0x81956a4` | ① |
-| `0x08195528` | `0x02299528` | `00000000` | `udf #0` | `170f0011` | `add w23, w24, #3` | ① |
-| `0x0819552c` | `0x0229952c` | `00000000` | `udf #0` | `ff1a0071` | `cmp w23, #6` | ① |
-| `0x08195530` | `0x02299530` | `00000000` | `udf #0` | `e81a0051` | `sub w8, w23, #6` | ① |
-| `0x08195534` | `0x02299534` | `00000000` | `udf #0` | `1721971a` | `csel w23, w8, w23, hs` | ① |
-| `0x08195538` | `0x02299538` | `00000000` | `udf #0` | `28eb40f9` | `ldr x8, [x25, #0x1d0]` | ① |
-| `0x0819553c` | `0x0229953c` | `00000000` | `udf #0` | `08dd40f2` | `ands x8, x8, #0xffffffffffffff` | ① |
-| `0x08195540` | `0x02299540` | `00000000` | `udf #0` | `200b0054` | `b.eq #0x81956a4` | ① |
-| `0x08195544` | `0x02299544` | `00000000` | `udf #0` | `69ea40f9` | `ldr x9, [x19, #0x1d0]` | ① |
-| `0x08195548` | `0x02299548` | `00000000` | `udf #0` | `29dd4092` | `and x9, x9, #0xffffffffffffff` | ① |
-| `0x0819554c` | `0x0229954c` | `00000000` | `udf #0` | `3f0108eb` | `cmp x9, x8` | ① |
-| `0x08195550` | `0x02299550` | `00000000` | `udf #0` | `a10a0054` | `b.ne #0x81956a4` | ① |
-| `0x08195554` | `0x02299554` | `00000000` | `udf #0` | `68524039` | `ldrb w8, [x19, #0x14]` | ① |
-| `0x08195558` | `0x02299558` | `00000000` | `udf #0` | `680a0034` | `cbz w8, #0x81956a4` | ① |
-| `0x0819555c` | `0x0229955c` | `00000000` | `udf #0` | `68b24139` | `ldrb w8, [x19, #0x6c]` | ① |
-| `0x08195560` | `0x02299560` | `00000000` | `udf #0` | `1f210071` | `cmp w8, #8` | ① |
-| `0x08195564` | `0x02299564` | `00000000` | `udf #0` | `000a0054` | `b.eq #0x81956a4` | ① |
-| `0x08195568` | `0x02299568` | `00000000` | `udf #0` | `689640f9` | `ldr x8, [x19, #0x128]` | ① |
-| `0x0819556c` | `0x0229956c` | `00000000` | `udf #0` | `1fdd40f2` | `tst x8, #0xffffffffffffff` | ① |
-| `0x08195570` | `0x02299570` | `00000000` | `udf #0` | `a1090054` | `b.ne #0x81956a4` | ① |
-| `0x08195574` | `0x02299574` | `00000000` | `udf #0` | `683241b9` | `ldr w8, [x19, #0x130]` | ① |
-| `0x08195578` | `0x02299578` | `00000000` | `udf #0` | `1f010071` | `cmp w8, #0` | ① |
-| `0x0819557c` | `0x0229957c` | `00000000` | `udf #0` | `4c090054` | `b.gt #0x81956a4` | ① |
-| `0x08195580` | `0x02299580` | `00000000` | `udf #0` | `687640f9` | `ldr x8, [x19, #0xe8]` | ① |
-| `0x08195584` | `0x02299584` | `00000000` | `udf #0` | `1fdd40f2` | `tst x8, #0xffffffffffffff` | ① |
-| `0x08195588` | `0x02299588` | `00000000` | `udf #0` | `e1080054` | `b.ne #0x81956a4` | ① |
-| `0x0819558c` | `0x0229958c` | `00000000` | `udf #0` | `9d0e0094` | `bl #0x8199000` | ① |
-| `0x08195590` | `0x02299590` | `00000000` | `udf #0` | `f50300aa` | `mov x21, x0` | ① |
-| `0x08195594` | `0x02299594` | `00000000` | `udf #0` | `882e8152` | `mov w8, #0x974` | ① |
-| `0x08195598` | `0x02299598` | `00000000` | `udf #0` | `e803a072` | `movk w8, #0x1f, lsl #16` | ① |
-| `0x0819559c` | `0x0229959c` | `00000000` | `udf #0` | `a802088b` | `add x8, x21, x8` | ① |
-| `0x081955a0` | `0x022995a0` | `00000000` | `udf #0` | `e00313aa` | `mov x0, x19` | ① |
-| `0x081955a4` | `0x022995a4` | `00000000` | `udf #0` | `00013fd6` | `blr x8` | ① |
-| `0x081955a8` | `0x022995a8` | `00000000` | `udf #0` | `e0070035` | `cbnz w0, #0x81956a4` | ① |
-| `0x081955ac` | `0x022995ac` | `00000000` | `udf #0` | `88ef8052` | `mov w8, #0x77c` | ① |
-| `0x081955b0` | `0x022995b0` | `00000000` | `udf #0` | `e803a072` | `movk w8, #0x1f, lsl #16` | ① |
-| `0x081955b4` | `0x022995b4` | `00000000` | `udf #0` | `a802088b` | `add x8, x21, x8` | ① |
-| `0x081955b8` | `0x022995b8` | `00000000` | `udf #0` | `e00313aa` | `mov x0, x19` | ① |
-| `0x081955bc` | `0x022995bc` | `00000000` | `udf #0` | `00013fd6` | `blr x8` | ① |
-| `0x081955c0` | `0x022995c0` | `00000000` | `udf #0` | `f803002a` | `mov w24, w0` | ① |
-| `0x081955c4` | `0x022995c4` | `00000000` | `udf #0` | `1f2f0071` | `cmp w24, #0xb` | ① |
-| `0x081955c8` | `0x022995c8` | `00000000` | `udf #0` | `e0060054` | `b.eq #0x81956a4` | ① |
-| `0x081955cc` | `0x022995cc` | `00000000` | `udf #0` | `880640f9` | `ldr x8, [x20, #8]` | ① |
-| `0x081955d0` | `0x022995d0` | `00000000` | `udf #0` | `08dd40f2` | `ands x8, x8, #0xffffffffffffff` | ① |
-| `0x081955d4` | `0x022995d4` | `00000000` | `udf #0` | `80060054` | `b.eq #0x81956a4` | ① |
-| `0x081955d8` | `0x022995d8` | `00000000` | `udf #0` | `0c6140b9` | `ldr w12, [x8, #0x60]` | ① |
-| `0x081955dc` | `0x022995dc` | `00000000` | `udf #0` | `29b34139` | `ldrb w9, [x25, #0x6c]` | ① |
-| `0x081955e0` | `0x022995e0` | `00000000` | `udf #0` | `6ab24139` | `ldrb w10, [x19, #0x6c]` | ① |
-| `0x081955e4` | `0x022995e4` | `00000000` | `udf #0` | `9f110071` | `cmp w12, #4` | ① |
-| `0x081955e8` | `0x022995e8` | `00000000` | `udf #0` | `00010054` | `b.eq #0x8195608` | ① |
-| `0x081955ec` | `0x022995ec` | `00000000` | `udf #0` | `3f050071` | `cmp w9, #1` | ① |
-| `0x081955f0` | `0x022995f0` | `00000000` | `udf #0` | `c0000054` | `b.eq #0x8195608` | ① |
-| `0x081955f4` | `0x022995f4` | `00000000` | `udf #0` | `1f070071` | `cmp w24, #1` | ① |
-| `0x081955f8` | `0x022995f8` | `00000000` | `udf #0` | `60050054` | `b.eq #0x81956a4` | ① |
-| `0x081955fc` | `0x022995fc` | `00000000` | `udf #0` | `5f050071` | `cmp w10, #1` | ① |
-| `0x08195600` | `0x02299600` | `00000000` | `udf #0` | `20050054` | `b.eq #0x81956a4` | ① |
-| `0x08195604` | `0x02299604` | `00000000` | `udf #0` | `05000014` | `b #0x8195618` | ① |
-| `0x08195608` | `0x02299608` | `00000000` | `udf #0` | `1f070071` | `cmp w24, #1` | ① |
-| `0x0819560c` | `0x0229960c` | `00000000` | `udf #0` | `c1040054` | `b.ne #0x81956a4` | ① |
-| `0x08195610` | `0x02299610` | `00000000` | `udf #0` | `5f050071` | `cmp w10, #1` | ① |
-| `0x08195614` | `0x02299614` | `00000000` | `udf #0` | `81040054` | `b.ne #0x81956a4` | ① |
-| `0x08195618` | `0x02299618` | `00000000` | `udf #0` | `88679952` | `mov w8, #0xcb3c` | ① |
-| `0x0819561c` | `0x0229961c` | `00000000` | `udf #0` | `a803a072` | `movk w8, #0x1d, lsl #16` | ① |
-| `0x08195620` | `0x02299620` | `00000000` | `udf #0` | `a802088b` | `add x8, x21, x8` | ① |
-| `0x08195624` | `0x02299624` | `00000000` | `udf #0` | `00013fd6` | `blr x8` | ① |
-| `0x08195628` | `0x02299628` | `00000000` | `udf #0` | `00dc40f2` | `ands x0, x0, #0xffffffffffffff` | ① |
-| `0x0819562c` | `0x0229962c` | `00000000` | `udf #0` | `c0030054` | `b.eq #0x81956a4` | ① |
-| `0x08195630` | `0x02299630` | `00000000` | `udf #0` | `0ab440f9` | `ldr x10, [x0, #0x168]` | ① |
-| `0x08195634` | `0x02299634` | `00000000` | `udf #0` | `40dd40f2` | `ands x0, x10, #0xffffffffffffff` | ① |
-| `0x08195638` | `0x02299638` | `00000000` | `udf #0` | `60030054` | `b.eq #0x81956a4` | ① |
-| `0x0819563c` | `0x0229963c` | `00000000` | `udf #0` | `880640f9` | `ldr x8, [x20, #8]` | ① |
-| `0x08195640` | `0x02299640` | `00000000` | `udf #0` | `08dd4092` | `and x8, x8, #0xffffffffffffff` | ① |
-| `0x08195644` | `0x02299644` | `00000000` | `udf #0` | `015940b9` | `ldr w1, [x8, #0x58]` | ① |
-| `0x08195648` | `0x02299648` | `00000000` | `udf #0` | `08659752` | `mov w8, #0xbb28` | ① |
-| `0x0819564c` | `0x0229964c` | `00000000` | `udf #0` | `2803a072` | `movk w8, #0x19, lsl #16` | ① |
-| `0x08195650` | `0x02299650` | `00000000` | `udf #0` | `a802088b` | `add x8, x21, x8` | ① |
-| `0x08195654` | `0x02299654` | `00000000` | `udf #0` | `00013fd6` | `blr x8` | ① |
-| `0x08195658` | `0x02299658` | `00000000` | `udf #0` | `01dc40f2` | `ands x1, x0, #0xffffffffffffff` | ① |
-| `0x0819565c` | `0x0229965c` | `00000000` | `udf #0` | `40020054` | `b.eq #0x81956a4` | ① |
-| `0x08195660` | `0x02299660` | `00000000` | `udf #0` | `880640f9` | `ldr x8, [x20, #8]` | ① |
-| `0x08195664` | `0x02299664` | `00000000` | `udf #0` | `08dd4092` | `and x8, x8, #0xffffffffffffff` | ① |
-| `0x08195668` | `0x02299668` | `00000000` | `udf #0` | `036140b9` | `ldr w3, [x8, #0x60]` | ① |
-| `0x0819566c` | `0x0229966c` | `00000000` | `udf #0` | `e00313aa` | `mov x0, x19` | ① |
-| `0x08195670` | `0x02299670` | `00000000` | `udf #0` | `e203172a` | `mov w2, w23` | ① |
-| `0x08195674` | `0x02299674` | `00000000` | `udf #0` | `24008052` | `mov w4, #1` | ① |
-| `0x08195678` | `0x02299678` | `00000000` | `udf #0` | `e5031f2a` | `mov w5, wzr` | ① |
-| `0x0819567c` | `0x0229967c` | `00000000` | `udf #0` | `e6031f2a` | `mov w6, wzr` | ① |
-| `0x08195680` | `0x02299680` | `00000000` | `udf #0` | `e7031faa` | `mov x7, xzr` | ① |
-| `0x08195684` | `0x02299684` | `00000000` | `udf #0` | `889a8552` | `mov w8, #0x2cd4` | ① |
-| `0x08195688` | `0x02299688` | `00000000` | `udf #0` | `e803a072` | `movk w8, #0x1f, lsl #16` | ① |
-| `0x0819568c` | `0x0229968c` | `00000000` | `udf #0` | `a802088b` | `add x8, x21, x8` | ① |
-| `0x08195690` | `0x02299690` | `00000000` | `udf #0` | `00013fd6` | `blr x8` | ① |
-| `0x08195694` | `0x02299694` | `00000000` | `udf #0` | `8000f837` | `tbnz w0, #0x1f, #0x81956a4` | ① |
-| `0x08195698` | `0x02299698` | `00000000` | `udf #0` | `20008052` | `mov w0, #1` | ① |
-| `0x0819569c` | `0x0229969c` | `00000000` | `udf #0` | `7a000034` | `cbz w26, #0x81956a8` | ① |
-| `0x081956a0` | `0x022996a0` | `00000000` | `udf #0` | `0e9bff17` | `b #0x817c2d8` | ① |
-| `0x081956a4` | `0x022996a4` | `00000000` | `udf #0` | `e0031f2a` | `mov w0, wzr` | ① |
-| `0x081956a8` | `0x022996a8` | `00000000` | `udf #0` | `979aff17` | `b #0x817c104` | ① |
-
-## 6. 代码洞未占用五项证明（`N4.1` 第 6 项）
-1. **文件内全零**：基线 `libeuropean-war-6w.so` 在 `file_off 0x02299400..0x022996ac` 共 `684/684` 字节均为 `0x00`；
-2. **无重定位引用**：扫描 `.rela.dyn` 与 `.rela.plt` 全部条目，指向或加数落入 `0x08195400..0x081956ac` 的条目数为 `0`；
-3. **无跨指令分支/ADR 引用**：扫描全库全部可执行 `LOAD` 段共 `5322534` 条 32 位指令（覆盖 `B`/`BL`/`B.cond`/`CBZ`/`CBNZ`/`TBZ`/`TBNZ`/`ADR`），目标落入 `0x08195400..0x081956ac` 的指令数为 `0`；
-4. **不在已有函数范围内**：扫描 `.dynsym`/`.symtab` 全部函数符号及 `.eh_frame` 全部 `21709` 个 FDE 区间，重叠数为 `0`（前序最近 FDE 结束于 `0x006e5c64..0x006e5cc4`）；
-5. **位于可执行 `LOAD` 段范围内**：属于 `LOAD[vaddr 0x08180000..0x0819ec4d, file_off 0x02284000..0x022a2c4d, RX]`（权限 `RX`）。
-
-## 7. 回退方法与单补丁还原校验
-- 回退脚本：`so_patch/revert_01.py`
-- 执行命令：`python3 so_patch/revert_01.py build/ag08_so/single_01/libeuropean-war-6w.so /tmp/reverted_01.so`
-- 校验结果：单补丁① `.so` MD5 = `31d1f7e026af5274aa3b20465a85ff76`；执行 `revert_01.py` 还原后 MD5 = `4e44472909398fe43dc3e78858adcd5a`，与基线 `4e44472909398fe43dc3e78858adcd5a` 一致（见 `reports/ag08_evidence/N1_10_so_md5_and_revert_verify.txt:3`）。
-
-## 8. 离线验证日志与真机边界说明
-- **Unicorn 与 Lua 5.3 联调脚本**：`tools/unicorn_ag08_patch01_swaparea.py`、`tools/run_ag09_n1_3_lua_worker.lua`、`src/lua/ananke88_knockback.lua`
-- **验证日志**：`reports/offline/AG08_Patch01_unicorn_verify.log`、`reports/offline/AG09_N1_3_lua53_unicorn.log` 及 `reports/offline/N5_case01.txt` .. `reports/offline/N5_case19.txt`
-  - 方案 A 指针标记与安全套件 `T1..T6`（`0xB4` 标记、`bit 56=1`、`bit 56=0`、MTE `0xB1` 拦截、非相邻格与未映射伪造地址零解引用、空指针）：`6/6` 通过；
-  - `N5.5` 全地形/建筑/海陆/礁石/河流/舰船/无将领 + 提交块 `+0x120`/`+0xe8` 对照共 `19` 组状态核验：`19/19` 通过；
-  - 原版 vs 补丁①模式 `0..3`（含 `canCaracole` 半回旋）`1,200` 例逐返回值 + 全内存写入差分回归：`1200/1200` 通过（不一致数 = `0`）；
-  - 真实 `/usr/bin/lua5.3` 执行 `src/lua/ananke88_knockback.lua` 直连 Unicorn 补丁①桥接 `20` 组边界/朝向/撞击/开关用例 + `3` 组非 `Lua_EW6ReadPointer` 指针拒绝反例（`L1..L17` + `L18_GATE`）：全部通过，且与 `tests/offline_harness/ew6_offline_env.lua` 逐例一致。
-- **离线模拟边界**：GPU 位移动画平滑度、AI 回合完整帧表现与手机触控交互在纯指令级 Unicorn 中**不能**模拟，已按 `N0.5` / `N1.7` 写入 `reports/AG09_N1_7_全解锁测试存档说明.md:69-86` 第 3 项交由 Lucian 在手机上实测。
-
-## 9. 与其他补丁的相互影响
-- 补丁①改动 `vaddr 0x0817c000..0x0817c004` 与代码洞 `0x08195400..0x081956ac`；补丁②改动 `0x01e9d4ec..0x01e9e4f8` 与 `0x081c47e0..0x081c47e8`；补丁③改动 `0x001b9694..0x001b9698` 与代码洞 `0x01f18000..0x01f181a4`（读 `0x01f32000`）。三者无共用代码洞、无共用被钩函数，支持任意顺序独立应用或回退。
+## 6. 代码洞未占用五项证明、回退校验与真执行 Unicorn 模拟日志
+1. 基线 `libeuropean-war-6w.so` 在代码洞 `684/684` 字节全为 `0x00`，无重定位、无跨指令引用、无 FDE 重叠，位于 `PT_LOAD[RX]` 可执行段内。
+2. 单补丁① `.so`（`ew_p1`）MD5：`31d1f7e026af5274aa3b20465a85ff76`；`python3 so_patch/revert_01.py build/ag10_so/single_01/libeuropean-war-6w.so /tmp/rev1.so` 还原后 MD5 = `4e44472909398fe43dc3e78858adcd5a`。
+3. 真执行模拟日志（`gb` 内部 Lua VM + 真实 `.btl` 加载 + 7 个内部函数全真执行 + 多随机种子网格覆盖，结论标注为「模拟」）：`reports/offline/AG08_Patch01_unicorn_verify.log:1-85`、`reports/offline/AG09_N1_3_lua53_unicorn.log:1-135`。
 
 <!-- ANANKE88 SO-PATCH 01 END -->

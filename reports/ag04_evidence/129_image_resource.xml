@@ -1,0 +1,43 @@
+﻿<!-- pad=是否PAD资源 preload=预加载 ignore=是否在编辑器忽略 ext=图片文件扩展名 lang=多语言标识 -->
+<ImageResource>
+  <HD>
+    <file name="image_main_hd.xml"/>
+    <file name="image_flags_hd.xml"/>
+    <file name="image_wonder_hd.xml" ext="xxx"/>
+    <file name="image_item_hd.xml" ext="xxx"/>
+    <file name="image_item_new_10.xml" ext="webp" />
+    <file name="image_item_new_06.xml" ext="webp" />
+    <file name="image_item_new_07.xml" ext="webp" />
+    <file name="image_item_new_08.xml" ext="webp" />
+    <file name="image_item_new_09.xml" ext="webp" />
+    <file name="image_item_new.xml" />
+    <file name="image_item_new_02.xml" />
+    <file name="image_item_new_03.xml" />
+    <file name="image_item_new_04.xml" />
+    <file name="image_item_new_05.xml" />
+    <file name="image_ui_hd.xml"/>
+    <file name="image_ui_hd2.xml"/>
+    <file name="image_ui_hd3.xml"/>
+    <file name="image_ew6_hengdao_feat.xml" />
+    <file name="image_smaparea.xml"/>
+    <file name="image_facilities_hd.xml" ext="xxx"/>
+    <file name="image_facilities_hd2.xml" ext="xxx"/>
+    <file name="image_facilities_hd3.xml" ext="xxx"/>
+    <file name="image_facilities_hd4.xml" ext="xxx"/>
+    <file name="image_facilities_hd5.xml" ext="xxx"/>
+    <file name="image_skill_hd.xml"/>
+    <file name="image_skills49.xml"/>
+    <file name="image_ew6_skills42.xml"/>
+    <file name="image_ew6_active07.xml"/>
+    <file name="image_ew6_state07.xml"/>
+    <file name="image_ew6_active06.xml"/>
+    <file name="image_ew6_active06_state.xml"/>
+    <file name="image_sns_hd.xml"/>
+    <file name="image_tactic_hd.xml" ext="xxx"/>
+    <file name="image_purchase_hd.xml" ext="xxx"/>
+	<file name="image_history_hd.xml"/>
+	<file name="image_history_hd2.xml"/>
+  </HD>
+  <SD>
+  </SD>
+</ImageResource>

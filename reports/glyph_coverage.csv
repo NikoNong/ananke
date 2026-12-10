@@ -1,0 +1,6 @@
+字库APK路径,字库总字形数,待检字符总数,已覆盖字符数,缺字数,缺字样例
+assets/font/noto_cn.otf,30995,3219,3219,0,
+assets/font/noto_tw.otf,30995,3219,3219,0,
+assets/font/noto_black_cn.otf,65535,3219,3219,0,
+assets/font/noto_black_tw.otf,65535,3219,3219,0,
+assets/font/noto_en.otf,3244,89,89,0,

@@ -1,0 +1,18 @@
+Equipment_%d.png @ 0x6e97a6: [('.text', '0x1d3238'), ('.text', '0x1d5098'), ('.text', '0x260184'), ('.text', '0x261280'), ('.text', '0x262fd0'), ('.text', '0x2630f4'), ('.text', '0x2657f4'), ('.text', '0x27a794')] (+19 more)
+Skill_%d.png @ 0x6e9acb: [('.text', '0x1d4f2c'), ('.text', '0x2b6b58'), ('.text', '0x2d4ac4')]
+anim_mainui @ 0x6ebf5c: [('.text', '0x254190')]
+anim_strike @ 0x6eb9b4: [('.text', '0x243228')]
+building_%d_%d.png @ 0x6ea86c: [('.text', '0x1fa8d8'), ('.text', '0x288cb0')]
+buildings_hd.xml @ 0x6ebab7: [('.text', '0x244634')]
+config/def_effectsanim.xml @ 0x6e6eb8: [('.text', '0x1850f4')]
+config/def_motion.xml @ 0x6e6e2f: [('.text', '0x184790')]
+flag_%d.png @ 0x6e692e: [('.text', '0x17c9f4'), ('.text', '0x17cab4'), ('.text', '0x1cfa28'), ('.text', '0x1d1084'), ('.text', '0x265bfc'), ('.text', '0x28a7c0'), ('.text', '0x28d368'), ('.text', '0x2ad024')] (+10 more)
+form_main @ 0x6ebf43: [('.text', '0x254148')]
+image/%s/campaign_%d.png @ 0x6f10a1: [('.text', '0x28ce7c')]
+image/%s/campaign_begin_%d.png @ 0x6f1060: [('.text', '0x28cbd4')]
+image/generalphoto/%s.png @ 0x60c7f4: [('.text', '0x60c314'), ('.text', '0x6570e4')]
+image/generalphoto/%s.png @ 0x6e99f6: [('.text', '0x1d40e4'), ('.text', '0x1d4294'), ('.text', '0x1d43b0'), ('.text', '0x1f6878'), ('.text', '0x2699d4'), ('.text', '0x278fd0'), ('.text', '0x29d224'), ('.text', '0x2d4f98')]
+image/tex_title_hd_%s.png @ 0x6ebf7c: [('.text', '0x254360'), ('.text', '0x278e28')]
+image/units/unit_%d.png @ 0x6ef451: [('.text', '0x26df4c'), ('.text', '0x26df80'), ('.text', '0x2b7a60')]
+img_background @ 0x6ebf4d: [('.text', '0x25417c')]
+img_title @ 0x6ebf72: [('.text', '0x25432c'), ('.text', '0x278df4'), ('.text', '0x29d0d0')]

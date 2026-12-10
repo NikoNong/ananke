@@ -9,9 +9,9 @@ local M = {}
 
 local SOURCE_REL_PATH = "src/lua/ananke88_knockback.lua"
 
-local function here_line(level)
-    local info = debug.getinfo((level or 0) + 2, "l")
-    local ln = info and info.currentline or 0
+local function here_line(level, fb)
+    local info = (type(debug) == "table" and debug.getinfo) and debug.getinfo((level or 0) + 2, "l")
+    local ln = (info and info.currentline) or fb or 0
     return string.format("%s:%d", SOURCE_REL_PATH, ln)
 end
 
@@ -112,23 +112,23 @@ function M.create_instance(G, cfg)
     --   is_exec == true  -> 走 mode=3 + bit56=1 触发补丁① 模式 5（检查并执行 1 格位移与刷新）
     function inst.swap_area_1hex(army_ptr, dest_area_ptr, is_exec)
         if type(army_ptr) ~= "number" or army_ptr == 0 then
-            return 0, "REJECTED_NULL_ARMY", here_line(0)
+            return 0, "REJECTED_NULL_ARMY", here_line(0, 115)
         end
         if type(dest_area_ptr) ~= "number" or dest_area_ptr == 0 then
-            return 0, "REJECTED_NULL_DEST", here_line(0)
+            return 0, "REJECTED_NULL_DEST", here_line(0, 118)
         end
         if not minted_read_pointers[dest_area_ptr] then
-            return 0, "REJECTED_NOT_FROM_READ_POINTER", here_line(0)
+            return 0, "REJECTED_NOT_FROM_READ_POINTER", here_line(0, 121)
         end
         if (dest_area_ptr >> 56) ~= 0 then
-            return 0, "REJECTED_NONZERO_TOP_BYTE", here_line(0)
+            return 0, "REJECTED_NONZERO_TOP_BYTE", here_line(0, 124)
         end
         if type(G.Lua_EW6SwapArea) ~= "function" then
-            return 0, "MISSING_LUA_EW6SWAPAREA", here_line(0)
+            return 0, "MISSING_LUA_EW6SWAPAREA", here_line(0, 127)
         end
         local tagged_dest = dest_area_ptr | (1 << 56)
         local mode = is_exec and 3 or 2
-        local call_line = here_line(0)
+        local call_line = here_line(0, 131)
         local ret = G.Lua_EW6SwapArea(army_ptr, tagged_dest, mode)
         return ret, "OK", call_line
     end
@@ -228,26 +228,26 @@ function M.create_instance(G, cfg)
             facing_after = f_before,
             pursuit_triggered = false,
             refuge_synced = false,
-            lua_line = here_line(0),
+            lua_line = here_line(0, 231),
         }
 
         -- 1. 总开关检查（N5.5#5：knockback.enabled = false 时既不推也不撞）
         if not kb_cfg or not kb_cfg.enabled then
             res.outcome = "disabled"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 237)
             return res
         end
 
         -- 2. 仅限主动近战攻击（不含反击 phase==1、不含远程或溅射，工单 03 N4.2）
         if ctx.is_active_attack == false or ctx.is_counter == true or ctx.is_splash == true then
             res.outcome = "not_active_melee"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 244)
             return res
         end
 
         if attacker == 0 or target == 0 or attacker == target then
             res.outcome = "invalid_unit"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 250)
             return res
         end
 
@@ -255,14 +255,14 @@ function M.create_instance(G, cfg)
         local get_hp = G.Lua_CUnitArmyGetStrength
         if type(get_hp) == "function" and get_hp(target) <= 0 then
             res.outcome = "target_dead"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 258)
             return res
         end
 
         -- 4. 攻击方须具备击退能力
         if not inst.can_attacker_knockback(attacker, ctx.attacker_has_knockback88) then
             res.outcome = "attacker_no_knockback"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 265)
             return res
         end
 
@@ -273,7 +273,7 @@ function M.create_instance(G, cfg)
         local dir = inst.get_adjacent_dir(att_area, def_area)
         if dir == nil then
             res.outcome = "not_adjacent"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 276)
             return res
         end
         res.push_dir = dir
@@ -285,7 +285,7 @@ function M.create_instance(G, cfg)
         end
         if kb_cfg.standing_no_push_no_slam_buildings and kb_cfg.standing_no_push_no_slam_buildings[bldg_type] then
             res.outcome = "standing_building_skip"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 288)
             emit_trace(string.format("knockback skip_standing_building target=0x%x bldg=%d", target, bldg_type))
             return res
         end
@@ -293,7 +293,7 @@ function M.create_instance(G, cfg)
         -- 7. 免疫击退的目标（26108 / knockback_immune88）：连撞击也不吃（N5.1）
         if inst.is_target_knockback_immune(target, ctx.target_has_immune88) then
             res.outcome = "immune_skip"
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 296)
             emit_trace(string.format("knockback skip_immune target=0x%x", target))
             return res
         end
@@ -311,7 +311,7 @@ function M.create_instance(G, cfg)
         else
             -- 地图外边缘（邻接指针为 0）：属于被挡（N5.1）
             res.mode4_ret = 0
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 314)
         end
 
         -- 9A. 可推开：调用模式 5 执行 1 格推开，同步 EW6_Refuge40.step，朝向不变，不触发追击
@@ -359,7 +359,7 @@ function M.create_instance(G, cfg)
         res.slam_dmg = slam_dmg
 
         if slam_dmg > 0 and type(G.Lua_ChargeArmyGeneral) == "function" then
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 362)
             res.damage_commit_ret = G.Lua_ChargeArmyGeneral(
                 attacker,
                 1000 + math.min(1000000, slam_dmg),
@@ -367,14 +367,18 @@ function M.create_instance(G, cfg)
                 0x45364135
             )
         else
-            res.lua_line = here_line(0)
+            res.lua_line = here_line(0, 370)
             res.damage_commit_ret = 0
         end
 
         local morale_drop = kb_cfg.slam_morale_drop or 0
         if morale_drop > 0 then
             res.morale_delta = -morale_drop
-            if type(G.Lua_CUnitArmyAddMorale) == "function" then
+            if type(G.EW6_NativeQuery) == "function" then
+                G.EW6_NativeQuery(69901, target, -morale_drop)
+            elseif type(G.Lua_CUnitArmyGetArmyAddMorale) == "function" then
+                G.Lua_CUnitArmyGetArmyAddMorale(target, -morale_drop)
+            elseif type(G.Lua_CUnitArmyAddMorale) == "function" then
                 G.Lua_CUnitArmyAddMorale(target, -morale_drop)
             end
         end
@@ -418,6 +422,32 @@ function M.create_instance(G, cfg)
                 pcall(inst.resolve_after_battle, pb)
             end
             return r
+        end
+    end
+    if type(G.ANANKE88_HasKnockbackImmune) ~= "function" then
+        G.ANANKE88_HasKnockbackImmune = function(target_ptr)
+            local immune_id = (cfg.knockback and cfg.knockback.immune_equip_id) or 26108
+            if type(target_ptr) ~= "number" or target_ptr == 0 then return false end
+            if type(G.EW6_FindEffectById) == "function" then
+                local ok_e, eff = pcall(G.EW6_FindEffectById, target_ptr, immune_id)
+                if ok_e and type(eff) == "number" and eff ~= 0 then return true end
+            end
+            if type(G.Lua_CUnitArmyGetGeneral) == "function" and type(G.Lua_ReadPointerOperation_uint32t) == "function" then
+                local g = G.Lua_CUnitArmyGetGeneral(target_ptr) or 0
+                if g ~= 0 then
+                    for slot = 1, 3 do
+                        local eq_p = gated_read_pointer(g, 0x90 + 8 * slot)
+                        if eq_p ~= 0 and G.Lua_ReadPointerOperation_uint32t(eq_p, 0) == immune_id then
+                            return true
+                        end
+                    end
+                end
+            end
+            if type(G.Lua_ChargeArmyGeneral) == "function" then
+                local s4 = G.Lua_ChargeArmyGeneral(target_ptr, 191, 0, 0x8000699f) or 0
+                if s4 == immune_id then return true end
+            end
+            return false
         end
     end
 

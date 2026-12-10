@@ -1,0 +1,274 @@
+PASS E00_活动定位与历史考据 带 BOM
+FAIL E00_活动定位与历史考据 表头与模板一致
+PASS E00_活动定位与历史考据 至少一行（用不到写一行「不适用：理由」）
+PASS E00_活动定位与历史考据 无空格
+PASS E00_活动定位与历史考据 无禁用词
+PASS E01_活动总表 带 BOM
+FAIL E01_活动总表 表头与模板一致
+PASS E01_活动总表 至少一行（用不到写一行「不适用：理由」）
+PASS E01_活动总表 无空格
+PASS E01_活动总表 无禁用词
+PASS E02_活动流程与时间轴 带 BOM
+FAIL E02_活动流程与时间轴 表头与模板一致
+PASS E02_活动流程与时间轴 至少一行（用不到写一行「不适用：理由」）
+PASS E02_活动流程与时间轴 无空格
+PASS E02_活动流程与时间轴 无禁用词
+PASS E03_活动关卡总表 带 BOM
+FAIL E03_活动关卡总表 表头与模板一致
+PASS E03_活动关卡总表 至少一行（用不到写一行「不适用：理由」）
+PASS E03_活动关卡总表 无空格
+PASS E03_活动关卡总表 无禁用词
+PASS E04_活动StageSettings 带 BOM
+PASS E04_活动StageSettings 表头与模板一致
+PASS E04_活动StageSettings 至少一行（用不到写一行「不适用：理由」）
+PASS E04_活动StageSettings 无空格
+PASS E04_活动StageSettings 无禁用词
+PASS E05_活动关卡逐格地图 带 BOM
+FAIL E05_活动关卡逐格地图 表头与模板一致
+PASS E05_活动关卡逐格地图 至少一行（用不到写一行「不适用：理由」）
+PASS E05_活动关卡逐格地图 无空格
+PASS E05_活动关卡逐格地图 无禁用词
+PASS E06_活动关卡地点 带 BOM
+PASS E06_活动关卡地点 表头与模板一致
+PASS E06_活动关卡地点 至少一行（用不到写一行「不适用：理由」）
+PASS E06_活动关卡地点 无空格
+PASS E06_活动关卡地点 无禁用词
+PASS E07_活动关卡路线与区域 带 BOM
+PASS E07_活动关卡路线与区域 表头与模板一致
+PASS E07_活动关卡路线与区域 至少一行（用不到写一行「不适用：理由」）
+PASS E07_活动关卡路线与区域 无空格
+PASS E07_活动关卡路线与区域 无禁用词
+PASS E08_活动关卡国家 带 BOM
+PASS E08_活动关卡国家 表头与模板一致
+PASS E08_活动关卡国家 至少一行（用不到写一行「不适用：理由」）
+PASS E08_活动关卡国家 无空格
+PASS E08_活动关卡国家 无禁用词
+PASS E09_活动关卡布阵_AG制作表 带 BOM
+FAIL E09_活动关卡布阵_AG制作表 表头与模板一致
+PASS E09_活动关卡布阵_AG制作表 至少一行（用不到写一行「不适用：理由」）
+PASS E09_活动关卡布阵_AG制作表 无空格
+PASS E09_活动关卡布阵_AG制作表 无禁用词
+PASS E10_活动关卡事件 带 BOM
+PASS E10_活动关卡事件 表头与模板一致
+PASS E10_活动关卡事件 至少一行（用不到写一行「不适用：理由」）
+PASS E10_活动关卡事件 无空格
+PASS E10_活动关卡事件 无禁用词
+PASS E11_活动关卡对白 带 BOM
+PASS E11_活动关卡对白 表头与模板一致
+PASS E11_活动关卡对白 至少一行（用不到写一行「不适用：理由」）
+PASS E11_活动关卡对白 无空格
+PASS E11_活动关卡对白 无禁用词
+PASS E12_活动关卡附属文本 带 BOM
+PASS E12_活动关卡附属文本 表头与模板一致
+PASS E12_活动关卡附属文本 至少一行（用不到写一行「不适用：理由」）
+PASS E12_活动关卡附属文本 无空格
+PASS E12_活动关卡附属文本 无禁用词
+PASS E13_活动货币与道具 带 BOM
+FAIL E13_活动货币与道具 表头与模板一致
+PASS E13_活动货币与道具 至少一行（用不到写一行「不适用：理由」）
+PASS E13_活动货币与道具 无空格
+PASS E13_活动货币与道具 无禁用词
+PASS E14_活动兑换商店 带 BOM
+FAIL E14_活动兑换商店 表头与模板一致
+PASS E14_活动兑换商店 至少一行（用不到写一行「不适用：理由」）
+PASS E14_活动兑换商店 无空格
+PASS E14_活动兑换商店 无禁用词
+PASS E15_活动奖励总表 带 BOM
+FAIL E15_活动奖励总表 表头与模板一致
+PASS E15_活动奖励总表 至少一行（用不到写一行「不适用：理由」）
+PASS E15_活动奖励总表 无空格
+PASS E15_活动奖励总表 无禁用词
+PASS E16_活动货币产出与消耗核算 带 BOM
+PASS E16_活动货币产出与消耗核算 表头与模板一致
+PASS E16_活动货币产出与消耗核算 至少一行（用不到写一行「不适用：理由」）
+PASS E16_活动货币产出与消耗核算 无空格
+PASS E16_活动货币产出与消耗核算 无禁用词
+PASS E17_活动将领 带 BOM
+FAIL E17_活动将领 表头与模板一致
+PASS E17_活动将领 至少一行（用不到写一行「不适用：理由」）
+PASS E17_活动将领 无空格
+PASS E17_活动将领 无禁用词
+PASS E18_活动皮肤 带 BOM
+FAIL E18_活动皮肤 表头与模板一致
+PASS E18_活动皮肤 至少一行（用不到写一行「不适用：理由」）
+PASS E18_活动皮肤 无空格
+PASS E18_活动皮肤 无禁用词
+PASS E18b_活动皮肤卡池 带 BOM
+FAIL E18b_活动皮肤卡池 表头与模板一致
+PASS E18b_活动皮肤卡池 至少一行（用不到写一行「不适用：理由」）
+PASS E18b_活动皮肤卡池 无空格
+PASS E18b_活动皮肤卡池 无禁用词
+PASS E18c_活动卡池奖励 带 BOM
+FAIL E18c_活动卡池奖励 表头与模板一致
+PASS E18c_活动卡池奖励 至少一行（用不到写一行「不适用：理由」）
+PASS E18c_活动卡池奖励 无空格
+PASS E18c_活动卡池奖励 无禁用词
+PASS E19_活动装备 带 BOM
+FAIL E19_活动装备 表头与模板一致
+PASS E19_活动装备 至少一行（用不到写一行「不适用：理由」）
+PASS E19_活动装备 无空格
+PASS E19_活动装备 无禁用词
+PASS E20_活动成就 带 BOM
+FAIL E20_活动成就 表头与模板一致
+PASS E20_活动成就 至少一行（用不到写一行「不适用：理由」）
+PASS E20_活动成就 无空格
+PASS E20_活动成就 无禁用词
+PASS E21_活动邮件公告与来信 带 BOM
+FAIL E21_活动邮件公告与来信 表头与模板一致
+PASS E21_活动邮件公告与来信 至少一行（用不到写一行「不适用：理由」）
+PASS E21_活动邮件公告与来信 无空格
+PASS E21_活动邮件公告与来信 无禁用词
+PASS E22_活动收藏与鉴赏 带 BOM
+FAIL E22_活动收藏与鉴赏 表头与模板一致
+PASS E22_活动收藏与鉴赏 至少一行（用不到写一行「不适用：理由」）
+PASS E22_活动收藏与鉴赏 无空格
+PASS E22_活动收藏与鉴赏 无禁用词
+PASS E23_活动加载提示 带 BOM
+FAIL E23_活动加载提示 表头与模板一致
+PASS E23_活动加载提示 至少一行（用不到写一行「不适用：理由」）
+PASS E23_活动加载提示 无空格
+PASS E23_活动加载提示 无禁用词
+PASS E24_活动BGM_Suno参数 带 BOM
+FAIL E24_活动BGM_Suno参数 表头与模板一致
+PASS E24_活动BGM_Suno参数 至少一行（用不到写一行「不适用：理由」）
+PASS E24_活动BGM_Suno参数 无空格
+PASS E24_活动BGM_Suno参数 无禁用词
+PASS E25_活动美术需求清单 带 BOM
+FAIL E25_活动美术需求清单 表头与模板一致
+PASS E25_活动美术需求清单 至少一行（用不到写一行「不适用：理由」）
+PASS E25_活动美术需求清单 无空格
+PASS E25_活动美术需求清单 无禁用词
+PASS E26_活动演示视频分镜 带 BOM
+FAIL E26_活动演示视频分镜 表头与模板一致
+PASS E26_活动演示视频分镜 至少一行（用不到写一行「不适用：理由」）
+PASS E26_活动演示视频分镜 无空格
+PASS E26_活动演示视频分镜 无禁用词
+PASS E27_程序侧新增需求 带 BOM
+FAIL E27_程序侧新增需求 表头与模板一致
+PASS E27_程序侧新增需求 至少一行（用不到写一行「不适用：理由」）
+PASS E27_程序侧新增需求 无空格
+PASS E27_程序侧新增需求 无禁用词
+PASS E28_全解锁测试存档需求 带 BOM
+FAIL E28_全解锁测试存档需求 表头与模板一致
+PASS E28_全解锁测试存档需求 至少一行（用不到写一行「不适用：理由」）
+PASS E28_全解锁测试存档需求 无空格
+PASS E28_全解锁测试存档需求 无禁用词
+PASS E29_活动挑战赛季 带 BOM
+FAIL E29_活动挑战赛季 表头与模板一致
+PASS E29_活动挑战赛季 至少一行（用不到写一行「不适用：理由」）
+PASS E29_活动挑战赛季 无空格
+PASS E29_活动挑战赛季 无禁用词
+PASS E30_活动挑战奖励 带 BOM
+FAIL E30_活动挑战奖励 表头与模板一致
+PASS E30_活动挑战奖励 至少一行（用不到写一行「不适用：理由」）
+PASS E30_活动挑战奖励 无空格
+PASS E30_活动挑战奖励 无禁用词
+PASS E00_活动定位与历史考据 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E01_活动总表 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E02_活动流程与时间轴 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E03_活动关卡总表 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E13_活动货币与道具 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E14_活动兑换商店 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E15_活动奖励总表 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E16_活动货币产出与消耗核算 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E17_活动将领 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E18_活动皮肤 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E18b_活动皮肤卡池 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E18c_活动卡池奖励 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E19_活动装备 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E20_活动成就 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E21_活动邮件公告与来信 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E22_活动收藏与鉴赏 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E23_活动加载提示 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E24_活动BGM_Suno参数 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E25_活动美术需求清单 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E26_活动演示视频分镜 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E27_程序侧新增需求 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E28_全解锁测试存档需求 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E29_活动挑战赛季 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E30_活动挑战奖励 活动键只用 evt_xmas_2026／evt_souls_2026
+PASS E03_活动关卡总表 关卡Id 在 29301–29320
+PASS E04_活动StageSettings Id 在 29301–29320
+PASS E17_活动将领 Id（59901 在 59901–59949
+PASS E18_活动皮肤 键以 skn_evt_ 开头
+PASS E19_活动装备 Id（26501 在 26501–26549
+PASS E13_活动货币与道具 键以 itm_evt_ 开头
+PASS E13_活动货币与道具 键不重复
+PASS E14_活动兑换商店 键以 shop_evt_ 开头
+PASS E14_活动兑换商店 键不重复
+PASS E15_活动奖励总表 键以 rw_evt_ 开头
+PASS E15_活动奖励总表 键不重复
+PASS E20_活动成就 键以 ach_evt_ 开头
+PASS E20_活动成就 键不重复
+PASS E21_活动邮件公告与来信 键以 mail_evt_ 开头
+PASS E21_活动邮件公告与来信 键不重复
+PASS E22_活动收藏与鉴赏 键以 gal_evt_ 开头
+PASS E22_活动收藏与鉴赏 键不重复
+PASS E23_活动加载提示 键以 tips_evt_ 开头
+PASS E23_活动加载提示 键不重复
+PASS E24_活动BGM_Suno参数 键以 bgm_evt_ 开头
+PASS E24_活动BGM_Suno参数 键不重复
+PASS E25_活动美术需求清单 键以 art_evt_ 开头
+PASS E25_活动美术需求清单 键不重复
+PASS E27_程序侧新增需求 键以 req_evt_ 开头
+PASS E27_程序侧新增需求 键不重复
+PASS evt_souls_2026 关卡数 3–5：4
+PASS evt_xmas_2026 关卡数 3–5：4
+PASS E03 与 E04 关卡Id一致
+PASS E04 Type 全部为 6（原版活动关口径）
+PASS E03 线路只写 正史／IF
+PASS E03 IF 关写了 IF分歧节点
+PASS E04_活动StageSettings 线路只写 正史／IF
+PASS E05_活动关卡逐格地图 线路只写 正史／IF
+PASS E06_活动关卡地点 线路只写 正史／IF
+PASS E07_活动关卡路线与区域 线路只写 正史／IF
+PASS E08_活动关卡国家 线路只写 正史／IF
+PASS E09_活动关卡布阵_AG制作表 线路只写 正史／IF
+PASS E10_活动关卡事件 线路只写 正史／IF
+PASS E11_活动关卡对白 线路只写 正史／IF
+PASS E12_活动关卡附属文本 线路只写 正史／IF
+PASS E11 dialogue_id 为 关卡Id×100+两位行号
+PASS E11 dialogue_id 不重复
+PASS E00_活动定位与历史考据 出处1 与出处2 不相同
+PASS E01_活动总表 出处1 与出处2 不相同
+PASS E03_活动关卡总表 出处1 与出处2 不相同
+PASS E04_活动StageSettings 出处1 与出处2 不相同
+PASS E06_活动关卡地点 出处1 与出处2 不相同
+PASS E07_活动关卡路线与区域 出处1 与出处2 不相同
+PASS E08_活动关卡国家 出处1 与出处2 不相同
+PASS E09_活动关卡布阵_AG制作表 出处1 与出处2 不相同
+PASS E10_活动关卡事件 出处1 与出处2 不相同
+PASS E11_活动关卡对白 出处1 与出处2 不相同
+PASS E12_活动关卡附属文本 出处1 与出处2 不相同
+PASS E17_活动将领 出处1 与出处2 不相同
+PASS E22_活动收藏与鉴赏 出处1 与出处2 不相同
+PASS E23_活动加载提示 出处1 与出处2 不相同
+PASS E24_活动BGM_Suno参数 出处1 与出处2 不相同
+PASS E05 29301 逐格行数＝宽×高：414/414
+PASS E05 29302 逐格行数＝宽×高：520/520
+PASS E05 29303 逐格行数＝宽×高：567/567
+PASS E05 29304 逐格行数＝宽×高：532/532
+PASS E05 29311 逐格行数＝宽×高：450/450
+PASS E05 29312 逐格行数＝宽×高：336/336
+PASS E05 29313 逐格行数＝宽×高：459/459
+PASS E05 29314 逐格行数＝宽×高：375/375
+PASS E06_活动关卡地点 每关都有
+PASS E08_活动关卡国家 每关都有
+PASS E09_活动关卡布阵_AG制作表 每关都有
+PASS E10_活动关卡事件 每关都有
+PASS E11 29301 有开场、胜利、失败对白
+PASS E11 29302 有开场、胜利、失败对白
+PASS E11 29303 有开场、胜利、失败对白
+PASS E11 29304 有开场、胜利、失败对白
+PASS E11 29311 有开场、胜利、失败对白
+PASS E11 29312 有开场、胜利、失败对白
+PASS E11 29313 有开场、胜利、失败对白
+PASS E11 29314 有开场、胜利、失败对白
+PASS evt_souls_2026 货币产出不少于消耗：产出 580，消耗 335
+PASS evt_xmas_2026 货币产出不少于消耗：产出 600，消耗 375
+PASS E15 对象键在 E13／E22／E24 找得到
+PASS BGM bgm_evt_xmas_01.wav 为 48kHz 16bit 立体声：48000 Hz 16 bit 2 ch
+PASS BGM bgm_evt_xmas_01_loop.wav 为 48kHz 16bit 立体声：48000 Hz 16 bit 2 ch
+PASS BGM bgm_evt_souls_01.wav 为 48kHz 16bit 立体声：48000 Hz 16 bit 2 ch
+PASS BGM bgm_evt_souls_01_loop.wav 为 48kHz 16bit 立体声：48000 Hz 16 bit 2 ch
+合计 FAIL：25

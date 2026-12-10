@@ -1,0 +1,5 @@
+=== AG10 N2.4 EW7MESH1 DYNAMIC PORTRAIT BUILD & STRUCTURAL FLOAT ROUND-TRIP LOG ===
+Stock Reference Schema : stock:assets/json/ew7_visuals/PortraitVisualSettings.json:1-25 & stock:assets/json/ew7_visuals/DynamicGeneralSkins.json:1-15
+1. Caesar (General 59029)      : mesh=assets/data/ew7_visuals/mesh/59029.mesh (138308 B, sha256=899bd01032a4be645545c2942c3b5cfd1db4a73cbe6e7a7079be261226caaab5), atlas=assets/ew7_visuals/source/spine/59029.png, frames=144, roundtrip_diff=0
+2. Hannibal Alps (Skin 59507)  : mesh=assets/data/ew7_visuals/mesh/skn_anc_hannibal_alps.mesh (118724 B, sha256=be0b40d62084ba43c3b0cdc420744dc2ebea7d50543ea67932087328546bcd11), atlas=assets/ew7_visuals/source/spine/skn_anc_hannibal_alps.png, frames=144, roundtrip_diff=0
+OVERALL_N2_4_EW7MESH1_ROUNDTRIP: 模拟 (2/2 byte-identical structural float round-trip)

@@ -69,7 +69,7 @@ final class AnankeToolUi {
         TextView title = text("ANANKE Installer", 19, true);
         title.setTextColor(TITLE_TEXT);
         header.addView(title);
-        TextView version = text(BaselineRegistry.INSTALLER_VERSION_DISPLAY + " · 基于 Purgatory 12.5", 12, false);
+        TextView version = text(BaselineRegistry.INSTALLER_VERSION_DISPLAY + " · 基于 Purgatory 12.9", 12, false);
         version.setTextColor(VERSION_TEXT);
         version.setPadding(0, dp(4), 0, 0);
         header.addView(version);
@@ -85,7 +85,7 @@ final class AnankeToolUi {
         content.addView(buildPage, new FrameLayout.LayoutParams(-1, -1));
 
         LinearLayout genCard = card(buildBody, "生成游戏");
-        genCard.addView(note("选择 Purgatory 12.5 版本安装包（ttzl12.5_sign.apk.1）· 至少预留 11.5 GB 可用空间"));
+        genCard.addView(note("选择 Purgatory 12.9 版本安装包（ttzl12.9.apk）· 至少预留 11.5 GB 可用空间"));
         button(genCard, "选择原包并生成", "build", true);
 
         progress = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
@@ -96,7 +96,7 @@ final class AnankeToolUi {
         progLp.topMargin = dp(8);
         genCard.addView(progress, progLp);
 
-        status = note("就绪。仅读取精确原版 Purgatory 12.5 安装包，本地合成并签发独立包 cn.lucian.ananke.game。");
+        status = note("就绪。仅读取精确原版 Purgatory 12.9 安装包，本地合成并签发独立包 cn.lucian.ananke.game。");
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         genCard.addView(status);
 

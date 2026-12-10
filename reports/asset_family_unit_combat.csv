@@ -1,0 +1,7 @@
+资源族类别,命名模式,原版枚举依据,状态,落点或回退及理由,离线渲染图
+unit_combat,unit_icon_<Army>.png (56x56),image_ui_hd2.xml+so,已提供,"assets/image/image_ananke_sprites_hd.xml -> unit_icon_101.png, unit_icon_102.png",reports/renders/asset_families/family_unit_combat_unit_icon__Army_png_56x56.png
+unit_combat,unit_icon_s_<Army>.png (40x40),battleres_hd.xml+so,已提供,"assets/image/image_ananke_sprites_hd.xml -> unit_icon_s_101.png, unit_icon_s_102.png",reports/renders/asset_families/family_unit_combat_unit_icon_s__Army_png_40x40.png
+unit_combat,feat_<FeatureId>.png (88x88),image_ui_hd.xml+so,已提供,assets/image/image_ananke_sprites_hd.xml -> feat_2001..2004.png,reports/renders/asset_families/family_unit_combat_feat__FeatureId_png_88x88.png
+unit_combat,attack_type_<AttackMode>.png (84x84),image_ui_hd.xml+so,已提供,assets/image/image_ananke_sprites_hd.xml -> attack_type_901..902.png,reports/renders/asset_families/family_unit_combat_attack_type__AttackMode_png_84x84.png
+unit_combat,defense_type_<DefenseMode>.png (84x84),image_ui_hd.xml+so,已提供,assets/image/image_ananke_sprites_hd.xml -> defense_type_901.png,reports/renders/asset_families/family_unit_combat_defense_type__DefenseMode_png_84x84.png
+unit_combat,兵种骨骼与建造卡 Model / ArmyPic,ArmySettings.json,回退到 stock:assets/json/ArmySettings.json 同Type同Quality原版Model与ArmyPic,Z06全部38个新兵种均精确绑定原版已核验Model与ArmyPic数字Id,不适用（非本批新供图元）

@@ -1,0 +1,8 @@
+资源项,分辨率或采样率,帧数或数量,码率或位深,运行时格式,APK字节数,峰值内存或纹理字节数,与原版同类资源对比
+map92 底图切块 (2998个PKM),512x512 x 2998,1,4 bpp ETC1,ETC1 PKM (16B头+131072B),393001824,392953856,"原版 map91 为 1833 个 512x512 ETC1 PKM (240,284,304 B)，按面积 56625/32743=1.729 倍线性增长"
+map92 水面遮罩 water92.png,3750x1510,1,8-bit RGBA PNG,"RGBA8888 (GPU 22,650,000 B)",473386,22650000,"原版 water91.png 为 2390x1370 (GPU 13,097,200 B)"
+补丁② 村镇图集 houses.png,2048x2048,1,32-bit RGBA,"RGBA8888 (GPU 16,777,216 B)",549844,16777216,"原版 houses.png 为 1024x1024 RGBA (441,491 B / GPU 4,194,304 B)"
+主线 BGM 54首 + 节日Pack16 MP3,44100 Hz 双声道,56 首,192 kbps CBR,MPEG-1 Audio Layer 3,180079340,按流式解码缓冲 < 2 MB,原版 54 首 WAV 源件共 684 MB，转 192kbps CBR MP3 后体积缩减逾 91%，与原版 assets/audio/1..6/*.mp3 同规格
+动态立绘 ananke_59029 (Mesh+Atlas),2048x1344,144 帧 (4.8s),30 fps,EW7MESH1 + RGBA8888,2029042,11148356,"原版 Saladin2.mesh 371,060 B + 1152x320 PNG；本件 144 帧仅约 157 KB 网格，远低于原版均值 4.2 MB"
+动态立绘 skn_anc_hannibal_alps (Mesh+Atlas),2048x1344,144 帧 (4.8s),30 fps,EW7MESH1 + RGBA8888,3245053,11128772,原版 four_skins 动态皮肤网格 0.92..13.8 MB；本件 144 帧网格 < 160 KB
+全字库粗体 noto_black_cn.otf + _tw.otf,65535 字形,2 文件,OpenType CFF,OTF 矢量字库,34006448,FreeType 按需字形缓存 < 4 MB,"原版 noto_cn.otf 单文件 11,772,444 B；替换残缺粗体子集(765 KB)后彻底消除缺字"

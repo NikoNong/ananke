@@ -1,0 +1,11 @@
+=== N1 Step 3: Lua 5.3 Offline Engine Compilation & Harness Smoke Check ===
+Lua runtime      : Lua 5.3
+Baseline assets  : vendor/engine_baseline_12.9/assets
+ew6_ws_engine.lua: 120762 bytes (limit=131072, headroom=10310)
+ew6_buff.xml     : 1048718 bytes
+Compiler versions: version=624 feature=627 nativeQuery=628 nativeHooks=682 activeState=631
+STANDALONE_COMPILE_STATUS: OK (rules=4884, defs=3647, unsupported_errors=0)
+V6_LUA_RULES_STATUS: engine=external xml=configured common=external version=6 engine_err=nil xml_err=nil
+HARNESS_SMOKE: unit1(20203+buff70039 solo) crit_rate=15 crit_dmg=15 | unit2(inf+buff11103) native_critical=15 | dmg=0 resist=0
+HARNESS_SMOKE_COUNTER: unit1(with adjacent ally) crit_rate=0 crit_dmg=0
+N1_STEP3_RESULT: PASS (0 unsupported errors, full gs_greenbox.lua stack verified)

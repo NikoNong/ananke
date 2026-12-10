@@ -1,0 +1,832 @@
+
+vendor/ag04_refs/libew6guard.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000009fb4 <Java_com_ew6guard_ResourceGuard_nativeInstall>:
+    9fb4:	d10283ff 	sub	sp, sp, #0xa0
+    9fb8:	a9057bfd 	stp	x29, x30, [sp, #80]
+    9fbc:	a90667fa 	stp	x26, x25, [sp, #96]
+    9fc0:	a9075ff8 	stp	x24, x23, [sp, #112]
+    9fc4:	a90857f6 	stp	x22, x21, [sp, #128]
+    9fc8:	a9094ff4 	stp	x20, x19, [sp, #144]
+    9fcc:	910143fd 	add	x29, sp, #0x50
+    9fd0:	d00000da 	adrp	x26, 23000 <changes+0xc38>
+    9fd4:	394f2348 	ldrb	w8, [x26, #968]
+    9fd8:	36000068 	tbz	w8, #0, 9fe4 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x30>
+    9fdc:	aa1f03e0 	mov	x0, xzr
+    9fe0:	140000a4 	b	a270 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2bc>
+    9fe4:	aa0003f3 	mov	x19, x0
+    9fe8:	90ffffc0 	adrp	x0, 1000 <guard_public-0x3b0>
+    9fec:	91063c00 	add	x0, x0, #0x18f
+    9ff0:	52800041 	mov	w1, #0x2                   	// #2
+    9ff4:	aa0403f4 	mov	x20, x4
+    9ff8:	aa0303f5 	mov	x21, x3
+    9ffc:	aa0203f6 	mov	x22, x2
+    a000:	94004008 	bl	1a020 <dlopen@plt>
+    a004:	b4000e20 	cbz	x0, a1c8 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x214>
+    a008:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a00c:	91034021 	add	x1, x1, #0xd0
+    a010:	aa0003f7 	mov	x23, x0
+    a014:	94004007 	bl	1a030 <dlsym@plt>
+    a018:	f90007e0 	str	x0, [sp, #8]
+    a01c:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a020:	9105b821 	add	x1, x1, #0x16e
+    a024:	aa1703e0 	mov	x0, x23
+    a028:	94004002 	bl	1a030 <dlsym@plt>
+    a02c:	f9000be0 	str	x0, [sp, #16]
+    a030:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a034:	91038c21 	add	x1, x1, #0xe3
+    a038:	aa1703e0 	mov	x0, x23
+    a03c:	94003ffd 	bl	1a030 <dlsym@plt>
+    a040:	f9000fe0 	str	x0, [sp, #24]
+    a044:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a048:	9104f421 	add	x1, x1, #0x13d
+    a04c:	aa1703e0 	mov	x0, x23
+    a050:	94003ff8 	bl	1a030 <dlsym@plt>
+    a054:	f90013e0 	str	x0, [sp, #32]
+    a058:	d0ffffa1 	adrp	x1, 0 <guard_public-0x13b0>
+    a05c:	913ffc21 	add	x1, x1, #0xfff
+    a060:	aa1703e0 	mov	x0, x23
+    a064:	94003ff3 	bl	1a030 <dlsym@plt>
+    a068:	f90017e0 	str	x0, [sp, #40]
+    a06c:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a070:	9103bc21 	add	x1, x1, #0xef
+    a074:	aa1703e0 	mov	x0, x23
+    a078:	94003fee 	bl	1a030 <dlsym@plt>
+    a07c:	f9001be0 	str	x0, [sp, #48]
+    a080:	d503201f 	nop
+    a084:	10fb7c41 	adr	x1, 100c <guard_public-0x3a4>
+    a088:	aa1703e0 	mov	x0, x23
+    a08c:	94003fe9 	bl	1a030 <dlsym@plt>
+    a090:	f9001fe0 	str	x0, [sp, #56]
+    a094:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a098:	9106e421 	add	x1, x1, #0x1b9
+    a09c:	aa1703e0 	mov	x0, x23
+    a0a0:	94003fe4 	bl	1a030 <dlsym@plt>
+    a0a4:	f90023e0 	str	x0, [sp, #64]
+    a0a8:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a0ac:	91067421 	add	x1, x1, #0x19d
+    a0b0:	aa1703e0 	mov	x0, x23
+    a0b4:	94003fdf 	bl	1a030 <dlsym@plt>
+    a0b8:	f90027e0 	str	x0, [sp, #72]
+    a0bc:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a0c0:	91007421 	add	x1, x1, #0x1d
+    a0c4:	aa1703e0 	mov	x0, x23
+    a0c8:	94003fda 	bl	1a030 <dlsym@plt>
+    a0cc:	b00000c9 	adrp	x9, 23000 <changes+0xc38>
+    a0d0:	f901e920 	str	x0, [x9, #976]
+    a0d4:	b4000c20 	cbz	x0, a258 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2a4>
+    a0d8:	aa0003e8 	mov	x8, x0
+    a0dc:	aa1303e0 	mov	x0, x19
+    a0e0:	aa1603e1 	mov	x1, x22
+    a0e4:	d63f0100 	blr	x8
+    a0e8:	b4000b80 	cbz	x0, a258 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2a4>
+    a0ec:	aa0003f8 	mov	x24, x0
+    a0f0:	b4000855 	cbz	x21, a1f8 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x244>
+    a0f4:	f9400268 	ldr	x8, [x19]
+    a0f8:	aa1303e0 	mov	x0, x19
+    a0fc:	aa1503e1 	mov	x1, x21
+    a100:	aa1f03e2 	mov	x2, xzr
+    a104:	f942a508 	ldr	x8, [x8, #1352]
+    a108:	d63f0100 	blr	x8
+    a10c:	aa0003f7 	mov	x23, x0
+    a110:	b4000794 	cbz	x20, a200 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x24c>
+    a114:	f9400268 	ldr	x8, [x19]
+    a118:	aa1303e0 	mov	x0, x19
+    a11c:	aa1403e1 	mov	x1, x20
+    a120:	aa1f03e2 	mov	x2, xzr
+    a124:	f942a508 	ldr	x8, [x8, #1352]
+    a128:	d63f0100 	blr	x8
+    a12c:	f10002ff 	cmp	x23, #0x0
+    a130:	aa0003f6 	mov	x22, x0
+    a134:	1a9f07e8 	cset	w8, ne	// ne = any
+    a138:	f100001f 	cmp	x0, #0x0
+    a13c:	1a9f07f9 	cset	w25, ne	// ne = any
+    a140:	b4000697 	cbz	x23, a210 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x25c>
+    a144:	b4000676 	cbz	x22, a210 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x25c>
+    a148:	910023e0 	add	x0, sp, #0x8
+    a14c:	52800021 	mov	w1, #0x1                   	// #1
+    a150:	aa1603e2 	mov	x2, x22
+    a154:	aa1f03e3 	mov	x3, xzr
+    a158:	94003f5a 	bl	19ec0 <EW6GuardConfigure@plt>
+    a15c:	350000c0 	cbnz	w0, a174 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x1c0>
+    a160:	aa1803e0 	mov	x0, x24
+    a164:	aa1703e1 	mov	x1, x23
+    a168:	94003f92 	bl	19fb0 <EW6GuardLoadIndex@plt>
+    a16c:	35000040 	cbnz	w0, a174 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x1c0>
+    a170:	94003fbc 	bl	1a060 <EW6GuardInstallHooks@plt>
+    a174:	2a0003f9 	mov	w25, w0
+    a178:	b40000f5 	cbz	x21, a194 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x1e0>
+    a17c:	f9400268 	ldr	x8, [x19]
+    a180:	aa1303e0 	mov	x0, x19
+    a184:	aa1503e1 	mov	x1, x21
+    a188:	aa1703e2 	mov	x2, x23
+    a18c:	f942a908 	ldr	x8, [x8, #1360]
+    a190:	d63f0100 	blr	x8
+    a194:	f9400268 	ldr	x8, [x19]
+    a198:	aa1303e0 	mov	x0, x19
+    a19c:	aa1403e1 	mov	x1, x20
+    a1a0:	aa1603e2 	mov	x2, x22
+    a1a4:	f942a908 	ldr	x8, [x8, #1360]
+    a1a8:	d63f0100 	blr	x8
+    a1ac:	34000719 	cbz	w25, a28c <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2d8>
+    a1b0:	f0ffffa0 	adrp	x0, 1000 <guard_public-0x3b0>
+    a1b4:	91075000 	add	x0, x0, #0x1d4
+    a1b8:	aa1f03e1 	mov	x1, xzr
+    a1bc:	2a1903e2 	mov	w2, w25
+    a1c0:	97fff764 	bl	7f50 <guard_log>
+    a1c4:	14000025 	b	a258 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2a4>
+    a1c8:	f9400268 	ldr	x8, [x19]
+    a1cc:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a1d0:	9104c421 	add	x1, x1, #0x131
+    a1d4:	f9429d02 	ldr	x2, [x8, #1336]
+    a1d8:	aa1303e0 	mov	x0, x19
+    a1dc:	a9494ff4 	ldp	x20, x19, [sp, #144]
+    a1e0:	a94857f6 	ldp	x22, x21, [sp, #128]
+    a1e4:	a9475ff8 	ldp	x24, x23, [sp, #112]
+    a1e8:	a94667fa 	ldp	x26, x25, [sp, #96]
+    a1ec:	a9457bfd 	ldp	x29, x30, [sp, #80]
+    a1f0:	910283ff 	add	sp, sp, #0xa0
+    a1f4:	d61f0040 	br	x2
+    a1f8:	aa1f03f7 	mov	x23, xzr
+    a1fc:	b5fff8d4 	cbnz	x20, a114 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x160>
+    a200:	f10002ff 	cmp	x23, #0x0
+    a204:	2a1f03f9 	mov	w25, wzr
+    a208:	aa1f03f6 	mov	x22, xzr
+    a20c:	1a9f07e8 	cset	w8, ne	// ne = any
+    a210:	b4000115 	cbz	x21, a230 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x27c>
+    a214:	340000e8 	cbz	w8, a230 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x27c>
+    a218:	f9400268 	ldr	x8, [x19]
+    a21c:	aa1303e0 	mov	x0, x19
+    a220:	aa1503e1 	mov	x1, x21
+    a224:	aa1703e2 	mov	x2, x23
+    a228:	f942a908 	ldr	x8, [x8, #1360]
+    a22c:	d63f0100 	blr	x8
+    a230:	f100029f 	cmp	x20, #0x0
+    a234:	52000328 	eor	w8, w25, #0x1
+    a238:	1a9f1508 	csinc	w8, w8, wzr, ne	// ne = any
+    a23c:	370000e8 	tbnz	w8, #0, a258 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2a4>
+    a240:	f9400268 	ldr	x8, [x19]
+    a244:	aa1303e0 	mov	x0, x19
+    a248:	aa1403e1 	mov	x1, x20
+    a24c:	aa1603e2 	mov	x2, x22
+    a250:	f942a908 	ldr	x8, [x8, #1360]
+    a254:	d63f0100 	blr	x8
+    a258:	f9400268 	ldr	x8, [x19]
+    a25c:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a260:	9104c421 	add	x1, x1, #0x131
+    a264:	aa1303e0 	mov	x0, x19
+    a268:	f9429d08 	ldr	x8, [x8, #1336]
+    a26c:	d63f0100 	blr	x8
+    a270:	a9494ff4 	ldp	x20, x19, [sp, #144]
+    a274:	a94857f6 	ldp	x22, x21, [sp, #128]
+    a278:	a9475ff8 	ldp	x24, x23, [sp, #112]
+    a27c:	a94667fa 	ldp	x26, x25, [sp, #96]
+    a280:	a9457bfd 	ldp	x29, x30, [sp, #80]
+    a284:	910283ff 	add	sp, sp, #0xa0
+    a288:	d65f03c0 	ret
+    a28c:	aa1f03e0 	mov	x0, xzr
+    a290:	52800028 	mov	w8, #0x1                   	// #1
+    a294:	390f2348 	strb	w8, [x26, #968]
+    a298:	17fffff6 	b	a270 <Java_com_ew6guard_ResourceGuard_nativeInstall+0x2bc>
+
+000000000000a29c <Java_com_ew6guard_AssetStreams_nativePolicy>:
+    a29c:	b00000c8 	adrp	x8, 23000 <changes+0xc38>
+    a2a0:	394f2108 	ldrb	w8, [x8, #968]
+    a2a4:	7100011f 	cmp	w8, #0x0
+    a2a8:	52800028 	mov	w8, #0x1                   	// #1
+    a2ac:	5a881500 	cneg	w0, w8, eq	// eq = none
+    a2b0:	d65f03c0 	ret
+
+000000000000a2b4 <Java_com_ew6guard_AssetStreams_nativeOpen>:
+    a2b4:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+    a2b8:	a9014ff4 	stp	x20, x19, [sp, #16]
+    a2bc:	910003fd 	mov	x29, sp
+    a2c0:	aa0203e1 	mov	x1, x2
+    a2c4:	aa0303e2 	mov	x2, x3
+    a2c8:	aa0003f3 	mov	x19, x0
+    a2cc:	9400001b 	bl	a338 <java_open>
+    a2d0:	b40002e0 	cbz	x0, a32c <Java_com_ew6guard_AssetStreams_nativeOpen+0x78>
+    a2d4:	aa0003f4 	mov	x20, x0
+    a2d8:	94003f32 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a2dc:	34000060 	cbz	w0, a2e8 <Java_com_ew6guard_AssetStreams_nativeOpen+0x34>
+    a2e0:	aa1403e0 	mov	x0, x20
+    a2e4:	14000012 	b	a32c <Java_com_ew6guard_AssetStreams_nativeOpen+0x78>
+    a2e8:	aa1403e0 	mov	x0, x20
+    a2ec:	94003f29 	bl	19f90 <EW6GuardClose@plt>
+    a2f0:	f9400268 	ldr	x8, [x19]
+    a2f4:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a2f8:	91022421 	add	x1, x1, #0x89
+    a2fc:	aa1303e0 	mov	x0, x19
+    a300:	f9401908 	ldr	x8, [x8, #48]
+    a304:	d63f0100 	blr	x8
+    a308:	b4000120 	cbz	x0, a32c <Java_com_ew6guard_AssetStreams_nativeOpen+0x78>
+    a30c:	f9400268 	ldr	x8, [x19]
+    a310:	aa0003e1 	mov	x1, x0
+    a314:	f0ffffa2 	adrp	x2, 1000 <guard_public-0x3b0>
+    a318:	91045c42 	add	x2, x2, #0x117
+    a31c:	aa1303e0 	mov	x0, x19
+    a320:	f9403908 	ldr	x8, [x8, #112]
+    a324:	d63f0100 	blr	x8
+    a328:	aa1f03e0 	mov	x0, xzr
+    a32c:	a9414ff4 	ldp	x20, x19, [sp, #16]
+    a330:	a8c27bfd 	ldp	x29, x30, [sp], #32
+    a334:	d65f03c0 	ret
+
+000000000000a338 <java_open>:
+    a338:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+    a33c:	f9000bf7 	str	x23, [sp, #16]
+    a340:	a90257f6 	stp	x22, x21, [sp, #32]
+    a344:	a9034ff4 	stp	x20, x19, [sp, #48]
+    a348:	910003fd 	mov	x29, sp
+    a34c:	b00000c8 	adrp	x8, 23000 <changes+0xc38>
+    a350:	b00000d7 	adrp	x23, 23000 <changes+0xc38>
+    a354:	aa0003f3 	mov	x19, x0
+    a358:	394f2108 	ldrb	w8, [x8, #968]
+    a35c:	f941eae9 	ldr	x9, [x23, #976]
+    a360:	7100051f 	cmp	w8, #0x1
+    a364:	fa400924 	ccmp	x9, #0x0, #0x4, eq	// eq = none
+    a368:	54000201 	b.ne	a3a8 <java_open+0x70>  // b.any
+    a36c:	f9400268 	ldr	x8, [x19]
+    a370:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a374:	91022421 	add	x1, x1, #0x89
+    a378:	aa1303e0 	mov	x0, x19
+    a37c:	f9401908 	ldr	x8, [x8, #48]
+    a380:	d63f0100 	blr	x8
+    a384:	b40005c0 	cbz	x0, a43c <java_open+0x104>
+    a388:	f9400268 	ldr	x8, [x19]
+    a38c:	aa0003e1 	mov	x1, x0
+    a390:	f0ffffa2 	adrp	x2, 1000 <guard_public-0x3b0>
+    a394:	91045c42 	add	x2, x2, #0x117
+    a398:	aa1303e0 	mov	x0, x19
+    a39c:	f9403908 	ldr	x8, [x8, #112]
+    a3a0:	d63f0100 	blr	x8
+    a3a4:	14000025 	b	a438 <java_open+0x100>
+    a3a8:	b4000482 	cbz	x2, a438 <java_open+0x100>
+    a3ac:	f9400268 	ldr	x8, [x19]
+    a3b0:	aa0103f6 	mov	x22, x1
+    a3b4:	aa1303e0 	mov	x0, x19
+    a3b8:	aa0203f4 	mov	x20, x2
+    a3bc:	aa0203e1 	mov	x1, x2
+    a3c0:	aa1f03e2 	mov	x2, xzr
+    a3c4:	f942a508 	ldr	x8, [x8, #1352]
+    a3c8:	d63f0100 	blr	x8
+    a3cc:	b4000380 	cbz	x0, a43c <java_open+0x104>
+    a3d0:	f941eae8 	ldr	x8, [x23, #976]
+    a3d4:	aa0003f5 	mov	x21, x0
+    a3d8:	aa1303e0 	mov	x0, x19
+    a3dc:	aa1603e1 	mov	x1, x22
+    a3e0:	d63f0100 	blr	x8
+    a3e4:	b4000360 	cbz	x0, a450 <java_open+0x118>
+    a3e8:	aa1503e1 	mov	x1, x21
+    a3ec:	52800022 	mov	w2, #0x1                   	// #1
+    a3f0:	94003eb8 	bl	19ed0 <EW6GuardOpen@plt>
+    a3f4:	b40002e0 	cbz	x0, a450 <java_open+0x118>
+    a3f8:	aa0003f6 	mov	x22, x0
+    a3fc:	94003ee9 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a400:	7100001f 	cmp	w0, #0x0
+    a404:	f0ffffa0 	adrp	x0, 1000 <guard_public-0x3b0>
+    a408:	91073000 	add	x0, x0, #0x1cc
+    a40c:	1a9f07e2 	cset	w2, ne	// ne = any
+    a410:	aa1503e1 	mov	x1, x21
+    a414:	97fff6cf 	bl	7f50 <guard_log>
+    a418:	f9400268 	ldr	x8, [x19]
+    a41c:	aa1303e0 	mov	x0, x19
+    a420:	aa1403e1 	mov	x1, x20
+    a424:	aa1503e2 	mov	x2, x21
+    a428:	f942a908 	ldr	x8, [x8, #1360]
+    a42c:	d63f0100 	blr	x8
+    a430:	aa1603e0 	mov	x0, x22
+    a434:	14000002 	b	a43c <java_open+0x104>
+    a438:	aa1f03e0 	mov	x0, xzr
+    a43c:	a9434ff4 	ldp	x20, x19, [sp, #48]
+    a440:	f9400bf7 	ldr	x23, [sp, #16]
+    a444:	a94257f6 	ldp	x22, x21, [sp, #32]
+    a448:	a8c47bfd 	ldp	x29, x30, [sp], #64
+    a44c:	d65f03c0 	ret
+    a450:	f9400268 	ldr	x8, [x19]
+    a454:	aa1303e0 	mov	x0, x19
+    a458:	aa1403e1 	mov	x1, x20
+    a45c:	aa1503e2 	mov	x2, x21
+    a460:	f942a908 	ldr	x8, [x8, #1360]
+    a464:	d63f0100 	blr	x8
+    a468:	17ffffc1 	b	a36c <java_open+0x34>
+
+000000000000a46c <Java_com_ew6guard_AssetStreams_nativeVerifyPlain>:
+    a46c:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+    a470:	f9000bf5 	str	x21, [sp, #16]
+    a474:	a9024ff4 	stp	x20, x19, [sp, #32]
+    a478:	910003fd 	mov	x29, sp
+    a47c:	aa0203e1 	mov	x1, x2
+    a480:	aa0303e2 	mov	x2, x3
+    a484:	aa0003f3 	mov	x19, x0
+    a488:	97ffffac 	bl	a338 <java_open>
+    a48c:	b4000300 	cbz	x0, a4ec <Java_com_ew6guard_AssetStreams_nativeVerifyPlain+0x80>
+    a490:	aa0003f4 	mov	x20, x0
+    a494:	94003ec3 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a498:	2a0003f5 	mov	w21, w0
+    a49c:	aa1403e0 	mov	x0, x20
+    a4a0:	94003ebc 	bl	19f90 <EW6GuardClose@plt>
+    a4a4:	34000255 	cbz	w21, a4ec <Java_com_ew6guard_AssetStreams_nativeVerifyPlain+0x80>
+    a4a8:	f9400268 	ldr	x8, [x19]
+    a4ac:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a4b0:	91022421 	add	x1, x1, #0x89
+    a4b4:	aa1303e0 	mov	x0, x19
+    a4b8:	f9401908 	ldr	x8, [x8, #48]
+    a4bc:	d63f0100 	blr	x8
+    a4c0:	b4000160 	cbz	x0, a4ec <Java_com_ew6guard_AssetStreams_nativeVerifyPlain+0x80>
+    a4c4:	f9400268 	ldr	x8, [x19]
+    a4c8:	aa0003e1 	mov	x1, x0
+    a4cc:	f0ffffa2 	adrp	x2, 1000 <guard_public-0x3b0>
+    a4d0:	91045c42 	add	x2, x2, #0x117
+    a4d4:	f9403903 	ldr	x3, [x8, #112]
+    a4d8:	aa1303e0 	mov	x0, x19
+    a4dc:	a9424ff4 	ldp	x20, x19, [sp, #32]
+    a4e0:	f9400bf5 	ldr	x21, [sp, #16]
+    a4e4:	a8c37bfd 	ldp	x29, x30, [sp], #48
+    a4e8:	d61f0060 	br	x3
+    a4ec:	a9424ff4 	ldp	x20, x19, [sp, #32]
+    a4f0:	f9400bf5 	ldr	x21, [sp, #16]
+    a4f4:	a8c37bfd 	ldp	x29, x30, [sp], #48
+    a4f8:	d65f03c0 	ret
+
+000000000000a4fc <Java_com_ew6guard_AssetStreams_nativeRead>:
+    a4fc:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+    a500:	a9015ffc 	stp	x28, x23, [sp, #16]
+    a504:	a90257f6 	stp	x22, x21, [sp, #32]
+    a508:	a9034ff4 	stp	x20, x19, [sp, #48]
+    a50c:	910003fd 	mov	x29, sp
+    a510:	d14043ff 	sub	sp, sp, #0x10, lsl #12
+    a514:	aa0003f3 	mov	x19, x0
+    a518:	b40004c2 	cbz	x2, a5b0 <Java_com_ew6guard_AssetStreams_nativeRead+0xb4>
+    a51c:	aa0203e0 	mov	x0, x2
+    a520:	2a0503f7 	mov	w23, w5
+    a524:	2a0403f4 	mov	w20, w4
+    a528:	aa0303f5 	mov	x21, x3
+    a52c:	aa0203f6 	mov	x22, x2
+    a530:	94003e9c 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a534:	340003e0 	cbz	w0, a5b0 <Java_com_ew6guard_AssetStreams_nativeRead+0xb4>
+    a538:	f9400268 	ldr	x8, [x19]
+    a53c:	714042ff 	cmp	w23, #0x10, lsl #12
+    a540:	5400062c 	b.gt	a604 <Java_com_ew6guard_AssetStreams_nativeRead+0x108>
+    a544:	b4000615 	cbz	x21, a604 <Java_com_ew6guard_AssetStreams_nativeRead+0x108>
+    a548:	2a1402e9 	orr	w9, w23, w20
+    a54c:	37f805c9 	tbnz	w9, #31, a604 <Java_com_ew6guard_AssetStreams_nativeRead+0x108>
+    a550:	f942ad08 	ldr	x8, [x8, #1368]
+    a554:	aa1303e0 	mov	x0, x19
+    a558:	aa1503e1 	mov	x1, x21
+    a55c:	d63f0100 	blr	x8
+    a560:	4b170008 	sub	w8, w0, w23
+    a564:	6b08029f 	cmp	w20, w8
+    a568:	5400024c 	b.gt	a5b0 <Java_com_ew6guard_AssetStreams_nativeRead+0xb4>
+    a56c:	2a1703e2 	mov	w2, w23
+    a570:	910003e1 	mov	x1, sp
+    a574:	aa1603e0 	mov	x0, x22
+    a578:	94003e7e 	bl	19f70 <EW6GuardRead@plt>
+    a57c:	37f801a0 	tbnz	w0, #31, a5b0 <Java_com_ew6guard_AssetStreams_nativeRead+0xb4>
+    a580:	34000360 	cbz	w0, a5ec <Java_com_ew6guard_AssetStreams_nativeRead+0xf0>
+    a584:	f9400268 	ldr	x8, [x19]
+    a588:	2a0003f6 	mov	w22, w0
+    a58c:	910003e4 	mov	x4, sp
+    a590:	aa1303e0 	mov	x0, x19
+    a594:	aa1503e1 	mov	x1, x21
+    a598:	2a1403e2 	mov	w2, w20
+    a59c:	f9434108 	ldr	x8, [x8, #1664]
+    a5a0:	2a1603e3 	mov	w3, w22
+    a5a4:	d63f0100 	blr	x8
+    a5a8:	2a1603e0 	mov	w0, w22
+    a5ac:	14000010 	b	a5ec <Java_com_ew6guard_AssetStreams_nativeRead+0xf0>
+    a5b0:	f9400268 	ldr	x8, [x19]
+    a5b4:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a5b8:	91022421 	add	x1, x1, #0x89
+    a5bc:	aa1303e0 	mov	x0, x19
+    a5c0:	f9401908 	ldr	x8, [x8, #48]
+    a5c4:	d63f0100 	blr	x8
+    a5c8:	b4000100 	cbz	x0, a5e8 <Java_com_ew6guard_AssetStreams_nativeRead+0xec>
+    a5cc:	f9400268 	ldr	x8, [x19]
+    a5d0:	aa0003e1 	mov	x1, x0
+    a5d4:	f0ffffa2 	adrp	x2, 1000 <guard_public-0x3b0>
+    a5d8:	91045c42 	add	x2, x2, #0x117
+    a5dc:	aa1303e0 	mov	x0, x19
+    a5e0:	f9403908 	ldr	x8, [x8, #112]
+    a5e4:	d63f0100 	blr	x8
+    a5e8:	12800000 	mov	w0, #0xffffffff            	// #-1
+    a5ec:	914043ff 	add	sp, sp, #0x10, lsl #12
+    a5f0:	a9434ff4 	ldp	x20, x19, [sp, #48]
+    a5f4:	a94257f6 	ldp	x22, x21, [sp, #32]
+    a5f8:	a9415ffc 	ldp	x28, x23, [sp, #16]
+    a5fc:	a8c47bfd 	ldp	x29, x30, [sp], #64
+    a600:	d65f03c0 	ret
+    a604:	f9401908 	ldr	x8, [x8, #48]
+    a608:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a60c:	91022421 	add	x1, x1, #0x89
+    a610:	aa1303e0 	mov	x0, x19
+    a614:	d63f0100 	blr	x8
+    a618:	b5fffda0 	cbnz	x0, a5cc <Java_com_ew6guard_AssetStreams_nativeRead+0xd0>
+    a61c:	17fffff3 	b	a5e8 <Java_com_ew6guard_AssetStreams_nativeRead+0xec>
+
+000000000000a620 <Java_com_ew6guard_AssetStreams_nativeSkip>:
+    a620:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+    a624:	f9000bf5 	str	x21, [sp, #16]
+    a628:	a9024ff4 	stp	x20, x19, [sp, #32]
+    a62c:	910003fd 	mov	x29, sp
+    a630:	aa0003f3 	mov	x19, x0
+    a634:	b4000222 	cbz	x2, a678 <Java_com_ew6guard_AssetStreams_nativeSkip+0x58>
+    a638:	aa0203e0 	mov	x0, x2
+    a63c:	aa0303f5 	mov	x21, x3
+    a640:	aa0203f4 	mov	x20, x2
+    a644:	94003e57 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a648:	34000180 	cbz	w0, a678 <Java_com_ew6guard_AssetStreams_nativeSkip+0x58>
+    a64c:	aa1403e0 	mov	x0, x20
+    a650:	94003e44 	bl	19f60 <EW6GuardRemaining@plt>
+    a654:	eb0002bf 	cmp	x21, x0
+    a658:	52800022 	mov	w2, #0x1                   	// #1
+    a65c:	9a80b2a8 	csel	x8, x21, x0, lt	// lt = tstop
+    a660:	f10002bf 	cmp	x21, #0x0
+    a664:	aa1403e0 	mov	x0, x20
+    a668:	9a9fc115 	csel	x21, x8, xzr, gt
+    a66c:	aa1503e1 	mov	x1, x21
+    a670:	94003e44 	bl	19f80 <EW6GuardSeek@plt>
+    a674:	b6f80200 	tbz	x0, #63, a6b4 <Java_com_ew6guard_AssetStreams_nativeSkip+0x94>
+    a678:	f9400268 	ldr	x8, [x19]
+    a67c:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a680:	91022421 	add	x1, x1, #0x89
+    a684:	aa1303e0 	mov	x0, x19
+    a688:	f9401908 	ldr	x8, [x8, #48]
+    a68c:	d63f0100 	blr	x8
+    a690:	b4000100 	cbz	x0, a6b0 <Java_com_ew6guard_AssetStreams_nativeSkip+0x90>
+    a694:	f9400268 	ldr	x8, [x19]
+    a698:	aa0003e1 	mov	x1, x0
+    a69c:	f0ffffa2 	adrp	x2, 1000 <guard_public-0x3b0>
+    a6a0:	91045c42 	add	x2, x2, #0x117
+    a6a4:	aa1303e0 	mov	x0, x19
+    a6a8:	f9403908 	ldr	x8, [x8, #112]
+    a6ac:	d63f0100 	blr	x8
+    a6b0:	aa1f03f5 	mov	x21, xzr
+    a6b4:	aa1503e0 	mov	x0, x21
+    a6b8:	a9424ff4 	ldp	x20, x19, [sp, #32]
+    a6bc:	f9400bf5 	ldr	x21, [sp, #16]
+    a6c0:	a8c37bfd 	ldp	x29, x30, [sp], #48
+    a6c4:	d65f03c0 	ret
+
+000000000000a6c8 <Java_com_ew6guard_AssetStreams_nativeRemaining>:
+    a6c8:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+    a6cc:	a9014ff4 	stp	x20, x19, [sp, #16]
+    a6d0:	910003fd 	mov	x29, sp
+    a6d4:	aa0003f3 	mov	x19, x0
+    a6d8:	b4000102 	cbz	x2, a6f8 <Java_com_ew6guard_AssetStreams_nativeRemaining+0x30>
+    a6dc:	aa0203e0 	mov	x0, x2
+    a6e0:	aa0203f4 	mov	x20, x2
+    a6e4:	94003e2f 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a6e8:	34000080 	cbz	w0, a6f8 <Java_com_ew6guard_AssetStreams_nativeRemaining+0x30>
+    a6ec:	aa1403e0 	mov	x0, x20
+    a6f0:	94003e1c 	bl	19f60 <EW6GuardRemaining@plt>
+    a6f4:	14000010 	b	a734 <Java_com_ew6guard_AssetStreams_nativeRemaining+0x6c>
+    a6f8:	f9400268 	ldr	x8, [x19]
+    a6fc:	f0ffffa1 	adrp	x1, 1000 <guard_public-0x3b0>
+    a700:	91022421 	add	x1, x1, #0x89
+    a704:	aa1303e0 	mov	x0, x19
+    a708:	f9401908 	ldr	x8, [x8, #48]
+    a70c:	d63f0100 	blr	x8
+    a710:	b4000120 	cbz	x0, a734 <Java_com_ew6guard_AssetStreams_nativeRemaining+0x6c>
+    a714:	f9400268 	ldr	x8, [x19]
+    a718:	aa0003e1 	mov	x1, x0
+    a71c:	f0ffffa2 	adrp	x2, 1000 <guard_public-0x3b0>
+    a720:	91045c42 	add	x2, x2, #0x117
+    a724:	aa1303e0 	mov	x0, x19
+    a728:	f9403908 	ldr	x8, [x8, #112]
+    a72c:	d63f0100 	blr	x8
+    a730:	2a1f03e0 	mov	w0, wzr
+    a734:	a9414ff4 	ldp	x20, x19, [sp, #16]
+    a738:	a8c27bfd 	ldp	x29, x30, [sp], #32
+    a73c:	d65f03c0 	ret
+
+000000000000a740 <Java_com_ew6guard_AssetStreams_nativeClose>:
+    a740:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+    a744:	f9000bf3 	str	x19, [sp, #16]
+    a748:	910003fd 	mov	x29, sp
+    a74c:	b4000122 	cbz	x2, a770 <Java_com_ew6guard_AssetStreams_nativeClose+0x30>
+    a750:	aa0203e0 	mov	x0, x2
+    a754:	aa0203f3 	mov	x19, x2
+    a758:	94003e12 	bl	19fa0 <EW6GuardIsMemory@plt>
+    a75c:	340000a0 	cbz	w0, a770 <Java_com_ew6guard_AssetStreams_nativeClose+0x30>
+    a760:	aa1303e0 	mov	x0, x19
+    a764:	f9400bf3 	ldr	x19, [sp, #16]
+    a768:	a8c27bfd 	ldp	x29, x30, [sp], #32
+    a76c:	14003e09 	b	19f90 <EW6GuardClose@plt>
+    a770:	f9400bf3 	ldr	x19, [sp, #16]
+    a774:	a8c27bfd 	ldp	x29, x30, [sp], #32
+    a778:	d65f03c0 	ret
+
+000000000000a77c <EW6GuardABI>:
+    a77c:	52800020 	mov	w0, #0x1                   	// #1
+    a780:	d65f03c0 	ret
+
+000000000000a784 <EW6GuardHash>:
+    a784:	aa0003e8 	mov	x8, x0
+    a788:	aa0103e3 	mov	x3, x1
+    a78c:	aa0203e0 	mov	x0, x2
+    a790:	52800401 	mov	w1, #0x20                  	// #32
+    a794:	aa0803e2 	mov	x2, x8
+    a798:	14000e0a 	b	dfc0 <crypto_blake2b>
+
+000000000000a79c <EW6GuardInspect>:
+    a79c:	aa0003e8 	mov	x8, x0
+    a7a0:	b4000043 	cbz	x3, a7a8 <EW6GuardInspect+0xc>
+    a7a4:	f900007f 	str	xzr, [x3]
+    a7a8:	12800000 	mov	w0, #0xffffffff            	// #-1
+    a7ac:	b40001c1 	cbz	x1, a7e4 <EW6GuardInspect+0x48>
+    a7b0:	f1030049 	subs	x9, x2, #0xc0
+    a7b4:	54000183 	b.cc	a7e4 <EW6GuardInspect+0x48>  // b.lo, b.ul, b.last
+    a7b8:	f0ffffaa 	adrp	x10, 1000 <guard_public-0x3b0>
+    a7bc:	fd400020 	ldr	d0, [x1]
+    a7c0:	fd40f541 	ldr	d1, [x10, #488]
+    a7c4:	2e211c00 	eor	v0.8b, v0.8b, v1.8b
+    a7c8:	9e66000a 	fmov	x10, d0
+    a7cc:	aa4a814a 	orr	x10, x10, x10, lsr #32
+    a7d0:	d350fd4b 	lsr	x11, x10, #16
+    a7d4:	2a0b014a 	orr	w10, w10, w11
+    a7d8:	2a4a214a 	orr	w10, w10, w10, lsr #8
+    a7dc:	72001d5f 	tst	w10, #0xff
+    a7e0:	54000040 	b.eq	a7e8 <EW6GuardInspect+0x4c>  // b.none
+    a7e4:	d65f03c0 	ret
+    a7e8:	3940202a 	ldrb	w10, [x1, #8]
+    a7ec:	7100055f 	cmp	w10, #0x1
+    a7f0:	54000141 	b.ne	a818 <EW6GuardInspect+0x7c>  // b.any
+    a7f4:	3940242a 	ldrb	w10, [x1, #9]
+    a7f8:	3500010a 	cbnz	w10, a818 <EW6GuardInspect+0x7c>
+    a7fc:	3940282a 	ldrb	w10, [x1, #10]
+    a800:	7102015f 	cmp	w10, #0x80
+    a804:	540000a1 	b.ne	a818 <EW6GuardInspect+0x7c>  // b.any
+    a808:	39402c2a 	ldrb	w10, [x1, #11]
+    a80c:	3500006a 	cbnz	w10, a818 <EW6GuardInspect+0x7c>
+    a810:	b9400c2a 	ldr	w10, [x1, #12]
+    a814:	3400006a 	cbz	w10, a820 <EW6GuardInspect+0x84>
+    a818:	12800020 	mov	w0, #0xfffffffe            	// #-2
+    a81c:	d65f03c0 	ret
+    a820:	d10143ff 	sub	sp, sp, #0x50
+    a824:	a9027bfd 	stp	x29, x30, [sp, #32]
+    a828:	a90357f6 	stp	x22, x21, [sp, #48]
+    a82c:	a9044ff4 	stp	x20, x19, [sp, #64]
+    a830:	910083fd 	add	x29, sp, #0x20
+    a834:	f9400834 	ldr	x20, [x1, #16]
+    a838:	52a8000a 	mov	w10, #0x40000000            	// #1073741824
+    a83c:	12800000 	mov	w0, #0xffffffff            	// #-1
+    a840:	eb0a029f 	cmp	x20, x10
+    a844:	54000628 	b.hi	a908 <EW6GuardInspect+0x16c>  // b.pmore
+    a848:	f9400c2a 	ldr	x10, [x1, #24]
+    a84c:	eb0a029f 	cmp	x20, x10
+    a850:	540005c1 	b.ne	a908 <EW6GuardInspect+0x16c>  // b.any
+    a854:	eb0a013f 	cmp	x9, x10
+    a858:	54000581 	b.ne	a908 <EW6GuardInspect+0x16c>  // b.any
+    a85c:	f0ffffa9 	adrp	x9, 1000 <guard_public-0x3b0>
+    a860:	3dc00820 	ldr	q0, [x1, #32]
+    a864:	3dc0d521 	ldr	q1, [x9, #848]
+    a868:	6e218c00 	cmeq	v0.16b, v0.16b, v1.16b
+    a86c:	6e205800 	mvn	v0.16b, v0.16b
+    a870:	6e30a800 	umaxv	b0, v0.16b
+    a874:	1e260009 	fmov	w9, s0
+    a878:	37000469 	tbnz	w9, #0, a904 <EW6GuardInspect+0x168>
+    a87c:	d284a3ca 	mov	x10, #0x251e                	// #9502
+    a880:	f9401829 	ldr	x9, [x1, #48]
+    a884:	f2bc396a 	movk	x10, #0xe1cb, lsl #16
+    a888:	f2c49a2a 	movk	x10, #0x24d1, lsl #32
+    a88c:	f2eaa42a 	movk	x10, #0x5521, lsl #48
+    a890:	eb0a013f 	cmp	x9, x10
+    a894:	54000381 	b.ne	a904 <EW6GuardInspect+0x168>  // b.any
+    a898:	aa0803e0 	mov	x0, x8
+    a89c:	aa0103f6 	mov	x22, x1
+    a8a0:	aa0303f5 	mov	x21, x3
+    a8a4:	aa0803f3 	mov	x19, x8
+    a8a8:	9400002d 	bl	a95c <path_length>
+    a8ac:	b4000280 	cbz	x0, a8fc <EW6GuardInspect+0x160>
+    a8b0:	aa0003e3 	mov	x3, x0
+    a8b4:	910003e0 	mov	x0, sp
+    a8b8:	52800401 	mov	w1, #0x20                  	// #32
+    a8bc:	aa1303e2 	mov	x2, x19
+    a8c0:	94000dc0 	bl	dfc0 <crypto_blake2b>
+    a8c4:	ad4282c1 	ldp	q1, q0, [x22, #80]
+    a8c8:	ad400be3 	ldp	q3, q2, [sp]
+    a8cc:	6e221c00 	eor	v0.16b, v0.16b, v2.16b
+    a8d0:	6e231c21 	eor	v1.16b, v1.16b, v3.16b
+    a8d4:	4ea11c00 	orr	v0.16b, v0.16b, v1.16b
+    a8d8:	6e004001 	ext	v1.16b, v0.16b, v0.16b, #8
+    a8dc:	0ea11c00 	orr	v0.8b, v0.8b, v1.8b
+    a8e0:	9e660008 	fmov	x8, d0
+    a8e4:	aa488108 	orr	x8, x8, x8, lsr #32
+    a8e8:	d350fd09 	lsr	x9, x8, #16
+    a8ec:	2a090108 	orr	w8, w8, w9
+    a8f0:	2a482108 	orr	w8, w8, w8, lsr #8
+    a8f4:	72001d1f 	tst	w8, #0xff
+    a8f8:	54000120 	b.eq	a91c <EW6GuardInspect+0x180>  // b.none
+    a8fc:	12800060 	mov	w0, #0xfffffffc            	// #-4
+    a900:	14000002 	b	a908 <EW6GuardInspect+0x16c>
+    a904:	12800040 	mov	w0, #0xfffffffd            	// #-3
+    a908:	a9444ff4 	ldp	x20, x19, [sp, #64]
+    a90c:	a94357f6 	ldp	x22, x21, [sp, #48]
+    a910:	a9427bfd 	ldp	x29, x30, [sp, #32]
+    a914:	910143ff 	add	sp, sp, #0x50
+    a918:	d65f03c0 	ret
+    a91c:	91020288 	add	x8, x20, #0x80
+    a920:	aa1603e2 	mov	x2, x22
+    a924:	d503201f 	nop
+    a928:	10fb5441 	adr	x1, 13b0 <guard_public>
+    a92c:	8b160100 	add	x0, x8, x22
+    a930:	91020283 	add	x3, x20, #0x80
+    a934:	94003ce5 	bl	19cc8 <crypto_ed25519_check>
+    a938:	12800089 	mov	w9, #0xfffffffb            	// #-5
+    a93c:	7100001f 	cmp	w0, #0x0
+    a940:	2a0003e8 	mov	w8, w0
+    a944:	1a9f1120 	csel	w0, w9, wzr, ne	// ne = any
+    a948:	b4fffe15 	cbz	x21, a908 <EW6GuardInspect+0x16c>
+    a94c:	35fffde8 	cbnz	w8, a908 <EW6GuardInspect+0x16c>
+    a950:	2a1f03e0 	mov	w0, wzr
+    a954:	f90002b4 	str	x20, [x21]
+    a958:	17ffffec 	b	a908 <EW6GuardInspect+0x16c>
+
+000000000000a95c <path_length>:
+    a95c:	b40005c0 	cbz	x0, aa14 <path_length+0xb8>
+    a960:	39400008 	ldrb	w8, [x0]
+    a964:	aa1f03e1 	mov	x1, xzr
+    a968:	34000068 	cbz	w8, a974 <path_length+0x18>
+    a96c:	7100bd1f 	cmp	w8, #0x2f
+    a970:	54000061 	b.ne	a97c <path_length+0x20>  // b.any
+    a974:	aa0103e0 	mov	x0, x1
+    a978:	d65f03c0 	ret
+    a97c:	aa1f03e8 	mov	x8, xzr
+    a980:	aa1f03e9 	mov	x9, xzr
+    a984:	14000005 	b	a998 <path_length+0x3c>
+    a988:	91000509 	add	x9, x8, #0x1
+    a98c:	91000508 	add	x8, x8, #0x1
+    a990:	f110011f 	cmp	x8, #0x400
+    a994:	54000400 	b.eq	aa14 <path_length+0xb8>  // b.none
+    a998:	3868680a 	ldrb	w10, [x0, x8]
+    a99c:	3400038a 	cbz	w10, aa0c <path_length+0xb0>
+    a9a0:	7100e95f 	cmp	w10, #0x3a
+    a9a4:	aa1f03e1 	mov	x1, xzr
+    a9a8:	54fffe60 	b.eq	a974 <path_length+0x18>  // b.none
+    a9ac:	7101715f 	cmp	w10, #0x5c
+    a9b0:	54fffe20 	b.eq	a974 <path_length+0x18>  // b.none
+    a9b4:	7100815f 	cmp	w10, #0x20
+    a9b8:	540002e3 	b.cc	aa14 <path_length+0xb8>  // b.lo, b.ul, b.last
+    a9bc:	7100bd5f 	cmp	w10, #0x2f
+    a9c0:	54fffe61 	b.ne	a98c <path_length+0x30>  // b.any
+    a9c4:	eb09010a 	subs	x10, x8, x9
+    a9c8:	54000260 	b.eq	aa14 <path_length+0xb8>  // b.none
+    a9cc:	f100095f 	cmp	x10, #0x2
+    a9d0:	540000e0 	b.eq	a9ec <path_length+0x90>  // b.none
+    a9d4:	f100055f 	cmp	x10, #0x1
+    a9d8:	54fffd81 	b.ne	a988 <path_length+0x2c>  // b.any
+    a9dc:	38696809 	ldrb	w9, [x0, x9]
+    a9e0:	7100b93f 	cmp	w9, #0x2e
+    a9e4:	54fffd21 	b.ne	a988 <path_length+0x2c>  // b.any
+    a9e8:	1400000b 	b	aa14 <path_length+0xb8>
+    a9ec:	8b090009 	add	x9, x0, x9
+    a9f0:	3940012a 	ldrb	w10, [x9]
+    a9f4:	7100b95f 	cmp	w10, #0x2e
+    a9f8:	54fffc81 	b.ne	a988 <path_length+0x2c>  // b.any
+    a9fc:	39400529 	ldrb	w9, [x9, #1]
+    aa00:	7100b93f 	cmp	w9, #0x2e
+    aa04:	54fffc21 	b.ne	a988 <path_length+0x2c>  // b.any
+    aa08:	14000003 	b	aa14 <path_length+0xb8>
+    aa0c:	eb09010a 	subs	x10, x8, x9
+    aa10:	54000061 	b.ne	aa1c <path_length+0xc0>  // b.any
+    aa14:	aa1f03e0 	mov	x0, xzr
+    aa18:	d65f03c0 	ret
+    aa1c:	f100095f 	cmp	x10, #0x2
+    aa20:	540000e0 	b.eq	aa3c <path_length+0xe0>  // b.none
+    aa24:	f100055f 	cmp	x10, #0x1
+    aa28:	54000181 	b.ne	aa58 <path_length+0xfc>  // b.any
+    aa2c:	38696809 	ldrb	w9, [x0, x9]
+    aa30:	7100b93f 	cmp	w9, #0x2e
+    aa34:	54ffff00 	b.eq	aa14 <path_length+0xb8>  // b.none
+    aa38:	14000008 	b	aa58 <path_length+0xfc>
+    aa3c:	8b090009 	add	x9, x0, x9
+    aa40:	3940012a 	ldrb	w10, [x9]
+    aa44:	7100b95f 	cmp	w10, #0x2e
+    aa48:	54000081 	b.ne	aa58 <path_length+0xfc>  // b.any
+    aa4c:	39400529 	ldrb	w9, [x9, #1]
+    aa50:	7100b93f 	cmp	w9, #0x2e
+    aa54:	54fffe00 	b.eq	aa14 <path_length+0xb8>  // b.none
+    aa58:	aa0803e1 	mov	x1, x8
+    aa5c:	aa0103e0 	mov	x0, x1
+    aa60:	d65f03c0 	ret
+
+000000000000aa64 <EW6GuardDecode>:
+    aa64:	d10183ff 	sub	sp, sp, #0x60
+    aa68:	a9027bfd 	stp	x29, x30, [sp, #32]
+    aa6c:	f9001bf7 	str	x23, [sp, #48]
+    aa70:	a90457f6 	stp	x22, x21, [sp, #64]
+    aa74:	a9054ff4 	stp	x20, x19, [sp, #80]
+    aa78:	910083fd 	add	x29, sp, #0x20
+    aa7c:	aa0503f3 	mov	x19, x5
+    aa80:	aa0403f7 	mov	x23, x4
+    aa84:	aa0303f4 	mov	x20, x3
+    aa88:	aa0103f5 	mov	x21, x1
+    aa8c:	b4000045 	cbz	x5, aa94 <EW6GuardDecode+0x30>
+    aa90:	f900027f 	str	xzr, [x19]
+    aa94:	910063a3 	add	x3, x29, #0x18
+    aa98:	aa1503e1 	mov	x1, x21
+    aa9c:	f9000fbf 	str	xzr, [x29, #24]
+    aaa0:	94003d80 	bl	1a0a0 <EW6GuardInspect@plt>
+    aaa4:	350000e0 	cbnz	w0, aac0 <EW6GuardDecode+0x5c>
+    aaa8:	f9400fb6 	ldr	x22, [x29, #24]
+    aaac:	eb1602ff 	cmp	x23, x22
+    aab0:	54000063 	b.cc	aabc <EW6GuardDecode+0x58>  // b.lo, b.ul, b.last
+    aab4:	b5000134 	cbnz	x20, aad8 <EW6GuardDecode+0x74>
+    aab8:	b4000116 	cbz	x22, aad8 <EW6GuardDecode+0x74>
+    aabc:	128000a0 	mov	w0, #0xfffffffa            	// #-6
+    aac0:	a9454ff4 	ldp	x20, x19, [sp, #80]
+    aac4:	f9401bf7 	ldr	x23, [sp, #48]
+    aac8:	a94457f6 	ldp	x22, x21, [sp, #64]
+    aacc:	a9427bfd 	ldp	x29, x30, [sp, #32]
+    aad0:	910183ff 	add	sp, sp, #0x60
+    aad4:	d65f03c0 	ret
+    aad8:	f0ffffa8 	adrp	x8, 1000 <guard_public-0x3b0>
+    aadc:	f0ffffa9 	adrp	x9, 1000 <guard_public-0x3b0>
+    aae0:	9101c2a1 	add	x1, x21, #0x70
+    aae4:	3dc0a900 	ldr	q0, [x8, #672]
+    aae8:	3dc0c521 	ldr	q1, [x9, #784]
+    aaec:	910003e2 	mov	x2, sp
+    aaf0:	9100e2a3 	add	x3, x21, #0x38
+    aaf4:	910202a6 	add	x6, x21, #0x80
+    aaf8:	aa1403e0 	mov	x0, x20
+    aafc:	aa1503e4 	mov	x4, x21
+    ab00:	52800e05 	mov	w5, #0x70                  	// #112
+    ab04:	aa1603e7 	mov	x7, x22
+    ab08:	ad0007e0 	stp	q0, q1, [sp]
+    ab0c:	94003534 	bl	17fdc <crypto_aead_unlock>
+    ab10:	2a0003f4 	mov	w20, w0
+    ab14:	910003e0 	mov	x0, sp
+    ab18:	52800401 	mov	w1, #0x20                  	// #32
+    ab1c:	9400006b 	bl	acc8 <crypto_wipe>
+    ab20:	7100029f 	cmp	w20, #0x0
+    ab24:	128000c8 	mov	w8, #0xfffffff9            	// #-7
+    ab28:	1a9f1100 	csel	w0, w8, wzr, ne	// ne = any
+    ab2c:	b4fffcb3 	cbz	x19, aac0 <EW6GuardDecode+0x5c>
+    ab30:	35fffc94 	cbnz	w20, aac0 <EW6GuardDecode+0x5c>
+    ab34:	2a1f03e0 	mov	w0, wzr
+    ab38:	f9000276 	str	x22, [x19]
+    ab3c:	17ffffe1 	b	aac0 <EW6GuardDecode+0x5c>
+
+000000000000ab40 <EW6GuardVerifyManifest>:
+    ab40:	aa0003e2 	mov	x2, x0
+    ab44:	12800000 	mov	w0, #0xffffffff            	// #-1
+    ab48:	b40005c2 	cbz	x2, ac00 <EW6GuardVerifyManifest+0xc0>
+    ab4c:	d1500028 	sub	x8, x1, #0x400, lsl #12
+    ab50:	92a00809 	mov	x9, #0xffffffffffbfffff    	// #-4194305
+    ab54:	d101c508 	sub	x8, x8, #0x71
+    ab58:	eb09011f 	cmp	x8, x9
+    ab5c:	54000523 	b.cc	ac00 <EW6GuardVerifyManifest+0xc0>  // b.lo, b.ul, b.last
+    ab60:	d28ae8a9 	mov	x9, #0x5745                	// #22341
+    ab64:	f9400048 	ldr	x8, [x2]
+    ab68:	f2a8e6c9 	movk	x9, #0x4736, lsl #16
+    ab6c:	f2c88929 	movk	x9, #0x4449, lsl #32
+    ab70:	f2e62b09 	movk	x9, #0x3158, lsl #48
+    ab74:	eb09011f 	cmp	x8, x9
+    ab78:	54000441 	b.ne	ac00 <EW6GuardVerifyManifest+0xc0>  // b.any
+    ab7c:	b9400848 	ldr	w8, [x2, #8]
+    ab80:	7100051f 	cmp	w8, #0x1
+    ab84:	54000401 	b.ne	ac04 <EW6GuardVerifyManifest+0xc4>  // b.any
+    ab88:	f0ffffa8 	adrp	x8, 1000 <guard_public-0x3b0>
+    ab8c:	3dc00440 	ldr	q0, [x2, #16]
+    ab90:	3dc0d501 	ldr	q1, [x8, #848]
+    ab94:	6e218c00 	cmeq	v0.16b, v0.16b, v1.16b
+    ab98:	6e205800 	mvn	v0.16b, v0.16b
+    ab9c:	6e30a800 	umaxv	b0, v0.16b
+    aba0:	1e260008 	fmov	w8, s0
+    aba4:	37000348 	tbnz	w8, #0, ac0c <EW6GuardVerifyManifest+0xcc>
+    aba8:	d284a3c9 	mov	x9, #0x251e                	// #9502
+    abac:	f9401048 	ldr	x8, [x2, #32]
+    abb0:	f2bc3969 	movk	x9, #0xe1cb, lsl #16
+    abb4:	f2c49a29 	movk	x9, #0x24d1, lsl #32
+    abb8:	f2eaa429 	movk	x9, #0x5521, lsl #48
+    abbc:	eb09011f 	cmp	x8, x9
+    abc0:	54000261 	b.ne	ac0c <EW6GuardVerifyManifest+0xcc>  // b.any
+    abc4:	f9401448 	ldr	x8, [x2, #40]
+    abc8:	d101c029 	sub	x9, x1, #0x70
+    abcc:	eb09011f 	cmp	x8, x9
+    abd0:	54000181 	b.ne	ac00 <EW6GuardVerifyManifest+0xc0>  // b.any
+    abd4:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+    abd8:	910003fd 	mov	x29, sp
+    abdc:	9100c103 	add	x3, x8, #0x30
+    abe0:	d503201f 	nop
+    abe4:	10fb3e61 	adr	x1, 13b0 <guard_public>
+    abe8:	8b020060 	add	x0, x3, x2
+    abec:	94003c37 	bl	19cc8 <crypto_ed25519_check>
+    abf0:	12800088 	mov	w8, #0xfffffffb            	// #-5
+    abf4:	7100001f 	cmp	w0, #0x0
+    abf8:	1a8803e0 	csel	w0, wzr, w8, eq	// eq = none
+    abfc:	a8c17bfd 	ldp	x29, x30, [sp], #16
+    ac00:	d65f03c0 	ret
+    ac04:	12800020 	mov	w0, #0xfffffffe            	// #-2
+    ac08:	d65f03c0 	ret
+    ac0c:	12800040 	mov	w0, #0xfffffffd            	// #-3
+    ac10:	d65f03c0 	ret
+
+000000000000ac14 <crypto_verify16>:
+    ac14:	a9402408 	ldp	x8, x9, [x0]
+    ac18:	a9402c2a 	ldp	x10, x11, [x1]
+    ac1c:	ca080148 	eor	x8, x10, x8

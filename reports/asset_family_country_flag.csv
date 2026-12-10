@@ -1,0 +1,6 @@
+资源族类别,命名模式,原版枚举依据,状态,落点或回退及理由,离线渲染图
+country_flag,flag_<CountryId>.png (46x46),image_flags_hd.xml+tacticalmap.xml,已提供,assets/image/image_ananke_flags_hd.xml 覆盖 2001..2466 全部435国,reports/renders/asset_families/family_country_flag_flag__CountryId_png_46x46.png
+country_flag,f_<CountryId>.png (40x40),tacticalmap.xml+battleres_hd.xml,已提供,assets/image/image_ananke_flags_hd.xml 覆盖 2001..2466 全部435国,reports/renders/asset_families/family_country_flag_f__CountryId_png_40x40.png
+country_flag,ananke_flag_<key>_256.png (256x256),R07/N3_flags256,已提供,assets/image/flags256/ananke_flag_*_256.png 共89枚高清国徽,reports/renders/asset_families/family_country_flag_ananke_flag__key__256_png_256x256.png
+country_flag,ananke_country_thumb_<key>.png (190x72),R07/N3_country_thumb,已提供,assets/image/country_thumb/ananke_country_thumb_*.png 共18枚右缘淡出横幅,reports/renders/asset_families/family_country_flag_ananke_country_thumb__key_png_190x7.png
+country_flag,area_building_<id>_<style>.png / 城市村镇外观,TownVisualSettings.json+CountrySettings.Style,已提供,补丁② 2048x2048 houses.png + 188行 TownVisualSettings.json + 原版合法 Style,reports/renders/asset_families/family_country_flag_area_building__id___style_png.png

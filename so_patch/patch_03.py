@@ -57,17 +57,18 @@ def get_patch_03_chunks(stock_img: ElfImage) -> list[PatchChunk]:
         "ands w11, w11, #3",
         "b.eq .Lfast_exit",
 
-        # Active path: save callee-saved GPRs & FP d8..d15
-        "sub sp, sp, #0x90",
+        # Active path: save callee-saved GPRs (including x27/x28 for saved color) & FP d8..d15
+        "sub sp, sp, #0xa0",
         "stp x29, x30, [sp, #0x00]",
         "stp x19, x20, [sp, #0x10]",
         "stp x21, x22, [sp, #0x20]",
         "stp x23, x24, [sp, #0x30]",
         "stp x25, x26, [sp, #0x40]",
-        "stp d8,  d9,  [sp, #0x50]",
-        "stp d10, d11, [sp, #0x60]",
-        "stp d12, d13, [sp, #0x70]",
-        "stp d14, d15, [sp, #0x80]",
+        "stp x27, x28, [sp, #0x50]",
+        "stp d8,  d9,  [sp, #0x60]",
+        "stp d10, d11, [sp, #0x70]",
+        "stp d12, d13, [sp, #0x80]",
+        "stp d14, d15, [sp, #0x90]",
 
         # Clamp count <= 508 (max entries in 4096B page)
         "mov w9, #508",
@@ -83,6 +84,9 @@ def get_patch_03_chunks(stock_img: ElfImage) -> list[PatchChunk]:
         "cbz x20, .Lrestore_exit",
         "ldr x25, [x19, #0x1e0]",       # x25 = CAreaManager*
         "cbz x25, .Lrestore_exit",
+
+        # Save entry sprite vertex 0 color [x20 + 0x5c] in w27 before any SetColor call (N1.4.2)
+        "ldr w27, [x20, #0x5c]",
 
         # SetZ(sprite, 0.0f) once for ground layer
         "mov x0, x20",
@@ -161,23 +165,24 @@ def get_patch_03_chunks(stock_img: ElfImage) -> list[PatchChunk]:
         "b .Lloop",
 
         ".Ldone_loop:",
-        # Restore sprite vertex color to 0xFFFFFFFF
+        # Restore sprite vertex color to exact saved entry value w27 (N1.4.2)
         "mov x0, x20",
-        "mov w1, #-1",
+        "mov w1, w27",
         "mov w2, #-1",
         "bl fn_ecSprite_SetColor",
 
         ".Lrestore_exit:",
-        "ldp d14, d15, [sp, #0x80]",
-        "ldp d12, d13, [sp, #0x70]",
-        "ldp d10, d11, [sp, #0x60]",
-        "ldp d8,  d9,  [sp, #0x50]",
+        "ldp d14, d15, [sp, #0x90]",
+        "ldp d12, d13, [sp, #0x80]",
+        "ldp d10, d11, [sp, #0x70]",
+        "ldp d8,  d9,  [sp, #0x60]",
+        "ldp x27, x28, [sp, #0x50]",
         "ldp x25, x26, [sp, #0x40]",
         "ldp x23, x24, [sp, #0x30]",
         "ldp x21, x22, [sp, #0x20]",
         "ldp x19, x20, [sp, #0x10]",
         "ldp x29, x30, [sp, #0x00]",
-        "add sp, sp, #0x90",
+        "add sp, sp, #0xa0",
 
         ".Lfast_exit:",
         "ldr x0, [x19, #0x48]",         # original displaced instruction at 0x001b9694

@@ -212,7 +212,7 @@ final class AnankeGameCache {
                 }
                 String engSha = sha256Entry(candidateZip, eng);
                 if (!expectedPlan.getProperty("engineResult", "").equalsIgnoreCase(engSha)) {
-                    throw new IOException("这个安装包不是当前版本的 ANANKE 构建（引擎指纹不匹配），请重新选择原版 Purgatory 12.5 生成");
+                    throw new IOException("这个安装包不是当前版本的 ANANKE 构建（引擎指纹不匹配），请重新选择原版 Purgatory 12.9 生成");
                 }
                 String manSha = sha256Entry(candidateZip, man);
                 if (!expectedPlan.getProperty("manifest", "").equalsIgnoreCase(manSha)) {

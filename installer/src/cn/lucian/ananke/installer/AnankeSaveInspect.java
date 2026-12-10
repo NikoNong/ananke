@@ -72,7 +72,7 @@ public final class AnankeSaveInspect {
         }
         long magic = u32(hq, 0);
         if (magic != STOCK_MAGIC && magic != ANANKE_CWS_MAGIC) {
-            throw new IOException("认不出这个存档（魔数不支持），仅支持 Purgatory 12.5 或 ANANKE 存档");
+            throw new IOException("认不出这个存档（魔数不支持），仅支持 Purgatory 12.9 或 ANANKE 存档");
         }
         long ver = u32(hq, 4);
         if (ver != 1L && ver != 115L && ver != 117L) {

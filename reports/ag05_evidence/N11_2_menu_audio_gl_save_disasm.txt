@@ -608,22 +608,22 @@ libeuropean-war-6w.so md5=4e44472909398fe43dc3e78858adcd5a | libgreenbox.so md5=
   0x0000935c (foff 0x0000535c): 3f010a6b  cmp      w9, w10
 
 === 5. Unsealed assets/global_data.xml (save='true' vs transient BattleMode/BattleIdent) ===
-  global_data.xml:27: <data name="BattleMaterial" type="int" value="0" desc=""/>
-  global_data.xml:28: <data name="BattleIndustry" type="int" value="0" desc=""/>
-  global_data.xml:29: <data name="BattleKnowledge" type="int" value="0" desc=""/>
-  global_data.xml:39: <data name="BattleMode" type="int" value="0" desc="战场模式（决战/合战/争霸）"/>
-  global_data.xml:40: <data name="BattleIdent" type="int" value="0" desc=""/>
-  global_data.xml:41: <data name="BattleAge" type="int" value="0" desc=""/>
-  global_data.xml:45: <data name="SaveFile" type="string" value="0" save="true" desc=""/>
-  global_data.xml:53: <data name="BattleName" type="string" value="" desc=""/>
-  global_data.xml:58: <data name="PlayNextBattle" type="int" value="0" desc=""/>
-  global_data.xml:59: <data name="ContinueBattle" type="int" value="0" />
-  global_data.xml:64: <data name="CurPrincess" type="int" value="0" desc="" save="true"/>
-  global_data.xml:71: <data name="FullScreen" type="int" value="1" save="true"/>
-  global_data.xml:72: <data name="MusicVol" type="int" value="50" save="true"/>
-  global_data.xml:73: <data name="SoundVol" type="int" value="50" save="true"/>
-  global_data.xml:74: <data name="GameSpeed" type="int" value="3" save="true"/>
-  global_data.xml:75: <data name="ToggleFlag" type="int" value="8" save="true" desc="开关标志，SetFlag GetFlag 位运算存储"/>
-  global_data.xml:76: <data name="Language" type="string" value="" save="true"/>
-  global_data.xml:77: <data name="HomepageVer" type="int" value="0" save="true"/>
-  global_data.xml:78: <data name="ShowAutoBtn" type="int" value="1" save="true"/>
+  stock:assets/global_data.xml:27: <data name="BattleMaterial" type="int" value="0" desc=""/>
+  stock:assets/global_data.xml:28: <data name="BattleIndustry" type="int" value="0" desc=""/>
+  stock:assets/global_data.xml:29: <data name="BattleKnowledge" type="int" value="0" desc=""/>
+  stock:assets/global_data.xml:39: <data name="BattleMode" type="int" value="0" desc="战场模式（决战/合战/争霸）"/>
+  stock:assets/global_data.xml:40: <data name="BattleIdent" type="int" value="0" desc=""/>
+  stock:assets/global_data.xml:41: <data name="BattleAge" type="int" value="0" desc=""/>
+  stock:assets/global_data.xml:45: <data name="SaveFile" type="string" value="0" save="true" desc=""/>
+  stock:assets/global_data.xml:53: <data name="BattleName" type="string" value="" desc=""/>
+  stock:assets/global_data.xml:58: <data name="PlayNextBattle" type="int" value="0" desc=""/>
+  stock:assets/global_data.xml:59: <data name="ContinueBattle" type="int" value="0" />
+  stock:assets/global_data.xml:64: <data name="CurPrincess" type="int" value="0" desc="" save="true"/>
+  stock:assets/global_data.xml:71: <data name="FullScreen" type="int" value="1" save="true"/>
+  stock:assets/global_data.xml:72: <data name="MusicVol" type="int" value="50" save="true"/>
+  stock:assets/global_data.xml:73: <data name="SoundVol" type="int" value="50" save="true"/>
+  stock:assets/global_data.xml:74: <data name="GameSpeed" type="int" value="3" save="true"/>
+  stock:assets/global_data.xml:75: <data name="ToggleFlag" type="int" value="8" save="true" desc="开关标志，SetFlag GetFlag 位运算存储"/>
+  stock:assets/global_data.xml:76: <data name="Language" type="string" value="" save="true"/>
+  stock:assets/global_data.xml:77: <data name="HomepageVer" type="int" value="0" save="true"/>
+  stock:assets/global_data.xml:78: <data name="ShowAutoBtn" type="int" value="1" save="true"/>

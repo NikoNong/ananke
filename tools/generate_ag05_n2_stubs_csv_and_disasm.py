@@ -190,6 +190,13 @@ def main() -> int:
         else:
             ev_lines.extend(disasm_range(md, gb_blob, gb_segs, sva, eva, f"[gb] {title}"))
 
+    def norm_stock_lua_cite(s: str) -> str:
+        return re.sub(
+            r"(?<!stock:assets/lua/)\b(gs_greenbox\.lua|ew6_state\.lua|ew6_queries\.lua|ew6_greenbox\.lua|ew6_common_rules\.lua|ew6_ws_engine\.lua):",
+            r"stock:assets/lua/\1:",
+            s,
+        )
+
     # Append symbol string offset proof for all 103 Lua_* functions inside libgreenbox.so / libeuropean-war-6w.so
     table_start_line = len(ev_lines) + 1
     ev_lines.append("=== 8. All 103 Lua_* Symbol C-String Offsets Verified in Stock 12.9 Binaries ===")
@@ -202,7 +209,7 @@ def main() -> int:
         assert pos_gb != -1 or pos_ew != -1, f"Symbol {name} not found in either .so!"
         line_no = len(ev_lines) + 1
         stub_line_map[name] = line_no
-        ev_lines.append(f"  [{idx:03d}] {name:<40} | {where:<18} | {va_cite} | {lua_cite}")
+        ev_lines.append(f"  [{idx:03d}] {name:<40} | {where:<18} | {va_cite} | {norm_stock_lua_cite(lua_cite)}")
 
     ev_path = ROOT / "reports/ag05_evidence/N2_2_3_core_stubs_and_hex_disasm.txt"
     ev_path.write_text("\n".join(ev_lines) + "\n", encoding="utf-8")
@@ -227,7 +234,7 @@ def main() -> int:
                 f"{va_cite}; "
                 f"reports/ag05_evidence/N2_2_3_core_stubs_and_hex_disasm.txt:{ev_lno}; "
                 f"tests/offline_harness/ew6_offline_env.lua:{env_lno}; "
-                f"assets/lua/{lua_cite}"
+                f"{norm_stock_lua_cite(lua_cite)}"
             )
             w.writerow([idx, name, behavior, "so 地址 + 原版 Lua 用法", source_col, dep, note])
 
@@ -238,7 +245,7 @@ def main() -> int:
             "LuacCUnitGetAreaTurnBegin (原生->Lua 回合开始回调)",
             "本国回合开始时由 ew:0x20437c -> ew:0x1e9d100(country,w2=1) 快照遍历 country+0x50 领地链表 -> ew:0x1f407c -> gb:0x100828 对本国每格/每在场存活单位调用 1 次",
             "so 地址 + 原版 Lua 用法",
-            f"ew:0x20437c -> ew:0x1e9d100 -> ew:0x1f407c -> gb:0x100828; reports/ag05_evidence/N2_2_3_core_stubs_and_hex_disasm.txt:{turn_line}; assets/lua/gs_greenbox.lua:1015,8971,9989",
+            f"ew:0x20437c -> ew:0x1e9d100 -> ew:0x1f407c -> gb:0x100828; reports/ag05_evidence/N2_2_3_core_stubs_and_hex_disasm.txt:{turn_line}; stock:assets/lua/gs_greenbox.lua:1015,8971,9989",
             "是（记录单位本回合起点格 ID）",
             "由原版 gs_greenbox.lua 定义而非桩函数；详见 AG05_N3_2_回合结束钩子.md 外国格/海上舰船链表归属边界",
         ])
@@ -247,7 +254,7 @@ def main() -> int:
             "LuacCUnitGetAreaTurnEnd (原生->Lua 回合结束回调)",
             "本国回合结束时由 ew:0x204714 -> ew:0x1e9d108(country,w2=0) 快照遍历 country+0x50 领地链表 -> ew:0x1f40b8 -> gb:0x1007ac 调用 Lua 全局回调",
             "so 地址 + 原版 Lua 用法",
-            f"ew:0x204714 -> ew:0x1e9d108 -> ew:0x1f40b8 -> gb:0x1007ac; reports/ag05_evidence/N2_2_3_core_stubs_and_hex_disasm.txt:{turn_line}; assets/lua/gs_greenbox.lua:1037,7902",
+            f"ew:0x204714 -> ew:0x1e9d108 -> ew:0x1f40b8 -> gb:0x1007ac; reports/ag05_evidence/N2_2_3_core_stubs_and_hex_disasm.txt:{turn_line}; stock:assets/lua/gs_greenbox.lua:1037,7902",
             "是（N8 撤离追击触发钩点与每回合最多一次幂等判定）",
             "由原版 gs_greenbox.lua 定义；详见 AG05_N3_2_回合结束钩子.md",
         ])

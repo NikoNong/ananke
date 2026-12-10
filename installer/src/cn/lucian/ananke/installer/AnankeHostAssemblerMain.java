@@ -4,26 +4,34 @@ import java.io.File;
 
 /**
  * Host CLI driver that invokes the exact same AnankeGameAssembler logic used on Android
- * to produce a verified, installable ANANKE APK from stock Purgatory 12.5 and ANANKE Installer.
+ * to produce a verified, installable ANANKE APK from stock Purgatory 12.9 and ANANKE Installer.
+ * Keystore passphrase is read strictly from environment variable ANANKE_KS_PASS (never CLI args).
  */
 public final class AnankeHostAssemblerMain {
     public static void main(String[] args) throws Exception {
-        if (args.length != 7) {
+        if (args.length != 5) {
             System.err.println(
-                    "Usage: AnankeHostAssemblerMain <stockApk> <installerApk> <keystore> <alias> <storePass> <keyPass> <outputApk>");
+                    "Usage: ANANKE_KS_PASS=... AnankeHostAssemblerMain <stockApk> <installerApk> <keystore> <alias> <outputApk>");
             System.exit(2);
+        }
+        String envPass = System.getenv("ANANKE_KS_PASS");
+        if (envPass == null || envPass.isEmpty()) {
+            throw new IllegalStateException("Environment variable ANANKE_KS_PASS is required for signing");
         }
         File stockApk = new File(args[0]);
         File installerApk = new File(args[1]);
         File keystore = new File(args[2]);
         String alias = args[3];
-        char[] storePass = args[4].toCharArray();
-        char[] keyPass = args[5].toCharArray();
-        File outputApk = new File(args[6]);
+        File outputApk = new File(args[4]);
 
+        char[] ksPass = envPass.toCharArray();
         File scratchDir = new File(outputApk.getCanonicalFile().getParentFile(), "assembler_scratch");
-        AnankeCertBinder.SignerIdentity identity =
-                AnankeCertBinder.loadFromKeystore(keystore, alias, storePass, keyPass);
+        AnankeCertBinder.SignerIdentity identity;
+        try {
+            identity = AnankeCertBinder.loadFromKeystore(keystore, alias, ksPass, ksPass);
+        } finally {
+            java.util.Arrays.fill(ksPass, '\0');
+        }
 
         AnankeGameAssembler.assemble(
                 stockApk,
@@ -38,7 +46,7 @@ public final class AnankeHostAssemblerMain {
                         System.out.println("[" + stage.percent + "%] " + message);
                     }
                 });
-        System.out.println("PASS: Synthesized ANANKE APK -> " + outputApk.getCanonicalPath()
+        System.out.println("Synthesized ANANKE APK -> " + outputApk.getCanonicalPath()
                 + " (" + outputApk.length() + " B)");
     }
 

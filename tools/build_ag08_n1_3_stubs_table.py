@@ -29,11 +29,11 @@ EW_PATH = ROOT / "vendor/engine_baseline_12.9/so/libeuropean-war-6w.so"
 GB_PATH = ROOT / "vendor/engine_baseline_12.9/so/libgreenbox.so"
 GS_LUA_PATH = ROOT / "vendor/engine_baseline_12.9/assets/lua/gs_greenbox.lua"
 OTHER_LUA_PATHS = [
-    ("ew6_state.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_state.lua"),
-    ("ew6_queries.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_queries.lua"),
-    ("ew6_common_rules.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_common_rules.lua"),
-    ("ew6_ws_engine.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_ws_engine.lua"),
-    ("ew6_greenbox.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_greenbox.lua"),
+    ("stock:assets/lua/ew6_state.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_state.lua"),
+    ("stock:assets/lua/ew6_queries.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_queries.lua"),
+    ("stock:assets/lua/ew6_common_rules.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_common_rules.lua"),
+    ("stock:assets/lua/ew6_ws_engine.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_ws_engine.lua"),
+    ("stock:assets/lua/ew6_greenbox.lua", ROOT / "vendor/engine_baseline_12.9/assets/lua/ew6_greenbox.lua"),
 ]
 ENV_LUA_PATH = ROOT / "tests/offline_harness/ew6_offline_env.lua"
 
@@ -52,11 +52,11 @@ def find_lua_usage(func_name: str, gs_lines: list[str], other_luas: list[tuple[s
     if gs_hits:
         shown = ",".join(str(x) for x in gs_hits[:6])
         if len(gs_hits) > 6:
-            parts.append(f"gs_greenbox.lua:{shown}（共 {len(gs_hits)} 行）")
+            parts.append(f"stock:assets/lua/gs_greenbox.lua:{shown}（共 {len(gs_hits)} 行）")
         else:
-            parts.append(f"gs_greenbox.lua:{shown}")
+            parts.append(f"stock:assets/lua/gs_greenbox.lua:{shown}")
     else:
-        parts.append("gs_greenbox.lua:未直接调用")
+        parts.append("stock:assets/lua/gs_greenbox.lua（未直接调用）")
 
     for label, lines in other_luas:
         hits = [i for i, ln in enumerate(lines, 1) if pat.search(ln)]
@@ -109,7 +109,7 @@ STUB_SPECS: list[tuple[str, str, str, str, str, list[int], str]] = [
     ("Lua_WritePointerOperation_uint8t", "写入 [p + off] 处 8 位无符号整数", "so 地址 + 已知偏差",
      "真实 gb 0x102384 写原生结构体字节；桩仅写 mem_u8[p+off]，写 army+240 时未反向同步 Lua 对象字段 u.active", "gb", [0x102384, 0x1023A8], "否"),
     ("Lua_WritePointerOperation_uint16t", "写入 [p + off] 处 16 位无符号整数", "so 地址 + 已知偏差",
-     "真实 gb 0x102704 写原生内存（如 gs_greenbox.lua:7923 写 army+68 扣血）；桩仅写 mem_u16[p+off]，未反向同步 u.hp", "gb", [0x102704, 0x102728], "否"),
+     "真实 gb 0x102704 写原生内存（如 stock:assets/lua/gs_greenbox.lua:7923 写 army+68 扣血）；桩仅写 mem_u16[p+off]，未反向同步 u.hp", "gb", [0x102704, 0x102728], "否"),
     ("Lua_WritePointerOperation_uint32t", "写入 [p + off] 处 32 位无符号整数", "so 地址 + 已知偏差",
      "真实 gb 0x102a84 写原生 32 位内存；桩仅写 mem_u32[p+off]，未反向同步 u.hp / u.morale 等高层字段", "gb", [0x102A84, 0x102AA8], "否"),
     ("Lua_EW6BufferBytes", "返回长度为 n 的全零字节串", "简化桩",

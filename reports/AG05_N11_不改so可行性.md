@@ -110,3 +110,26 @@
 | `assets/layout.xml`（`Form:form_main`） | `img_background` 设 `visible="false"`（保留节点防空指针崩溃），`anim_mainui` 设 `visible="false" play="false"` | 可行 |
 | `assets/lua/gs_greenbox.lua` | 进战局时用 `io.open` 将当前 `BattleMode`/`BattleIdent` 写入 `files/ananke_last_era.txt` | 仅覆盖进战局；未进战局浏览不覆盖 |
 | **`libeuropean-war-6w.so`（阻塞项）** | ① `form_main` 进出通知（解决 `form_gallery` 等不切歌界面盲区）；② `BeginFrame` 恢复 `glClearColor(0,0,0,0)` + 主菜单 UI 分离 Alpha 混合 `glBlendFuncSeparate`（消除 MAD `38/255` 泛白泄漏） | **不改 `.so` 做不到 → 已按 N11.4 产出 `reports/AG05_N11_需要so钩子.md` 等候审批** |
+
+---
+
+## 3. 补充工单 10 `N0.5` 全量 Xref 原样输出、覆盖计数与 3 条不改 `.so` 替代路径失败四段式证据
+
+- **结论位置**：`reports/AG05_N11_不改so可行性.md:5-11` 及 `reports/AG05_N11_需要so钩子.md:3-15`（按补充工单 10 `N1.7`，本单仅交重做后的审批单，不向 `.so` 写入该钩子）。
+- **覆盖计数（`N0.5.2`）**：`libeuropean-war-6w.so` 可执行 `PT_LOAD` 段总数 `187`、已核 `187`、未核 `0`；时代主菜单首帧标题叠图套数总数 `14`、已核 `14`、未核 `0`；`PlayMusicWrapper`（`0x016e4000`）代码调用点总数 `13`、已核 `13`、未核 `0`；`glClearColor@PLT`（`0x00160400`）调用点总数 `3`、已核 `3`、未核 `0`；`glBlendFunc@PLT`（`0x0015ae20`）调用点总数 `9`、已核 `9`、未核 `0`。
+- **相关函数全部 Xref 工具原样输出**：`python3 tools/generate_ag10_n05_xrefs.py` → `reports/ag10_evidence/N0_5_xrefs_and_alt_paths.txt:44-260`（完整列出 `0x016e4000` 的 `13` 处代码调用 + `177` 处指针表槽位、`0x00242b68` 的 `1` 处调用、`0x00160400` 的 `3` 处调用、`0x0015ae20` 的 `9` 处调用及 `CSceneMain::OnEnter` `0x00254104` 的 `2` 处虚表槽位）。
+- **3 条不改 `.so` 替代路径各自失败的四段式证据**（完整片段见 `reports/ag10_evidence/N0_5_xrefs_and_alt_paths.txt:506-545`）：
+  1. **替代路径 1：在 Java 层挂钩 `ecMusic.playBackgroundMusic("audio/begin.mp3")` 推断主菜单进出**
+     - 失败原因：从主菜单进入全屏 `form_gallery`（元老院/入侵/列传/挑战）时 `0x016e4000` 全部 `13` 处调用点均不执行；从 `form_gallery` 返回 `form_main` 时，`CSoundSystem::PlayMusic` 在 `0x00242d14..0x00242d30` 因 `m_currentMusicPath` 已等于 `"audio/begin.mp3"`（`w24 == 1`）直接早退，Java 层收不到任何进入或离开回调：
+     - `ew vaddr 0x00242d14 | file_off 0x00242d14 | raw_le f8030032 | mov w24, #1`
+     - `ew vaddr 0x00242d30 | file_off 0x00242d30 | raw_le f8f80736 | tbz w24, #0, #0x242c4c`
+  2. **替代路径 2：依赖启动时 `CRenderSystem::Init` 调过一次 `glClearColor(0,0,0,0)` 让 GL 帧缓冲维持透明底**
+     - 失败原因：`CGOverlay` 在 `0x017a0a60..0x017a0a64`（及 `0x017a0b68..0x017a0b6c`）调用 `glClearColor(0, 0, 0, 1.0f)` 把全局清屏 Alpha 改写为不透明 `1.0f`，而每帧 `CRenderSystem::BeginFrame`（`0x0016e070..0x0016e084`）只调 `glClear(0x4000)` 不重置 `glClearColor`，触发后永久遮死底层视频：
+     - `ew vaddr 0x017a0a60 | file_off 0x016c0a60 | raw_le 03102e1e | fmov s3, #1.00000000`
+     - `ew vaddr 0x017a0a64 | file_off 0x016c0a64 | raw_le 67fea697 | bl #0x160400`
+     - `ew vaddr 0x0016e07c | file_off 0x0016e07c | raw_le e0031232 | mov w0, #0x4000`
+  3. **替代路径 3：在 Java 视图层叠加全局遮罩或改 `GLSurfaceView` 透明度补偿半透明 UI 泛白**
+     - 失败原因：`CRenderSystem::SetBlendMode` 在 `0x0016e314..0x0016e31c` 调用未分离 Alpha 的 `glBlendFunc(0x302, 0x303)`，导致 GL 帧缓冲内半透明控件像素 Alpha 按 $\alpha_s^2$ 非线性衰减（14 套按钮区实测平均 `MAD = 37.994 / 255`），Java 整层线性系数无法局部消除：
+     - `ew vaddr 0x0016e314 | file_off 0x0016e314 | raw_le 40608052 | mov w0, #0x302`
+     - `ew vaddr 0x0016e318 | file_off 0x0016e318 | raw_le 61608052 | mov w1, #0x303`
+     - `ew vaddr 0x0016e31c | file_off 0x0016e31c | raw_le c1b2ff17 | b #0x15ae20`

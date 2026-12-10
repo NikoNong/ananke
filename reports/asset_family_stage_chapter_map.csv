@@ -1,0 +1,5 @@
+资源族类别,命名模式,原版枚举依据,状态,落点或回退及理由,离线渲染图
+stage_chapter_map,assets/image/campaign_chapters/chapter_<Id>.png,APK(campaign_chapters),已提供,chapter_210.png 与 chapter_213.png 新画接入，其余章节回退原版或时代主菜单封面,reports/renders/asset_families/family_stage_chapter_map_assets_image_campaign_chapters.png
+stage_chapter_map,assets/image/stage/stage_<Id>.png,APK(image/stage),已提供,stage_28301.png 与节日8关 stage_29301..29314.png 新画接入,reports/renders/asset_families/family_stage_chapter_map_assets_image_stage_stage__Id_p.png
+stage_chapter_map,assets/stage/stage<Id>.btl & conquest<Id>.btl,so(stage/stage%d.btl),已提供,170个真实v2二进制btl全部生成并通过parse_btl_129逐字段往返,reports/renders/asset_families/family_stage_chapter_map_assets_stage_stage_Id_btl_conq.png
+stage_chapter_map,world92.bin / map92.bin / map92_*@2x.pkm / water92.png,def_map.xml(id=92),已提供,"375x151扩展世界地图(56625格, 2998块ETC1 PKM)全量接入",reports/renders/asset_families/family_stage_chapter_map_world92_bin_map92_bin_map92__2.png

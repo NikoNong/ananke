@@ -1,0 +1,3 @@
+资源族类别,命名模式,原版枚举依据,状态,落点或回退及理由,离线渲染图
+audio,assets/audio/<PackId>/<TrackIdx>.mp3,so(audio/%d/%d.mp3)+BgmPackSettings,已提供,Packs 7..15 承载 54 首入选主线 BGM (44.1kHz 192kbps CBR MP3)，Pack 16 承载双节日活动 BGM,reports/renders/asset_families/family_audio_assets_audio_PackId_TrackIdx_mp3.png
+audio,assets/audio/<SfxName>.wav,APK(assets/audio/*.wav),已提供,R07 13枚古典物理拟音 WAV (44.1kHz 16-bit PCM) + 双节日无缝循环 _loop.wav,reports/renders/asset_families/family_audio_assets_audio_SfxName_wav.png

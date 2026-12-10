@@ -1,0 +1,21 @@
+剧本,Country Id,国家名,位置方法,首都格,领土格数,国徽 APK 路径
+102,2013,阿契美尼德波斯王国,原版图内真实防区位置（与 K10 一致）,"32801 (176,87)",481,assets/image/flags256/ananke_flag_achaemenid_persia_256.png
+102,2175,伊丹图尔苏斯皇家斯基泰大王庭,原版图内真实防区位置（与 K10 一致）,"13659 (159,36)",401,assets/image/flags256/ananke_flag_scythia_256.png
+103,2027,阿契美尼德波斯远征军,原版图内真实防区位置（与 K10 一致）,"29382 (132,78)",55,assets/image/flags256/ananke_flag_achaemenid_persia_256.png
+103,2209,阿里亚皮塞斯西翼王族斯基泰牧盟,原版图内真实防区位置（与 K10 一致）,"18518 (143,49)",418,assets/image/flags256/ananke_flag_scythia_256.png
+103,2210,皇家斯基泰克里米亚草原汗廷,原版图内真实防区位置（与 K10 一致）,"13659 (159,36)",401,assets/image/flags256/ananke_flag_scythia_256.png
+104,2039,阿契美尼德波斯大王朝廷,原版图内真实防区位置（与 K10 一致）,"33162 (162,88)",426,assets/image/flags256/ananke_flag_achaemenid_persia_256.png
+104,2245,阿泰阿斯后裔小斯基泰克里米亚王国,原版图内真实防区位置（与 K10 一致）,"13659 (159,36)",401,assets/image/flags256/ananke_flag_scythia_256.png
+106,2314,赛塔法尔内斯斯基泰—萨尔马提亚王部,原版图内真实防区位置（与 K10 一致）,"18518 (143,49)",418,assets/image/flags256/ananke_flag_scythia_256.png
+106,2315,克里米亚斯基泰王城（尼亚波利斯）,原版图内真实防区位置（与 K10 一致）,"13659 (159,36)",401,assets/image/flags256/ananke_flag_scythia_256.png
+106,2317,西拉克与奥尔西萨尔马提亚草原骑盟,原版图内真实防区位置（与 K10 一致）,"17046 (171,45)",511,assets/image/flags256/ananke_flag_sarmatia_256.png
+107,2080,帕提亚阿尔萨息帝国,原版图内真实防区位置（与 K10 一致）,"33162 (162,88)",426,assets/image/flags256/ananke_flag_parthia_256.png
+108,2090,帕提亚帝国奥斯罗埃斯朝廷,原版图内真实防区位置（与 K10 一致）,"32801 (176,87)",481,assets/image/flags256/ananke_flag_parthia_256.png
+108,2094,萨尔马提亚伊阿居格骑兵部,原版图内真实防区位置（与 K10 一致）,"12863 (113,34)",421,assets/image/flags256/ananke_flag_sarmatia_256.png
+109,2102,萨珊波斯帝国沙普尔朝廷,原版图内真实防区位置（与 K10 一致）,"33170 (170,88)",492,assets/image/flags256/ananke_flag_sasanian_256.png
+109,2417,萨尔马提亚伊阿居格具装王部,原版图内真实防区位置（与 K10 一致）,"23742 (117,63)",148,assets/image/flags256/ananke_flag_sarmatia_256.png
+110,2113,萨珊波斯帝国巴赫拉姆四世,原版图内真实防区位置（与 K10 一致）,"33170 (170,88)",492,assets/image/flags256/ananke_flag_sasanian_256.png
+110,59,高加索与黑海匈人诸部,B（史实前出位置，eastern_precedent.md）,"20036 (161,53)",278,assets/image/flags256/ananke_flag_huns_256.png
+110,2452,萨尔马提亚阿达尔加与自由林特斯联盟,原版图内真实防区位置（与 K10 一致）,"23742 (117,63)",180,assets/image/flags256/ananke_flag_sarmatia_256.png
+110,2454,黑海西北匈人乌尔丁前锋王帐,B（史实前出位置，eastern_precedent.md）,"18518 (143,49)",395,assets/image/flags256/ananke_flag_huns_256.png
+110,2457,高加索匈人先遣部与东罗马拉齐卡藩属国,B（史实前出位置，eastern_precedent.md）,"18551 (176,49)",386,assets/image/flags256/ananke_flag_huns_256.png

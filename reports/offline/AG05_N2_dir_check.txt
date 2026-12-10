@@ -1,0 +1,75 @@
+=== AG05 N2.3: PURGATORY 12.9 REAL MAP 6-DIRECTION RING CONTINUITY & OPPOSITE PROOF ===
+Source Stock APK : ttzl12.9_stock.apk (sha256=77310eaf1ad0aa94ada14bbf73760936c783b7577569b03ab73304e68b1dc7c6)
+Native Builder VA: ew:0x24a5d0 -> ew:0x179c000..0x179c128 (fast inline builder) & ew:0x1baff8..0x1bb0db (index helper)
+Proven Direction Table [area + 32 + dir*8] (Flat-Top Odd-Q Clockwise from North, Axial q=col, r=row-(col>>1)):
+  dir=0 (+0x20): N  | even( 0,-1) odd( 0,-1) | axial( 0,-1) | opposite dir=3
+  dir=1 (+0x28): NE | even(+1,-1) odd(+1, 0) | axial(+1,-1) | opposite dir=4
+  dir=2 (+0x30): SE | even(+1, 0) odd(+1,+1) | axial(+1, 0) | opposite dir=5
+  dir=3 (+0x38): S  | even( 0,+1) odd( 0,+1) | axial( 0,+1) | opposite dir=0
+  dir=4 (+0x40): SW | even(-1, 0) odd(-1,+1) | axial(-1,+1) | opposite dir=1
+  dir=5 (+0x48): NW | even(-1,-1) odd(-1, 0) | axial(-1, 0) | opposite dir=2
+  Rear 3-hex sector for unit facing `dir`: {(dir+2)%6, (dir+3)%6, (dir+4)%6} -> contiguous 120-deg rear arc!
+
+[Map #1] assets/stage/conquest6982.btl (btl_v=2, sha256=42c33773390ac4ac...)
+  World Grid     : assets/world41.bin (YSAE v4, sha256=e2063b31ebf9adf8..., WxH=40x26, total_tiles=1040)
+  Active Crop    : x=0, y=0, w=40, h=26 (crop_tiles=1040)
+  0x179c000 == 0x1baff8 == Axial: algo_diff=0, axial_diff=0
+  Check ① Opposite (d <-> d+3)  : 5978/5978 directed edges PASS (fail=0)
+  Check ② Adjacent (d <-> d+1)  : 5850/5850 adjacent pairs PASS, interior_6ring=912/912 (fail=0)
+  Check ③ Boundary NULL handling: 128 boundary tiles store NULL (0x0) on out-of-bounds sides
+  Map Verdict    : PASS
+
+[Map #2] assets/stage/stage10102.btl (btl_v=2, sha256=f636f0e9c2d2793a...)
+  World Grid     : assets/world3.bin (YSAE v4, sha256=1ef52b056e861b52..., WxH=46x41, total_tiles=1886)
+  Active Crop    : x=8, y=27, w=20, h=10 (crop_tiles=200)
+  0x179c000 == 0x1baff8 == Axial: algo_diff=0, axial_diff=0
+  Check ① Opposite (d <-> d+3)  : 10970/10970 directed edges PASS (fail=0)
+  Check ② Adjacent (d <-> d+1)  : 10800/10800 adjacent pairs PASS, interior_6ring=1716/1716 (fail=0)
+  Check ③ Boundary NULL handling: 170 boundary tiles store NULL (0x0) on out-of-bounds sides
+  Map Verdict    : PASS
+
+[Map #3] assets/biography/993001.btl (btl_v=2, sha256=616df32e572e3127...)
+  World Grid     : assets/world1281.bin (YSAE v4, sha256=91ced509954e5a27..., WxH=148x54, total_tiles=7992)
+  Active Crop    : x=85, y=20, w=15, h=10 (crop_tiles=150)
+  0x179c000 == 0x1baff8 == Axial: algo_diff=0, axial_diff=0
+  Check ① Opposite (d <-> d+3)  : 47146/47146 directed edges PASS (fail=0)
+  Check ② Adjacent (d <-> d+1)  : 46746/46746 adjacent pairs PASS, interior_6ring=7592/7592 (fail=0)
+  Check ③ Boundary NULL handling: 400 boundary tiles store NULL (0x0) on out-of-bounds sides
+  Map Verdict    : PASS
+
+[Map #4] assets/stage/conquest6102.btl (btl_v=1, sha256=a6aa2d9d441641d0...)
+  World Grid     : assets/world21.bin (YSAE v4, sha256=bbac0b0e865976a8..., WxH=120x121, total_tiles=14520)
+  Active Crop    : x=2, y=3, w=114, h=114 (crop_tiles=12996)
+  0x179c000 == 0x1baff8 == Axial: algo_diff=0, axial_diff=0
+  Check ① Opposite (d <-> d+3)  : 86158/86158 directed edges PASS (fail=0)
+  Check ② Adjacent (d <-> d+1)  : 85680/85680 adjacent pairs PASS, interior_6ring=14042/14042 (fail=0)
+  Check ③ Boundary NULL handling: 478 boundary tiles store NULL (0x0) on out-of-bounds sides
+  Map Verdict    : PASS
+
+[Map #5] assets/stage/stage20812.btl (btl_v=2, sha256=644594db598f4f40...)
+  World Grid     : assets/world5.bin (YSAE v4, sha256=0c104d5061ac87ef..., WxH=159x100, total_tiles=15900)
+  Active Crop    : x=121, y=49, w=21, h=20 (crop_tiles=420)
+  0x179c000 == 0x1baff8 == Axial: algo_diff=0, axial_diff=0
+  Check ① Opposite (d <-> d+3)  : 94366/94366 directed edges PASS (fail=0)
+  Check ② Adjacent (d <-> d+1)  : 93852/93852 adjacent pairs PASS, interior_6ring=15386/15386 (fail=0)
+  Check ③ Boundary NULL handling: 514 boundary tiles store NULL (0x0) on out-of-bounds sides
+  Map Verdict    : PASS
+
+[Map #6] assets/stage/conquest1.btl (btl_v=2, sha256=ae8e099a5d9dd834...)
+  World Grid     : assets/world91.bin (YSAE v4, sha256=c0812b062cd5dea0..., WxH=239x137, total_tiles=32743)
+  Active Crop    : x=1, y=12, w=194, h=85 (crop_tiles=16490)
+  0x179c000 == 0x1baff8 == Axial: algo_diff=0, axial_diff=0
+  Check ① Opposite (d <-> d+3)  : 194956/194956 directed edges PASS (fail=0)
+  Check ② Adjacent (d <-> d+1)  : 194208/194208 adjacent pairs PASS, interior_6ring=31995/31995 (fail=0)
+  Check ③ Boundary NULL handling: 748 boundary tiles store NULL (0x0) on out-of-bounds sides
+  Map Verdict    : PASS
+
+=== AGGREGATE SUMMARY ACROSS 6 REAL PURGATORY 12.9 MAPS ===
+Total Maps Verified          : 6
+Total Grid Tiles Verified    : 74081 (active battle crop tiles=31296)
+Total Interior 6-Ring Tiles  : 71643
+Total Boundary Tiles (w/NULL): 2438
+Total Directed Edges (d,d+3) : 439574/439574 PASS
+Total Adjacent Pairs (d,d+1) : 437136/437136 PASS
+Total Failures               : 0
+FINAL VERDICT                : PASS

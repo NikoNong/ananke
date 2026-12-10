@@ -19,6 +19,8 @@
 /build/
 /dist/
 /tmp/
+/upload/
+/ANANKE_Antigravity_*.md
 
 # Python & native build artifacts
 __pycache__/

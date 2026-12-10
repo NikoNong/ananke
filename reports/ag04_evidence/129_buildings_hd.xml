@@ -1,0 +1,244 @@
+<Texture name="buildings_hd.png" />
+<Images>
+
+
+
+
+<Image name="building_19_6.png" x="65" y="1845" w="162" h="81" refx="72" refy="41" />
+<Image name="building_20_6.png" x="281" y="1815" w="211" h="124" refx="104" refy="69" />
+<Image name="building_21_6.png" x="553" y="1820" w="209" h="114" refx="106" refy="56" />
+<Image name="building_22_6.png" x="802" y="1820" w="221" h="113" refx="110" refy="58" />
+<Image name="building_23_6.png" x="1064" y="1794" w="216" h="138" refx="103" refy="96" />
+<Image name="building_24_6.png" x="1343" y="1766" w="270" h="172" refx="135" refy="109" />
+    
+    <Image name="building_19_9.png" x="1720" y="1840" w="162" h="73" refx="72" refy="41" />
+    <Image name="building_20_9.png" x="1931" y="1815" w="188" h="106" refx="94" refy="89" />
+      <Image name="building_21_9.png" x="2135" y="1815" w="196" h="109" refx="106" refy="56" />
+      <Image name="building_22_9.png" x="2348" y="1813" w="205" h="114" refx="110" refy="58" />
+      <Image name="building_23_9.png" x="2577" y="1810" w="216" h="119" refx="103" refy="86" />
+      <Image name="building_24_9.png" x="2577" y="1620" w="239" h="152" refx="115" refy="100" />
+    
+    <Image name="building_19_10.png" x="1720" y="1840" w="162" h="73" refx="72" refy="41" />
+    <Image name="building_20_10.png" x="1931" y="1815" w="188" h="106" refx="94" refy="89" />
+      <Image name="building_21_10.png" x="2135" y="1815" w="196" h="109" refx="106" refy="56" />
+      <Image name="building_22_10.png" x="2348" y="1813" w="205" h="114" refx="110" refy="58" />
+      <Image name="building_23_10.png" x="2577" y="1810" w="216" h="119" refx="103" refy="86" />
+      <Image name="building_24_10.png" x="2577" y="1620" w="239" h="152" refx="115" refy="100" />
+    
+
+    <Image name="building_19_11.png" x="3251" y="1389" w="195" h="88" refx="90" refy="48" />
+    <Image name="building_20_11.png" x="3501" y="1376" w="211" h="114" refx="104" refy="59" />
+      <Image name="building_21_11.png" x="3498" y="1533" w="214" h="123" refx="106" refy="66" />
+      <Image name="building_22_11.png" x="3494" y="1699" w="218" h="120" refx="110" refy="68" />
+      <Image name="building_23_11.png" x="3484" y="1861" w="228" h="134" refx="113" refy="86" />
+      <Image name="building_24_11.png" x="3473" y="2038" w="268" h="192" refx="135" refy="130" />
+    
+    <Image name="building_19_12.png" x="3251" y="1389" w="195" h="88" refx="90" refy="48" />
+    <Image name="building_20_12.png" x="3501" y="1376" w="211" h="114" refx="104" refy="59" />
+      <Image name="building_21_12.png" x="3498" y="1533" w="214" h="123" refx="106" refy="66" />
+      <Image name="building_22_12.png" x="3494" y="1699" w="218" h="120" refx="110" refy="68" />
+      <Image name="building_23_12.png" x="3484" y="1861" w="228" h="134" refx="113" refy="86" />
+      <Image name="building_24_12.png" x="3473" y="2038" w="268" h="192" refx="135" refy="130" />
+    
+<Image name="building_19_13.png" x="3785" y="1389" w="162" h="88" refx="76" refy="48" />
+    <Image name="building_20_13.png" x="3769" y="1540" w="221" h="118" refx="106" refy="59" />
+      <Image name="building_21_13.png" x="3766" y="1703" w="224" h="115" refx="106" refy="66" />
+      <Image name="building_22_13.png" x="3768" y="1834" w="204" h="140" refx="110" refy="78" />
+      <Image name="building_23_13.png" x="3785" y="2004" w="272" h="161" refx="123" refy="96" />
+      <Image name="building_24_13.png" x="4104" y="1299" w="275" h="192" refx="135" refy="100" />
+    
+<Image name="building_19_14.png" x="3981" y="987" w="137" h="98" refx="66" refy="58" />
+    <Image name="building_20_14.png" x="4177" y="969" w="158" h="133" refx="86" refy="69" />
+      <Image name="building_21_14.png" x="4387" y="968" w="161" h="130" refx="86" refy="66" />
+      <Image name="building_22_14.png" x="3965" y="748" w="183" h="133" refx="90" refy="78" />
+      <Image name="building_23_14.png" x="4184" y="713" w="199" h="174" refx="96" refy="86" />
+      <Image name="building_24_14.png" x="3955" y="515" w="225" h="176" refx="105" refy="90" />
+  
+<Image name="building_19_16.png" x="4134" y="1553" w="102" h="91" refx="46" refy="58" />
+    <Image name="building_20_16.png" x="4118" y="1676" w="146" h="129" refx="75" refy="69" />
+      <Image name="building_21_16.png" x="4104" y="1825" w="175" h="156" refx="86" refy="76" />
+      <Image name="building_22_16.png" x="4104" y="2004" w="187" h="201" refx="90" refy="108" />
+      <Image name="building_23_16.png" x="4352" y="2004" w="216" h="210" refx="96" refy="110" />
+      <Image name="building_24_16.png" x="4342" y="1753" w="229" h="203" refx="105" refy="110" />
+  
+
+
+    <Image name="building_19_7.png" x="65" y="1967" w="184" h="142" refx="72" refy="71" />
+    <Image name="building_20_7.png" x="300" y="1967" w="207" h="144" refx="84" refy="79" />
+      <Image name="building_21_7.png" x="547" y="1953" w="245" h="152" refx="86" refy="96" />
+      <Image name="building_22_7.png" x="798" y="1953" w="257" h="160" refx="106" refy="98" />
+      <Image name="building_23_7.png" x="1055" y="1957" w="298" h="235" refx="133" refy="106" />
+      <Image name="building_24_7.png" x="1374" y="1973" w="352" h="266" refx="180" refy="129" />
+    
+
+
+    <Image name="building_19_8.png" x="47" y="2156" w="146" h="91" refx="72" refy="51" />
+    <Image name="building_20_8.png" x="245" y="2142" w="132" h="119" refx="62" refy="99" />
+      <Image name="building_21_8.png" x="414" y="2137" w="187" h="132" refx="96" refy="86" />
+      <Image name="building_22_8.png" x="638" y="2142" w="180" h="144" refx="96" refy="88" />
+      <Image name="building_23_8.png" x="852" y="2168" w="203" h="171" refx="103" refy="96" />
+      <Image name="building_24_8.png" x="1775" y="1990" w="212" h="202" refx="105" refy="109" />
+    
+
+
+    <Image name="969.png" x="2955" y="1827" w="191" h="188" refx="83" refy="95" />
+      <Image name="970.png" x="2944" y="1582" w="202" h="184" refx="80" refy="90" />
+     <Image name="971.png" x="3210" y="1120" w="132" h="141" refx="53" refy="65" />
+     <Image name="972.png" x="3211" y="1612" w="185" h="164" refx="80" refy="85" />
+     <Image name="973.png" x="3220" y="1826" w="180" h="178" refx="106" refy="105" />
+     <Image name="974.png" x="2966" y="2050" w="174" h="160" refx="80" refy="80" />
+     <Image name="975.png" x="3211" y="2069" w="201" h="149" refx="83" refy="65" />
+     <Image name="976.png" x="2513" y="2208" w="182" h="131" refx="83" refy="70" />
+ 
+
+    <Image name="909.png" x="769" y="221" w="163" h="129" refx="63" refy="75" />
+    <Image name="902.png" x="1" y="1" w="160" h="174" refx="64" refy="117" />
+    <Image name="903.png" x="1" y="176" w="142" h="169" refx="55" refy="113" />
+    <Image name="904.png" x="1" y="609" w="172" h="149" refx="75" refy="92" />
+    <Image name="905.png" x="162" y="1" w="149" h="146" refx="53" refy="93" />
+    <Image name="906.png" x="169" y="451" w="180" h="86" refx="69" refy="43" />
+    <Image name="907.png" x="1302" y="66" w="240" h="146" refx="140" refy="89" />
+    <Image name="908.png" x="441" y="793" w="159" h="112" refx="53" refy="65" />
+    <Image name="901.png" x="608" y="271" w="160" h="135" refx="66" refy="79" />
+    <Image name="910.png" x="174" y="538" w="173" h="142" refx="68" refy="89" />
+    <Image name="911.png" x="769" y="90" w="161" h="130" refx="69" refy="73" />
+    <Image name="912.png" x="601" y="76" w="170" h="99" refx="69" refy="52" />
+<Image name="964.png" x="2645" y="80" w="222" h="139" refx="39" refy="52" />
+<Image name="965.png" x="2645" y="258" w="228" h="187" refx="39" refy="92" />
+<Image name="966.png" x="2660" y="508" w="230" h="206" refx="69" refy="122" />
+<Image name="967.png" x="2697" y="744" w="164" h="170" refx="89" refy="122" />
+<Image name="968.png" x="2671" y="940" w="191" h="131" refx="99" refy="102" />
+<Image name="981.png" x="3207" y="316" w="179" h="148" refx="99" refy="92" />
+<Image name="982.png" x="2953" y="327" w="181" h="148" refx="99" refy="92" />
+<Image name="983.png" x="2953" y="156" w="180" h="125" refx="99" refy="82" />
+<Image name="984.png" x="3221" y="130" w="163" h="151" refx="89" refy="92" />
+   
+   
+<Image name="985.png" x="3715" y="707" w="162" h="171" refx="89" refy="112" />
+<Image name="986.png" x="3472" y="717" w="192" h="163" refx="99" refy="92" />
+<Image name="987.png" x="3478" y="941" w="174" h="146" refx="103" refy="75" />
+<Image name="988.png" x="3701" y="954" w="174" h="135" refx="103" refy="70" />
+<Image name="989.png" x="3705" y="1120" w="174" h="165" refx="103" refy="96" />
+<Image name="990.png" x="3462" y="1125" w="181" h="153" refx="106" refy="75" />
+<Image name="991.png" x="3498" y="518" w="184" h="156" refx="103" refy="80" />
+
+
+<Image name="920.png" x="1200" y="460" w="176" h="106" refx="69" refy="52" />
+<Image name="921.png" x="1200" y="591" w="153" h="107" refx="69" refy="52" />
+<Image name="922.png" x="1383" y="476" w="170" h="99" refx="69" refy="52" />
+<Image name="923.png" x="1448" y="804" w="149" h="110" refx="39" refy="52" />
+<Image name="924.png" x="1188" y="710" w="188" h="98" refx="69" refy="52" />
+<Image name="925.png" x="2754" y="1996" w="160" h="155" refx="89" refy="82" />
+<Image name="926.png" x="2959" y="1362" w="205" h="152" refx="89" refy="72" />
+<Image name="927.png" x="1560" y="634" w="119" h="116" refx="69" refy="52" />
+<Image name="928.png" x="1417" y="971" w="178" h="156" refx="79" refy="64" />
+<Image name="929.png" x="1555" y="419" w="170" h="136" refx="69" refy="64" />
+<Image name="930.png" x="1544" y="216" w="181" h="148" refx="89" refy="94" />
+<Image name="931.png" x="1598" y="72" w="85" h="100" refx="39" refy="84" />
+<Image name="932.png" x="1849" y="36" w="226" h="196" refx="118" refy="120" />
+<Image name="933.png" x="2129" y="36" w="233" h="209" refx="68" refy="130" />
+<Image name="934.png" x="2697" y="1134" w="189" h="144" refx="72" refy="90" />
+<Image name="935.png" x="2959" y="1129" w="171" h="142" refx="68" refy="80" />
+<Image name="936.png" x="2027" y="1058" w="188" h="164" refx="72" refy="100" />
+<Image name="937.png" x="2936" y="902" w="217" h="166" refx="78" refy="80" />
+<Image name="938.png" x="3231" y="910" w="185" h="156" refx="78" refy="90" />
+<Image name="939.png" x="187" y="1232" w="150" h="179" refx="68" refy="94" />
+<Image name="940.png" x="463" y="1268" w="228" h="161" refx="138" refy="100" />
+<Image name="941.png" x="825" y="1260" w="133" h="136" refx="73" refy="60" />
+<Image name="942.png" x="1075" y="1264" w="148" h="139" refx="68" refy="60" />
+<Image name="943.png" x="1276" y="1265" w="142" h="147" refx="54" refy="60" />
+<Image name="944.png" x="1455" y="1243" w="139" h="157" refx="48" refy="100" />
+<Image name="945.png" x="2318" y="1060" w="211" h="190" refx="98" refy="99" />
+<Image name="979.png" x="2949" y="697" w="177" h="138" refx="78" refy="69" />
+<Image name="980.png" x="2947" y="505" w="192" h="168" refx="88" refy="79" />
+<Image name="977.png" x="3212" y="698" w="145" h="138" refx="60" refy="69" />
+<Image name="978.png" x="3198" y="527" w="177" h="148" refx="78" refy="69" />
+<Image name="946.png" x="205" y="1462" w="124" h="157" refx="58" refy="80" />
+<Image name="947.png" x="381" y="1475" w="136" h="149" refx="56" refy="70" />
+<Image name="948.png" x="1754" y="1668" w="137" h="111" refx="48" refy="50" />
+<Image name="949.png" x="697" y="1462" w="123" h="156" refx="53" refy="80" />
+<Image name="950.png" x="848" y="1470" w="181" h="153" refx="90" refy="80" />
+<Image name="951.png" x="1053" y="1489" w="164" h="157" refx="65" refy="113" />
+<Image name="952.png" x="1255" y="1449" w="127" h="183" refx="58" refy="140" />
+<Image name="953.png" x="2689" y="1349" w="190" h="174" refx="78" refy="90" />
+<Image name="954.png" x="1591" y="1483" w="137" h="148" refx="68" refy="76" />
+<Image name="955.png" x="1756" y="1504" w="129" h="114" refx="59" refy="46" />
+<Image name="956.png" x="1924" y="1506" w="144" h="108" refx="48" refy="38" />
+<Image name="957.png" x="2092" y="1493" w="155" h="126" refx="58" refy="80" />
+<Image name="958.png" x="2291" y="1478" w="148" h="157" refx="54" refy="80" />
+<Image name="959.png" x="1631" y="1283" w="173" h="131" refx="38" refy="43" />
+<Image name="960.png" x="23" y="1446" w="149" h="176" refx="45" refy="93" />
+<Image name="961.png" x="1990" y="1270" w="156" h="135" refx="45" refy="63" />
+<Image name="962.png" x="1825" y="1254" w="122" h="151" refx="28" refy="80" />
+<Image name="963.png" x="2177" y="1286" w="136" h="116" refx="35" refy="43" />
+
+
+
+
+
+
+
+<Image name="building_19_4.png" x="65" y="1845" w="162" h="81" refx="72" refy="41" />
+<Image name="building_20_4.png" x="281" y="1815" w="211" h="124" refx="104" refy="69" />
+<Image name="building_21_4.png" x="553" y="1820" w="209" h="114" refx="106" refy="56" />
+<Image name="building_22_4.png" x="802" y="1820" w="221" h="113" refx="110" refy="58" />
+<Image name="building_23_4.png" x="1064" y="1794" w="216" h="138" refx="103" refy="96" />
+<Image name="building_24_4.png" x="1343" y="1766" w="270" h="172" refx="135" refy="109" />
+<Image name="building_11_1.png" x="900" y="0" w="159" h="131" refx="67" refy="49" />  
+<Image name="building_214_1.png" x="900" y="0" w="159" h="131" refx="67" refy="49" />
+<Image name="building_11_3.png" x="153" y="357" w="144" h="80" refx="67" refy="40" />
+<Image name="building_12_1.png" x="1050" y="0" w="163" h="131" refx="69" refy="73" />
+<Image name="building_12_3.png" x="448" y="1" w="152" h="110" refx="69" refy="63" />
+    
+<Image name="building_12_7.png" x="2107" y="2025" w="162" h="117" refx="69" refy="63" />
+<Image name="building_11_7.png" x="2312" y="2027" w="151" h="119" refx="67" refy="40" />
+<Image name="building_14_7.png" x="2510" y="2020" w="165" h="133" refx="72" refy="71" />
+
+
+    <Image name="building_13_1.png" x="950" y="150" w="163" h="86" refx="73" refy="69" />
+    <Image name="building_13_2.png" x="312" y="74" w="135" h="83" refx="106" refy="68" />
+    <Image name="building_13_3.png" x="601" y="176" w="158" h="94" refx="115" refy="24" />
+    <Image name="building_13_4.png" x="153" y="257" w="143" h="99" refx="25" refy="28" />
+    <Image name="building_14_1.png" x="448" y="112" w="152" h="112" refx="66" refy="61" />
+    <Image name="building_14_2.png" x="451" y="407" w="160" h="104" refx="72" refy="61" />
+    <Image name="building_19_5.png" x="950" y="250" w="106" h="74" refx="52" refy="46" />
+        <Image name="building_19_1.png" x="950" y="250" w="106" h="74" refx="52" refy="46" />
+    <Image name="building_19_2.png" x="447" y="225" w="113" h="77" refx="54" refy="47" />
+    <Image name="building_19_3.png" x="144" y="176" w="128" h="80" refx="59" refy="41" />
+    <Image name="building_20_5.png" x="1050" y="250" w="120" h="79" refx="62" refy="40" />
+    <Image name="building_20_2.png" x="1882" y="620" w="168" h="88" refx="82" refy="69" />
+    <Image name="building_20_3.png" x="758" y="1" w="157" h="88" refx="73" refy="39" />
+    <Image name="building_21_5.png" x="950" y="350" w="139" h="101" refx="76" refy="41" />
+    <Image name="building_21_2.png" x="1882" y="471" w="193" h="107" refx="96" refy="56" />
+    <Image name="building_21_3.png" x="348" y="512" w="198" h="114" refx="86" refy="56" />
+<Image name="building_22_5.png" x="850" y="450" w="185" h="140" refx="92" refy="52" />
+<Image name="building_22_2.png" x="1875" y="316" w="200" h="113" refx="100" refy="58" />
+<Image name="building_22_5.png" x="1875" y="316" w="200" h="113" refx="100" refy="58" />
+<Image name="building_23_5.png" x="900" y="600" w="236" h="151" refx="100" refy="77" />
+<Image name="building_23_2.png" x="1716" y="1088" w="236" h="134" refx="103" refy="96" />
+<Image name="building_24_5.png" x="1975" y="831" w="250" h="173" refx="130" refy="86" />
+<Image name="building_24_2.png" x="647" y="635" w="241" h="147" refx="120" refy="89" />
+    
+<Image name="building_30_1.png" x="2383" y="71" w="201" h="162" refx="120" refy="89" />
+<Image name="building_30_2.png" x="2387" y="233" w="197" h="173" refx="120" refy="89" />
+<Image name="building_31_1.png" x="2452" y="457" w="89" h="91" refx="20" refy="19" />
+<Image name="building_31_2.png" x="2447" y="595" w="89" h="91" refx="20" refy="19" />
+<Image name="building_32_1.png" x="2335" y="765" w="124" h="82" refx="40" refy="10" />
+<Image name="building_32_2.png" x="2467" y="765" w="139" h="82" refx="50" refy="10" />
+    
+<Image name="building_37_1.png" x="19" y="1692" w="126" h="74" refx="50" refy="49" />
+<Image name="building_37_2.png" x="157" y="1692" w="126" h="74" refx="50" refy="49" />
+<Image name="building_34.png" x="453" y="1692" w="127" h="68" refx="50" refy="49" />
+<Image name="building_35.png" x="327" y="1692" w="122" h="63" refx="50" refy="49" />
+<Image name="building_36.png" x="598" y="1682" w="147" h="84" refx="70" refy="60" />
+<Image name="building_33_1.png" x="740" y="1653" w="151" h="107" refx="70" refy="89" />
+<Image name="building_33_1.png" x="891" y="1684" w="159" h="81" refx="70" refy="89" />
+    
+    
+    
+<Image name="building_24_1.png" x="637" y="965" w="229" h="190" refx="123" refy="99" />
+<Image name="building_23_1.png" x="896" y="990" w="236" h="140" refx="100" refy="77" />
+<Image name="building_22_1.png" x="1168" y="1003" w="200" h="114" refx="102" refy="52" />
+<Image name="building_21_1.png" x="394" y="1030" w="193" h="100" refx="96" refy="41" />
+<Image name="building_20_1.png" x="213" y="1038" w="168" h="92" refx="82" refy="40" />
+</Images>

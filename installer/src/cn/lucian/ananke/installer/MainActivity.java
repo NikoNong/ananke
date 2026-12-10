@@ -416,11 +416,11 @@ public final class MainActivity extends Activity {
                         availBytes / (1024d * 1024d * 1024d)));
             }
 
-            long expectedStockTotal = BaselineRegistry.PURGATORY_12_5.expectedBytes;
+            long expectedStockTotal = BaselineRegistry.PURGATORY_12_9.expectedBytes;
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             long copied = 0L;
             long lastReport = 0L;
-            progress("正在读取并校验 Purgatory 12.5 原版安装包...", 3);
+            progress("正在读取并校验 Purgatory 12.9 原版安装包...", 3);
             try (InputStream in = getContentResolver().openInputStream(uri);
                  FileOutputStream out = new FileOutputStream(cachedStock)) {
                 if (in == null) {
@@ -432,8 +432,8 @@ public final class MainActivity extends Activity {
                     md.update(buf, 0, n);
                     out.write(buf, 0, n);
                     copied += n;
-                    if (copied > BaselineRegistry.PURGATORY_12_5.expectedBytes + 64L * 1024L * 1024L) {
-                        throw new IOException("所选文件体积超出 Purgatory 12.5 原包上限，已终止读取。");
+                    if (copied > BaselineRegistry.PURGATORY_12_9.expectedBytes + 64L * 1024L * 1024L) {
+                        throw new IOException("所选文件体积超出 Purgatory 12.9 原包上限，已终止读取。");
                     }
                     long now = System.nanoTime();
                     if (now - lastReport >= 250_000_000L) {
@@ -451,11 +451,11 @@ public final class MainActivity extends Activity {
             BaselineRegistry.BaselineSpec matched = BaselineRegistry.matchBySizeAndSha(copied, sha);
             if (matched == null) {
                 throw new IOException(String.format(Locale.ROOT,
-                        "原版安装包校验未通过（实际 %d 字节）。请确保选择未经修改的原版 Purgatory 12.5（ttzl12.5_sign.apk.1，2,994,926,102 字节），严禁选旧版或改包产物。",
+                        "原版安装包校验未通过（实际 %d 字节）。请确保选择未经修改的原版 Purgatory 12.9（ttzl12.9.apk，2,662,805,461 字节），严禁选旧版或改包产物。",
                         copied));
             }
             if (!matched.isPrimary) {
-                throw new IOException("检测到 Purgatory 12.4 参照包，当前 ANANKE 仅对接主生产基底 Purgatory 12.5，请换选 ttzl12.5_sign.apk.1。");
+                throw new IOException("检测到旧版 Purgatory 历史参照包（" + matched.label + "），当前 ANANKE 仅对接主生产基底 Purgatory 12.9，请换选 ttzl12.9.apk。");
             }
 
             File outputApk = cachedGameApk();
@@ -780,7 +780,7 @@ public final class MainActivity extends Activity {
     private void chooseExportSource() {
         String[] choices = new String[] {
                 "导出 ANANKE 存档（" + EXPORT_ANANKE_NAME + "）",
-                "从原版 Purgatory 12.5 提取存档（" + EXPORT_PURGATORY_NAME + "）"
+                "从原版 Purgatory 12.9 提取存档（" + EXPORT_PURGATORY_NAME + "）"
         };
         new AlertDialog.Builder(this)
                 .setTitle("选择导出哪个游戏的存档")
@@ -799,7 +799,7 @@ public final class MainActivity extends Activity {
 
     private void showStockExportDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("从原版 Purgatory 12.5 提取存档")
+                .setTitle("从原版 Purgatory 12.9 提取存档")
                 .setMessage("请先在原版 Purgatory 主界面进入「本地存档 -> 存档管理 -> 导出」，原版会把存档生成到：\n"
                         + "Android/data/" + BaselineRegistry.STOCK_PURGATORY_PACKAGE + "/files/ew6_savegame.zip\n\n"
                         + "若点击下方「授权目录并提取」时手机系统（如 Android 14+ / 荣耀等）不允许访问 Android/data，请使用系统文件管理器将该文件复制到「下载」文件夹，之后直接点击上方的「导入游戏存档」选取该文件即可（不依赖文件名，按文件内容自动识别互通）。")

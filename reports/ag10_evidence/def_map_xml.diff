@@ -1,0 +1,8 @@
+--- stock:assets/config/def_map.xml
++++ assets/config/def_map.xml
+@@ -28,4 +28,5 @@
+ <map id="43" mid="43" name="manila_opening_43" file="world43.bin" w="1638" h="1376" tile="map43.bin" textpos="" tilesize="64" pattern="" patternsize="512" ew7visual="0" ew7sea="0" ew7watermask=""/>
+ <map id="44" mid="44" name="manila_opening_44" file="world44.bin" w="2286" h="1952" tile="map44.bin" textpos="" tilesize="64" pattern="" patternsize="512" ew7visual="0" ew7sea="0" ew7watermask=""/>
+ 	<map id="90" mid="90" name="civilwar970" file="world90.bin" w="9522" h="5600" tile="map90.bin" textpos="" tilesize="64" pattern="map_pt.png" patternsize="512" ew7visual="1" ew7sea="1" ew7birds="1" ew7fish="1" ew7fog="1" ew7clouds="1" ew7opacity="38" ew7speed="100" ew7birdweight="100" ew7fishweight="100" ew7spawnms="4000" ew7maxanimals="6" ew7towns="1" ew7townweight="150" ew7citytownweight="150" ew7portbirds="1" ew7fogopacity="18" ew7watermask="ew7_visuals/maps/water90.png"/>
++	<map id="92" mid="92" name="conquest_world92" file="world92.bin" w="20268" h="9632" tile="map92.bin" textpos="map92_textpos.xml" tilesize="64" pattern="map_pt.png" patternsize="512" ew7visual="1" ew7sea="1" ew7birds="1" ew7fish="1" ew7fog="1" ew7clouds="1" ew7opacity="38" ew7speed="100" ew7birdweight="100" ew7fishweight="100" ew7spawnms="4000" ew7maxanimals="6" ew7towns="1" ew7townweight="225" ew7citytownweight="225" ew7portbirds="1" ew7fogopacity="18" ew7watermask="ew7_visuals/maps/water92.png"/>
+ </maps>

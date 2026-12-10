@@ -548,9 +548,9 @@ Source: ttzl12.9_stock.apk -> lib/arm64-v8a/libeuropean-war-6w.so (size=36404778
   0x063001e4 (foff 0x01c541e4): 7f0215eb  cmp      x19, x21
 
 === 9. Unsealed assets/battleres_hd.xml Excerpt (boundary_inner / boundary_outer / target_arrow) ===
-  battleres_hd.xml:1: <Texture name="battleres_hd.png" />
-  battleres_hd.xml:25: <Image name="boundary_inner.png" x="1" y="358" w="122" h="126" refx="61" refy="63" />
-  battleres_hd.xml:26: <Image name="boundary_outer.png" x="1" y="1" w="218" h="222" refx="109" refy="111" />
-  battleres_hd.xml:72: <Image name="target_arrow.png" x="1" y="224" w="72" h="133" refx="38" refy="146" />
+  stock:assets/battleres_hd.xml:1: <Texture name="battleres_hd.png" />
+  stock:assets/battleres_hd.xml:25: <Image name="boundary_inner.png" x="1" y="358" w="122" h="126" refx="61" refy="63" />
+  stock:assets/battleres_hd.xml:26: <Image name="boundary_outer.png" x="1" y="1" w="218" h="222" refx="109" refy="111" />
+  stock:assets/battleres_hd.xml:72: <Image name="target_arrow.png" x="1" y="224" w="72" h="133" refx="38" refy="146" />
 === 10. Executable Code Cave Check: PT_LOAD[96] seg92 tail VA 0x1e9e4c4..0x1e9f000 (foff 0x191e4c4, len=2876 B, flags=0x5, all_zero=True) ===
 === 10. Executable Code Cave Check: PT_LOAD[104] tail VA 0x1f1776c..0x1f30000 (foff 0x198f76c, len=100500 B, flags=0x5, all_zero=True) ===

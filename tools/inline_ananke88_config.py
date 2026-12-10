@@ -102,7 +102,7 @@ def extract_inlined_config(inlined_gs_bytes: bytes) -> bytes:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--baseline-dir", type=Path, default=ROOT / "vendor/engine_baseline_12.9")
-    ap.add_argument("--config", type=Path, default=None, help="Path to ANANKE88_config.lua (optional in --dry-run-verify)")
+    ap.add_argument("--config", type=Path, default=Path("src/lua/ANANKE88_config.lua"), help="Path to ANANKE88_config.lua")
     ap.add_argument("--target-gs", type=Path, default=None, help="Target gs_greenbox.lua to write (omitted in --dry-run-verify)")
     ap.add_argument("--dry-run-verify", action="store_true", help="Run non-destructive in-memory byte-identical verification against 12.9 baseline")
     ap.add_argument("--out-log", type=Path, default=ROOT / "reports/offline/AG05_N3_4_inline_verify.txt")
@@ -113,9 +113,13 @@ def main() -> int:
     stock_gs_sha256 = hashlib.sha256(stock_gs).hexdigest()
     stock_gs_md5 = hashlib.md5(stock_gs).hexdigest()
 
-    if args.config is not None and args.config.exists():
-        cfg_bytes = args.config.read_bytes()
-        cfg_source_desc = str(args.config)
+    cfg_p = args.config if args.config.is_absolute() else (ROOT / args.config)
+    if cfg_p.is_file():
+        cfg_bytes = cfg_p.read_bytes()
+        try:
+            cfg_source_desc = str(cfg_p.resolve().relative_to(ROOT.resolve()))
+        except ValueError:
+            cfg_source_desc = str(args.config)
     else:
         cfg_bytes = SAMPLE_CONFIG_FOR_AUDIT
         cfg_source_desc = "<in-memory N3.4 audit fixture (568 B)>"

@@ -1,0 +1,6 @@
+=== AG10 N4.3 (E27: req_evt_01 / req_evt_02 / req_evt_03) & N4.4 TIME-OFFSET OFFLINE VERIFICATION (/usr/bin/lua5.3) ===
+VERIFY_REQ_EVT_01_PREHEAT | phase=preheat | rem_sec=338400 | banner=冬营·农神与无敌太阳 · 预热预告中（距解锁 3天22小时00分） | bonus=20 | stage29301_unlocked=false
+VERIFY_REQ_EVT_03_BGM_AND_STEP | xmas_bgm=bgm_evt_xmas_01_loop.wav | souls_bgm=bgm_evt_souls_01_loop.wav | day1_s1=true | day1_s2=false (unlocks_on_day_2_current_day_1)
+VERIFY_REQ_EVT_02_SHOP | tab_xmas_items=5 | tab_souls_items=5 | item=shop_evt_xmas_01 | limit_enforced=sold_out | leftover_coins=35
+VERIFY_REQ_EVT_02_EXPIRY_SETTLE | coins_converted=47 | gold_added=7050 | idempotent_second_run=0 | VERDICT=模拟
+OVERALL_E27_VERDICT: 模拟

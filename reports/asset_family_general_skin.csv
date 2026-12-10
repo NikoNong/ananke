@@ -1,0 +1,7 @@
+资源族类别,命名模式,原版枚举依据,状态,落点或回退及理由,离线渲染图
+general_skin,assets/image/generalphoto/<Photo>.png,APK+so(generalphoto/%s.png),已提供,assets/image/generalphoto/59029.png 及各皮肤 1x 立绘,reports/renders/asset_families/family_general_skin_assets_image_generalphoto_Photo_png.png
+general_skin,assets/image/generalphoto/<Photo>@2x.png,APK+so(%s@2x.png),已提供,assets/image/generalphoto/59029@2x.png 及各皮肤 @2x 高清立绘,reports/renders/asset_families/family_general_skin_assets_image_generalphoto_Photo_2x_.png
+general_skin,assets/data/ew7_visuals/mesh/<Id>.mesh,PortraitVisualSettings.json,已提供,assets/data/ew7_visuals/mesh/ananke_59029.mesh 与 skn_anc_hannibal_alps.mesh (EW7MESH1),reports/renders/asset_families/family_general_skin_assets_data_ew7_visuals_mesh_Id_mes.png
+general_skin,assets/ew7_visuals/source/spine/<Id>.png,PortraitVisualSettings.json,已提供,assets/ew7_visuals/source/spine/ananke_59029.png 与 skn_anc_hannibal_alps.png,reports/renders/asset_families/family_general_skin_assets_ew7_visuals_source_spine_Id_.png
+general_skin,EW7CMP03/EW7CMP04/EW7IDX04 压缩动态网格,APK(.mesh枚举),不需要（引擎按魔数分派，EW7MESH1已原生直读无需CMP分块压缩）,不需要（PortraitVisualSettings.json 原生支持 EW7MESH1 直读）,不适用（非本批新供图元）
+general_skin,未到货批次1普通将领/顾问肖像,GeneralSettings/PrincessSettings,回退到 stock:assets/image/generalphoto/1618.png 与 stock:assets/image/princess/Princess_1.webp,批次1将领在Gemini放量前沿用原版古典将领/顾问图键或Photo=null安全回退,不适用（非本批新供图元）

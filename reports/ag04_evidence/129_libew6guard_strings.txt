@@ -1,0 +1,1552 @@
+    729 5"*@
+    8d5 EW6GuardLastError
+    8e7 EW6GuardConfigure
+    8f9 EW6GuardOpen
+    906 strlen
+    90d memcpy
+    914 strcmp
+    91b memcmp
+    922 malloc
+    929 free
+    92e EW6GuardDecode
+    93d calloc
+    944 EW6GuardLength
+    953 EW6GuardRemaining
+    965 EW6GuardRead
+    972 EW6GuardSeek
+    97f EW6GuardClose
+    98d EW6GuardBuffer
+    99c EW6GuardAllocated
+    9ae EW6GuardIsMemory
+    9bf EW6GuardFD
+    9ca EW6GuardLoadIndex
+    9dc EW6GuardVerifyManifest
+    9f3 open
+    9f8 lseek
+    9fe close
+    a04 mmap
+    a09 munmap
+    a10 dlopen
+    a17 dlsym
+    a1d EW6GuardHash
+    a2a memset
+    a31 EW6GuardInstallHooks
+    a46 dl_iterate_phdr
+    a56 getpagesize
+    a62 mprotect
+    a6b Java_com_ew6guard_ResourceGuard_nativeInstall
+    a99 Java_com_ew6guard_AssetStreams_nativePolicy
+    ac5 Java_com_ew6guard_AssetStreams_nativeOpen
+    aef Java_com_ew6guard_AssetStreams_nativeVerifyPlain
+    b20 Java_com_ew6guard_AssetStreams_nativeRead
+    b4a Java_com_ew6guard_AssetStreams_nativeSkip
+    b74 Java_com_ew6guard_AssetStreams_nativeRemaining
+    ba3 Java_com_ew6guard_AssetStreams_nativeClose
+    bce EW6GuardABI
+    bda EW6GuardInspect
+    bea libc.so
+    bf2 libdl.so
+    bfb libew6guard.so
+    fd0 EW6GRD1
+    fd9 EW6RTB1
+    fe2 META-INF/
+    fec AAsset_getLength64
+    fff AAsset_close
+   100c AAsset_getBuffer
+   101d AAssetManager_fromJava
+   1034 zlibVersion
+   1040 inflateEnd
+   104b AAsset_openFileDescriptor
+   1065 assets/
+   106d AAsset_getRemainingLength64
+   1089 java/io/IOException
+   109d libeuropean-war-6w.so
+   10b3 assets/ew6guard/runtime.gidx
+   10d0 AAssetManager_open
+   10e3 AAsset_read
+   10ef AAsset_getRemainingLength
+   1109 AAsset_seek64
+   1117 Asset unavailable
+   1129 libz.so
+   1131 Unavailable
+   113d AAsset_seek
+   1149 inflate
+   1151 inflateInit2_
+   115f libgreenbox.so
+   116e AAsset_getLength
+   117f hooks-installed
+   118f libandroid.so
+   119d AAsset_openFileDescriptor64
+   11b9 AAsset_isAllocated
+   11cc cg-open
+   11d4 install-failed
+   11e8 EW6GRD1
+   1220 expand 32-byte k;
+   1313 '8CM
+   1318 7T A
+   137f Qy!~
+   19a1 1	,k
+   2218 SigEd25519 no Ed25519 collisions
+   224d D7q/;M
+   22e2 +Yo,
+   234a &\8!
+   23b0 * qW
+   23d4 LwH'
+   24a7 L*~e
+   4394 Hc@y
+   43d0 Hc@y
+   45c8 Lik8m
+   4867 R*ij
+   5054 J!_xJ=
+   505c _!7k!
+   51ed B@y)
+   521f Q?i98(Ih8
+   5363 T	5@y?
+   53e5 a@yH
+   563d C@qa
+   59b4 h2@yJ
+   5e45 2@yk
+   5fd4 H#O9h
+   6363 q$	@
+   653d B@q,
+   67d7 *J!J*_
+   67e8 * @9_
+   67f3 T*$@9
+   67fb 5*(@9_
+   6807 T*,@9j
+   69db T	hi8?
+   6a2b T	hi8?
+   6e42 @)0$A)20B)/8C)-
+   6e52 D)+(E)#
+   6e5a F)%DG)H
+   7111 'N)h
+   7139 'M)h
+   7161 'L)h
+   7189 'K)h
+   71d2 	Jh.
+   71e6 	Jh2
+   7222 	Jh>
+   76ea ?mkA
+   7908 kj(8h
+   7970 kj*8j
+   79b7 S-	I
+   79cc 'L@)
+   79ec 3PA)!@
+   7add i)8)
+   7b07 Rij(8
+   7b10 i*G)
+   7b20 k2H)j
+   7d6c ?i(8
+   7e2f K+	@
+   7e6a @9n!
+   7e86 @9nA
+   7ea2 @9na
+   7f5b Thj@
+   8133 Thj@
+   8186 @9m	}
+   81b3 TL	@9m	}
+   81e6 @9m	}
+   8216 @9m	}
+   8246 @9m	}
+   8276 @9j	}
+   9be5 j)8)
+   9d94 ?i(8
+   9e9b Ri	@
+   9ed0 ETCO0TCOk!
+   9f88 lj*8J
+   9fa0 ?i(8
+   a31f =i	@
+   a364 ETCO0TCOk!
+   a421 i*8J
+   a44c ?i(8
+   a62b 8?i(8
+   a957 Z?C(
+   adcf Ri	@
+   ae04 ETCO0TCOk!
+   aebc lj*8J
+   aed4 ?i(8
+   afef *!	@
+   b6d7 9) @9	 
+   b6df 9)$@9	$
+   b6e7 9)(@9	(
+   b6ef 9),@9	,
+   b6f7 9)0@9	0
+   b6ff 9)4@9	4
+   b707 9)8@9	8
+   b70f 9)<@9	<
+   b717 9)@@9	@
+   b71f 9)D@9	D
+   b727 9)H@9	H
+   b72f 9)L@9	L
+   b737 9)P@9	P
+   b73f 9)T@9	T
+   b747 9)X@9	X
+   b74f 9)\@9	\
+   b757 9)`@9	`
+   b75f 9)d@9	d
+   b767 9)h@9	h
+   b76f 9)l@9	l
+   b777 9)p@9	p
+   b77f 9)t@9	t
+   b787 9)x@9	x
+   b78f 9)|@9(
+   b7b8 )|@9
+   b7c2 @M(x
+   b924 Iii8(%
+   bd59 '0)I
+   bd71 '1)(
+   bec1 '*)H
+   cb00 )(@)+0A).<B)0DC)2
+   cb1a F)3PG)
+   cb59 a|)7]
+   cb7d %A)9
+   cb85 a<)ye
+   cb8d aB)Z
+   cbc5 y?)E
+   cc55 CM)K
+   ced0 ?i(8
+   d170 ,5~)j1
+   d388 iji8)%
+   d3be 	*+	
+   d3c9 jj8J%
+   d698 h.N)i*S)
+   d6bf )i*D)`
+   d904 bZE)fB@)qJF)`^A)xfG)znB)
+   d957 Kj&I)o"D)|zH)k2C)
+   d9bf )k*	)
+   d9fc i2J)
+   da4b )m&K)
+   da64 l6L)
+   da73 )i2M))
+   da8b Ki2N)h&
+   dcb8 (,@))(E)
+   dccc ,4F)/@A)2
+   ddd6 C)h&
+   de02 D)h&
+   decc i6O)j
+   dedc lJP)/
+   df1f KdVR)
+   dfe4 ihi8)%
+   e000 khk8i%
+   e02e 	k)4
+   e050 mhm8
+   e094 nhn8
+   e0c8 nhn8
+   e0fc lhl8
+   e11c lhl8
+   e62e 	Kh"
+   e63e 	Kh&
+   e833 8i~@9(
+   ec47 8?i(8
+   ecff 8?i(8
+   eefe @9h"
+   ef06 @9h&
+   ef0e @9h*
+   ef16 @9h.
+   ef1e @9h2
+   ef26 @9h6
+   ef2e @9h:
+   ef36 @9h>
+   ef3e @9hB
+   ef46 @9hF
+   ef4e @9hJ
+   ef56 @9hN
+   ef5e @9hR
+   ef66 @9hV
+   ef6e @9hZ
+   ef76 @9h^
+   ef7e @9hb
+   ef86 @9hf
+   ef8e @9hj
+   ef96 @9hn
+   ef9e @9hr
+   efa6 @9hv
+   efae @9hz
+   efb6 @9h~
+   f4d3 =i	@
+   f518 ETCO0TCOk!
+   f5d5 i*8J
+   f5ec ?i(8
+   f940 /lDiR
+   f96c $4Ci
+   f99c 1$@iv
+   f9ce AicL
+   fa23 RXdCi
+   fa6b Rzi1
+   fa9c @4Dibi
+   fcaa 	K(&
+   fd29 3B9"
+   fd43 *2(@9
+   fd57 9",@9
+   fd6e A92$@9
+   fd83 *08@9
+   fd8a A9c<
+   fd93 92<@9
+   fda2 B9b`
+   fdae A9# @9
+   fdc3 S$4@9
+   fdd0 "H@91b
+   fdd7 *20@9
+   fddf *#L@9
+   fe07 9"D@9P>
+   fe11 cA91
+   fe17 *'|@9
+   fe1f 9"X@9/j
+   fe2b *2@@9
+   fe32 A91\@9
+   fe3b 9&t@9
+   fe4f 91h@9
+   fe56 A9R>
+   fe5d #A9#T@9
+   fe67 *"l@9
+   fe81 CA9#P@9R>
+   fe8e @9$d@9
+   fea3 *2x@9"`@9c
+   fec2 @91"
+   fecb 9$p@9
+   ff02 @9/f
+   ff1d #B9/j
+   ff6d SB9+}
+   ff92 A9J=
+   ffbb SI!	*
+   ffd6 A9J=
+   ffff SI!	*
+  10015 cA9J=
+  1003f SI!	*
+  1005d #A9J=
+  10087 SI!	*
+  100a2 @9J=
+  100cb SI!	*
+  100e2 @9J=
+  100f2 @9Ja
+  1010b 9I!	*
+  10141 #@9J!
+  1015d C@9ka
+  1016d S@9j!
+  101ad 3B9	}
+  101f9 s@9k!
+  1021d cA9J
+  1024d 3A9ja
+  1025a A9+b
+  10267 SI!	*
+  10286 @9J=
+  1029a A9Ja
+  102a2 A9)MK*
+  102ae @9J!
+  102c5 3@9I
+  102d2 @9k=
+  10309 c@91<
+  1032f )hQJ*
+  10680 *|@9
+  1068a @M)x
+  106ed 3@)	-
+  107f8 *|@9
+  10802 @M)x
+  1089d CV)N
+  10c7f 9?i(8
+  110dd '8)J
+  115bc +4@9
+  115c4 ,<@9B%
+  115cc *8@9.P@9k
+  115db R&\@9
+  115e4 '`@9	 
+  115f0 +T@9
+  115fa @94h@93d@9NI
+  1160c ,X@9
+  11620 5l@96
+  11626 AxJiP
+  11630 '|@9
+  1164a @9keL
+  11650 3p@9
+  11668 $ @9
+  11674 5(@9
+  11680 #$@9
+  11690 &,@9
+  116ac 50@9A
+  11723 )	jD
+  117a0 ,D@i/
+  1197e 	K	(
+  12111 SQil
+  122d5 [0)i
+  122f1 WNi`
+  12375 C9)c
+  12401 #6)-
+  12598 h~@9
+  125a6 	*h~
+  127bc +$Bi
+  127c7 R.<Cim!"
+  127f7 K%8@i
+  12834 'LAi
+  128bf KhiH
+  12ba0 )|@9
+  12baa @M(x
+  12e01 7})K1
+  12e41 ':)I
+  130fc .<@)h
+  13183 rq@"
+  132a1 JC)n8
+  132dd +@)o
+  132f5 'A)h
+  13319 KF)(
+  13638 hB@9
+  1363f 9hF@9
+  13647 9hJ@9
+  1364f 9hN@9
+  13657 9hR@9
+  1365f 9hV@9
+  13667 9hZ@9
+  1366f 9h^@9
+  136c7 9( @9
+  136cf 9($@9
+  136d7 9((@9
+  136df 9(,@9
+  136e7 9(0@9
+  136ef 9(4@9
+  136f7 9(8@9
+  136ff 9(<@9
+  13707 9(@@9
+  1370f 9(D@9
+  13717 9(H@9
+  1371f 9(L@9
+  13727 9(P@9
+  1372f 9(T@9
+  13737 9(X@9
+  1373f 9(\@9
+  13747 9(`@9
+  1374f 9(d@9
+  13757 9(h@9
+  1375f 9(l@9
+  13767 9(p@9
+  1376f 9(t@9
+  13777 9(x@9
+  1377f 9(|@9
+  1380f 9( @9
+  13817 9($@9
+  1381f 9((@9
+  13827 9(,@9
+  1382f 9(0@9
+  13837 9(4@9
+  1383f 9(8@9
+  13847 9(<@9
+  1384f 9(@@9
+  13857 9(D@9
+  1385f 9(H@9
+  13867 9(L@9
+  1386f 9(P@9
+  13877 9(T@9
+  1387f 9(X@9
+  13887 9(\@9
+  1388f 9(`@9
+  13897 9(d@9
+  1389f 9(h@9
+  138a7 9(l@9
+  138af 9(p@9
+  138b7 9(t@9
+  138bf 9(x@9
+  138c7 9(|@9
+  138ef 9H @9
+  138f7 9H$@9
+  138ff 9H(@9
+  13907 9H,@9
+  14158 ((@)
+  141a0 ((A)
+  141e8 ((B)
+  14230 ((C)
+  14278 ((D)
+  1427e 	J( 
+  142a2 	J($
+  14348 k!	S
+  14352 `Qk}
+  1495b K*	@
+  14b23 Thj@
+  14b43 Thf@
+  14b57 Thb@
+  14be7 Thf@
+  14bfb Thb@
+  14c43 Thj@
+  14cca (*M	@9
+  15057 Tjb@
+  15077 ohf@
+  1508b =ib@
+  150f2 @MhB
+  1511e @Mhb
+  15423 O		{
+  15497 Rhj"8B
+  158bc U4@y
+  15935 S@yC
+  159d9 "@9h
+  159e1 &@9h
+  159e9 *@9h
+  159f1 .@9h
+  159f9 2@9h
+  15a01 6@9h
+  15a09 :@9h
+  15a11 >@9h
+  15a19 B@9h
+  15a21 F@9h
+  15a29 J@9h
+  15a31 N@9h
+  15a39 R@9h
+  15a41 V@9h
+  15a49 Z@9h
+  15a51 ^@9h
+  15a59 b@9h
+  15a61 f@9h
+  15a69 j@9h
+  15a71 n@9h
+  15a79 r@9h
+  15a81 v@9h
+  15a89 z@9h
+  15a91 ~@9h
+  5c346 Ei*{
+  5c4dd J	(U
+  5c569 R3's
+  5c5a4 Su/x
+  5d019 i6'E
+  5e914 9&" 4
+  619c1 & fh
+  61a69 &?fh
+  61ae7 &?fh
+  61b03 &?fh
+  61b49 & fh
+  61b8f & fh
+  61c3e &?fh
+  61c84 &?fh
+  61cdf & fh
+  61d17 &?fh
+  61d79 & fh
+  61e2f &?fh
+  61e98 & fh
+  61ed0 &?fh
+  61eec &?fh
+  61f4e & fh
+  61f71 & fh
+  6200b &?fh
+  62051 &?fh
+  62097 & fh
+  620ba & fh
+  620f2 &?fh
+  62154 & fh
+  62177 & fh
+  62226 &?fh
+  62295 && fh
+  622ce &?fh
+  6230d &?fh
+  62353 & fh
+  62399 & fh
+  62417 &?fh
+  62495 & fh
+  624ba & fh
+  624f2 &?fh
+  6255b & fh
+  6257e & fh
+  6262d &?fh
+  62696 &?fh
+  626b9 & fh
+  626f1 &?fh
+  62721 8&?fh
+  62768 & fh
+  627ae & fh
+  6282c &?fh
+  62872 &?fh
+  628b8 & fh
+  628db & fh
+  62913 &?fh
+  62975 & fh
+  62a39 &?fh
+  62aa9 & fh
+  62ae1 &?fh
+  62b20 &?fh
+  62b5f & fh
+  62c00 &?fh
+  62c70 & fh
+  62cb6 &?fh
+  62d1f & fh
+  62d42 & fh
+  62df1 &?fh
+  62e5a &?fh
+  62e7d & fh
+  62ed8 &?fh
+  62efd &?fh
+  62f3c & fh
+  62fdd &?fh
+  63045 && fh
+  63061 &,Oh
+  6308c &?fh
+  630d2 & fh
+  63118 & fh
+  631b2 &?fh
+  6321b &?fh
+  6323e & fh
+  63259 &,Oh
+  632a7 &?fh
+  632e6 & fh
+  63394 &&?fh
+  633db &?fh
+  63421 & fh
+  63444 & fh
+  6347c &?fh
+  634e5 & fh
+  63508 & fh
+  635b9 &?fh
+  63622 &?fh
+  63645 & fh
+  63699 &?fh
+  636bc &?fh
+  636fb & fh
+  63771 8,Oh
+  6379b 8&?fh
+  63805 & fh
+  6384a 8&?fh
+  638b4 & fh
+  638d7 & fh
+  63988 &?fh
+  639f1 &?fh
+  63a14 & fh
+  63a68 &?fh
+  63a8b &?fh
+  63aca & fh
+  63b6b &?fh
+  63b8e &?fh
+  63be9 & fh
+  63c2f &?fh
+  63c6e & fh
+  63d26 &?fh
+  63dab &?fh
+  63dff &?fh
+  63e1b & fh
+  63e7d & fh
+  63ee6 &?fh
+  63f02 &?fh
+  63f6b & fh
+  63fb1 &?fh
+  64012 && fh
+  64036 & fh
+  640d7 &?fh
+  6413f && fh
+  64178 &?fh
+  6419b &?fh
+  641fd & fh
+  64218 &,Oh
+  6429d &&?fh
+  642f8 &,Oh
+  6430d 8,Oh
+  64337 &&?fh
+  64353 8,Oh
+  64368 8,Oh
+  6439a & fh
+  644b4 &?fh
+  644e4 8&?fh
+  64508 &?fh
+  64523 8,Oh
+  64538 8,Oh
+  6454d 8,Oh
+  64562 8,Oh
+  64594 & fh
+  645cb 8,Oh
+  64618 8,Oh
+  676cb &@rm
+  68ae3 & fh
+  68b06 & fh
+  68b29 & fh
+  68c56 &?fh
+  68c79 &?fh
+  68c9c &?fh
+  68cbf &?fh
+  68cf0 & fh
+  68d13 & fh
+  68d36 & fh
+  68e71 &?fh
+  68e8d &?fh
+  68ea9 &?fh
+  68eff & fh
+  68f22 & fh
+  68f45 & fh
+  69080 &?fh
+  690a3 &?fh
+  690c6 &?fh
+  690e9 &?fh
+  6911a & fh
+  6913d & fh
+  69160 & fh
+  6929b &?fh
+  692be &?fh
+  692da &?fh
+  6d4bd &@rm
+  6d782 F	KI
+  6d7a2 J	jA
+  6d7b2 J	jA
+  6da13 U	KI
+  6da33 Y	jA
+  6da43 Y	jA
+  79540 digest
+  79547 unsigned short
+  79556 start
+  79560 adler
+  79566 munmap
+  7956d next_in
+  79579 EW6GuardRemaining
+  7958b storage_size
+  79598 available
+  795a2 strict_mode
+  795ae initialized
+  795ba info
+  795bf remain
+  795c6 GUARD_SIGNATURE
+  795d6 fe_invert
+  795e0 segment_start
+  795ee fe_frombytes
+  795fb half_ones
+  79605 is_last_block
+  79613 fe_neg
+  7961a pass_size
+  79624 reduced
+  7962c crypto_chacha20_djb
+  7964a crypto_poly1305
+  7965d sha512_compress
+  7966d input_offset
+  7967a guard_log
+  79684 index_size
+  7968f mprotect
+  7969a your_secret_key
+  796aa poly_ctx
+  796b7 fe_tobytes
+  796c2 message_size
+  796cf aligned
+  796df crypto_verify32
+  796f6 crypto_sha512_hmac_ctx
+  7970d strict
+  79714 uint16_t
+  79721 calloc
+  79728 count
+  79731 nb_segments
+  79740 counter
+  79748 slide_step
+  79753 crypto_chacha20_ietf
+  79775 f6_2
+  7977d crypto_ed25519_ph_check
+  79797 input
+  7979d avail_out
+  797a7 result
+  797ae plain
+  797b4 avail_in
+  797bd data_type
+  797c7 compressed
+  797d2 /workspace/scratch/f972009ddbcf/packager_r3/EW6_Packager_R3/native/hooks.c
+  7981d code
+  79822 body
+  79829 cipher_text
+  79835 segment
+  7983d hidden
+  79844 pool
+  79849 is_above_l
+  79854 curve
+  7985a crypto_aead_write
+  7986c load64_le
+  79876 tmp_a
+  79887 pow_2
+  79891 fe_0
+  79896 not_first
+  798a0 crypto_ed25519_key_pair
+  798bc d_size
+  798c5 filesz
+  798cf io_error
+  798d8 packet
+  798df hash
+  798e4 /workspace/scratch/f972009ddbcf/packager_r3/EW6_Packager_R3/core/guard.c
+  7992d guard_key_a
+  79939 fe_copy
+  79941 private_key
+  7994d crypto_poly1305_ctx
+  79961 crypto_blake2b_keyed_init
+  7997b ge_precomp
+  79986 signature
+  79990 is_square
+  7999a fe_one
+  799a7 crypto_verify64
+  799b7 f7_2
+  799bc f5_2
+  799c8 next_out
+  799d1 total_out
+  799db step
+  799e0 local
+  799e6 allocated
+  799f0 EW6GuardAllocated
+  79a02 other
+  79a0c uintptr_t
+  79a16 Java_com_ew6guard_AssetStreams_nativeClose
+  79a44 crypto_argon2_extras
+  79a59 crypto_eddsa_trim_scalar
+  79a72 b_comb_high
+  79a85 f6_19
+  79a98 f2_2
+  79a9d blake_update_32
+  79ab0 secret_key
+  79abb public_key
+  79ac6 salt
+  79acb /workspace/scratch/f972009ddbcf/packager_r3/EW6_Packager_R3/vendor/monocypher/monocypher-ed25519.c
+  79b2e index_bytes
+  79b3a total_in
+  79b43 index_seen
+  79b4e chunk_size
+  79b59 relasz
+  79b60 java_open
+  79b6a Java_com_ew6guard_AssetStreams_nativeRead
+  79b94 capacity
+  79b9d GUARD_CAPACITY
+  79bac lop_y
+  79bb2 next_index
+  79bbd scalarmult
+  79bc8 nb_bits
+  79bd0 nb_bytes
+  79bd9 fe_sq
+  79bdf add_xl
+  79be6 crypto_blake2b_keyed
+  79bfb work_area
+  79c05 minus_A
+  79c16 size_t
+  79c1d replacement
+  79c29 EW6GuardInstallHooks
+  79c3e green_seen
+  79c50 guard_key_id
+  79c5d crypto_x25519_public_key
+  79c76 c_idx
+  79c7c crypto_argon2_inputs
+  79c91 blake2b_compress
+  79ca2 cofactor
+  79cab next_block
+  79cb6 ad_size
+  79cbe byte
+  79cc3 lane
+  79cc8 hash_reduce
+  79cd4 crypto_aead_init_djb
+  79cf7 load64_be_buf
+  79d05 crypto_sha512_hkdf_expand
+  79d1f EW6GuardIsMemory
+  79d30 memcpy
+  79d37 verify_apk
+  79d42 unlock
+  79d49 state
+  79d4f find
+  79d56 clang version 22.1.8
+  79d6f Page
+  79d74 cipher
+  79d7b GUARD_OK
+  79d84 lop_x
+  79d8a b_comb_low
+  79d95 v_secret
+  79d9e previous
+  79da7 poly_blocks
+  79db3 chacha20_rounds
+  79dc3 ge_zero
+  79dcb final_block
+  79dd7 load32_le_buf
+  79de5 key_size
+  79dee load24_le
+  79df8 expanded
+  79e01 quartic
+  79e10 rotr64
+  79e17 crypto_argon2
+  79e2f store64_be
+  79e3a big_sigma1
+  79e45 dlopen
+  79e4c asset_from_java
+  79e5c need
+  79e61 multiply
+  79e6a crypto_x25519_dirty_fast
+  79e83 chacha20_constant
+  79e95 sizes
+  79e9b recip
+  79ea1 nb_mask
+  79ea9 window_size
+  79eb5 nonce
+  79ebb real_mac
+  79ec4 fe_sub
+  79ecf half_mod_L
+  79ee8 sha512_incr
+  79ef4 entries
+  79efc mmap
+  79f01 full
+  79f06 read
+  79f0b Java_com_ew6guard_AssetStreams_nativeSkip
+  79f35 EW6GuardABI
+  79f41 slide_ctx
+  79f4b nb_lanes
+  79f57 fe_mul
+  79f5e crypto_eddsa_check
+  79f71 diff
+  79f76 crypto_poly1305_update
+  79f9d sqrtm1
+  79fa6 Entry
+  79fb0 close
+  79fb9 dl_iterate_phdr
+  79fc9 base
+  79fce Java_com_ew6guard_AssetStreams_nativeVerifyPlain
+  7a002 crypto_x25519_dirty_small
+  7a01c a_size
+  7a023 crypto_eddsa_scalarbase
+  7a03b store64_le
+  7a046 redc
+  7a04e f5_38
+  7a05a rotl32
+  7a065 crypto_sha512_init
+  7a078 big_sigma0
+  7a083 comment
+  7a08b strlen
+  7a092 eocd
+  7a097 getpagesize
+  7a0a3 page
+  7a0a8 crypto_aead_ctx
+  7a0b8 short
+  7a0be load32_le
+  7a0c8 /workspace/scratch/f972009ddbcf/packager_r3/EW6_Packager_R3/vendor/monocypher/monocypher.c
+  7a123 sigma
+  7a129 f3_2
+  7a131 load64_be
+  7a13b uint32_t
+  7a148 crypto_blake2b_update
+  7a15e zfree
+  7a164 found
+  7a16a reserved
+  7a173 head
+  7a17f GUARD_PATH
+  7a18a fe_frombytes_mask
+  7a19c index_block
+  7a1a8 c_size
+  7a1af crypto_eddsa_mul_add
+  7a1ce sha512_set_input
+  7a1df crypto_sha512_hmac_final
+  7a1f8 info_size
+  7a206 opaque
+  7a20d EW6GuardConfigure
+  7a21f before
+  7a226 int64_t
+  7a22e b_window
+  7a237 scalar_bit
+  7a242 ge_tobytes
+  7a24d select_lop
+  7a258 fe_cswap
+  7a264 ge_scalarmult_base
+  7a277 ge_madd
+  7a27f lookup_add
+  7a28e comb
+  7a29c msg_hash
+  7a2a5 crypto_sha512_update
+  7a2ba lit_sigma1
+  7a2c5 last_error
+  7a2d0 unsigned char
+  7a2de version
+  7a2e6 sealed
+  7a2ed produced
+  7a2f6 malloc
+  7a2fd main_seen
+  7a30a s_scalar
+  7a317 m_scl
+  7a31d fe_isequal
+  7a328 crypto_argon2_config
+  7a33d crypto_x25519
+  7a34e crypto_sha512_ctx
+  7a360 domain
+  7a367 h_ram
+  7a371 ikm_size
+  7a37a seed
+  7a37f crypto_sha512
+  7a38d memset
+  7a394 total
+  7a39a ZApi
+  7a3a3 Java_com_ew6guard_ResourceGuard_nativeInstall
+  7a3d1 /workspace/scratch/f972009ddbcf/packager_r3/EW6_Packager_R3/native/jni_bridge.c
+  7a421 guard_public
+  7a431 isdifferent
+  7a43d pass_offset
+  7a449 nb_words
+  7a452 tweak
+  7a458 initial_hash
+  7a465 crypto_aead_init_ietf
+  7a481 crypto_sha512_hkdf
+  7a494 dlsym
+  7a49a extra
+  7a4a0 crypto_aead_unlock
+  7a4b3 GUARD_AUTH
+  7a4be s_digit
+  7a4c6 index_ctr
+  7a4d0 crypto_elligator_map
+  7a4ec teeth
+  7a4f2 crypto_chacha20_h
+  7a504 h_slide
+  7a50c fe_add
+  7a517 minus_R
+  7a51f crypto_verify16
+  7a535 crypto_blake2b_ctx
+  7a548 prev
+  7a54d lower
+  7a553 memcmp
+  7a55a chunk
+  7a560 section
+  7a568 release_utf
+  7a574 written
+  7a57c GUARD_FORMAT
+  7a589 GUARD_RELEASE
+  7a59a ufactor
+  7a5a2 message
+  7a5aa crypto_aead_read
+  7a5bb lutA
+  7a5cd crypto_sha512_hmac_init
+  7a5e9 EW6GuardLength
+  7a5f8 /workspace/scratch/f972009ddbcf
+  7a618 verified
+  7a621 zalloc
+  7a628 pages
+  7a62e value
+  7a637 dirty_base_point
+  7a648 pass
+  7a650 copy_block
+  7a65b crypto_x25519_inverse
+  7a671 fe_isodd
+  7a683 crypto_sha512_final
+  7a697 message_hash
+  7a6a8 EW6GuardLastError
+  7a6ba length
+  7a6c1 remaining
+  7a6cb EW6GuardDecode
+  7a6de path
+  7a6e3 error_string
+  7a6f4 carry
+  7a6fa product
+  7a702 select
+  7a70d store64_le_buf
+  7a71c digest_size
+  7a728 ge_double
+  7a732 tmp_d
+  7a738 ge_sub
+  7a73f tmp_b
+  7a74a crypto_eddsa_to_x25519
+  7a770 prk_size
+  7a779 crypto_sha512_hmac_update
+  7a793 buffer
+  7a79a table
+  7a7a0 lockword
+  7a7a9 matched
+  7a7b1 seek
+  7a7b6 memory_handle
+  7a7c4 raw_shared_secret
+  7a7d6 width
+  7a7dc lane_size
+  7a7e6 tmp_c
+  7a7f6 f4_2
+  7a807 crypto_ed25519_sign
+  7a81b input_idx
+  7a825 unsigned int
+  7a832 read_exact
+  7a83d uint64_t
+  7a846 streams
+  7a84e lseek
+  7a854 cd_size
+  7a85c method
+  7a863 /workspace/scratch/f972009ddbcf/packager_r3/EW6_Packager_R3/native/runtime.c
+  7a8b0 prot
+  7a8b5 paddr
+  7a8bb Java_com_ew6guard_AssetStreams_nativeRemaining
+  7a8ea auth_key
+  7a8f3 their_public_key
+  7a904 m_inv
+  7a90a curve_point
+  7a916 h_digit
+  7a91e lock_auth
+  7a928 load64_le_buf
+  7a936 msg_size
+  7a93f ge_cache
+  7a948 f8_19
+  7a961 minus_A2
+  7a971 crypto_ed25519_ph_sign
+  7a988 next
+  7a999 android
+  7a9a1 crypto_ed25519_check
+  7a9b6 GUARD_VERSION
+  7a9c4 low_order_point
+  7a9d4 slice_offset
+  7a9e1 g_rounds
+  7a9ea fe_mul_small
+  7a9f7 xor_block
+  7aa01 store32_le
+  7aa12 f0_2
+  7aa1e parse_index
+  7aa2a hash_asset
+  7aa35 strcmp
+  7aa3c ZStream
+  7aa44 failure
+  7aa4c name
+  7aa51 __ARRAY_SIZE_TYPE__
+  7aa65 absolute
+  7aa6e rela
+  7aa73 equal
+  7aa79 path_length
+  7aa85 guard_key_b
+  7aa91 slide_init
+  7aa9c next_digit
+  7aaa7 lane_offset
+  7aab7 half
+  7aabc ge_add
+  7aac3 hash_area
+  7aacd f9_38
+  7aad6 f1_2
+  7aaea out_size
+  7aaf3 crypto_sha512_hmac
+  7ab06 asset_entry
+  7ab12 uint8_t
+  7ab1a flags
+  7ab20 done
+  7ab25 EW6GuardFD
+  7ab34 vaddr
+  7ab3e type
+  7ab43 Java_com_ew6guard_AssetStreams_nativePolicy
+  7ab6f crypto_chacha20_x
+  7ab81 plain_text
+  7ab8c zero_point
+  7ab97 blind_salt
+  7aba2 nb_blocks
+  7abac crypto_eddsa_check_equation
+  7abc8 mod_l
+  7abce blake_update_32_buf
+  7abe2 ge_frombytes_neg_vartime
+  7abfb f7_38
+  7ac0d GuardAssets
+  7ac1c EW6GuardOpen
+  7ac29 crypto_blake2b_final
+  7ac41 inflate
+  7ac4d data
+  7ac52 callback
+  7ac5b crypto_blake2b
+  7ac6a crypto_poly1305_final
+  7ac84 crypto_aead_lock
+  7ac95 mismatch
+  7ac9e constant_time
+  7acac next_slice
+  7acb7 index_seed
+  7accc dom_size
+  7acd5 manager
+  7ace0 EW6GuardHash
+  7aced crypto_wipe
+  7acf9 unused
+  7ad00 offset
+  7ad0b opened
+  7ad12 crypto_aead_init_x
+  7ad25 current
+  7ad2d nb_passes
+  7ad37 big_ctr
+  7ad3f crypto_eddsa_key_pair
+  7ad55 crypto_eddsa_sign
+  7ad67 next_check
+  7ad72 extended_hash
+  7ad80 input_size
+  7ad8b segment_size
+  7ad98 b_size
+  7ad9f mod8
+  7ada7 EW6GuardVerifyManifest
+  7adbe entry_count
+  7adca namelen
+  7add2 unsigned long
+  7ade0 memsz
+  7ade6 slot
+  7adeb after
+  7adf1 Info
+  7adf6 addend
+  7adfd crypto_elligator_rev
+  7ae12 invsqrt
+  7ae1a crypto_argon2_no_extras
+  7ae32 crypto_elligator_key_pair
+  7ae4c key_block
+  7ae56 store32_le_buf
+  7ae65 text_size
+  7ae6f s_slide
+  7ae77 reference
+  7ae92 neq0
+  7ae99 crypto_blake2b_init
+  7aead zip_hash
+  7aeb6 hash_size
+  7aec0 EW6GuardClose
+  7aece stage
+  7aed4 storage
+  7aedc pltsz
+  7aee2 collect
+  7aeea align
+  7aef0 Change
+  7aef7 guard_release
+  7af05 fe_ccopy
+  7af0e algorithm
+  7af18 ge_cached
+  7af26 ge_msub
+  7af3c fe_1
+  7af41 okm_size
+  7af4a lit_sigma0
+  7af55 cd_offset
+  7af5f EW6GuardBuffer
+  7af6e lookup
+  7af75 EW6GuardSeek
+  7af82 stored
+  7af89 EW6GuardRead
+  7af98 EW6GuardInspect
+  7afaa window_start
+  7afb7 crypto_poly1305_init
+  7afcc int16_t
+  7afd4 word
+  7afd9 crypto_x25519_to_eddsa
+  7aff6 ed25519_dom_sign
+  7b007 EW6GuardLoadIndex
+  7b019 valid_path
+  7b024 whence
+  7b02b changes
+  7b033 leaf
+  7b03c Java_com_ew6guard_AssetStreams_nativeOpen
+  7b066 installed
+  7b070 plain_size
+  7b07b sub_key
+  7b083 remove_l
+  7b08c salt_size
+  7b096 crypto_eddsa_reduce
+  7b0b9 clang version 22.1.8
+  7b0ce Linker: LLD 22.1.8
+  7b0fd packager_r3/EW6_Packager_R3/native
+  7b120 .pydeps/ziglang/lib/include
+  7b13c packager_r3/EW6_Packager_R3/vendor/monocypher
+  7b16a packager_r3/EW6_Packager_R3/core
+  7b18c runtime.c
+  7b199 runtime.h
+  7b1a6 __stddef_size_t.h
+  7b1bb stdint.h
+  7b1c7 monocypher.h
+  7b1d7 platform.h
+  7b1e5 guard.h
+  7c133 packager_r3/EW6_Packager_R3/native
+  7c156 .pydeps/ziglang/lib/include
+  7c173 hooks.c
+  7c17e stdint.h
+  7c18a __stddef_size_t.h
+  7c19f platform.h
+  7c1ad runtime.h
+  7c6c9 packager_r3/EW6_Packager_R3/native
+  7c6ec .pydeps/ziglang/lib/include
+  7c709 jni_bridge.c
+  7c719 stdint.h
+  7c725 __stddef_size_t.h
+  7c73a platform.h
+  7c748 runtime.h
+  7cab9 packager_r3/EW6_Packager_R3/core
+  7cada .pydeps/ziglang/lib/include
+  7caf6 packager_r3/EW6_Packager_R3/vendor/monocypher
+  7cb25 guard.c
+  7cb30 stdint.h
+  7cb3c keys.generated.h
+  7cb50 guard.h
+  7cb5b __stddef_size_t.h
+  7cb70 monocypher.h
+  7cb80 monocypher-ed25519.h
+  7ce57 .pydeps/ziglang/lib/include
+  7ce73 packager_r3/EW6_Packager_R3/vendor/monocypher
+  7cea2 stdint.h
+  7ceae monocypher.h
+  7cebe monocypher.c
+  7cece __stddef_size_t.h
+  7cf7e OJJJ
+  7cfcb JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  7d03a JKKK
+  7d084 .JKKK
+  7d0a6 .JKK
+  7d0ca 2JKKK
+  7d0ec 2JKK
+  7d10e 2JLIL
+  7d130 2JLI
+  7d43f JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  7d49f JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  7d5c1 <JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  7d905 MJJJJJJJ
+  7d9a4 #JJJ
+  7d9db MJJJJJJJ
+  7f404 MJJJJJJJ
+  7f49c #JJJ
+  7f614 ~JJJ
+  7f904 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  7fa15 JJJJJJJJJJJJJJJJJJJJJJJJJJ
+  7fd19 MJJJJJ
+  802f9 tJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  80c55 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  80c8e JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  80de0 tJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  811ea JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  81487 xJJI
+  8163d BJKI
+  81666 vJJJ
+  81674 vJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  817f8 BIJJ
+  8180f JJJJ
+  8231a JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8235c vJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  82389 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  82460 $JJIJJJKJI
+  82491 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  824c5 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  824f0 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  82532 oJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  825bf JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8266a nJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  828b4 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  828e4 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  82e08 	JKI
+  83072 4HKILI
+  8307e 4LIK
+  8309d JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8311c JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8314c JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  83278 mJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  83430 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  83465 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8349a JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  834c5 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8370f yJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  83790 JJJJJ
+  8385f lJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  83988 wJJL
+  83b46 sJRF
+  83dd2 yJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  83e94 tJHK
+  83f3e KKKKKKKKK
+  84068 }JJJ
+  840a8 yJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  841b4 kJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  842a2 JJJJ
+  842d0 kJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  842fa JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  843f8 kJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  84535 jJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  8490b tJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  84a31 jJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  84bf4 jJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  84c75 jJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  84ce3 jJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  851db 	JJJ
+  851e7 	JJJJ
+  851f4 	JJJ
+  85200 	JJJ
+  85232 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+  85281 .pydeps/ziglang/lib/include
+  8529d packager_r3/EW6_Packager_R3/vendor/monocypher
+  852cc stdint.h
+  852d8 monocypher-ed25519.c
+  852f0 __stddef_size_t.h
+  85305 monocypher-ed25519.h
+  8531d monocypher.h
+  85545 KJJJ
+  8556c KJJJ
+  858f9 GKKK
+  85954 FJJJ
+  85a96 vJPH
+  85cbd JJJJ
+  85d8d ~JJJ
+  85e21 KJJJ
+  877d1 .dynsym
+  877d9 .gnu.hash
+  877e3 .hash
+  877e9 .dynstr
+  877f1 .rela.dyn
+  877fb .rela.plt
+  87805 .rodata
+  8780d .eh_frame_hdr
+  8781b .eh_frame
+  87825 .text
+  8782b .plt
+  87830 .dynamic
+  87839 .got
+  8783e .got.plt
+  87847 .relro_padding
+  87856 .bss
+  8785b .debug_loc
+  87866 .debug_abbrev
+  87874 .debug_info
+  87880 .debug_ranges
+  8788e .debug_str
+  87899 .comment
+  878a2 .debug_line
+  878ae .symtab
+  878b6 .shstrtab
+  878c0 .strtab
+  878c9 runtime.c
+  878d6 last_error
+  878e1 lockword
+  878ea streams
+  878f6 strict_mode
+  87902 valid_path
+  8790d entry_count
+  87919 entries
+  87921 index_bytes
+  8792d lookup
+  87934 zip_hash
+  8795e hooks.c
+  87969 green_seen
+  87974 main_seen
+  8797e count
+  87984 callback
+  8798d changes
+  87995 collect
+  879bb jni_bridge.c
+  879cb installed
+  879d5 asset_from_java
+  879e5 java_open
+  87a0d guard.c
+  87a1e path_length
+  87a2a guard_public
+  87a52 monocypher.c
+  87a65 chacha20_rounds
+  87a75 zero
+  87a7a poly_blocks
+  87a86 blake2b_compress
+  87a97 extended_hash
+  87aa5 g_rounds
+  87aae scalarmult
+  87ab9 fe_frombytes_mask
+  87acb fe_mul
+  87ad2 fe_sq
+  87ad8 invsqrt
+  87ae0 fe_tobytes
+  87aeb crypto_x25519_public_key.base_point
+  87b0f mod_l
+  87b15 mod_l.r
+  87b1d multiply
+  87b26 ge_frombytes_neg_vartime
+  87b3f ge_double
+  87b49 ge_cache
+  87b52 ge_add
+  87b59 b_window
+  87b62 ge_madd
+  87b6a slide_step
+  87b75 ge_tobytes
+  87b82 fe_mul_small
+  87b92 ge_scalarmult_base
+  87ba5 ge_scalarmult_base.half_mod_L
+  87bc3 ge_scalarmult_base.half_ones
+  87be0 b_comb_low
+  87beb lookup_add
+  87bf6 b_comb_high
+  87c02 hash_reduce
+  87c0e crypto_x25519_dirty_small.dirty_base_point
+  87c39 lop_x
+  87c3f sqrtm1
+  87c46 select_lop
+  87c51 lop_y
+  87c57 fe_one
+  87c63 ufactor
+  87c6e fe_isequal
+  87c79 crypto_x25519_inverse.Lm2
+  87c93 redc
+  87c9a lock_auth
+  87ca4 fe_cswap
+  87ccb monocypher-ed25519.c
+  87ce6 sha512_compress
+  87cf8 ed25519_dom_sign
+  87d09 domain
+  87d2b guard_log
+  87d35 EW6GuardLastError
+  87d47 EW6GuardConfigure
+  87d59 EW6GuardOpen
+  87d66 strlen
+  87d6d memcpy
+  87d74 strcmp
+  87d7b memcmp
+  87d82 malloc
+  87d89 crypto_blake2b_init
+  87d9d crypto_blake2b_update
+  87db3 crypto_blake2b_final
+  87dc8 free
+  87dcd EW6GuardDecode
+  87ddc calloc
+  87de3 EW6GuardLength
+  87df2 EW6GuardRemaining
+  87e04 EW6GuardRead
+  87e11 EW6GuardSeek
+  87e1e EW6GuardClose
+  87e2c EW6GuardBuffer
+  87e3b EW6GuardAllocated
+  87e4d EW6GuardIsMemory
+  87e5e EW6GuardFD
+  87e69 EW6GuardLoadIndex
+  87e7b EW6GuardVerifyManifest
+  87e92 open
+  87e97 lseek
+  87e9d close
+  87ea3 mmap
+  87ea8 munmap
+  87eaf dlopen
+  87eb6 dlsym
+  87ebc EW6GuardHash
+  87ec9 memset
+  87ed0 crypto_wipe
+  87edc EW6GuardInstallHooks
+  87ef1 dl_iterate_phdr
+  87f01 getpagesize
+  87f0d mprotect
+  87f16 Java_com_ew6guard_ResourceGuard_nativeInstall
+  87f44 Java_com_ew6guard_AssetStreams_nativePolicy
+  87f70 Java_com_ew6guard_AssetStreams_nativeOpen
+  87f9a Java_com_ew6guard_AssetStreams_nativeVerifyPlain
+  87fcb Java_com_ew6guard_AssetStreams_nativeRead
+  87ff5 Java_com_ew6guard_AssetStreams_nativeSkip
+  8801f Java_com_ew6guard_AssetStreams_nativeRemaining
+  8804e Java_com_ew6guard_AssetStreams_nativeClose
+  88079 EW6GuardABI
+  88085 crypto_blake2b
+  88094 EW6GuardInspect
+  880a4 crypto_ed25519_check
+  880b9 crypto_aead_unlock
+  880cc crypto_verify16
+  880dc crypto_verify32
+  880ec crypto_verify64
+  880fc crypto_chacha20_h
+  8810e crypto_chacha20_djb
+  88122 crypto_chacha20_ietf
+  88137 crypto_chacha20_x
+  88149 crypto_poly1305_init
+  8815e crypto_poly1305_update
+  88175 crypto_poly1305_final
+  8818b crypto_poly1305
+  8819b crypto_blake2b_keyed_init
+  881b5 crypto_blake2b_keyed
+  881ca crypto_argon2
+  881d8 crypto_eddsa_trim_scalar
+  881f1 crypto_x25519
+  881ff crypto_x25519_public_key
+  88218 crypto_eddsa_reduce
+  8822c crypto_eddsa_mul_add
+  88241 crypto_eddsa_check_equation
+  8825d crypto_eddsa_scalarbase
+  88275 crypto_eddsa_key_pair
+  8828b crypto_eddsa_sign
+  8829d crypto_eddsa_check
+  882b0 crypto_eddsa_to_x25519
+  882c7 crypto_x25519_to_eddsa
+  882de crypto_x25519_dirty_small
+  882f8 crypto_x25519_dirty_fast
+  88311 crypto_elligator_map
+  88326 crypto_elligator_rev
+  8833b crypto_elligator_key_pair
+  88355 crypto_x25519_inverse
+  8836b crypto_aead_init_x
+  8837e crypto_aead_init_djb
+  88393 crypto_aead_init_ietf
+  883a9 crypto_aead_write
+  883bb crypto_aead_read
+  883cc crypto_aead_lock
+  883dd crypto_argon2_no_extras
+  883f5 crypto_sha512_init
+  88408 crypto_sha512_update
+  8841d crypto_sha512_final
+  88431 crypto_sha512
+  8843f crypto_sha512_hmac_init
+  88457 crypto_sha512_hmac_update
+  88471 crypto_sha512_hmac_final
+  8848a crypto_sha512_hmac
+  8849d crypto_sha512_hkdf_expand
+  884b7 crypto_sha512_hkdf
+  884ca crypto_ed25519_key_pair
+  884e2 crypto_ed25519_sign
+  884f6 crypto_ed25519_ph_sign
+  8850d crypto_ed25519_ph_check
+  88525 _DYNAMIC

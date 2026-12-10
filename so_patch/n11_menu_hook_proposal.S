@@ -52,8 +52,7 @@ cave_hook1_beginframe:
     cbz     x19, .Lstore_menu_state
     ldr     x0, [x19, #0x180]           /* x0 = [CGameApp + 0x180] = CSceneManager* (0x001dd44c) */
     cbz     x0, .Lstore_menu_state
-    ldp     x8, x9, [x0, #0x78]         /* +0x78 m_pTransitionScene (0x001eaf88), +0x80 m_pLoadingScene (0x001eaed8) */
-    orr     x8, x8, x9
+    ldr     x8, [x0, #0x78]             /* +0x78 m_pTransitionScene (0x001eaf88, cleared at 0x001eafec; +0x80 is permanent SceneLoading cache from 0x001eadbc) */
     cbnz    x8, .Lstore_menu_state
     bl      fn_CSceneMgr_GetActiveScene /* 0x001ebd14 -> checks +0x60..0x68 queue then +0x28..0x38 list */
     cbz     x0, .Lstore_menu_state

@@ -5,7 +5,7 @@ package cn.lucian.ananke.installer;
  */
 public final class InstallProgressState {
     public enum Stage {
-        IDLE(0, "等待选择原版 Purgatory 12.5 安装包"),
+        IDLE(0, "等待选择原版 Purgatory 12.9 安装包"),
         VERIFYING_STOCK(15, "正在校验原版安装包 SHA-256 指纹与结构"),
         UNPACKING_ASSETS(40, "正在提取保留资源并剔除已取消旧模块"),
         APPLYING_OVERLAY(68, "正在合入 ANANKE 前传数据与五比例安全布局"),

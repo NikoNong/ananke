@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Binary-patch Purgatory 12.5 AndroidManifest.xml and resources.arsc for ANANKE (cn.lucian.ananke.game, 1.0.0, versionCode=10003),
+"""Binary-patch Purgatory 12.9 (and 12.5) AndroidManifest.xml and resources.arsc for ANANKE (cn.lucian.ananke.game, 1.0.0-ag10, versionCode=10010),
 including injection of isolated :ananke_savebridge provider & transparent fallback activity."""
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_STOCK = ROOT / "vendor/stock/ttzl12.5_sign.apk.1"
-DEFAULT_OUT = ROOT / "build/patched_meta_125"
+DEFAULT_STOCK = ROOT / "vendor/stock/ttzl12.9_stock.apk"
+DEFAULT_OUT = ROOT / "build/patched_meta_129"
 AAPT2 = Path(os.environ.get("ANDROID_HOME", "/opt/android-sdk")) / "build-tools/35.0.0/aapt2"
 
 STOCK_PKG = "com.easytech.androidttzldomesday.ew6w3"
 ANANKE_PKG = "cn.lucian.ananke.game"
-ANANKE_VERSION_CODE = 10003
-ANANKE_VERSION_NAME = "1.0.0"
+ANANKE_VERSION_CODE = 10010
+ANANKE_VERSION_NAME = "1.0.0-ag10"
 STOCK_LABELS = ("European War 6: 1914", "Purgatory", "Domesday:Barbarian to the End")
 
 
@@ -160,7 +160,7 @@ def patch_manifest(raw: bytes) -> tuple[bytes, dict]:
                 counts["pkgStrings"] += 1
                 rep += 1
                 out.append(s2)
-            elif s == "2.9.6":
+            elif s in ("2.9.6", "2.9.7"):
                 counts["verStrings"] += 1
                 rep += 1
                 out.append(ANANKE_VERSION_NAME)
@@ -235,7 +235,7 @@ def patch_manifest(raw: bytes) -> tuple[bytes, dict]:
                 new_aname = remap(aname)
                 new_adata = remap(adata) if atype == 0x03 else adata
                 if 0 <= new_aname < len(resources) and resources[new_aname] == 0x0101021B:  # android:versionCode
-                    assert atype in (16, 17) and adata == 190, (atype, adata)
+                    assert atype in (16, 17) and adata in (190, 194), (atype, adata)
                     new_adata = ANANKE_VERSION_CODE
                     counts["versionCode"] += 1
                 struct.pack_into("<3iHBBi", chunk, at, remap(ans), new_aname, remap(araw), asz, az, atype, new_adata)
