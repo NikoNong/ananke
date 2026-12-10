@@ -1,0 +1,154 @@
+﻿包名,脚本名,退出码
+ALL_51_FILES,hash_check.py (table),0
+L01,hash_check.py (manifest),0
+L01,loophole_check.py,0
+L01,uniform_scan.py,0
+L01,citation_check.py,0
+L01,tpl_check.py,0
+L01,people_check.py,0
+L01,ruler_check.py,0
+L01,force_check.py,0
+L01,size_check.py,0
+L01,map_check.py,0
+L01,template_mask.py,0
+L01,phrase_check.py,0
+L01,art04_check.py (meta_renders),0
+L01,L_check.py,1
+Y01,hash_check.py (manifest),0
+Y01,loophole_check.py,0
+Y01,uniform_scan.py,0
+Y01,citation_check.py,0
+Y01,tpl_check.py,0
+Y01,people_check.py,0
+Y01,ruler_check.py,0
+Y01,phrase_check.py (Y1_争议标注),0
+Y01,Y_check.py,1
+X01,hash_check.py (manifest),0
+X01,loophole_check.py,0
+X01,uniform_scan.py,0
+X01,citation_check.py,0
+X01,tpl_check.py,0
+X01,people_check.py,0
+X01,size_check.py,0
+X01,map_check.py,0
+X01,template_mask.py (X19h),0
+X01,phrase_check.py (X19h),0
+X01,phrase_check.py (X38_效果史实依据),0
+X01,X_check.py,0
+E01,hash_check.py (manifest),0
+E01,loophole_check.py,0
+E01,uniform_scan.py,0
+E01,citation_check.py,0
+E01,tpl_check.py,0
+E01,people_check.py,0
+E01,size_check.py,0
+E01,map_check.py,0
+E01,template_mask.py (E03),0
+E01,phrase_check.py (E03),0
+E01,art04_check.py (meta_renders),0
+E01,art08_check.py (audio_bgm),0
+E01,bgm_xcorr.py,0
+E01,E_check.py,1
+R07,hash_check.py (manifest),0
+R07,loophole_check.py,0
+R07,uniform_scan.py,0
+R07,citation_check.py,0
+R07,tpl_check.py,0
+R07,Z_check.py,0
+R07,art04_check.py (meta_N3_flags256),0
+R07,art04_check.py (compare_N3_flags256),0
+R07,art08_check.py (samefa2_N3_flags256),0
+R07,art08_check.py (maskiou_N3_flags256),0
+R07,art04_check.py (meta_N3_flags46),0
+R07,art04_check.py (compare_N3_flags46),0
+R07,art08_check.py (samefa2_N3_flags46),0
+R07,art08_check.py (maskiou_N3_flags46),0
+R07,art04_check.py (meta_N3_flags40),0
+R07,art04_check.py (compare_N3_flags40),0
+R07,art08_check.py (samefa2_N3_flags40),0
+R07,art08_check.py (maskiou_N3_flags40),0
+R07,art04_check.py (meta_N1_history),0
+R07,art04_check.py (refs_N1_history),0
+R07,art04_check.py (meta_N2_icons),0
+R07,art04_check.py (refs_N2_icons),0
+R07,art04_check.py (meta_N3_country_thumb),0
+R07,art04_check.py (refs_N3_country_thumb),0
+R07,art08_check.py (style_N3_flags46),0
+R07,art08_check.py (audio_N11_audio),0
+Art05b,hash_check.py (manifest),0
+Art05b,loophole_check.py (A1_menu),0
+Art05b,uniform_scan.py (A1_menu),0
+Art05b,loophole_check.py (A3_portraits),0
+Art05b,uniform_scan.py (A3_portraits),0
+Art05b,loophole_check.py (A9_covers),0
+Art05b,uniform_scan.py (A9_covers),0
+Art05b,loophole_check.py (A13_dynamic_portraits),0
+Art05b,uniform_scan.py (A13_dynamic_portraits),0
+Art05b,citation_check.py,0
+Art05b,tpl_check.py,0
+Art05b,art04_check.py (meta),0
+Art05b,art04_check.py (compare_A1_menu),0
+Art05b,art04_check.py (compare_A3_portraits),0
+Art05b,art04_check.py (compare_A9_covers),0
+Art05b,art04_check.py (compare_A10_ui),0
+Art05b,art04_check.py (compare_A13_dynamic_portraits),0
+Art05b,art04_check.py (face_59029),0
+Art05b,art04_check.py (refs_参考件总表),0
+Art05b,art08_check.py (samefa2),0
+Art05b,art08_check.py (eyes_59029),0
+Art05b,art08_check.py (seam_59029_1x),0
+Art05b,art08_check.py (seam_59029_2x),0
+Art05b,art08_check.py (underlayer_59029),0
+Art05b,composite_check.py (59029),0
+Art05b,lid_check.py (59029),0
+Art05b,rework05_check.py (underlayer_59029),0
+Art05b,rework05_check.py (blink_59029),0
+Art05b,rework05_check.py (bottom_59029),0
+Art05b,rework05_check.py (rigid2_set03_classical),0
+Art05b,rework05_check.py (still_set03_classical),0
+Art05b,rework05_check.py (rigid2_set04_hellenistic),0
+Art05b,rework05_check.py (still_set04_hellenistic),0
+Art06b,hash_check.py (manifest),0
+Art06b,loophole_check.py (N1_manifest),1
+Art06b,uniform_scan.py (N1_manifest),0
+Art06b,loophole_check.py (N3_portraits),0
+Art06b,uniform_scan.py (N3_portraits),0
+Art06b,citation_check.py,0
+Art06b,tpl_check.py,0
+Art06b,art06_check.py (manifest),0
+Art06b,art06_check.py (files),1
+Art06b,art04_check.py (meta),0
+Art06b,art04_check.py (compare_N2_icons),0
+Art06b,art04_check.py (compare_N3_portraits),0
+Art06b,art04_check.py (compare_N4_campaign),0
+Art06b,art04_check.py (compare_N5_ui),0
+Art06b,art04_check.py (compare_N6_gallery),0
+Art06b,art04_check.py (compare_N7_app_icon),0
+Art06b,art04_check.py (compare_N8_map),0
+Art06b,art04_check.py (compare_N10_wonders),0
+Art06b,art04_check.py (compare_N11_loading),0
+Art06b,art04_check.py (compare_N12_status_train),0
+Art06b,art04_check.py (compare_N13_legion),0
+Art06b,art04_check.py (face_skins),0
+Art06b,art04_check.py (refs_参考件总表),0
+Art06b,art08_check.py (samefa2),0
+Art06b,art08_check.py (eyes_hannibal),0
+Art06b,art08_check.py (underlayer_hannibal),0
+Art06b,art08_check.py (seam_hannibal_1x),0
+Art06b,art08_check.py (seam_hannibal_2x),0
+Art06b,art08_check.py (seam_caesar_1x),0
+Art06b,art08_check.py (seam_caesar_2x),0
+Art06b,composite_check.py (hannibal),0
+Art06b,lid_check.py (hannibal),0
+Art06b,rework05_check.py (underlayer_hannibal),0
+Art06b,rework05_check.py (blink_hannibal),0
+Art06b,rework05_check.py (bottom_skins),0
+Audit10,hash_check.py (manifest),0
+Audit10,loophole_check.py,1
+Audit10,uniform_scan.py,1
+Audit10,citation_check.py (deliver),0
+Audit10,citation_check.py (supplements),0
+Audit10,tpl_check.py,1
+Audit10,template_mask.py (将领技能核对),0
+Audit10,phrase_check.py (将领技能核对),1
+Audit10,phrase_check.py (技能新机制_AG实现需求),0

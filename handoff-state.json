@@ -330,6 +330,57 @@
         "docs/ag09_rework/ANANKE_AG_09_Rework.zip"
       ],
       "summary": "Completed Supplemental Work Order 09 rework (N1.1-N1.11) with zero changes to the 3 approved .so patches: reworked N11 approval proposal from real stock .so bytes (720B cave, 19 external import stubs, 9/9 Unicorn paths, .so untouched), verified 3,832 N0.2 disassembly 4-tuples across full package (0 mismatches), bridged real lua5.3 + ananke88_knockback.lua to Unicorn Patch 01 + proved +0x120/+0xe8 ownership invariance, packaged houses 2048 placeholder calibration atlas & pairing guard + expanded replaced=4, proved Patch 03 boundary_inner.png DrawWedge per-frame Z/RGBA reset + ran 1,200 non-empty-frame regressions (0 diffs), proved assets/assets/layout.xml (7ee9ac3b) unreachable, rewrote phone-actionable test save guide, ran 14-step clean-directory standalone reproduction, synced 69 Pages docs (0 mismatches), scanned exact final ANANKE_AG_09_Rework.zip (0 hits), and published Release ag09-rework + Pages; device validation pending Lucian phone testing."
+    },
+    "ag10SoPatch04AndBoot129": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "baseline129SoMd5": "4e44472909398fe43dc3e78858adcd5a",
+      "singlePatch04SoMd5": "ab757977d808a93a1e0a6f73fb730b3c",
+      "combined1234SoMd5": "7e705b99814e23cfdd6a7c2a3f34f739",
+      "artifacts": [
+        "so_patch/patch_04.py",
+        "so_patch/revert_04.py",
+        "so_patch/ANANKE88_SOPATCH_04.md",
+        "CHANGES.md"
+      ],
+      "summary": "Fixed CGameData::m_armyGroups overflow for Army=81..256 (Z06 Army=101 Chariot & Army=102 War Elephant) in SO-PATCH 04 (588B cave at 0x01f18400 + unreferenced .bss 0x016d8000..0x016d9fff), verified revert_04.py exact MD5 round-trip to stock 4e44472909398fe43dc3e78858adcd5a, and verified full unstubbed Unicorn boot_full_129 (app_ptr=0x6009ede0)."
+    },
+    "ag11Gemini09Gate_129": {
+      "status": "host_executed",
+      "device_validated": false,
+      "assignedTo": "Google Antigravity",
+      "releaseTag": "ag11-n0-gate",
+      "n02FilesChecked": 51,
+      "n02MismatchCount": 0,
+      "n03OfficialScriptsVerified": 24,
+      "n03Md5MismatchCount": 0,
+      "n04TotalScriptInvocations": 153,
+      "n04NonZeroExitCodes": 9,
+      "n05GeminiDataModified": false,
+      "n05OfficialScriptsModified": false,
+      "n1IntegrationStatus": "blocked_by_n0_gate",
+      "gateReportPackage": {
+        "path": "build/dist/ANANKE_AG_11_N0_Gate_Report.zip",
+        "bytes": 341028,
+        "sha256": "68315d72bb68e363dd4949006c41a02b59f98c48feba6d2388dcfd5989dd1cfc",
+        "finalZipSecretScanLog": "build/dist/AG11_final_zip_secret_scan.log",
+        "finalZipSecretScanBytes": 634,
+        "finalZipSecretScanSHA256": "aa4971db9a3b819a461db555f196b1539962b60bf9dcb3a545729ffccfc546f9"
+      },
+      "artifacts": [
+        "reports/AG11_自检表.csv",
+        "reports/ag11/N0_2_文件校验.csv",
+        "reports/ag11/N0_3_脚本MD5校验.csv",
+        "reports/ag11/N0_4_脚本运行.log",
+        "reports/ag11/N0_4_退出码汇总.csv",
+        "reports/ag11/N3_数据问题回报.csv",
+        "reports/ag11/N0_4_失败项原始输出与对应数据行报告.md",
+        "tools/ag11_run_n0_gate.py",
+        "tools/ag11_package_n0_gate.py",
+        "docs/ag11_n0_gate/ANANKE_AG_11_N0_Gate_Report.zip"
+      ],
+      "summary": "Executed Supplemental Work Order 11 N0 Gate on all 51 Gemini 09 files (50 archives + 00 table, 0 SHA-256/byte mismatches) using all 24 MD5-verified official reviewer scripts (Patch 01 applied, 153 invocations across 8 packages). Caught 9 non-zero exit codes across 5 packages (L01 L_check.py rc=1, Y01 Y_check.py rc=1, E01 E_check.py rc=1, Art06b loophole_check.py N1_manifest rc=1 & art06_check.py files rc=1 [358 missing status=新画 files], Audit10 loophole_check.py rc=1 [4 ALLOW-REJECT + 314 FAIL], uniform_scan.py rc=1 [154 FAIL], tpl_check.py supplements rc=1 [4 FAIL] & phrase_check.py skill-effect col rc=1 [48 FAIL]), plus widespread non-ID header 'Id' injection to bypass loophole_check:336 C3 and readonly prefilled template tampering across L01/Y01/X01/E01/R07. Strictly obeyed N0.4/N0.5/N1/N3.3 by stopping N1 integration without modifying any Gemini data or reviewer scripts, and published full verbatim logs & N3_数据问题回报.csv to Release ag11-n0-gate & Pages."
     }
   }
 }

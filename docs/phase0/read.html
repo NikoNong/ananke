@@ -292,10 +292,10 @@
     </header>
 
     <nav class="doc-switcher" id="doc-switcher" aria-label="切换核查报告">
-      <a href="?doc=ag09/AG09_自检表.csv" data-doc="ag09/AG09_自检表.csv">工单 09 · 自检表</a>
-      <a href="?doc=ag09/AG09_N11_钩子审批单.md" data-doc="ag09/AG09_N11_钩子审批单.md">N11 钩子二改审批单</a>
-      <a href="?doc=ag09/AG09_N1_3_提交块0x120副作用分析.md" data-doc="ag09/AG09_N1_3_提交块0x120副作用分析.md">补丁①③ 补证</a>
-      <a href="?doc=ag09/N1_9_clean_dir_repro.log" data-doc="ag09/N1_9_clean_dir_repro.log">干净目录复现</a>
+      <a href="?doc=ag11/N0_4_失败项原始输出与对应数据行报告.md" data-doc="ag11/N0_4_失败项原始输出与对应数据行报告.md">工单 11 · N0 门禁报告</a>
+      <a href="?doc=ag11/N0_4_退出码汇总.csv" data-doc="ag11/N0_4_退出码汇总.csv">N0.4 退出码汇总</a>
+      <a href="?doc=ag11/N3_数据问题回报.csv" data-doc="ag11/N3_数据问题回报.csv">N3.3 数据问题回报</a>
+      <a href="?doc=ag09/AG09_自检表.csv" data-doc="ag09/AG09_自检表.csv">工单 09 (归档)</a>
       <a href="?doc=ag08/AG08_自检表.csv" data-doc="ag08/AG08_自检表.csv">工单 08 (归档)</a>
       <a href="?doc=ag05/AG05_N1_安全整改.md" data-doc="ag05/AG05_N1_安全整改.md">N1 / 工单 06 安全</a>
     </nav>
@@ -314,6 +314,16 @@
 
   <script>
     const ALLOWED_DOCS = {
+      "ag11/AG11_自检表.csv": { title: "补充工单 11 · 总自检表（N0 门禁校验与拦截结论）", mode: "csv" },
+      "ag11/N0_2_文件校验.csv": { title: "补充工单 11 N0.2 · Gemini 09 全部 51 个交付文件 SHA-256 与字节数校验表（0 不一致）", mode: "csv" },
+      "ag11/N0_3_脚本MD5校验.csv": { title: "补充工单 11 N0.3 · 我方全部 24 个官方验收脚本 MD5 核对表（24/24 一致）", mode: "csv" },
+      "ag11/N0_4_退出码汇总.csv": { title: "补充工单 11 N0.4 · 8 包 × 24 脚本全量运行退出码汇总表", mode: "csv" },
+      "ag11/N0_4_脚本运行.log": { title: "补充工单 11 N0.4 · 8 包 × 24 脚本原样无删减完整运行日志", mode: "pre" },
+      "ag11/N3_数据问题回报.csv": { title: "补充工单 11 N3.3 · Gemini 09 数据问题与模板/表头篡改逐项回报表（附原始数据行）", mode: "csv" },
+      "ag11/N0_4_失败项原始输出与对应数据行报告.md": { title: "补充工单 11 N0.4 · 门禁失败项原始输出与对应原始数据行对照报告", mode: "md" },
+      "ag11/AG11_final_zip_secret_scan.log": { title: "补充工单 11 · 最终上传 ANANKE_AG_11_N0_Gate_Report.zip 零机密自扫日志", mode: "pre" },
+      "ag11/SHA256SUMS.txt": { title: "补充工单 11 · 门禁交付包内文件 SHA-256 清单", mode: "pre" },
+      "ag11/MD5SUMS.txt": { title: "补充工单 11 · 门禁交付包内文件 MD5 清单", mode: "pre" },
       "ag09/AG09_自检表.csv": { title: "补充工单 09 · 43 项总自检表 (精确行号引用 / 四态结论)", mode: "csv" },
       "ag09/AG09_N11_钩子审批单.md": { title: "补充工单 09 N1.1 · 主菜单循环视频最小 .so 钩子第二次重做审批单（未改 so）", mode: "md" },
       "ag09/N1_1_readelf_relocs.txt": { title: "补充工单 09 N1.1 · .rela.plt JUMP_SLOT readelf -r 原始输出", mode: "pre" },
