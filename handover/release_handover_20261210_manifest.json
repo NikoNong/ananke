@@ -1,0 +1,510 @@
+{
+  "tag_name": "handover-20261210",
+  "html_url": "https://github.com/NikoNong/ananke/releases/tag/handover-20261210",
+  "prerelease": true,
+  "draft": false,
+  "target_commitish": "handover-ag-to-codex-20261210",
+  "uploaded_assets_count": 21,
+  "uploaded_assets": [
+    {
+      "asset_name": "N1_1_full_engineering_129_unpacked.tar.gz.part00",
+      "logical_parent": "N1_1_full_engineering_129_unpacked.tar.gz",
+      "category": "N1.1 完整解包工程目录 (Purgatory 12.9 全量解封 assets/dex/lua/so/res 及 AG08-AG10 改动层) (分卷 1/2)",
+      "bytes": 1900000000,
+      "md5": "954c1938bcd65bf6c5d204708bfddc80",
+      "sha256": "c61980cfc531ef3f1e6c2f6bbd745462adf9dd98192e770a11875c2d75510700",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_1_full_engineering_129_unpacked.tar.gz.part00"
+    },
+    {
+      "asset_name": "N1_1_full_engineering_129_unpacked.tar.gz.part01",
+      "logical_parent": "N1_1_full_engineering_129_unpacked.tar.gz",
+      "category": "N1.1 完整解包工程目录 (Purgatory 12.9 全量解封 assets/dex/lua/so/res 及 AG08-AG10 改动层) (分卷 2/2)",
+      "bytes": 1337468855,
+      "md5": "edaae01514443898dc36a6ae0b375ff1",
+      "sha256": "806422296f4b1b342636fb2c0a0263a87dfcdade2a02bb70571b2973b2627785",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_1_full_engineering_129_unpacked.tar.gz.part01"
+    },
+    {
+      "asset_name": "N1_1_full_engineering_125_and_workspace.tar.gz",
+      "logical_parent": "N1_1_full_engineering_125_and_workspace.tar.gz",
+      "category": "N1.1 完整工程目录 (Purgatory 12.5 基底/原生重链/安装器/Zig工具链及工作区全部源码与报告)",
+      "bytes": 819688402,
+      "md5": "ab4b6d542d84de8995809b93e4483888",
+      "sha256": "e9ba8576e12c7219fff72d77fe0b47aa7113e2b47271ac90d3c00fe374f4a18a",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_1_full_engineering_125_and_workspace.tar.gz"
+    },
+    {
+      "asset_name": "N1_8_ag11_gemini09_raw_51files.tar.gz",
+      "logical_parent": "N1_8_ag11_gemini09_raw_51files.tar.gz",
+      "category": "N1.8 补充工单 11 门禁原始包 (vendor/ag11_gemini09/raw/ 全部 51 个原始分卷与校验表)",
+      "bytes": 173287163,
+      "md5": "102e1b62ce3e01fcdef63dceb998aecc",
+      "sha256": "86c6735c5ebbbae5b226107c9e4e077116f850701c32edf0ab48086555bf4fa7",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_8_ag11_gemini09_raw_51files.tar.gz"
+    },
+    {
+      "asset_name": "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz",
+      "logical_parent": "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz",
+      "category": "N1.8 补充工单 11 门禁解压目录 (vendor/ag11_gemini09/unpacked/ 全部 8 个包原样解压目录)",
+      "bytes": 183391565,
+      "md5": "b91e76b3fbe69dc69cc79cac2bd7e23c",
+      "sha256": "cc45b4bc22661ad12b99087f04a3bed31e0032f06a754b5ae68059316ab9cf82",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz"
+    },
+    {
+      "asset_name": "N1_8_official_reviewer_scripts_and_refs.tar.gz",
+      "logical_parent": "N1_8_official_reviewer_scripts_and_refs.tar.gz",
+      "category": "N1.8 补充工单 11 & 10 我方官方审阅脚本原件、模板与拟合参数 (vendor/ag11_ref + vendor/ag10_ref)",
+      "bytes": 52585613,
+      "md5": "003c109f9cfc4d23ed5eaa685d0f3f59",
+      "sha256": "2982c729620da25c83ef363054b0c5730fc6a205a77a5e2c76a8995d85ebdad3",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_8_official_reviewer_scripts_and_refs.tar.gz"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Installer-1.0.0-alpha3.apk",
+      "logical_parent": "N1_5_ANANKE-Installer-1.0.0-alpha3.apk",
+      "category": "N1.5 已出安装器 APK (AG01 alpha3 + AG07 方案A versionCode 10004)",
+      "bytes": 258712826,
+      "md5": "93c160147f30890a7bcfd15bdb5f3d1f",
+      "sha256": "f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Installer-1.0.0-alpha3.apk"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Game-1.0.0-alpha1.apk.part00",
+      "logical_parent": "N1_5_ANANKE-Game-1.0.0-alpha1.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第二阶段 v1.0.0-alpha1) (分卷 1/2)",
+      "bytes": 1900000000,
+      "md5": "872ff89640be8cfc4335acfaa514329d",
+      "sha256": "59133e53c8ea21e89fe01987635d51c87d33893d550ddd826a03e689c5e02b2f",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha1.apk.part00"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Game-1.0.0-alpha1.apk.part01",
+      "logical_parent": "N1_5_ANANKE-Game-1.0.0-alpha1.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第二阶段 v1.0.0-alpha1) (分卷 2/2)",
+      "bytes": 1294835165,
+      "md5": "c2ca63e53a2a664048419ddb62599bf6",
+      "sha256": "1e2a2ce6f7b905bdd55246b4205f115cbcb7965b447c92a692f09fbeeb1677ac",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha1.apk.part01"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Game-1.0.0-alpha2.apk.part00",
+      "logical_parent": "N1_5_ANANKE-Game-1.0.0-alpha2.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第三阶段 v1.0.0-alpha2) (分卷 1/2)",
+      "bytes": 1900000000,
+      "md5": "f38b3bca7d008eac79c7fe3fa56a22e0",
+      "sha256": "5779988d706c9c16523d45470f7e558b155cd9551e11508e0b4d87ad671141fb",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha2.apk.part00"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Game-1.0.0-alpha2.apk.part01",
+      "logical_parent": "N1_5_ANANKE-Game-1.0.0-alpha2.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第三阶段 v1.0.0-alpha2) (分卷 2/2)",
+      "bytes": 1302075875,
+      "md5": "8dfe2c2f276b7b49bc66b946eb0ed8f1",
+      "sha256": "cc5520f79b0b96ef76572418933c630e7dff9421165a7c2642c3f1831dd72490",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha2.apk.part01"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Game-1.0.0-alpha3.apk.part00",
+      "logical_parent": "N1_5_ANANKE-Game-1.0.0-alpha3.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第四阶段 v1.0.0-alpha3) (分卷 1/2)",
+      "bytes": 1900000000,
+      "md5": "c4a569d145e8475e29b8860edf0f5dcf",
+      "sha256": "b8718759c00d50f53303794a1af6237187bcb84a443ee82fc6eef2d7c2a31d51",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha3.apk.part00"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Game-1.0.0-alpha3.apk.part01",
+      "logical_parent": "N1_5_ANANKE-Game-1.0.0-alpha3.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第四阶段 v1.0.0-alpha3) (分卷 2/2)",
+      "bytes": 1302272126,
+      "md5": "ab480d2b827a00b2ddc515fda760b15d",
+      "sha256": "c1b498e323a12a7c9784e82de02ccdf1606562fd526b36c9e04ab9dafd0a3557",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha3.apk.part01"
+    },
+    {
+      "asset_name": "N1_5_ttzl12.9_roundtrip_signed.apk.part00",
+      "logical_parent": "N1_5_ttzl12.9_roundtrip_signed.apk",
+      "category": "N1.5 已出游戏 APK (AG02/AG05/AG08/AG09 Purgatory 12.9 往返签名包) (分卷 1/2)",
+      "bytes": 1900000000,
+      "md5": "5e4292c01787247c89dd1bf205b9ef63",
+      "sha256": "32333ec09729c369bc7086fdc8d39336a3ec4e1764aa9043bca9e25c94ab575e",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ttzl12.9_roundtrip_signed.apk.part00"
+    },
+    {
+      "asset_name": "N1_5_ttzl12.9_roundtrip_signed.apk.part01",
+      "logical_parent": "N1_5_ttzl12.9_roundtrip_signed.apk",
+      "category": "N1.5 已出游戏 APK (AG02/AG05/AG08/AG09 Purgatory 12.9 往返签名包) (分卷 2/2)",
+      "bytes": 762251294,
+      "md5": "a8d02ed089ed79eb2e2f858e57740dc3",
+      "sha256": "c508ee6d71f5fc8b96e62c0126a99618f7d40c8b5963ac421d033f277d7bb8f8",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ttzl12.9_roundtrip_signed.apk.part01"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+      "logical_parent": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+      "category": "N1.5 全解锁测试存档 (AG01 alpha1)",
+      "bytes": 1823,
+      "md5": "25a88e680d8003bd141ca40510cc1f9e",
+      "sha256": "45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
+      "logical_parent": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
+      "category": "N1.5 全解锁测试存档 (AG01 alpha2)",
+      "bytes": 1822,
+      "md5": "1897750833b159ed59463e27202687b9",
+      "sha256": "177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+      "logical_parent": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+      "category": "N1.5 全解锁测试存档 (AG01 alpha3)",
+      "bytes": 1944,
+      "md5": "ee4a5025d215dea9346d36b9973cf2c8",
+      "sha256": "3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip"
+    },
+    {
+      "asset_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip",
+      "logical_parent": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip",
+      "category": "N1.5 全解锁测试存档 (AG10 12.9 预置版)",
+      "bytes": 12351,
+      "md5": "b83004fb144bf77078ce54a0623f6159",
+      "sha256": "bb844a2151afe52c8541a349876d7872ef50156c2ad93ffcb321b49ba88e0a54",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip"
+    },
+    {
+      "asset_name": "N1_5_saves_and_audit_bundles.tar.gz",
+      "logical_parent": "N1_5_saves_and_audit_bundles.tar.gz",
+      "category": "N1.5 历史工单交付包、安装器载荷 overlay 与测试存档汇总归档",
+      "bytes": 452575465,
+      "md5": "e27c2171c14d320d94d42318838f5be8",
+      "sha256": "f150429979af618e5b70471ce9f3389743292ed4ba9b6e51719727e7befd8233",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_saves_and_audit_bundles.tar.gz"
+    },
+    {
+      "asset_name": "reassemble_and_verify.sh",
+      "logical_parent": "reassemble_and_verify.sh",
+      "category": "Release 分卷自动合并、SHA-256 校验与完整工程树一键还原脚本",
+      "bytes": 5059,
+      "md5": "324864e5f69a8e4aa76afb7c043f5a80",
+      "sha256": "aa54c39189bd91ca38c33a24824733dce33231471e9f7a3839400ab4a5ace4b2",
+      "download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/reassemble_and_verify.sh"
+    }
+  ],
+  "logical_whole_files": [
+    {
+      "logical_name": "N1_1_full_engineering_129_unpacked.tar.gz",
+      "category": "N1.1 完整解包工程目录 (Purgatory 12.9 全量解封 assets/dex/lua/so/res 及 AG08-AG10 改动层)",
+      "is_split": true,
+      "parts": [
+        "N1_1_full_engineering_129_unpacked.tar.gz.part00",
+        "N1_1_full_engineering_129_unpacked.tar.gz.part01"
+      ],
+      "bytes": 3237468855,
+      "md5": "1f69f86f42c3ad3e3907eef9a79f20aa",
+      "sha256": "885aec6df30d9024c7f54872d9b94f51020af760a30429eed9e62f57d2a7cf46"
+    },
+    {
+      "logical_name": "N1_1_full_engineering_125_and_workspace.tar.gz",
+      "category": "N1.1 完整工程目录 (Purgatory 12.5 基底/原生重链/安装器/Zig工具链及工作区全部源码与报告)",
+      "is_split": false,
+      "parts": [
+        "N1_1_full_engineering_125_and_workspace.tar.gz"
+      ],
+      "bytes": 819688402,
+      "md5": "ab4b6d542d84de8995809b93e4483888",
+      "sha256": "e9ba8576e12c7219fff72d77fe0b47aa7113e2b47271ac90d3c00fe374f4a18a"
+    },
+    {
+      "logical_name": "N1_8_ag11_gemini09_raw_51files.tar.gz",
+      "category": "N1.8 补充工单 11 门禁原始包 (vendor/ag11_gemini09/raw/ 全部 51 个原始分卷与校验表)",
+      "is_split": false,
+      "parts": [
+        "N1_8_ag11_gemini09_raw_51files.tar.gz"
+      ],
+      "bytes": 173287163,
+      "md5": "102e1b62ce3e01fcdef63dceb998aecc",
+      "sha256": "86c6735c5ebbbae5b226107c9e4e077116f850701c32edf0ab48086555bf4fa7"
+    },
+    {
+      "logical_name": "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz",
+      "category": "N1.8 补充工单 11 门禁解压目录 (vendor/ag11_gemini09/unpacked/ 全部 8 个包原样解压目录)",
+      "is_split": false,
+      "parts": [
+        "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz"
+      ],
+      "bytes": 183391565,
+      "md5": "b91e76b3fbe69dc69cc79cac2bd7e23c",
+      "sha256": "cc45b4bc22661ad12b99087f04a3bed31e0032f06a754b5ae68059316ab9cf82"
+    },
+    {
+      "logical_name": "N1_8_official_reviewer_scripts_and_refs.tar.gz",
+      "category": "N1.8 补充工单 11 & 10 我方官方审阅脚本原件、模板与拟合参数 (vendor/ag11_ref + vendor/ag10_ref)",
+      "is_split": false,
+      "parts": [
+        "N1_8_official_reviewer_scripts_and_refs.tar.gz"
+      ],
+      "bytes": 52585613,
+      "md5": "003c109f9cfc4d23ed5eaa685d0f3f59",
+      "sha256": "2982c729620da25c83ef363054b0c5730fc6a205a77a5e2c76a8995d85ebdad3"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Installer-1.0.0-alpha3.apk",
+      "category": "N1.5 已出安装器 APK (AG01 alpha3 + AG07 方案A versionCode 10004)",
+      "is_split": false,
+      "parts": [
+        "N1_5_ANANKE-Installer-1.0.0-alpha3.apk"
+      ],
+      "bytes": 258712826,
+      "md5": "93c160147f30890a7bcfd15bdb5f3d1f",
+      "sha256": "f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Game-1.0.0-alpha1.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第二阶段 v1.0.0-alpha1)",
+      "is_split": true,
+      "parts": [
+        "N1_5_ANANKE-Game-1.0.0-alpha1.apk.part00",
+        "N1_5_ANANKE-Game-1.0.0-alpha1.apk.part01"
+      ],
+      "bytes": 3194835165,
+      "md5": "01d7115e9ebb7737f9f38505934d481f",
+      "sha256": "e0b21be803905cbce619d7112e65ab7a538b9d7da7bffb9950b15d06ff7eeca1"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Game-1.0.0-alpha2.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第三阶段 v1.0.0-alpha2)",
+      "is_split": true,
+      "parts": [
+        "N1_5_ANANKE-Game-1.0.0-alpha2.apk.part00",
+        "N1_5_ANANKE-Game-1.0.0-alpha2.apk.part01"
+      ],
+      "bytes": 3202075875,
+      "md5": "8dcfcfcb46f03bbbee98309bbb3478b1",
+      "sha256": "34f87c7ad1776e185772e5860d3f293511e4158832e1684ec818c09dd07e3aaf"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Game-1.0.0-alpha3.apk",
+      "category": "N1.5 已出游戏 APK (AG01 第四阶段 v1.0.0-alpha3)",
+      "is_split": true,
+      "parts": [
+        "N1_5_ANANKE-Game-1.0.0-alpha3.apk.part00",
+        "N1_5_ANANKE-Game-1.0.0-alpha3.apk.part01"
+      ],
+      "bytes": 3202272126,
+      "md5": "88391e7fe421e4daf78f2897e279bf06",
+      "sha256": "8227fe49b92a6db3a423cca85b88482d7b8151d2ed1070a6bd7b1380e3533fe0"
+    },
+    {
+      "logical_name": "N1_5_ttzl12.9_roundtrip_signed.apk",
+      "category": "N1.5 已出游戏 APK (AG02/AG05/AG08/AG09 Purgatory 12.9 往返签名包)",
+      "is_split": true,
+      "parts": [
+        "N1_5_ttzl12.9_roundtrip_signed.apk.part00",
+        "N1_5_ttzl12.9_roundtrip_signed.apk.part01"
+      ],
+      "bytes": 2662251294,
+      "md5": "595e97cdd7d4a252b2c2c7977c994c41",
+      "sha256": "a83870de8018f593aa3d09c0c10fc45f42490b2833592df2cc8431ed07aaa008"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+      "category": "N1.5 全解锁测试存档 (AG01 alpha1)",
+      "is_split": false,
+      "parts": [
+        "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip"
+      ],
+      "bytes": 1823,
+      "md5": "25a88e680d8003bd141ca40510cc1f9e",
+      "sha256": "45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
+      "category": "N1.5 全解锁测试存档 (AG01 alpha2)",
+      "is_split": false,
+      "parts": [
+        "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip"
+      ],
+      "bytes": 1822,
+      "md5": "1897750833b159ed59463e27202687b9",
+      "sha256": "177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+      "category": "N1.5 全解锁测试存档 (AG01 alpha3)",
+      "is_split": false,
+      "parts": [
+        "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip"
+      ],
+      "bytes": 1944,
+      "md5": "ee4a5025d215dea9346d36b9973cf2c8",
+      "sha256": "3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002"
+    },
+    {
+      "logical_name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip",
+      "category": "N1.5 全解锁测试存档 (AG10 12.9 预置版)",
+      "is_split": false,
+      "parts": [
+        "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip"
+      ],
+      "bytes": 12351,
+      "md5": "b83004fb144bf77078ce54a0623f6159",
+      "sha256": "bb844a2151afe52c8541a349876d7872ef50156c2ad93ffcb321b49ba88e0a54"
+    },
+    {
+      "logical_name": "N1_5_saves_and_audit_bundles.tar.gz",
+      "category": "N1.5 历史工单交付包、安装器载荷 overlay 与测试存档汇总归档",
+      "is_split": false,
+      "parts": [
+        "N1_5_saves_and_audit_bundles.tar.gz"
+      ],
+      "bytes": 452575465,
+      "md5": "e27c2171c14d320d94d42318838f5be8",
+      "sha256": "f150429979af618e5b70471ce9f3389743292ed4ba9b6e51719727e7befd8233"
+    },
+    {
+      "logical_name": "reassemble_and_verify.sh",
+      "category": "Release 分卷自动合并、SHA-256 校验与完整工程树一键还原脚本",
+      "is_split": false,
+      "parts": [
+        "reassemble_and_verify.sh"
+      ],
+      "bytes": 5059,
+      "md5": "324864e5f69a8e4aa76afb7c043f5a80",
+      "sha256": "aa54c39189bd91ca38c33a24824733dce33231471e9f7a3839400ab4a5ace4b2"
+    }
+  ],
+  "live_github_assets": [
+    {
+      "name": "N1_1_full_engineering_125_and_workspace.tar.gz",
+      "size": 819688402,
+      "digest": "sha256:e9ba8576e12c7219fff72d77fe0b47aa7113e2b47271ac90d3c00fe374f4a18a",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_1_full_engineering_125_and_workspace.tar.gz"
+    },
+    {
+      "name": "N1_1_full_engineering_129_unpacked.tar.gz.part00",
+      "size": 1900000000,
+      "digest": "sha256:c61980cfc531ef3f1e6c2f6bbd745462adf9dd98192e770a11875c2d75510700",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_1_full_engineering_129_unpacked.tar.gz.part00"
+    },
+    {
+      "name": "N1_1_full_engineering_129_unpacked.tar.gz.part01",
+      "size": 1337468855,
+      "digest": "sha256:806422296f4b1b342636fb2c0a0263a87dfcdade2a02bb70571b2973b2627785",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_1_full_engineering_129_unpacked.tar.gz.part01"
+    },
+    {
+      "name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip",
+      "size": 12351,
+      "digest": "sha256:bb844a2151afe52c8541a349876d7872ef50156c2ad93ffcb321b49ba88e0a54",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip"
+    },
+    {
+      "name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip",
+      "size": 1823,
+      "digest": "sha256:45545d339869e3bd1a585d6a63c4d287e06830e0e1e116cef3f7b8c0dd87a41e",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip"
+    },
+    {
+      "name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip",
+      "size": 1822,
+      "digest": "sha256:177d351ec78b78a16582c84556df8744e56432de2bdf19a4f86d8efd4b9f9d9b",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip"
+    },
+    {
+      "name": "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip",
+      "size": 1944,
+      "digest": "sha256:3c0524491d1646ac13aaf80277ad99b1992bb6f43da53b24fc2229f3210b4002",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip"
+    },
+    {
+      "name": "N1_5_ANANKE-Game-1.0.0-alpha1.apk.part00",
+      "size": 1900000000,
+      "digest": "sha256:59133e53c8ea21e89fe01987635d51c87d33893d550ddd826a03e689c5e02b2f",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha1.apk.part00"
+    },
+    {
+      "name": "N1_5_ANANKE-Game-1.0.0-alpha1.apk.part01",
+      "size": 1294835165,
+      "digest": "sha256:1e2a2ce6f7b905bdd55246b4205f115cbcb7965b447c92a692f09fbeeb1677ac",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha1.apk.part01"
+    },
+    {
+      "name": "N1_5_ANANKE-Game-1.0.0-alpha2.apk.part00",
+      "size": 1900000000,
+      "digest": "sha256:5779988d706c9c16523d45470f7e558b155cd9551e11508e0b4d87ad671141fb",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha2.apk.part00"
+    },
+    {
+      "name": "N1_5_ANANKE-Game-1.0.0-alpha2.apk.part01",
+      "size": 1302075875,
+      "digest": "sha256:cc5520f79b0b96ef76572418933c630e7dff9421165a7c2642c3f1831dd72490",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha2.apk.part01"
+    },
+    {
+      "name": "N1_5_ANANKE-Game-1.0.0-alpha3.apk.part00",
+      "size": 1900000000,
+      "digest": "sha256:b8718759c00d50f53303794a1af6237187bcb84a443ee82fc6eef2d7c2a31d51",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha3.apk.part00"
+    },
+    {
+      "name": "N1_5_ANANKE-Game-1.0.0-alpha3.apk.part01",
+      "size": 1302272126,
+      "digest": "sha256:c1b498e323a12a7c9784e82de02ccdf1606562fd526b36c9e04ab9dafd0a3557",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Game-1.0.0-alpha3.apk.part01"
+    },
+    {
+      "name": "N1_5_ANANKE-Installer-1.0.0-alpha3.apk",
+      "size": 258712826,
+      "digest": "sha256:f3d5b80457354cde8085cab5a741cea06c85648217fc6cbc7b5a6674de6a33f5",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ANANKE-Installer-1.0.0-alpha3.apk"
+    },
+    {
+      "name": "N1_5_saves_and_audit_bundles.tar.gz",
+      "size": 452575465,
+      "digest": "sha256:f150429979af618e5b70471ce9f3389743292ed4ba9b6e51719727e7befd8233",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_saves_and_audit_bundles.tar.gz"
+    },
+    {
+      "name": "N1_5_ttzl12.9_roundtrip_signed.apk.part00",
+      "size": 1900000000,
+      "digest": "sha256:32333ec09729c369bc7086fdc8d39336a3ec4e1764aa9043bca9e25c94ab575e",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ttzl12.9_roundtrip_signed.apk.part00"
+    },
+    {
+      "name": "N1_5_ttzl12.9_roundtrip_signed.apk.part01",
+      "size": 762251294,
+      "digest": "sha256:c508ee6d71f5fc8b96e62c0126a99618f7d40c8b5963ac421d033f277d7bb8f8",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_5_ttzl12.9_roundtrip_signed.apk.part01"
+    },
+    {
+      "name": "N1_8_ag11_gemini09_raw_51files.tar.gz",
+      "size": 173287163,
+      "digest": "sha256:86c6735c5ebbbae5b226107c9e4e077116f850701c32edf0ab48086555bf4fa7",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_8_ag11_gemini09_raw_51files.tar.gz"
+    },
+    {
+      "name": "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz",
+      "size": 183391565,
+      "digest": "sha256:cc45b4bc22661ad12b99087f04a3bed31e0032f06a754b5ae68059316ab9cf82",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz"
+    },
+    {
+      "name": "N1_8_official_reviewer_scripts_and_refs.tar.gz",
+      "size": 52585613,
+      "digest": "sha256:2982c729620da25c83ef363054b0c5730fc6a205a77a5e2c76a8995d85ebdad3",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/N1_8_official_reviewer_scripts_and_refs.tar.gz"
+    },
+    {
+      "name": "reassemble_and_verify.sh",
+      "size": 5059,
+      "digest": "sha256:aa54c39189bd91ca38c33a24824733dce33231471e9f7a3839400ab4a5ace4b2",
+      "browser_download_url": "https://github.com/NikoNong/ananke/releases/download/handover-20261210/reassemble_and_verify.sh"
+    }
+  ]
+}

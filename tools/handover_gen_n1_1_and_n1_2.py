@@ -214,7 +214,7 @@ def build_n1_1() -> tuple[dict[str, tuple[int, str, bool]], dict[str, str]]:
     all_paths: list[Path] = []
     # 1. Root files & .agents
     for entry in sorted(os.listdir(ROOT)):
-        if entry in EXCLUDED_ROOT_ENTRIES:
+        if entry in EXCLUDED_ROOT_ENTRIES or entry in {"N1_1_工程文件清单.csv", "N1_2_改动登记.csv", "N2_交接包SHA256.csv"}:
             continue
         p = ROOT / entry
         if p.is_symlink():

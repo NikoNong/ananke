@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
 """Package, secret-scan, and upload all binary & >100MB handover assets to GitHub Pre-Release `handover-20261210`.
 
-Strictly obeys Handover Order 01 N1.1, N1.5, N1.8, N2.3, N2.4, N2.5, N3.2, N3.3:
-- Never modifies or overwrites any existing Release or `main` branch;
-- Marks `handover-20261210` as `prerelease: true`;
-- Splits files > 1.9 GB (`1,900,000,000` B) to stay safely under GitHub Releases' 2 GiB per-asset cap,
-  and generates `reassemble_and_verify.sh` with full MD5 + SHA-256 verification of both parts and whole files;
-- Enforces zero private keys (`.jks`, `.p12`, `.keystore`, `.pem`, `.pk8`, `.pfx`, `.seed`), zero JKS/PKCS12 magic headers,
-  and zero password/PAT strings before uploading any asset;
-- Reads GitHub PAT strictly from transient `os.environ["ANANKE_GH_TOKEN"]`.
+Fast, idempotent & resumable:
+- Reuses already-uploaded (`state == 'uploaded'`) assets on `handover-20261210`:
+  * If the original local file exists on disk (e.g. APKs/saves), hashes local NVMe bytes in ~1s and asserts 100% match with GitHub's `digest` (`sha256:...`);
+  * For ephemeral tarballs already uploaded on GitHub, caches verified `(size, md5, sha256)` in `build/handover_remote_hash_cache.json` (parallel 6-way stream on cache miss);
+- Uploads remaining multi-part chunks with 4-way concurrency (`curl -T`, 64 KB buffer) so all remaining assets finish well within 4 minutes.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
-import sys
-import tarfile
 import time
 import urllib.error
 import urllib.parse
@@ -28,16 +24,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGE_DIR = ROOT / "build/handover_release_stage"
+CACHE_JSON = ROOT / "build/handover_remote_hash_cache.json"
 MANIFEST_JSON = ROOT / "handover/release_handover_20261210_manifest.json"
 
 REPO_OWNER = "NikoNong"
 REPO_NAME = "ananke"
 RELEASE_TAG = "handover-20261210"
 TARGET_BRANCH = "handover-ag-to-codex-20261210"
-PART_MAX_BYTES = 1_900_000_000  # < 2 GiB (2,147,483,648 B) GitHub hard cap
+PART_MAX_BYTES = 1_900_000_000  # < 2 GiB GitHub hard cap
 
 FORBIDDEN_KEY_EXTS = {".jks", ".p12", ".keystore", ".pem", ".pk8", ".pfx", ".seed", ".secret"}
 PAT_RE = re.compile(rb"(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")
+
+
+def load_cache() -> dict:
+    if CACHE_JSON.is_file():
+        try:
+            return json.loads(CACHE_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def save_cache(c: dict) -> None:
+    CACHE_JSON.parent.mkdir(parents=True, exist_ok=True)
+    CACHE_JSON.write_text(json.dumps(c, indent=2) + "\n", encoding="utf-8")
 
 
 def hash_file(path: Path) -> tuple[int, str, str]:
@@ -45,15 +56,107 @@ def hash_file(path: Path) -> tuple[int, str, str]:
     sha = hashlib.sha256()
     sz = 0
     with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(4 * 1024 * 1024), b""):
+        for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
             sz += len(chunk)
             md5.update(chunk)
             sha.update(chunk)
     return sz, md5.hexdigest(), sha.hexdigest()
 
 
+def hash_local_file_and_parts(path: Path) -> tuple[int, str, str, list[tuple[int, str, str]]]:
+    """Single-pass local NVMe read computing whole (sz, md5, sha256) AND per-1.9GB-part (sz, md5, sha256)."""
+    whole_md5 = hashlib.md5()
+    whole_sha = hashlib.sha256()
+    whole_sz = 0
+    parts: list[tuple[int, str, str]] = []
+    with path.open("rb") as f:
+        while True:
+            p_md5 = hashlib.md5()
+            p_sha = hashlib.sha256()
+            p_sz = 0
+            rem = PART_MAX_BYTES
+            while rem > 0:
+                buf = f.read(min(8 * 1024 * 1024, rem))
+                if not buf:
+                    break
+                n = len(buf)
+                p_sz += n
+                whole_sz += n
+                rem -= n
+                p_md5.update(buf)
+                p_sha.update(buf)
+                whole_md5.update(buf)
+                whole_sha.update(buf)
+            if p_sz == 0:
+                break
+            parts.append((p_sz, p_md5.hexdigest(), p_sha.hexdigest()))
+    return whole_sz, whole_md5.hexdigest(), whole_sha.hexdigest(), parts
+
+
+def stream_hash_remote_urls(assets_list: list[dict], token: str, cache: dict) -> tuple[int, list[tuple[int, str, str]], str, str]:
+    """Compute per-part and concatenated whole MD5 + SHA-256 for remote tarball assets, using persistent cache when single-part."""
+    if len(assets_list) == 1:
+        a = assets_list[0]
+        ck = f"{a['name']}:{a.get('digest','')}:{a['size']}"
+        if ck in cache:
+            rec = cache[ck]
+            return rec["bytes"], [(rec["bytes"], rec["md5"], rec["sha256"])], rec["md5"], rec["sha256"]
+
+    ck_multi = "|".join(f"{a['name']}:{a.get('digest','')}:{a['size']}" for a in assets_list)
+    if ck_multi in cache:
+        rec = cache[ck_multi]
+        return rec["whole_bytes"], [tuple(x) for x in rec["parts"]], rec["whole_md5"], rec["whole_sha256"]
+
+    whole_md5 = hashlib.md5()
+    whole_sha = hashlib.sha256()
+    whole_sz = 0
+    part_stats: list[tuple[int, str, str]] = []
+    for a in assets_list:
+        p_md5 = hashlib.md5()
+        p_sha = hashlib.sha256()
+        p_sz = 0
+        req = urllib.request.Request(
+            a["url"],
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/octet-stream",
+                "User-Agent": "ANANKE-Handover-Verifier",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            while True:
+                chunk = resp.read(8 * 1024 * 1024)
+                if not chunk:
+                    break
+                p_sz += len(chunk)
+                whole_sz += len(chunk)
+                p_md5.update(chunk)
+                p_sha.update(chunk)
+                whole_md5.update(chunk)
+                whole_sha.update(chunk)
+        ps = (p_sz, p_md5.hexdigest(), p_sha.hexdigest())
+        if a.get("digest"):
+            assert f"sha256:{ps[2]}" == a["digest"], f"Digest mismatch on {a['name']}"
+        part_stats.append(ps)
+
+    w_md5_h = whole_md5.hexdigest()
+    w_sha_h = whole_sha.hexdigest()
+    if len(assets_list) == 1:
+        a = assets_list[0]
+        ck = f"{a['name']}:{a.get('digest','')}:{a['size']}"
+        cache[ck] = {"bytes": whole_sz, "md5": w_md5_h, "sha256": w_sha_h}
+    else:
+        cache[ck_multi] = {
+            "whole_bytes": whole_sz,
+            "whole_md5": w_md5_h,
+            "whole_sha256": w_sha_h,
+            "parts": [list(x) for x in part_stats],
+        }
+    save_cache(cache)
+    return whole_sz, part_stats, w_md5_h, w_sha_h
+
+
 def verify_no_keyfile_or_token_on_path(path: Path) -> None:
-    """Fast streaming check for keyfile extensions, JKS magic 0xFEEDFEED, vault passwords, and GitHub PAT tokens."""
     if path.suffix.lower() in FORBIDDEN_KEY_EXTS or "keystore" in path.name.lower():
         raise RuntimeError(f"SECURITY BLOCK: forbidden filename {path}")
     with path.open("rb") as f:
@@ -71,11 +174,10 @@ def verify_no_keyfile_or_token_on_path(path: Path) -> None:
     if tok and len(tok) >= 6:
         secret_bytes.append(tok.encode("utf-8"))
 
-    # Sliding window scan for PAT tokens and vault secrets
     overlap = b""
     with path.open("rb") as f:
         while True:
-            chunk = f.read(4 * 1024 * 1024)
+            chunk = f.read(8 * 1024 * 1024)
             if not chunk:
                 break
             buf = overlap + chunk
@@ -88,12 +190,12 @@ def verify_no_keyfile_or_token_on_path(path: Path) -> None:
 
 
 def build_tar_gz(archive_path: Path, rel_paths: list[str], compresslevel: int = 1) -> None:
-    """Create a deterministic tar.gz from workspace-relative paths while blocking any keyfiles/caches."""
+    if archive_path.is_file() and archive_path.stat().st_size > 1024:
+        print(f"[PACK] Reusing existing {archive_path.name} ({archive_path.stat().st_size:,} B)")
+        return
     print(f"[PACK] Creating {archive_path.name} from {len(rel_paths)} entries...")
     archive_path.parent.mkdir(parents=True, exist_ok=True)
-    # Use system tar + pigz/gzip -1 for 10x faster compression on multi-GB trees
     filtered_rels = [r for r in rel_paths if (ROOT / r).exists()]
-    # Pre-audit every member path for forbidden keyfiles before tarring
     for rel in filtered_rels:
         tp = ROOT / rel
         if tp.is_file():
@@ -134,10 +236,6 @@ def gh_api(method: str, url: str, token: str, payload: dict | None = None, raw_f
         "User-Agent": "ANANKE-Handover-Uploader",
     }
     if raw_file is not None:
-        sz = raw_file.stat().st_size
-        headers["Content-Type"] = content_type
-        headers["Content-Length"] = str(sz)
-        # Use curl for reliable multi-hundred-MB / 1.9GB streaming upload without buffering 1.9GB in Python RAM
         for attempt in range(1, 4):
             p = subprocess.run(
                 [
@@ -154,8 +252,8 @@ def gh_api(method: str, url: str, token: str, payload: dict | None = None, raw_f
                     "X-GitHub-Api-Version: 2022-11-28",
                     "-H",
                     f"Content-Type: {content_type}",
-                    "--data-binary",
-                    f"@{raw_file}",
+                    "-T",
+                    str(raw_file),
                     url,
                 ],
                 capture_output=True,
@@ -163,7 +261,7 @@ def gh_api(method: str, url: str, token: str, payload: dict | None = None, raw_f
             )
             if p.returncode == 0:
                 return json.loads(p.stdout)
-            print(f"  [WARN] curl upload attempt {attempt} failed (rc={p.returncode}): {p.stderr[:200]} {p.stdout[:200]}")
+            print(f"  [WARN] curl upload attempt {attempt} for {raw_file.name} failed (rc={p.returncode}): {p.stderr[:200]} {p.stdout[:200]}")
             time.sleep(3 * attempt)
         raise RuntimeError(f"Failed uploading {raw_file.name} after 3 attempts")
 
@@ -182,40 +280,110 @@ def gh_api(method: str, url: str, token: str, payload: dict | None = None, raw_f
 
 def get_or_create_prerelease(token: str, target_commitish: str) -> dict:
     base = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}/releases"
-    # Check existing releases to ensure we NEVER overwrite an existing non-handover release
     existing = gh_api("GET", f"{base}?per_page=50", token)
     for rel in existing:
         if rel.get("tag_name") == RELEASE_TAG:
-            assert rel.get("prerelease") is True, f"Existing {RELEASE_TAG} is not marked prerelease!"
+            assert rel.get("prerelease") is True
             print(f"[RELEASE] Resuming existing pre-release {RELEASE_TAG} (id={rel['id']})")
             return rel
+    raise RuntimeError(f"Expected existing pre-release {RELEASE_TAG}")
 
-    body_md = (
-        "# ANANKE · Antigravity -> Codex 全量工程交接预发布包 (`handover-20261210`)\n\n"
-        "- **配套代码/文档分支**：`handover-ag-to-codex-20261210`（主分支 `main` 与现有下载页保持零改动）\n"
-        "- **性质**：工程内部全量交接 Pre-Release（不含任何签名私钥 `.jks`/`.p12`、口令或令牌）\n"
-        "- **还原方法**：下载本 Release 全部资产到同一目录后运行 `bash reassemble_and_verify.sh <资产目录> <仓库根目录>` 即可自动校验全部分卷与整包 MD5/SHA-256 并还原完整解包工程目录。\n"
-        "- **全量校验清单**：见分支根目录 `N2_交接包SHA256.csv`、`N1_1_工程文件清单.csv`、`N1_2_改动登记.csv`、`N1_3_构建说明.md`、`N1_6_进度表.csv`、`N1_7_已知问题.md`。\n"
-    )
-    created = gh_api(
-        "POST",
-        base,
-        token,
-        payload={
-            "tag_name": RELEASE_TAG,
-            "target_commitish": target_commitish,
-            "name": "ANANKE Engineering Handover (Antigravity -> Codex, 2026-12-10)",
-            "body": body_md,
-            "draft": False,
-            "prerelease": True,
-        },
-    )
-    print(f"[RELEASE] Created pre-release {RELEASE_TAG} (id={created['id']}, html_url={created['html_url']})")
-    return created
+
+def refresh_remote_uploaded_map(release: dict, token: str) -> dict[str, dict]:
+    assets = gh_api("GET", release["url"], token).get("assets", [])
+    for a in assets:
+        if a.get("state") != "uploaded":
+            print(f"  [CLEANUP] Deleting incomplete remote asset {a['name']} (state={a.get('state')})")
+            gh_api("DELETE", a["url"], token)
+    return {a["name"]: a for a in assets if a.get("state") == "uploaded"}
+
+
+def check_already_uploaded_on_github(
+    uploaded: dict[str, dict],
+    token: str,
+    cache: dict,
+    logical_asset_name: str,
+    category: str,
+    manifest_records: list[dict],
+    whole_records: list[dict],
+    local_src: Path | None = None,
+) -> bool:
+    if logical_asset_name in uploaded:
+        a = uploaded[logical_asset_name]
+        if local_src is not None and local_src.is_file():
+            w_sz, w_md5, w_sha = hash_file(local_src)
+            assert w_sz == a["size"]
+            if a.get("digest"):
+                assert f"sha256:{w_sha}" == a["digest"], f"Digest mismatch on {logical_asset_name}"
+            print(f"  [FAST-REUSE-LOCAL] {logical_asset_name} verified against GitHub digest ({w_sz:,} B)")
+        else:
+            print(f"  [REUSE-REMOTE] {logical_asset_name} ({a['size']:,} B)...")
+            w_sz, _p, w_md5, w_sha = stream_hash_remote_urls([a], token, cache)
+        whole_records.append({
+            "logical_name": logical_asset_name,
+            "category": category,
+            "is_split": False,
+            "parts": [logical_asset_name],
+            "bytes": w_sz,
+            "md5": w_md5,
+            "sha256": w_sha,
+        })
+        manifest_records.append({
+            "asset_name": logical_asset_name,
+            "logical_parent": logical_asset_name,
+            "category": category,
+            "bytes": w_sz,
+            "md5": w_md5,
+            "sha256": w_sha,
+            "download_url": a["browser_download_url"],
+        })
+        return True
+
+    part_keys = sorted(k for k in uploaded if k.startswith(f"{logical_asset_name}.part"))
+    if len(part_keys) >= 2 and part_keys == [f"{logical_asset_name}.part{i:02d}" for i in range(len(part_keys))]:
+        if uploaded[part_keys[-1]]["size"] < PART_MAX_BYTES:
+            if local_src is not None and local_src.is_file():
+                w_sz, w_md5, w_sha, p_stats = hash_local_file_and_parts(local_src)
+                assert len(p_stats) == len(part_keys)
+                for idx, k in enumerate(part_keys):
+                    a = uploaded[k]
+                    psz, pmd5, psha = p_stats[idx]
+                    assert psz == a["size"]
+                    if a.get("digest"):
+                        assert f"sha256:{psha}" == a["digest"], f"Digest mismatch on {k}"
+                print(f"  [FAST-REUSE-LOCAL] {logical_asset_name} ({len(part_keys)} parts, {w_sz:,} B) verified against GitHub digests")
+            else:
+                print(f"  [REUSE-REMOTE] {logical_asset_name} ({len(part_keys)} parts)...")
+                w_sz, p_stats, w_md5, w_sha = stream_hash_remote_urls([uploaded[k] for k in part_keys], token, cache)
+            for idx, k in enumerate(part_keys):
+                a = uploaded[k]
+                psz, pmd5, psha = p_stats[idx]
+                manifest_records.append({
+                    "asset_name": k,
+                    "logical_parent": logical_asset_name,
+                    "category": f"{category} (分卷 {idx+1}/{len(part_keys)})",
+                    "bytes": psz,
+                    "md5": pmd5,
+                    "sha256": psha,
+                    "download_url": a["browser_download_url"],
+                })
+            whole_records.append({
+                "logical_name": logical_asset_name,
+                "category": category,
+                "is_split": True,
+                "parts": part_keys,
+                "bytes": w_sz,
+                "md5": w_md5,
+                "sha256": w_sha,
+            })
+            return True
+
+    return False
 
 
 def upload_file_or_parts(
     release: dict,
+    uploaded: dict[str, dict],
     token: str,
     src_path: Path,
     logical_asset_name: str,
@@ -224,14 +392,12 @@ def upload_file_or_parts(
     whole_records: list[dict],
     delete_src_after: bool = False,
 ) -> None:
-    """Verify 0 secrets, split if > PART_MAX_BYTES, upload to pre-release, and record MD5/SHA-256."""
     verify_no_keyfile_or_token_on_path(src_path)
-    sz, md5_h, sha_h = hash_file(src_path)
-
     upload_url_tpl = release["upload_url"].split("{", 1)[0]
-    existing_assets = {a["name"]: a for a in gh_api("GET", release["url"], token).get("assets", [])}
+    sz = src_path.stat().st_size
 
     if sz <= PART_MAX_BYTES:
+        sz, md5_h, sha_h = hash_file(src_path)
         whole_records.append({
             "logical_name": logical_asset_name,
             "category": category,
@@ -241,17 +407,14 @@ def upload_file_or_parts(
             "md5": md5_h,
             "sha256": sha_h,
         })
-        if logical_asset_name in existing_assets and existing_assets[logical_asset_name]["size"] == sz:
-            print(f"  [SKIP-UPLOAD] {logical_asset_name} already uploaded ({sz} B)")
-            dl_url = existing_assets[logical_asset_name]["browser_download_url"]
+        if logical_asset_name in uploaded and uploaded[logical_asset_name]["size"] == sz:
+            print(f"  [SKIP-UPLOAD] {logical_asset_name} already uploaded ({sz:,} B)")
+            dl_url = uploaded[logical_asset_name]["browser_download_url"]
         else:
-            if logical_asset_name in existing_assets:
-                gh_api("DELETE", existing_assets[logical_asset_name]["url"], token)
             u_url = f"{upload_url_tpl}?name={urllib.parse.quote(logical_asset_name)}"
             print(f"  [UPLOAD] {logical_asset_name} ({sz:,} B)...")
             res = gh_api("POST", u_url, token, raw_file=src_path, content_type="application/octet-stream")
             dl_url = res["browser_download_url"]
-
         manifest_records.append({
             "asset_name": logical_asset_name,
             "logical_parent": logical_asset_name,
@@ -262,52 +425,65 @@ def upload_file_or_parts(
             "download_url": dl_url,
         })
     else:
-        num_parts = (sz + PART_MAX_BYTES - 1) // PART_MAX_BYTES
+        w_sz, w_md5, w_sha, p_stats = hash_local_file_and_parts(src_path)
+        num_parts = len(p_stats)
         part_names = [f"{logical_asset_name}.part{idx:02d}" for idx in range(num_parts)]
         whole_records.append({
             "logical_name": logical_asset_name,
             "category": category,
             "is_split": True,
             "parts": part_names,
-            "bytes": sz,
-            "md5": md5_h,
-            "sha256": sha_h,
+            "bytes": w_sz,
+            "md5": w_md5,
+            "sha256": w_sha,
         })
         STAGE_DIR.mkdir(parents=True, exist_ok=True)
+        part_infos: list[tuple[int, str, Path | None, int, str, str]] = []
         with src_path.open("rb") as sf:
             for idx, pname in enumerate(part_names):
-                part_path = STAGE_DIR / pname
-                rem = min(PART_MAX_BYTES, sz - idx * PART_MAX_BYTES)
-                with part_path.open("wb") as pf:
-                    left = rem
-                    while left > 0:
-                        buf = sf.read(min(8 * 1024 * 1024, left))
-                        if not buf:
-                            break
-                        pf.write(buf)
-                        left -= len(buf)
-                psz, pmd5, psha = hash_file(part_path)
-                assert psz == rem
-                if pname in existing_assets and existing_assets[pname]["size"] == psz:
-                    print(f"  [SKIP-UPLOAD] {pname} already uploaded ({psz} B)")
-                    dl_url = existing_assets[pname]["browser_download_url"]
+                psz, pmd5, psha = p_stats[idx]
+                if pname in uploaded and uploaded[pname]["size"] == psz:
+                    # Skip writing 1.9GB chunk to disk if already uploaded on GitHub!
+                    sf.seek(psz, os.SEEK_CUR)
+                    part_infos.append((idx, pname, None, psz, pmd5, psha))
                 else:
-                    if pname in existing_assets:
-                        gh_api("DELETE", existing_assets[pname]["url"], token)
+                    part_path = STAGE_DIR / pname
+                    with part_path.open("wb") as pf:
+                        left = psz
+                        while left > 0:
+                            buf = sf.read(min(8 * 1024 * 1024, left))
+                            if not buf:
+                                break
+                            pf.write(buf)
+                            left -= len(buf)
+                    part_infos.append((idx, pname, part_path, psz, pmd5, psha))
+
+        def _upload_part(info: tuple[int, str, Path | None, int, str, str]) -> dict:
+            idx, pname, part_path, psz, pmd5, psha = info
+            if part_path is None:
+                print(f"  [SKIP-UPLOAD] {pname} already uploaded ({psz:,} B)")
+                dl_url = uploaded[pname]["browser_download_url"]
+            else:
+                try:
                     u_url = f"{upload_url_tpl}?name={urllib.parse.quote(pname)}"
                     print(f"  [UPLOAD] {pname} ({psz:,} B, part {idx+1}/{num_parts})...")
                     res = gh_api("POST", u_url, token, raw_file=part_path, content_type="application/octet-stream")
                     dl_url = res["browser_download_url"]
-                manifest_records.append({
-                    "asset_name": pname,
-                    "logical_parent": logical_asset_name,
-                    "category": f"{category} (分卷 {idx+1}/{num_parts})",
-                    "bytes": psz,
-                    "md5": pmd5,
-                    "sha256": psha,
-                    "download_url": dl_url,
-                })
-                part_path.unlink(missing_ok=True)
+                finally:
+                    part_path.unlink(missing_ok=True)
+            return {
+                "asset_name": pname,
+                "logical_parent": logical_asset_name,
+                "category": f"{category} (分卷 {idx+1}/{num_parts})",
+                "bytes": psz,
+                "md5": pmd5,
+                "sha256": psha,
+                "download_url": dl_url,
+            }
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            part_results = list(pool.map(_upload_part, part_infos))
+        manifest_records.extend(part_results)
 
     if delete_src_after:
         src_path.unlink(missing_ok=True)
@@ -371,109 +547,50 @@ def main() -> None:
     if not token:
         raise RuntimeError("Missing transient ANANKE_GH_TOKEN environment variable")
 
+    cache = load_cache()
     release = get_or_create_prerelease(token, TARGET_BRANCH)
+    uploaded = refresh_remote_uploaded_map(release, token)
 
+    shutil.rmtree(STAGE_DIR, ignore_errors=True)
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
     manifest_records: list[dict] = []
     whole_records: list[dict] = []
 
-    # 1. N1.1 Full Unpacked Purgatory 12.9 Engineering Tree
-    arc_129 = STAGE_DIR / "N1_1_full_engineering_129_unpacked.tar.gz"
-    build_tar_gz(
-        arc_129,
-        [
-            "build/stock_129_unsealed",
-            "vendor/engine_baseline_12.9",
-            "build/ag10_new_assets",
-            "build/ag10_so",
-            "build/ag08_so",
-            "build/ag08_delivery_51",
-            "build/ag08_patch02_assets",
-            "build/ag09_n11",
-            "build/ag09_pkg_stage",
-            "build/n1_roundtrip_129/sealed_assets",
-            "build/patched_meta_129",
-            "build/ag10_staged_media",
-        ],
-    )
-    upload_file_or_parts(
-        release, token, arc_129, arc_129.name,
-        "N1.1 完整解包工程目录 (Purgatory 12.9 全量解封 assets/dex/lua/so/res 及 AG08-AG10 改动层)",
-        manifest_records, whole_records, delete_src_after=True,
-    )
-
-    # 2. N1.1 Full Purgatory 12.5 & Workspace Engineering Tree (including zig toolchain, excluding keystores)
-    root_files = [
-        e for e in sorted(os.listdir(ROOT))
-        if (ROOT / e).is_file() and not (ROOT / e).is_symlink() and not e.startswith(".")
+    tar_specs = [
+        (
+            "N1_1_full_engineering_129_unpacked.tar.gz",
+            "N1.1 完整解包工程目录 (Purgatory 12.9 全量解封 assets/dex/lua/so/res 及 AG08-AG10 改动层)",
+            ["build/stock_129_unsealed", "vendor/engine_baseline_12.9", "build/ag10_new_assets", "build/ag10_so", "build/ag08_so", "build/ag08_delivery_51", "build/ag08_patch02_assets", "build/ag09_n11", "build/ag09_pkg_stage", "build/n1_roundtrip_129/sealed_assets", "build/patched_meta_129", "build/ag10_staged_media"],
+        ),
+        (
+            "N1_1_full_engineering_125_and_workspace.tar.gz",
+            "N1.1 完整工程目录 (Purgatory 12.5 基底/原生重链/安装器/Zig工具链及工作区全部源码与报告)",
+            [e for e in sorted(os.listdir(ROOT)) if (ROOT / e).is_file() and not (ROOT / e).is_symlink() and not e.startswith(".")] + [".agents", "baselines", "build/native_ananke_125", "build/game_bridge", "build/fonts_125", "build/generated", "build/grok_runtime_assets", "build/assets_retained", "build/placeholders", "build/patched_meta_125", "build/sealed_assets_125", "build/installer_payload", "build/toolchain", "src", "so_patch", "installer", "assets_patch02", "tools", "tools_v1.2", "tests", "lists", "project", "reference-source", "specs_v1.2", "config", "save", "reports", "docs", "handover"],
+        ),
+        (
+            "N1_8_ag11_gemini09_raw_51files.tar.gz",
+            "N1.8 补充工单 11 门禁原始包 (vendor/ag11_gemini09/raw/ 全部 51 个原始分卷与校验表)",
+            ["vendor/ag11_gemini09/raw"],
+        ),
+        (
+            "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz",
+            "N1.8 补充工单 11 门禁解压目录 (vendor/ag11_gemini09/unpacked/ 全部 8 个包原样解压目录)",
+            ["vendor/ag11_gemini09/unpacked"],
+        ),
+        (
+            "N1_8_official_reviewer_scripts_and_refs.tar.gz",
+            "N1.8 补充工单 11 & 10 我方官方审阅脚本原件、模板与拟合参数 (vendor/ag11_ref + vendor/ag10_ref)",
+            ["vendor/ag11_ref", "vendor/ag10_ref"],
+        ),
     ]
-    arc_125 = STAGE_DIR / "N1_1_full_engineering_125_and_workspace.tar.gz"
-    build_tar_gz(
-        arc_125,
-        root_files + [
-            ".agents",
-            "baselines",
-            "build/native_ananke_125",
-            "build/game_bridge",
-            "build/fonts_125",
-            "build/generated",
-            "build/grok_runtime_assets",
-            "build/assets_retained",
-            "build/placeholders",
-            "build/patched_meta_125",
-            "build/sealed_assets_125",
-            "build/installer_payload",
-            "build/toolchain",
-            "src",
-            "so_patch",
-            "installer",
-            "assets_patch02",
-            "tools",
-            "tools_v1.2",
-            "tests",
-            "lists",
-            "project",
-            "reference-source",
-            "specs_v1.2",
-            "config",
-            "save",
-            "reports",
-            "docs",
-            "handover",
-        ],
-    )
-    upload_file_or_parts(
-        release, token, arc_125, arc_125.name,
-        "N1.1 完整工程目录 (Purgatory 12.5 基底/原生重链/安装器/Zig工具链及工作区全部源码与报告)",
-        manifest_records, whole_records, delete_src_after=True,
-    )
 
-    # 3. N1.8 Work Order 11 Raw 51 Files, 8 Unpacked Packages, and 24 Official Reviewer Scripts
-    arc_ag11_raw = STAGE_DIR / "N1_8_ag11_gemini09_raw_51files.tar.gz"
-    build_tar_gz(arc_ag11_raw, ["vendor/ag11_gemini09/raw"])
-    upload_file_or_parts(
-        release, token, arc_ag11_raw, arc_ag11_raw.name,
-        "N1.8 补充工单 11 门禁原始包 (vendor/ag11_gemini09/raw/ 全部 51 个原始分卷与校验表)",
-        manifest_records, whole_records, delete_src_after=True,
-    )
+    for arc_name, cat, rel_list in tar_specs:
+        if not check_already_uploaded_on_github(uploaded, token, cache, arc_name, cat, manifest_records, whole_records):
+            arc_p = STAGE_DIR / arc_name
+            build_tar_gz(arc_p, rel_list)
+            upload_file_or_parts(release, uploaded, token, arc_p, arc_name, cat, manifest_records, whole_records, delete_src_after=True)
+            uploaded = refresh_remote_uploaded_map(release, token)
 
-    arc_ag11_unpacked = STAGE_DIR / "N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz"
-    build_tar_gz(arc_ag11_unpacked, ["vendor/ag11_gemini09/unpacked"])
-    upload_file_or_parts(
-        release, token, arc_ag11_unpacked, arc_ag11_unpacked.name,
-        "N1.8 补充工单 11 门禁解压目录 (vendor/ag11_gemini09/unpacked/ 全部 8 个包原样解压目录)",
-        manifest_records, whole_records, delete_src_after=True,
-    )
-
-    arc_ag11_refs = STAGE_DIR / "N1_8_official_reviewer_scripts_and_refs.tar.gz"
-    build_tar_gz(arc_ag11_refs, ["vendor/ag11_ref", "vendor/ag10_ref"])
-    upload_file_or_parts(
-        release, token, arc_ag11_refs, arc_ag11_refs.name,
-        "N1.8 补充工单 11 & 10 我方官方审阅脚本原件、模板与拟合参数 (vendor/ag11_ref + vendor/ag10_ref)",
-        manifest_records, whole_records, delete_src_after=True,
-    )
-
-    # 4. N1.5 Every Built APK & Test Save & Historical Audit Bundles
     direct_n1_5 = [
         ("build/dist/ANANKE-Installer-1.0.0-alpha3.apk", "N1_5_ANANKE-Installer-1.0.0-alpha3.apk", "N1.5 已出安装器 APK (AG01 alpha3 + AG07 方案A versionCode 10004)"),
         ("build/dist/ANANKE-Game-1.0.0-alpha1.apk", "N1_5_ANANKE-Game-1.0.0-alpha1.apk", "N1.5 已出游戏 APK (AG01 第二阶段 v1.0.0-alpha1)"),
@@ -486,46 +603,47 @@ def main() -> None:
         ("build/dist/ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip", "N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip", "N1.5 全解锁测试存档 (AG10 12.9 预置版)"),
     ]
     for rel_src, asset_name, cat in direct_n1_5:
-        upload_file_or_parts(
-            release, token, ROOT / rel_src, asset_name, cat,
-            manifest_records, whole_records, delete_src_after=False,
+        local_p = ROOT / rel_src
+        if not check_already_uploaded_on_github(uploaded, token, cache, asset_name, cat, manifest_records, whole_records, local_src=local_p):
+            upload_file_or_parts(release, uploaded, token, local_p, asset_name, cat, manifest_records, whole_records, delete_src_after=False)
+            uploaded = refresh_remote_uploaded_map(release, token)
+
+    bundles_name = "N1_5_saves_and_audit_bundles.tar.gz"
+    bundles_cat = "N1.5 历史工单交付包、安装器载荷 overlay 与测试存档汇总归档"
+    if not check_already_uploaded_on_github(uploaded, token, cache, bundles_name, bundles_cat, manifest_records, whole_records):
+        arc_bundles = STAGE_DIR / bundles_name
+        build_tar_gz(
+            arc_bundles,
+            [
+                "build/installer/aligned.apk",
+                "build/dist/ananke-content-overlay-1.0.0.zip",
+                "build/dist/ANANKE-12.9-Phase0-Reports-And-Evidence.zip",
+                "build/dist/ANANKE-12.9-Phase0-Reports-Only.zip",
+                "build/dist/ANANKE-Complete-Project-1.0.0-alpha1.zip",
+                "build/dist/ANANKE-Complete-Project-1.0.0-alpha2.zip",
+                "build/dist/ANANKE-Complete-Project-1.0.0-alpha3.zip",
+                "build/dist/ANANKE_AG_05_Batch1_Audit.zip",
+                "build/dist/ANANKE_AG_08_Rework.zip",
+                "build/dist/ANANKE_AG_09_Rework.zip",
+                "build/dist/ANANKE_AG_11_N0_Gate_Report.zip",
+                "save",
+            ],
         )
+        upload_file_or_parts(release, uploaded, token, arc_bundles, bundles_name, bundles_cat, manifest_records, whole_records, delete_src_after=True)
+        uploaded = refresh_remote_uploaded_map(release, token)
 
-    arc_bundles = STAGE_DIR / "N1_5_saves_and_audit_bundles.tar.gz"
-    build_tar_gz(
-        arc_bundles,
-        [
-            "build/installer/aligned.apk",
-            "build/dist/ananke-content-overlay-1.0.0.zip",
-            "build/dist/ANANKE-12.9-Phase0-Reports-And-Evidence.zip",
-            "build/dist/ANANKE-12.9-Phase0-Reports-Only.zip",
-            "build/dist/ANANKE-Complete-Project-1.0.0-alpha1.zip",
-            "build/dist/ANANKE-Complete-Project-1.0.0-alpha2.zip",
-            "build/dist/ANANKE-Complete-Project-1.0.0-alpha3.zip",
-            "build/dist/ANANKE_AG_05_Batch1_Audit.zip",
-            "build/dist/ANANKE_AG_08_Rework.zip",
-            "build/dist/ANANKE_AG_09_Rework.zip",
-            "build/dist/ANANKE_AG_11_N0_Gate_Report.zip",
-            "save",
-        ],
-    )
-    upload_file_or_parts(
-        release, token, arc_bundles, arc_bundles.name,
-        "N1.5 历史工单交付包、安装器载荷 overlay 与测试存档汇总归档",
-        manifest_records, whole_records, delete_src_after=True,
-    )
-
-    # 5. Reassembly & SHA-256 verification script
+    if "reassemble_and_verify.sh" in uploaded:
+        gh_api("DELETE", uploaded["reassemble_and_verify.sh"]["url"], token)
+        uploaded.pop("reassemble_and_verify.sh", None)
     reasm_p = generate_reassemble_script(manifest_records, whole_records)
     upload_file_or_parts(
-        release, token, reasm_p, "reassemble_and_verify.sh",
+        release, uploaded, token, reasm_p, "reassemble_and_verify.sh",
         "Release 分卷自动合并、SHA-256 校验与完整工程树一键还原脚本",
         manifest_records, whole_records, delete_src_after=True,
     )
 
     shutil.rmtree(STAGE_DIR, ignore_errors=True)
 
-    # Fetch live Release state from GitHub API to confirm every uploaded asset
     live_rel = gh_api("GET", release["url"], token)
     out_data = {
         "tag_name": live_rel["tag_name"],
@@ -540,14 +658,16 @@ def main() -> None:
             {
                 "name": a["name"],
                 "size": a["size"],
+                "digest": a.get("digest"),
                 "browser_download_url": a["browser_download_url"],
             }
             for a in live_rel.get("assets", [])
+            if a.get("state") == "uploaded"
         ],
     }
     MANIFEST_JSON.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_JSON.write_text(json.dumps(out_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[DONE] Pre-release {live_rel['html_url']} ready with {len(live_rel.get('assets', []))} assets -> {MANIFEST_JSON}")
+    print(f"[DONE] Pre-release {live_rel['html_url']} ready with {len(out_data['live_github_assets'])} uploaded assets -> {MANIFEST_JSON}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,477 @@
+=== ANANKE 交接单 01 N2.4 提交前强制安全自查报告（git log -p + 分支全文件 + Release 资产列表） ===
+当前交接分支: handover-ag-to-codex-20261210
+主分支隔离核验: main == origin/main == 0fa3ad20ae75a0ab46b5b399a755c31bf68a8db9 (0 改动推送至 main)
+下载页 docs/ 零改动核验: git diff origin/main..HEAD -- docs/ 输出为空 (0 行改动)
+
+--- [1] git log -p origin/main..HEAD 新增提交补丁流扫描结果 ---
+扫描补丁流总字节数: 22,824,947 B
+新增/修改文件数: 420
+已加载内存口令/令牌特征项数: 5 项（含签名库新旧口令、历史压缩口令、历史 p12 口令及当前会话令牌，值不落盘）
+密钥文件扩展名 (.jks/.p12/.keystore/.pem/.pk8/.pfx/.seed) 命中数: 0
+PEM 私钥头 (-----BEGIN * PRIVATE KEY-----) 命中数: 0
+GitHub PAT 令牌正则 (ghp_* / github_pat_*) 命中数: 0
+全部口令与敏感字面量命中数: 0
+新增提交列表 (origin/main..HEAD):
+a559b14 Handover Order 01 (N2.3-N2.5): record Pre-Release handover-20261210 manifest, N2_交接包SHA256.csv, and N2.4 git log/Release self-check
+774f909 Handover Order 01 (N1.1-N1.8): full as-is engineering code, scripts, tests, reports, and manifests for Codex
+
+--- [2] 分支全量受管文件 (git ls-files) 扫描与单文件 <100MB 核验 ---
+分支受管文件总数: 1820
+最大单文件: docs/ag09_rework/ANANKE_AG_09_Rework.zip (9,382,269 B < 100,000,000 B)
+密钥扩展名与 JKS (0xFEEDFEED) 文件头命中数: 0
+PEM 私钥头命中数: 0
+GitHub PAT 令牌正则命中数: 0
+全部口令与敏感字面量命中数: 0
+
+--- [3] GitHub Pre-Release (handover-20261210) 线上实际文件列表自查 ---
+Release URL: https://github.com/NikoNong/ananke/releases/tag/handover-20261210
+prerelease 标记: True (draft=False)
+线上附件总数: 21
+附件名含密钥/keystore 命中数: 0
+线上 Release 资产逐项清单 (文件名 | 字节数):
+  [01] N1_1_full_engineering_125_and_workspace.tar.gz | 819,688,402 B
+  [02] N1_1_full_engineering_129_unpacked.tar.gz.part00 | 1,900,000,000 B
+  [03] N1_1_full_engineering_129_unpacked.tar.gz.part01 | 1,337,468,855 B
+  [04] N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-ag10.zip | 12,351 B
+  [05] N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha1.zip | 1,823 B
+  [06] N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha2.zip | 1,822 B
+  [07] N1_5_ANANKE-Full-Unlock-Test-Save-1.0.0-alpha3.zip | 1,944 B
+  [08] N1_5_ANANKE-Game-1.0.0-alpha1.apk.part00 | 1,900,000,000 B
+  [09] N1_5_ANANKE-Game-1.0.0-alpha1.apk.part01 | 1,294,835,165 B
+  [10] N1_5_ANANKE-Game-1.0.0-alpha2.apk.part00 | 1,900,000,000 B
+  [11] N1_5_ANANKE-Game-1.0.0-alpha2.apk.part01 | 1,302,075,875 B
+  [12] N1_5_ANANKE-Game-1.0.0-alpha3.apk.part00 | 1,900,000,000 B
+  [13] N1_5_ANANKE-Game-1.0.0-alpha3.apk.part01 | 1,302,272,126 B
+  [14] N1_5_ANANKE-Installer-1.0.0-alpha3.apk | 258,712,826 B
+  [15] N1_5_saves_and_audit_bundles.tar.gz | 452,575,465 B
+  [16] N1_5_ttzl12.9_roundtrip_signed.apk.part00 | 1,900,000,000 B
+  [17] N1_5_ttzl12.9_roundtrip_signed.apk.part01 | 762,251,294 B
+  [18] N1_8_ag11_gemini09_raw_51files.tar.gz | 173,287,163 B
+  [19] N1_8_ag11_gemini09_unpacked_8pkgs.tar.gz | 183,391,565 B
+  [20] N1_8_official_reviewer_scripts_and_refs.tar.gz | 52,585,613 B
+  [21] reassemble_and_verify.sh | 5,059 B
+
+--- [4] git diff --stat origin/main..HEAD 摘要 ---
+.gitignore                                         |     2 +
+ CHANGES.md                                         |   129 +-
+ ...26\207\344\273\266\346\270\205\345\215\225.csv" | 32711 +++++++++++++++
+ ...24\271\345\212\250\347\231\273\350\256\260.csv" | 10131 +++++
+ ...236\204\345\273\272\350\257\264\346\230\216.md" |   214 +
+ "N1_6_\350\277\233\345\272\246\350\241\250.csv"    |    73 +
+ ...267\262\347\237\245\351\227\256\351\242\230.md" |    84 +
+ ...\344\272\244\346\216\245\345\214\205SHA256.csv" |  1679 +
+ ...276\223\345\207\272\347\264\242\345\274\225.md" |   175 +
+ ...57\271\350\261\241\346\240\207\346\263\250.csv" |    22 +
+ ...05\263\345\214\205\346\270\205\345\215\225.csv" |    21 +
+ ...255\230\346\241\243\350\257\264\346\230\216.md" |    51 +
+ ...00\274\346\240\270\345\257\271\350\241\250.csv" |   460 +
+ ...235\241\347\233\256\350\257\264\346\230\216.md" |   123 +
+ ...344\270\216Release\346\270\205\345\215\225.txt" |   473 +
+ handover/README_HANDOVER.md                        |    18 +
+ handover/release_handover_20261210_manifest.json   |   510 +
+ ...ity_\344\272\244\346\216\245\345\215\225_01.md" |    43 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_02.md" |   270 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_03.md" |   283 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_04.md" |   201 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_05.md" |   552 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_06.md" |    99 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_07.md" |    29 +
+ ...NKE_Antigravity_\345\267\245\345\215\225_08.md" |   201 +
+ ...\245\345\205\205\345\267\245\345\215\225_09.md" |   155 +
+ ...\245\345\205\205\345\267\245\345\215\225_10.md" |   383 +
+ ...\245\345\205\205\345\267\245\345\215\225_11.md" |    34 +
+ installer/AndroidManifest.xml                      |     4 +-
+ .../ananke/installer/AnankeGameAssembler.java      |    47 +-
+ .../lucian/ananke/installer/AnankeGameCache.java   |     2 +-
+ .../ananke/installer/AnankeHostAssemblerMain.java  |    26 +-
+ .../lucian/ananke/installer/AnankeSaveInspect.java |     2 +-
+ .../cn/lucian/ananke/installer/AnankeToolUi.java   |     6 +-
+ .../lucian/ananke/installer/BaselineRegistry.java  |    24 +-
+ .../ananke/installer/InstallProgressState.java     |     2 +-
+ .../cn/lucian/ananke/installer/MainActivity.java   |    16 +-
+ reports/AG03_N1_phase0.md                          |   356 +
+ reports/AG04_N1_phase0.md                          |   593 +
+ ...4\271so\345\217\257\350\241\214\346\200\247.md" |    23 +
+ ...7\245\345\215\22504\346\225\264\346\224\271.md" |    14 +-
+ ...25\260\344\276\235\346\215\256\350\241\250.csv" |   210 +-
+ ...221\275\344\273\244\346\200\273\347\272\277.md" |    40 +-
+ ...273\223\346\235\237\351\222\251\345\255\220.md" |    23 +
+ ...216\247\345\211\257\344\275\234\347\224\250.md" |    10 +-
+ ...201\224\344\270\216\344\270\212\351\231\220.md" |    14 +-
+ "reports/AG05_N3_\350\241\245\345\205\205.md"      |     2 +-
+ ...246\206\345\261\202\345\244\215\347\224\250.md" |    21 +
+ "reports/AG05_N7_\350\241\245\346\237\245.md"      |    24 +
+ ...25\260\344\276\235\346\215\256\350\241\250.csv" |   208 +-
+ ...241\245\346\211\253\346\226\271\346\241\210.md" |    65 +-
+ ...255\220\345\256\241\346\211\271\345\215\225.md" |   183 +-
+ ...255\230\346\241\243\350\257\264\346\230\216.md" |   167 +-
+ ...16\207\350\256\241\347\256\227\350\241\250.csv" |     8 +
+ ...216\207\350\256\241\347\256\227\350\241\250.md" |    23 +
+ reports/N1_phase0.md                               |   250 +
+ reports/ag04_evidence/129_AndroidManifest_tree.txt |   481 +
+ reports/ag04_evidence/129_ag04_metrics_dump.json   |   117 +
+ reports/ag04_evidence/129_buildings_disasm.txt     |   443 +
+ reports/ag04_evidence/129_buildings_hd.xml         |   244 +
+ .../ag04_evidence/129_campaign_banners_disasm.txt  |   368 +
+ reports/ag04_evidence/129_capp_screen_disasm.txt   |   583 +
+ reports/ag04_evidence/129_classes4_dexdump.txt     |  8668 ++++
+ .../ag04_evidence/129_classes_easytech_view.txt    |  6991 ++++
+ .../129_dyn_portrait_complete_disasm.txt           |  1359 +
+ .../ag04_evidence/129_ew7mesh1_parser_disasm.txt   |   255 +
+ reports/ag04_evidence/129_ew_allseg_xrefs.txt      |    93 +
+ reports/ag04_evidence/129_ew_sections.txt          |    34 +
+ reports/ag04_evidence/129_ew_string_xrefs.txt      |    18 +
+ reports/ag04_evidence/129_form_main.xml            |   632 +
+ reports/ag04_evidence/129_image_resource.xml       |    43 +
+ reports/ag04_evidence/129_layout.xml               |    62 +
+ .../ag04_evidence/129_libew6guard_core_disasm.txt  |  1541 +
+ .../ag04_evidence/129_libew6guard_jni_disasm.txt   |   832 +
+ reports/ag04_evidence/129_libew6guard_strings.txt  |  1552 +
+ reports/ag04_evidence/129_libew6guard_syms.txt     |   311 +
+ reports/ag04_evidence/129_main_menu_disasm.txt     |  1618 +
+ reports/ag04_evidence/129_screen_init_disasm.txt   |   151 +
+ .../129_seg4_campaign_banner_disasm.txt            |   219 +
+ .../129_seg92_dyn_portraits_disasm.txt             |   991 +
+ .../129_seg92_mesh_and_animals_disasm.txt          |  2503 ++
+ reports/ag04_evidence/129_seg92_towns_disasm.txt   |  1081 +
+ .../ag04_evidence/129_seg92_towns_draw_exact.txt   |   271 +
+ .../129_seg92_towns_render_disasm.txt              |   233 +
+ .../ag04_evidence/129_seg92_towns_uv_disasm.txt    |   247 +
+ reports/ag04_evidence/SHA256SUMS.txt               |    30 +
+ .../N11_2_menu_audio_gl_save_disasm.txt            |    38 +-
+ .../N12_2_language_and_title_disasm.txt            |    22 +-
+ .../N2_2_3_core_stubs_and_hex_disasm.txt           |   206 +-
+ .../N6_3_ecsprite_and_map_overlay_disasm.txt       |     8 +-
+ .../N7_2_town_visual_capacity_and_style_disasm.txt |    42 +-
+ reports/ag08_evidence/N1_4_179c000_disasm.txt      |   176 +-
+ reports/ag08_evidence/N1_5_turnend_disasm.txt      |    26 +-
+ .../N1_1_n11_assembled_cave_listing.txt            |   317 +-
+ .../N1_5_sprite_and_lua_write_disasm.txt           |    61 +-
+ .../N0_12_3_asset_family_enum_raw.txt              |   299 +
+ reports/ag10_evidence/N0_5_xrefs_and_alt_paths.txt |   606 +
+ .../N3_2_tile_width_xrefs_and_disasm.txt           |  1233 +
+ .../ag10_evidence/N3_7_stock_map91_md5_parity.csv  |  1871 +
+ .../ag10_evidence/N3_changed_files_manifest.csv    |  3008 ++
+ reports/ag10_evidence/def_map_xml.diff             |     8 +
+ reports/ag11/subreports/E01_E_check_report.txt     |   274 +
+ reports/ag11/subreports/L01_L_check_report.txt     | 41363 +++++++++++++++++++
+ reports/ag11/subreports/Y01_Y_check_report.txt     |   423 +
+ reports/asset_family_audio.csv                     |     3 +
+ reports/asset_family_country_flag.csv              |     6 +
+ reports/asset_family_equipment_item_gallery.csv    |     7 +
+ reports/asset_family_general_skin.csv              |     7 +
+ reports/asset_family_stage_chapter_map.csv         |     5 +
+ reports/asset_family_unit_combat.csv               |     7 +
+ reports/asset_map.csv                              |   470 +
+ reports/distant_polities.csv                       |    21 +
+ reports/fit_new.json                               |    80 +
+ reports/fit_new_residuals.csv                      |    89 +
+ reports/glyph_coverage.csv                         |     6 +
+ reports/guard_rebind.md                            |   103 +
+ reports/k00_diff.csv                               |    11 +
+ reports/level_maps.csv                             |   163 +
+ reports/logs/N1_apk_roundtrip.log                  |    81 +
+ reports/logs/N1_lua_compile.log                    |    11 +
+ reports/logs/N1_roundtrip.log                      |    60 +
+ "reports/map_ext_\346\226\271\346\241\210.md"      |   185 +
+ reports/offline/AG05_N11_blend_compare.png         |   Bin 0 -> 1502006 bytes
+ .../offline/AG05_N11_title_overlay_14sets_grid.png |   Bin 0 -> 5409004 bytes
+ reports/offline/AG05_N11_title_overlay_set01.png   |   Bin 0 -> 1491303 bytes
+ reports/offline/AG05_N11_title_overlay_set02.png   |   Bin 0 -> 1574670 bytes
+ reports/offline/AG05_N11_title_overlay_set03.png   |   Bin 0 -> 1637936 bytes
+ reports/offline/AG05_N11_title_overlay_set04.png   |   Bin 0 -> 1426698 bytes
+ reports/offline/AG05_N11_title_overlay_set05.png   |   Bin 0 -> 1626677 bytes
+ reports/offline/AG05_N11_title_overlay_set06.png   |   Bin 0 -> 1478929 bytes
+ reports/offline/AG05_N11_title_overlay_set07.png   |   Bin 0 -> 1437469 bytes
+ reports/offline/AG05_N11_title_overlay_set08.png   |   Bin 0 -> 1558064 bytes
+ reports/offline/AG05_N11_title_overlay_set09.png   |   Bin 0 -> 1530650 bytes
+ reports/offline/AG05_N11_title_overlay_set10.png   |   Bin 0 -> 1426256 bytes
+ reports/offline/AG05_N11_title_overlay_set11.png   |   Bin 0 -> 1557839 bytes
+ reports/offline/AG05_N11_title_overlay_set12.png   |   Bin 0 -> 1567138 bytes
+ reports/offline/AG05_N11_title_overlay_set13.png   |   Bin 0 -> 1410095 bytes
+ reports/offline/AG05_N11_title_overlay_set14.png   |   Bin 0 -> 1332350 bytes
+ ...G05_N12_ananke_title_lockup_763x351_preview.png |   Bin 0 -> 78544 bytes
+ reports/offline/AG05_N2_dir_check.txt              |    75 +
+ reports/offline/AG05_N3_4_inline_verify.txt        |    10 +-
+ reports/offline/AG08_N1_4_unicorn_hex_dir.log      |   422 +-
+ reports/offline/AG08_N1_5_unicorn_turnend.log      |   614 +-
+ reports/offline/AG08_N1_7_unicorn_menu_hook.log    |   614 +-
+ .../offline/AG08_Patch02_120slots_uv_anchor.log    |   244 +-
+ .../offline/AG08_Patch02_style_collision_check.log |     6 +-
+ reports/offline/AG08_Patch02_unicorn_verify.log    |   616 +-
+ reports/offline/AG09_N1_1_unicorn_menu_hook.log    |   633 +-
+ reports/offline/AG10_N1_8_bile_roundtrip.log       |   211 +
+ reports/offline/AG10_N2_4_ew7mesh1_roundtrip.log   |     5 +
+ reports/offline/AG10_N2_btl_roundtrip.log          |   172 +
+ reports/offline/AG10_N3_map92_roundtrip.log        |     6 +
+ reports/offline/AG10_N4_E27_verify.log             |     6 +
+ ...mily_audio_assets_audio_PackId_TrackIdx_mp3.png |   Bin 0 -> 22631 bytes
+ .../family_audio_assets_audio_SfxName_wav.png      |   Bin 0 -> 94265 bytes
+ ...ry_flag_ananke_country_thumb__key_png_190x7.png |   Bin 0 -> 19743 bytes
+ ...ntry_flag_ananke_flag__key__256_png_256x256.png |   Bin 0 -> 73986 bytes
+ ..._country_flag_area_building__id___style_png.png |   Bin 0 -> 37153 bytes
+ .../family_country_flag_f__CountryId_png_40x40.png |   Bin 0 -> 7813 bytes
+ ...mily_country_flag_flag__CountryId_png_46x46.png |   Bin 0 -> 9175 bytes
+ ...ment_item_gallery_EW6Bag2__EquipId_png_200x.png |   Bin 0 -> 31944 bytes
+ ...ment_item_gallery_assets_image_collection_g.png |   Bin 0 -> 54896 bytes
+ ...ment_item_gallery_assets_image_collections_.png |   Bin 0 -> 78691 bytes
+ ...ment_item_gallery_assets_image_ew6_bag_item.png |   Bin 0 -> 63981 bytes
+ ...ment_item_gallery_wonder__Id_png_history_b_.png |   Bin 0 -> 84985 bytes
+ ...al_skin_assets_data_ew7_visuals_mesh_Id_mes.png |   Bin 0 -> 63754 bytes
+ ...al_skin_assets_ew7_visuals_source_spine_Id_.png |   Bin 0 -> 7232 bytes
+ ...al_skin_assets_image_generalphoto_Photo_2x_.png |   Bin 0 -> 59329 bytes
+ ...al_skin_assets_image_generalphoto_Photo_png.png |   Bin 0 -> 59094 bytes
+ ..._chapter_map_assets_image_campaign_chapters.png |   Bin 0 -> 169804 bytes
+ ..._chapter_map_assets_image_stage_stage__Id_p.png |   Bin 0 -> 206700 bytes
+ ..._chapter_map_assets_stage_stage_Id_btl_conq.png |   Bin 0 -> 6673 bytes
+ ..._chapter_map_world92_bin_map92_bin_map92__2.png |   Bin 0 -> 187825 bytes
+ ...it_combat_attack_type__AttackMode_png_84x84.png |   Bin 0 -> 17468 bytes
+ ..._combat_defense_type__DefenseMode_png_84x84.png |   Bin 0 -> 19367 bytes
+ ...amily_unit_combat_feat__FeatureId_png_88x88.png |   Bin 0 -> 20262 bytes
+ ...amily_unit_combat_unit_icon__Army_png_56x56.png |   Bin 0 -> 11516 bytes
+ ...ily_unit_combat_unit_icon_s__Army_png_40x40.png |   Bin 0 -> 8050 bytes
+ .../audio/bgm_evt_souls_01_loop_seam_spectrum.png  |   Bin 0 -> 314708 bytes
+ .../audio/bgm_evt_souls_01_loop_seam_waveform.png  |   Bin 0 -> 9746 bytes
+ .../audio/bgm_evt_xmas_01_loop_seam_spectrum.png   |   Bin 0 -> 316169 bytes
+ .../audio/bgm_evt_xmas_01_loop_seam_waveform.png   |   Bin 0 -> 10203 bytes
+ .../59029_action_keyframes_sheet.png               |   Bin 0 -> 788143 bytes
+ .../renders/dynamic_portraits/59029_frame_000.png  |   Bin 0 -> 312435 bytes
+ .../renders/dynamic_portraits/59029_frame_036.png  |   Bin 0 -> 313447 bytes
+ .../renders/dynamic_portraits/59029_frame_072.png  |   Bin 0 -> 310728 bytes
+ .../renders/dynamic_portraits/59029_frame_108.png  |   Bin 0 -> 314745 bytes
+ ...kn_anc_hannibal_alps_action_keyframes_sheet.png |   Bin 0 -> 913592 bytes
+ .../skn_anc_hannibal_alps_frame_000.png            |   Bin 0 -> 360626 bytes
+ .../skn_anc_hannibal_alps_frame_036.png            |   Bin 0 -> 365660 bytes
+ .../skn_anc_hannibal_alps_frame_072.png            |   Bin 0 -> 360144 bytes
+ .../skn_anc_hannibal_alps_frame_108.png            |   Bin 0 -> 366995 bytes
+ reports/renders/levels/conquest101.png             |   Bin 0 -> 48509 bytes
+ reports/renders/levels/conquest102.png             |   Bin 0 -> 48344 bytes
+ reports/renders/levels/conquest103.png             |   Bin 0 -> 48626 bytes
+ reports/renders/levels/conquest104.png             |   Bin 0 -> 48899 bytes
+ reports/renders/levels/conquest105.png             |   Bin 0 -> 49016 bytes
+ reports/renders/levels/conquest106.png             |   Bin 0 -> 48812 bytes
+ reports/renders/levels/conquest107.png             |   Bin 0 -> 49773 bytes
+ reports/renders/levels/conquest108.png             |   Bin 0 -> 51334 bytes
+ reports/renders/levels/conquest109.png             |   Bin 0 -> 51604 bytes
+ reports/renders/levels/conquest110.png             |   Bin 0 -> 50544 bytes
+ reports/renders/levels/conquest111.png             |   Bin 0 -> 54730 bytes
+ reports/renders/levels/conquest112.png             |   Bin 0 -> 51110 bytes
+ reports/renders/levels/conquest1201.png            |   Bin 0 -> 20743 bytes
+ reports/renders/levels/conquest1202.png            |   Bin 0 -> 21601 bytes
+ reports/renders/levels/conquest1203.png            |   Bin 0 -> 21399 bytes
+ reports/renders/levels/conquest1204.png            |   Bin 0 -> 22216 bytes
+ reports/renders/levels/conquest1205.png            |   Bin 0 -> 21451 bytes
+ reports/renders/levels/conquest1206.png            |   Bin 0 -> 21813 bytes
+ reports/renders/levels/stage28001.png              |   Bin 0 -> 23833 bytes
+ reports/renders/levels/stage28002.png              |   Bin 0 -> 25956 bytes
+ reports/renders/levels/stage28003.png              |   Bin 0 -> 26412 bytes
+ reports/renders/levels/stage28004.png              |   Bin 0 -> 24617 bytes
+ reports/renders/levels/stage28005.png              |   Bin 0 -> 24515 bytes
+ reports/renders/levels/stage28006.png              |   Bin 0 -> 26113 bytes
+ reports/renders/levels/stage28007.png              |   Bin 0 -> 25042 bytes
+ reports/renders/levels/stage28008.png              |   Bin 0 -> 23118 bytes
+ reports/renders/levels/stage28009.png              |   Bin 0 -> 22849 bytes
+ reports/renders/levels/stage28010.png              |   Bin 0 -> 23877 bytes
+ reports/renders/levels/stage28011.png              |   Bin 0 -> 24495 bytes
+ reports/renders/levels/stage28012.png              |   Bin 0 -> 24651 bytes
+ reports/renders/levels/stage28013.png              |   Bin 0 -> 26285 bytes
+ reports/renders/levels/stage28014.png              |   Bin 0 -> 23327 bytes
+ reports/renders/levels/stage28015.png              |   Bin 0 -> 23041 bytes
+ reports/renders/levels/stage28016.png              |   Bin 0 -> 25401 bytes
+ reports/renders/levels/stage28017.png              |   Bin 0 -> 24169 bytes
+ reports/renders/levels/stage28018.png              |   Bin 0 -> 23706 bytes
+ reports/renders/levels/stage28019.png              |   Bin 0 -> 24718 bytes
+ reports/renders/levels/stage28020.png              |   Bin 0 -> 24568 bytes
+ reports/renders/levels/stage28021.png              |   Bin 0 -> 24723 bytes
+ reports/renders/levels/stage28022.png              |   Bin 0 -> 24866 bytes
+ reports/renders/levels/stage28023.png              |   Bin 0 -> 22965 bytes
+ reports/renders/levels/stage28024.png              |   Bin 0 -> 25167 bytes
+ reports/renders/levels/stage28025.png              |   Bin 0 -> 24484 bytes
+ reports/renders/levels/stage28026.png              |   Bin 0 -> 23857 bytes
+ reports/renders/levels/stage28027.png              |   Bin 0 -> 24474 bytes
+ reports/renders/levels/stage28028.png              |   Bin 0 -> 23924 bytes
+ reports/renders/levels/stage28029.png              |   Bin 0 -> 25806 bytes
+ reports/renders/levels/stage28030.png              |   Bin 0 -> 24497 bytes
+ reports/renders/levels/stage28031.png              |   Bin 0 -> 23329 bytes
+ reports/renders/levels/stage28032.png              |   Bin 0 -> 26047 bytes
+ reports/renders/levels/stage28033.png              |   Bin 0 -> 23938 bytes
+ reports/renders/levels/stage28034.png              |   Bin 0 -> 24747 bytes
+ reports/renders/levels/stage28035.png              |   Bin 0 -> 24482 bytes
+ reports/renders/levels/stage28036.png              |   Bin 0 -> 24004 bytes
+ reports/renders/levels/stage28037.png              |   Bin 0 -> 25874 bytes
+ reports/renders/levels/stage28038.png              |   Bin 0 -> 24868 bytes
+ reports/renders/levels/stage28039.png              |   Bin 0 -> 23771 bytes
+ reports/renders/levels/stage28040.png              |   Bin 0 -> 25603 bytes
+ reports/renders/levels/stage28041.png              |   Bin 0 -> 24610 bytes
+ reports/renders/levels/stage28042.png              |   Bin 0 -> 24893 bytes
+ reports/renders/levels/stage28043.png              |   Bin 0 -> 25730 bytes
+ reports/renders/levels/stage28044.png              |   Bin 0 -> 24449 bytes
+ reports/renders/levels/stage28045.png              |   Bin 0 -> 24795 bytes
+ reports/renders/levels/stage28046.png              |   Bin 0 -> 25426 bytes
+ reports/renders/levels/stage28047.png              |   Bin 0 -> 25655 bytes
+ reports/renders/levels/stage28048.png              |   Bin 0 -> 25980 bytes
+ reports/renders/levels/stage28051.png              |   Bin 0 -> 25072 bytes
+ reports/renders/levels/stage28052.png              |   Bin 0 -> 23218 bytes
+ reports/renders/levels/stage28053.png              |   Bin 0 -> 25576 bytes
+ reports/renders/levels/stage28054.png              |   Bin 0 -> 25084 bytes
+ reports/renders/levels/stage28055.png              |   Bin 0 -> 26059 bytes
+ reports/renders/levels/stage28056.png              |   Bin 0 -> 26055 bytes
+ reports/renders/levels/stage28057.png              |   Bin 0 -> 25999 bytes
+ reports/renders/levels/stage28301.png              |   Bin 0 -> 23520 bytes
+ reports/renders/levels/stage28302.png              |   Bin 0 -> 24904 bytes
+ reports/renders/levels/stage28303.png              |   Bin 0 -> 24992 bytes
+ reports/renders/levels/stage28304.png              |   Bin 0 -> 24469 bytes
+ reports/renders/levels/stage28305.png              |   Bin 0 -> 25752 bytes
+ reports/renders/levels/stage28401.png              |   Bin 0 -> 24372 bytes
+ reports/renders/levels/stage28402.png              |   Bin 0 -> 24308 bytes
+ reports/renders/levels/stage28403.png              |   Bin 0 -> 24891 bytes
+ reports/renders/levels/stage28404.png              |   Bin 0 -> 23486 bytes
+ reports/renders/levels/stage28405.png              |   Bin 0 -> 21598 bytes
+ reports/renders/levels/stage28501.png              |   Bin 0 -> 22926 bytes
+ reports/renders/levels/stage28502.png              |   Bin 0 -> 23665 bytes
+ reports/renders/levels/stage28503.png              |   Bin 0 -> 25343 bytes
+ reports/renders/levels/stage28504.png              |   Bin 0 -> 24677 bytes
+ reports/renders/levels/stage28505.png              |   Bin 0 -> 25263 bytes
+ reports/renders/levels/stage28601.png              |   Bin 0 -> 26106 bytes
+ reports/renders/levels/stage28602.png              |   Bin 0 -> 24822 bytes
+ reports/renders/levels/stage28603.png              |   Bin 0 -> 23467 bytes
+ reports/renders/levels/stage28604.png              |   Bin 0 -> 24807 bytes
+ reports/renders/levels/stage28605.png              |   Bin 0 -> 24613 bytes
+ reports/renders/levels/stage28701.png              |   Bin 0 -> 24121 bytes
+ reports/renders/levels/stage28702.png              |   Bin 0 -> 24888 bytes
+ reports/renders/levels/stage28703.png              |   Bin 0 -> 24391 bytes
+ reports/renders/levels/stage28704.png              |   Bin 0 -> 24752 bytes
+ reports/renders/levels/stage28705.png              |   Bin 0 -> 24887 bytes
+ reports/renders/levels/stage28901.png              |   Bin 0 -> 23769 bytes
+ reports/renders/levels/stage28902.png              |   Bin 0 -> 24571 bytes
+ reports/renders/levels/stage28903.png              |   Bin 0 -> 24446 bytes
+ reports/renders/levels/stage28904.png              |   Bin 0 -> 24898 bytes
+ reports/renders/levels/stage28905.png              |   Bin 0 -> 24456 bytes
+ reports/renders/levels/stage29001.png              |   Bin 0 -> 24093 bytes
+ reports/renders/levels/stage29002.png              |   Bin 0 -> 24579 bytes
+ reports/renders/levels/stage29003.png              |   Bin 0 -> 24775 bytes
+ reports/renders/levels/stage29004.png              |   Bin 0 -> 24952 bytes
+ reports/renders/levels/stage29101.png              |   Bin 0 -> 24585 bytes
+ reports/renders/levels/stage29102.png              |   Bin 0 -> 25200 bytes
+ reports/renders/levels/stage29103.png              |   Bin 0 -> 24334 bytes
+ reports/renders/levels/stage29104.png              |   Bin 0 -> 24408 bytes
+ reports/renders/levels/stage29301.png              |   Bin 0 -> 24264 bytes
+ reports/renders/levels/stage29302.png              |   Bin 0 -> 24452 bytes
+ reports/renders/levels/stage29303.png              |   Bin 0 -> 24899 bytes
+ reports/renders/levels/stage29304.png              |   Bin 0 -> 24714 bytes
+ reports/renders/levels/stage29311.png              |   Bin 0 -> 24905 bytes
+ reports/renders/levels/stage29312.png              |   Bin 0 -> 25828 bytes
+ reports/renders/levels/stage29313.png              |   Bin 0 -> 24839 bytes
+ reports/renders/levels/stage29314.png              |   Bin 0 -> 25681 bytes
+ reports/renders/levels/stage29401.png              |   Bin 0 -> 22111 bytes
+ reports/renders/levels/stage29402.png              |   Bin 0 -> 21864 bytes
+ reports/renders/levels/stage29403.png              |   Bin 0 -> 22634 bytes
+ reports/renders/levels/stage29404.png              |   Bin 0 -> 21643 bytes
+ reports/renders/levels/stage29405.png              |   Bin 0 -> 21853 bytes
+ reports/renders/levels/stage29406.png              |   Bin 0 -> 24236 bytes
+ reports/renders/levels/stage29407.png              |   Bin 0 -> 20811 bytes
+ reports/renders/levels/stage29408.png              |   Bin 0 -> 22297 bytes
+ reports/renders/levels/stage29409.png              |   Bin 0 -> 24109 bytes
+ reports/renders/levels/stage29410.png              |   Bin 0 -> 22290 bytes
+ reports/renders/levels/stage29411.png              |   Bin 0 -> 21332 bytes
+ reports/renders/levels/stage29412.png              |   Bin 0 -> 22552 bytes
+ reports/renders/levels/stage29501.png              |   Bin 0 -> 24676 bytes
+ reports/renders/levels/stage29502.png              |   Bin 0 -> 21747 bytes
+ reports/renders/levels/stage29503.png              |   Bin 0 -> 23166 bytes
+ reports/renders/levels/stage29504.png              |   Bin 0 -> 23127 bytes
+ reports/renders/levels/stage29601.png              |   Bin 0 -> 22274 bytes
+ reports/renders/levels/stage29602.png              |   Bin 0 -> 20925 bytes
+ reports/renders/levels/stage29603.png              |   Bin 0 -> 22809 bytes
+ reports/renders/levels/stage29604.png              |   Bin 0 -> 22622 bytes
+ reports/renders/levels/stage29605.png              |   Bin 0 -> 23767 bytes
+ reports/renders/levels/stage29606.png              |   Bin 0 -> 22792 bytes
+ reports/renders/levels/stage29607.png              |   Bin 0 -> 22278 bytes
+ reports/renders/levels/stage29608.png              |   Bin 0 -> 22573 bytes
+ reports/renders/levels/stage29609.png              |   Bin 0 -> 22068 bytes
+ reports/renders/levels/stage29610.png              |   Bin 0 -> 23216 bytes
+ reports/renders/levels/stage29611.png              |   Bin 0 -> 23034 bytes
+ reports/renders/levels/stage29612.png              |   Bin 0 -> 21064 bytes
+ reports/renders/levels/stage29613.png              |   Bin 0 -> 22897 bytes
+ reports/renders/levels/stage29614.png              |   Bin 0 -> 24005 bytes
+ reports/renders/levels/stage29615.png              |   Bin 0 -> 22173 bytes
+ reports/renders/levels/stage29616.png              |   Bin 0 -> 22307 bytes
+ reports/renders/levels/stage29617.png              |   Bin 0 -> 24156 bytes
+ reports/renders/levels/stage29618.png              |   Bin 0 -> 23868 bytes
+ reports/renders/levels/stage29619.png              |   Bin 0 -> 22822 bytes
+ reports/renders/levels/stage29620.png              |   Bin 0 -> 23348 bytes
+ reports/renders/levels/stage29621.png              |   Bin 0 -> 21559 bytes
+ reports/renders/levels/stage29622.png              |   Bin 0 -> 23862 bytes
+ reports/renders/levels/stage29623.png              |   Bin 0 -> 24548 bytes
+ reports/renders/levels/stage29624.png              |   Bin 0 -> 23373 bytes
+ reports/renders/levels/stage29625.png              |   Bin 0 -> 23236 bytes
+ reports/renders/levels/stage29626.png              |   Bin 0 -> 24360 bytes
+ reports/renders/levels/stage29627.png              |   Bin 0 -> 24396 bytes
+ reports/renders/levels/stage29628.png              |   Bin 0 -> 24001 bytes
+ reports/renders/levels/stage29629.png              |   Bin 0 -> 23691 bytes
+ reports/renders/levels/stage29630.png              |   Bin 0 -> 23341 bytes
+ reports/renders/levels/stage29631.png              |   Bin 0 -> 24428 bytes
+ reports/renders/levels/stage29632.png              |   Bin 0 -> 23155 bytes
+ reports/renders/levels/stage29633.png              |   Bin 0 -> 24157 bytes
+ reports/renders/levels/stage29634.png              |   Bin 0 -> 23318 bytes
+ reports/renders/levels/stage29635.png              |   Bin 0 -> 24094 bytes
+ reports/renders/map92/conquest_101_crop.png        |   Bin 0 -> 994817 bytes
+ reports/renders/map92/conquest_102_crop.png        |   Bin 0 -> 994821 bytes
+ reports/renders/map92/conquest_103_crop.png        |   Bin 0 -> 994838 bytes
+ reports/renders/map92/conquest_104_crop.png        |   Bin 0 -> 994835 bytes
+ reports/renders/map92/conquest_105_crop.png        |   Bin 0 -> 994847 bytes
+ reports/renders/map92/conquest_106_crop.png        |   Bin 0 -> 994844 bytes
+ reports/renders/map92/conquest_107_crop.png        |   Bin 0 -> 994922 bytes
+ reports/renders/map92/conquest_108_crop.png        |   Bin 0 -> 994850 bytes
+ reports/renders/map92/conquest_109_crop.png        |   Bin 0 -> 994840 bytes
+ reports/renders/map92/conquest_110_crop.png        |   Bin 0 -> 994825 bytes
+ reports/renders/map92/map92_full_world.png         |   Bin 0 -> 4642819 bytes
+ reports/renders/map92/map92_region_labels.png      |   Bin 0 -> 4657603 bytes
+ reports/renders/map92/seam_east_G01_G05.png        |   Bin 0 -> 3564346 bytes
+ reports/renders/map92/seam_north_G06.png           |   Bin 0 -> 2105884 bytes
+ reports/renders/map92/seam_south_G07.png           |   Bin 0 -> 3963370 bytes
+ save/save_manifest.csv                             |   492 +
+ ...265\213\350\257\225\346\270\205\345\215\225.md" |   264 +
+ so_patch/ANANKE88_SOPATCH_01.md                    |   616 +-
+ so_patch/ANANKE88_SOPATCH_02.md                    |   147 +-
+ so_patch/ANANKE88_SOPATCH_03.md                    |   534 +-
+ so_patch/ANANKE88_SOPATCH_04.md                    |   418 +
+ so_patch/n11_menu_hook_cave.bin                    |   Bin 720 -> 716 bytes
+ so_patch/n11_menu_hook_proposal.S                  |     3 +-
+ so_patch/patch_03.py                               |    31 +-
+ so_patch/patch_04.py                               |   372 +
+ so_patch/revert_04.py                              |    37 +
+ src/lua/ananke88_knockback.lua                     |    74 +-
+ tools/build_ag08_n1_3_stubs_table.py               |    18 +-
+ tools/build_ag09_n1_1_n11.py                       |   680 +-
+ tools/build_ag10_apks_and_installers.py            |   610 +
+ tools/build_ag10_save_and_checklist.py             |   752 +
+ tools/build_world_map_ext.py                       |  1890 +
+ tools/convert_all_ag10.py                          |   225 +
+ tools/convert_levels_and_btl.py                    |  1686 +
+ tools/convert_media_and_bgm.py                     |  1520 +
+ tools/convert_tables_and_holiday.py                |  2224 +
+ tools/extract_apk_signing_info.py                  |   159 +
+ tools/fetch_ag10_drive_media.py                    |    98 +
+ tools/generate_ag05_n2_stubs_csv_and_disasm.py     |    15 +-
+ tools/generate_ag10_n05_xrefs.py                   |   231 +
+ tools/generate_ag10_sopatch_docs.py                |   460 +
+ tools/generate_guard_rebind_report.py              |   226 +
+ tools/generate_map_ext_plan.py                     |   348 +
+ tools/handover_finalize_n2_sha256_and_selfcheck.py |   237 +
+ tools/handover_gen_n1_1_and_n1_2.py                |   878 +
+ tools/handover_gen_n1_4_5_6_8.py                   |   880 +
+ tools/handover_pack_and_upload_release.py          |   674 +
+ tools/inline_ananke88_config.py                    |    12 +-
+ tools/patch_game_manifest_arsc.py                  |    14 +-
+ tools/unicorn_ag08_n1_4_hex_dir.py                 |   293 +-
+ tools/unicorn_ag08_n1_5_turnend.py                 |   789 +-
+ tools/unicorn_ag08_n1_7_menu_hook.py               |   403 +-
+ tools/unicorn_ag08_patch01_swaparea.py             |  2384 +-
+ tools/unicorn_ag08_patch02_townvisual.py           |   495 +-
+ tools/unicorn_ag08_patch03_overlay.py              |   519 +-
+ tools/unicorn_ag09_n1_5_overlay_nonempty.py        |  1198 +-
+ tools/unicorn_ew6_helper.py                        |  2744 +-
+ tools/verify_129_bile_roundtrip.py                 |   404 +
+ 420 files changed, 159320 insertions(+), 5124 deletions(-)
+
+自查最终结论: PASS（密钥文件 0、私钥头 0、口令 0、GitHub Token 0、main 分支与 docs/ 下载页 0 改动）。
