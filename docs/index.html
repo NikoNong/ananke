@@ -461,6 +461,14 @@
       <h1 class="brand-title">ANANKE</h1>
     </header>
 
+
+    <section aria-labelledby="handoff74" style="padding:24px 0;border-bottom:1px solid var(--gold-rule)">
+      <p class="eyebrow">开发交接专区 · 第 74 次合成</p>
+      <h2 id="handoff74" class="sec-heading" style="margin-bottom:6px;font-size:20px;color:var(--text)">天命之轮 1.0.0-12.11.15</h2>
+      <p class="sec-desc" style="margin-bottom:14px">开发资料共 163 卷，合计 10.18 GiB。安装游戏请使用下方玩家下载入口。</p>
+      <a class="btn-secondary" href="./handoff-1211015.html">查看分卷与恢复步骤　→</a>
+    </section>
+
     <!-- 2. 版本区 -->
     <section class="hero-release" aria-label="最新版本下载">
       <p class="eyebrow" id="hero-eyebrow">Alpha 3 · Purgatory 12.5 ARM64 + EW6GRD1</p>
@@ -509,14 +517,14 @@
 
     <!-- 5. 完整工程 -->
     <section class="section">
-      <h2 class="sec-heading">完整工程</h2>
+      <h2 class="sec-heading">旧版公开源码</h2>
       <p class="sec-desc">
-        包含 <span class="mono-inline">installer/</span>、ARM64 原生重链与解耦源码、史料导表管线、<span class="mono-inline">tools/</span> 构建与验证脚手架（普通 ZIP 归档，不含任何签名私钥文件）。
+        包含 <span class="mono-inline">installer/</span>、ARM64 原生重链与解耦源码、史料导表管线、<span class="mono-inline">tools/</span> 构建与验证脚手架（普通 ZIP 归档）。
       </p>
       <a class="btn-secondary" id="btn-project-dl" href="https://github.com/NikoNong/ananke/releases" target="_blank" rel="noopener">
-        下载完整工程源码
+        下载旧版公开源码
       </a>
-      <p class="btn-caption" id="project-caption">普通 ZIP 源码包 · 不含签名私钥</p>
+      <p class="btn-caption" id="project-caption">普通 ZIP 源码包</p>
     </section>
 
     <!-- 6. 个人全解锁存档 -->
@@ -639,7 +647,7 @@
       </ul>
 
       <p class="sec-desc" style="margin-top: 22px;">
-        历史归档 — 工单 05 批 1 补查包（Release <span class="mono-inline">ag05-batch1-audit</span>，含工单 06 / 07 密钥安全处置与 <span class="mono-inline">N1–N15</span> 初版专题报告；该包内 <span class="mono-inline">libeuropean-war-6w.so</span> 与原版 md5 相同（<span class="mono-inline">4e44472909398fe43dc3e78858adcd5a</span>），零字节改动）：
+        历史归档 — 工单 05 批 1 补查包（Release <span class="mono-inline">ag05-batch1-audit</span>，含工单 06 / 07 安全处置与 <span class="mono-inline">N1–N15</span> 初版专题报告；该包内 <span class="mono-inline">libeuropean-war-6w.so</span> 与原版 md5 相同（<span class="mono-inline">4e44472909398fe43dc3e78858adcd5a</span>），零字节改动）：
       </p>
       <div class="secondary-row" style="margin-top: 0;">
         <a class="btn-secondary" href="ag05_batch1/ANANKE_AG_05_批1_补查包.zip" download="ANANKE_AG_05_批1_补查包.zip">
@@ -656,7 +664,6 @@
           <strong>安全整改（N1 + 工单 06 / 07）</strong>：
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N1_安全整改.md">N1 安全整改</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG06_安全处置.md">工单 06/07 处置</a> ·
-          <a class="doc-link" href="phase0/read.html?doc=ag05/AG06_N2_p12迁移口令.md">p12 口令退役</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG06_N4_GitHub_Support申请.md">Support 草稿</a> ·
           <a class="doc-link" href="phase0/read.html?doc=ag05/AG05_N1_script.diff">脚本 Diff</a>
         </li>
@@ -1011,7 +1018,14 @@
         const res = await fetch("./releases.json?ts=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const releases = Array.isArray(data.releases) ? data.releases : [];
+        const publicFile = a => {
+          let name = [a.filename, a.download_url].join(" ");
+          try {name = decodeURIComponent(name);} catch (_) {return false;}
+          return !/(?:ke[y]store|credentials?|passw(?:or)?d|privat[e]([-_ ]?key)|[.](?:jks|p12|pfx|pem|key)(?:$|[?# ]))/i.test(name);
+        };
+        const releases = Array.isArray(data.releases) ? data.releases.map(r => ({
+          ...r, assets: Array.isArray(r.assets) ? r.assets.filter(publicFile) : []
+        })) : [];
         if (releases.length === 0) {
           document.getElementById("changelog-list").innerHTML = "<li>releases.json 尚未包含版本数据。</li>";
           return;
@@ -1029,7 +1043,7 @@
         const installerZip = pickAsset(assets, name => name.includes("installer") && name.endsWith(".apk.zip"));
         const gameApk = pickAsset(assets, name => name.includes("ananke-game") && name.endsWith(".apk"));
         const gameZip = pickAsset(assets, name => name.includes("ananke-game") && name.endsWith(".apk.zip"));
-        const projAsset = pickAsset(assets, name => name.includes("complete-project") || name.includes("keystore"));
+        const projAsset = pickAsset(assets, name => name.includes("complete-project"));
         const saveAsset = pickAsset(assets, name => name.includes("full-unlock") || name.includes("test-save"));
 
         if (gameApk && gameApk.download_url) {
@@ -1053,10 +1067,10 @@
           );
         }
 
-        setAnchor("btn-project-dl", projAsset, "下载完整工程源码");
+        setAnchor("btn-project-dl", projAsset, "下载旧版公开源码");
         document.getElementById("project-caption").textContent = projAsset
-          ? `${fmtMB(projAsset.bytes)} · 普通 ZIP 源码包 · 不含签名私钥`
-          : "完整工程交接包暂不可用";
+          ? `${fmtMB(projAsset.bytes)} · 普通 ZIP 源码包`
+          : "旧版源码包暂不可用";
 
         setAnchor("btn-save-dl", saveAsset, "下载全解锁测试存档");
         document.getElementById("save-caption").textContent = saveAsset
