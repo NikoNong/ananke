@@ -1,0 +1,2477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>开发交接 · 第 74 次合成 · ANANKE</title>
+  <style>
+    :root {
+      --bg: #14120F;
+      --gold: #E4C78D;
+      --gold-muted: #C9AE79;
+      --gold-dim: #6B5B3E;
+      --text: #ECE5D8;
+      --text-soft: #CFC7B8;
+      --muted: #8F8575;
+      --footer: #6E6557;
+      --hairline: rgba(214, 188, 134, 0.18);
+      --gold-rule: rgba(214, 188, 134, 0.36);
+      --secondary-bg: #1B1712;
+      --secondary-hover: #231E17;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+
+    /* 1. 顶部纯英文金色衬线标题 */
+    .brand-header {
+      border-bottom: 1px solid var(--gold-rule);
+      padding-bottom: 18px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 4vw, 26px);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    /* 2. 版本主区 */
+    .hero-release {
+      padding-top: 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--gold-muted);
+    }
+
+    .version-heading {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 6vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+
+    /* 全页唯一实心暖金主按钮 */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background-color: #E4C78D;
+      color: #18140E;
+      border: none;
+      border-radius: 6px;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #EDD4A2;
+    }
+
+    .btn-primary:active {
+      background-color: #D4B476;
+    }
+
+    .btn-primary.is-disabled,
+    .btn-secondary.is-disabled {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .btn-caption {
+      margin: 9px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* 低调暗底细描边次按钮 */
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      background-color: var(--secondary-bg);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-hover);
+      border-color: #9A8257;
+    }
+
+    .btn-secondary:active {
+      background-color: #171410;
+    }
+
+    /* 板块分割：只用极细水平线 */
+    .section {
+      border-top: 1px solid var(--hairline);
+      margin-top: 34px;
+      padding-top: 34px;
+    }
+
+    .sec-heading {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .sec-desc {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+
+    .step-list li {
+      margin: 6px 0;
+    }
+
+    .bullet-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+
+    .bullet-list li {
+      margin: 6px 0;
+    }
+
+    .doc-link {
+      color: var(--gold-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doc-link:hover {
+      color: var(--gold);
+    }
+
+    .doc-meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .mono-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      color: #EAE0CC;
+    }
+
+    /* 折叠栏样式：极简纯文本交互 */
+    .subtle-details {
+      margin-top: 10px;
+    }
+
+    .subtle-details + .subtle-details {
+      margin-top: 14px;
+    }
+
+    .subtle-details > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--gold-muted);
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    .subtle-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .subtle-details > summary::before {
+      content: "▸ ";
+      color: var(--gold-muted);
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .subtle-details[open] > summary::before {
+      content: "▾ ";
+    }
+
+    .subtle-details > summary:hover {
+      color: var(--gold);
+    }
+
+    .group-pre {
+      margin: 12px 0 10px;
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid rgba(214, 188, 134, 0.28);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-soft);
+    }
+
+    .inline-action {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-muted);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .inline-action:hover {
+      border-color: var(--gold-muted);
+      color: var(--gold);
+    }
+
+    .checksum-list {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(214, 188, 134, 0.22);
+    }
+
+    .checksum-row {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(214, 188, 134, 0.1);
+    }
+
+    .checksum-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .checksum-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .checksum-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .checksum-bytes {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .checksum-hash-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .checksum-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .checksum-actions {
+      margin-top: 10px;
+    }
+
+    /* 历史版本折叠 */
+    .history-list {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(214, 188, 134, 0.22);
+    }
+
+    .muted-note {
+      margin: 6px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .history-item {
+      border-bottom: 1px solid rgba(214, 188, 134, 0.1);
+      padding: 8px 0;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-item > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-soft);
+      padding: 2px 0;
+    }
+
+    .history-item > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .history-item > summary .hist-left::before {
+      content: "▸ ";
+      color: var(--gold-muted);
+      margin-right: 4px;
+    }
+
+    .history-item[open] > summary .hist-left::before {
+      content: "▾ ";
+    }
+
+    .hist-date {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .hist-body {
+      padding: 8px 0 4px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hist-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .hist-links a {
+      color: var(--gold-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 12.5px;
+    }
+
+    .hist-links a:hover {
+      color: var(--gold);
+    }
+
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(214, 188, 134, 0.1);
+      font-size: 12px;
+      color: var(--footer);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .site-footer a {
+      color: var(--footer);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: var(--gold-muted);
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 36px 20px 56px;
+      }
+
+      .secondary-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    .transfer {padding-top:38px}
+    .brand-header,.row74 {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand-header a,.row74 a,.row74 button,.sum74 {font-size:14px}
+    .brand-title {text-decoration:none}
+    .intro {margin-bottom:15px}
+    .tag74 {word-break:break-word;color:var(--gold-muted)}
+    .meta74 {display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline;border-block:1px solid var(--hairline);padding:17px 0;margin-bottom:20px;color:var(--text-soft);font-size:14px}
+    .meta74 b {font-weight:600;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
+    .section {scroll-margin-top:20px;padding-top:26px;margin-top:26px}
+    .sec-heading {font-size:18px;letter-spacing:0;margin:0 0 10px}
+    .number74 {font-family:Georgia,serif;color:var(--gold-muted);font-size:16px;margin-right:10px}
+    .row74 {margin:12px 0}
+    .row74 .sec-heading {margin:0}
+    pre {color:var(--text);background-color:var(--secondary-bg);font-size:13px;line-height:1.58;border:1px solid var(--hairline);border-radius:6px;white-space:pre;overflow:auto;max-height:350px;padding:14px;tab-size:4}
+    details summary {cursor:pointer;color:var(--text-soft);margin:12px 0;min-height:32px;font-size:14px}
+    .checksum-list {padding:0;border:0;list-style:none}
+    .checksum-row {padding:16px 0}
+    .checksum-meta {align-items:center;margin-bottom:9px}
+    .checksum-meta b {font-weight:500;color:var(--text);font-size:15px}
+    .checksum-file {display:block;font-size:13px;color:var(--text-soft);overflow-wrap:anywhere}
+    .checksum-hash {font-size:12px;color:#BFB2A1;line-height:1.5;display:block}
+    .checksum-hash-line {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+    .checksum-bytes {color:#C5B9A9}
+    .inline-action {padding:8px 12px;min-height:40px;font-size:13px}
+    .checksum-row .btn-secondary {padding:7px 14px;width:auto;min-width:88px;font-size:13px}
+    .inline-action,.btn-primary {font-family:inherit}
+    .hint74 {color:#C5B9A9;font-size:13px;line-height:1.65}
+    .note74 {color:var(--text-soft);font-size:14px}
+    .mono-inline {overflow-wrap:anywhere}
+    .nav74 {margin-top:26px;padding-top:16px;border-top:1px solid var(--gold-rule);font-size:14px}
+    .toast74 {position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10;padding:9px 18px;border-radius:4px;background-color:var(--gold);color:#18140E;font-size:14px;text-align:center;width:max-content;max-width:90%}
+    .toast74:empty {display:none}
+    :focus-visible{outline:2px solid #E4C78D;outline-offset:4px}
+    @media(max-width:480px) {
+      .transfer {padding-top:26px}
+      .checksum-hash-line {grid-template-columns:1fr;gap:6px}
+      .checksum-hash-line button {justify-self:start}
+      .meta74 {gap:4px 15px}
+      .meta74 b {font-size:17px}
+      .inline-action {min-height:44px}
+      .row74 {gap:8px}
+    }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="brand-header">
+      <a class="brand-title" style="font-size:24px" href="./index.html">ANANKE</a>
+      <a class="doc-link" href="./index.html">返回玩家下载页</a>
+    </header>
+    <section class="transfer" aria-labelledby="heading">
+      <p class="eyebrow">天命之轮　·　第 74 次合成</p>
+      <h1 class="version-heading" id="heading">开发交接</h1>
+      <p class="intro">这份开发资料采用加密分卷。这是完整开发快照，无需旧底包。请在电脑上下载全部分卷，核对文件后，再恢复到新的空目录。解密信息另行提供。</p>
+      <div class="meta74">
+        <span>版本 <b>1.0.0-12.11.15</b></span><span>共 <b>163</b> 卷</span>
+        <span>合计 <b>10.18 GiB</b></span>
+      </div>
+      <button type="button" class="btn-primary" data-value="script-text" data-kind="批量下载脚本">复制批量下载脚本</button>
+      <div class="secondary-row">
+        <a class="btn-secondary" href="#files">逐卷下载与校验</a>
+        <a class="btn-secondary" href="#restore">查看恢复命令</a>
+      </div>
+    </section>
+    <section class="section" id="batch" aria-labelledby="batch-heading">
+      <h2 class="sec-heading" id="batch-heading"><span class="number74">01</span>下载资料</h2>
+      <p class="sec-desc">在新的空文件夹里，把下面的脚本保存为 <code class="mono-inline">download.py</code>。进入这个文件夹，运行 <code class="mono-inline">python3 download.py</code>。只需 Python 3 标准库。</p>
+      <p class="hint74">用上方按钮复制下载脚本，或展开下方代码手动复制。</p>
+      <details>
+        <summary>查看 Python 脚本</summary>
+        <pre tabindex="0" id="script-text">from pathlib import Path
+from urllib.request import Request, urlopen
+import hashlib, os, tempfile
+
+parts = [
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0001&#x27;, 67108864, &#x27;a9774b73381ed0fa847cbc422a0626b3d2809f26fbf8d40b1ecd9d4b6a408805&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0001&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0002&#x27;, 67108864, &#x27;9a86ada67e318305fca46798747fec2b50ad00ddcfc541af24d19263db9ee0ab&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0002&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0003&#x27;, 67108864, &#x27;281c5f01dac6fe13ba653b575f78951e925bfebee62ba2a841c754a994427aa3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0003&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0004&#x27;, 67108864, &#x27;7a09cceff9c21551ea5aca04ed240fa72f83780accaf655e5380b581b897d6f0&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0004&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0005&#x27;, 67108864, &#x27;de374464d67dcb11c7a9c73e31303b5f25d0b33d780b74fdd645402953bda0c3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0005&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0006&#x27;, 67108864, &#x27;ff1438cd072b4f0ca82738931e3da75c794b2f3c86211a2a33f34882f49ac898&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0006&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0007&#x27;, 67108864, &#x27;bde56bb3c0bd567c8b1476237cb03c716f118d5787579f1d3f2f95c5f3e24b67&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0007&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0008&#x27;, 67108864, &#x27;ab007a3ccc93da8f4b74060f909683c4369fdbe0e456c19d8ba30c57c1d2582c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0008&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0009&#x27;, 67108864, &#x27;6a39673b74b77d000dd267a507ef755076f73dd46caf368b01913596c9ee591d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0009&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0010&#x27;, 67108864, &#x27;82981e65cc385ccc497df083b487cdadb5fbe0dd96bc2de9993e8c2ec1801661&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0010&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0011&#x27;, 67108864, &#x27;2e8cd5d83ef526dba9bcbbb7d66306e6d16e55d1cc5a55d7ca358020f8fe008f&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0011&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0012&#x27;, 67108864, &#x27;b5a47476382534ae30cfadb1c87ae8ffcb86aee0d4e68e2e6350bd0a2157910a&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0012&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0013&#x27;, 67108864, &#x27;97df91abde01edb24d8c5d2ff356582a17121635279d82193ebace48feebaea2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0013&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0014&#x27;, 67108864, &#x27;2adb2e786e7da89953d940122e2e14be48fe928e9a3a49fc7803457b15b568c1&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0014&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0015&#x27;, 67108864, &#x27;639e1380fab79aee4f5cde9f6c36aa292d1d1e27766b2401dc2275fc65296b58&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0015&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0016&#x27;, 67108864, &#x27;c7670b3e936168e78217ac9f99ea21ed55d99c53b21fe07d285c6f6453e430b1&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0016&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0017&#x27;, 67108864, &#x27;f7776da2f04ac6e6f3f79b7bdbc8bd3888de61c8b69be0222256b4adfd1f7738&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0017&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0018&#x27;, 67108864, &#x27;12a929257fafe7610324622ae85549e0fe7960c9251b5153f8877e3ae7df0d57&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0018&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0019&#x27;, 67108864, &#x27;21a16daa48226ad024551921b4489fa58069c29a77792c51e33049b0b2b0f404&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0019&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0020&#x27;, 67108864, &#x27;15818801f0844dca2de1bdb27bb6409737170548d21e2f3d91727b81a838c185&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0020&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0021&#x27;, 67108864, &#x27;16f93e1759da62edfa5dddfe228db440ed18931b48ac087ddf7f1eacba2df00f&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0021&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0022&#x27;, 67108864, &#x27;51c40b9bf3916380d78467aee91168ba455f129c5a04b09d729f9456865ad4a9&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0022&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0023&#x27;, 67108864, &#x27;822cfd5cab87d3dbee469ec5be5007c36171cc8024f5ad4c91312470c03cb9dc&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0023&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0024&#x27;, 67108864, &#x27;8c073e76718f83f36194d9c81bf5e8e08b85afdb4223d7ed41a75258798a348d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0024&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0025&#x27;, 67108864, &#x27;3a1ca23c26de20cb8b7db90e328da9c3356d0b3cfd8bb932dad63a2c87952c98&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0025&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0026&#x27;, 67108864, &#x27;c341c9127d360917e1387cd5d4e5814cd8103fdb5275b34485e796d400c0378b&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0026&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0027&#x27;, 67108864, &#x27;6f848e12fa51a4df51a71fecfe530b0e6185a7168d69e2ce23884fa7d8ae5dd0&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0027&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0028&#x27;, 67108864, &#x27;c6af00d866f6f0587127cc1cf64066bad3a80d0b20d5f7e14e09c6d69131a2d0&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0028&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0029&#x27;, 67108864, &#x27;4753d9a77cf76cd3ab455c8126b1a6d9ff0bba6fc8b5d73aa3fc7872eed82d3e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0029&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0030&#x27;, 67108864, &#x27;901a17c609bf0758f71253b65b06dfdecacf841cf4fdb2880bf96e1c5d6c161a&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0030&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0031&#x27;, 67108864, &#x27;bb449ff2c12e5259515eb6df5c7b38007bf611278ad7ed6313ea6830f6912b8d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0031&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0032&#x27;, 67108864, &#x27;ff99df6c93e9ef03f53893a8678505a235d38797c358e104ab01854434783687&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0032&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0033&#x27;, 67108864, &#x27;0727250cd0eb8d4d85ae0a2aa4aed2710d80603587df612c46f2788229878375&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0033&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0034&#x27;, 67108864, &#x27;df7114c68a0eac46066b9eda8589d84835cf0f9ae9f5d8496817bd5987be749c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0034&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0035&#x27;, 67108864, &#x27;1340ad28955b665e1f5134c9bcd0c2976713812911da66aa81ba4910cbc0dd71&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0035&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0036&#x27;, 67108864, &#x27;a4811bc1fa885796ac650dfe8828f72967e656c4affa19f1bb924662bfb154d7&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0036&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0037&#x27;, 67108864, &#x27;a9f853a979a7dae187d4c2d5610d052f5202d7308e49263d0c3ef9b3f818208a&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0037&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0038&#x27;, 67108864, &#x27;3fbf992ea3bc6e3973b883e60dd0c97033351db37bf95aa3df9eec15786db81e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0038&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0039&#x27;, 67108864, &#x27;033f5c6912faba63a86dc87a19cb1637c808b166c313cdf93c993d2ce7556121&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0039&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0040&#x27;, 67108864, &#x27;a8527890e3be3346d99a0beeb3f34b6845ae40380c20dd68d7f50e8dd31bf8d6&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0040&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0041&#x27;, 67108864, &#x27;01626bbec30ac43e4d1c5bbd518a8dd51f41264d3e9c151f942765b46fb05dc2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0041&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0042&#x27;, 67108864, &#x27;469776086394c256b9a64130664fcafc2d629c5d96e72f4e4dabf42a3626daaf&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0042&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0043&#x27;, 67108864, &#x27;27a3f8f70ead01fa36c2821a94e29e30a47ffd762421a72c16b02061c83de846&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0043&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0044&#x27;, 67108864, &#x27;29c1b8d59c74c6589d4a328a298348a9e4a806ad22200fd9efa162d252c87488&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0044&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0045&#x27;, 67108864, &#x27;a97f9c7d41de1480b5916e8202e6bd77416dc29eb648a48179faedd13cc2253f&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0045&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0046&#x27;, 67108864, &#x27;4c8f512ecdcb24d21f982d8da938b857847c3e2dba48f26e7e1fec9b95d22668&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0046&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0047&#x27;, 67108864, &#x27;4e16c6e2acc406af67f9edf99c9161bba38acc030d0db6371650623c7dd7229b&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0047&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0048&#x27;, 67108864, &#x27;eb42ce355a0cdf1c1ce7b63774af05395e126f8dd44335db069fc533185c7fc3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0048&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0049&#x27;, 67108864, &#x27;687f1d379c366df3dcb57b68d6a7b31890ab65e9422cb1f0a42e59aee56a7a9d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0049&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0050&#x27;, 67108864, &#x27;872b89c285aac79581540e3ce7e3e7cb217c11c914f713109ab028bfa6dca4b4&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0050&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0051&#x27;, 67108864, &#x27;ce58e81346fe383d50d66bd4f462e52aa1ac5aceba9079ffd79c141fa8ee82ac&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0051&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0052&#x27;, 67108864, &#x27;dbdcb9e7ef61f7ec37f741c6c033f25ae6dd30bf9e0556c0e1e22ebf64d5f49e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0052&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0053&#x27;, 67108864, &#x27;879760be66bbc433ff942551595d569ef7bd904669d5b3fc2edeaba0c652da79&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0053&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0054&#x27;, 67108864, &#x27;30d9b2886e6c8f880caa6f94dcfc116b516edb47fa00488b3fb83f0583cca8ec&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0054&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0055&#x27;, 67108864, &#x27;854a0a00d33730e5527ea4a758e6bd3650c79bcc59de2cb9cd52318ece592f31&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0055&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0056&#x27;, 67108864, &#x27;c5270a43b43cc10645315d6ee880bc4c33aa9cfb90846e338a8c4e2b331cf797&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0056&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0057&#x27;, 67108864, &#x27;1c7994fb72ffd5a970f79eadb0bfcbc7ab36a4f770c4db130b6e36ddcc65a3fa&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0057&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0058&#x27;, 67108864, &#x27;e58967e5c31b94597dfe3ccaf2e984ddd438c5d1b61d69a748f84e74bfc622f8&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0058&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0059&#x27;, 67108864, &#x27;43aa1721161fa79cf48600166876f875b8112bdb00bfa7b2fed4f953256b1def&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0059&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0060&#x27;, 67108864, &#x27;3d963a9477900a5e1fb170e76620dd08f26e7cabcd9bcf57ae7d5277fe45bb67&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0060&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0061&#x27;, 67108864, &#x27;148f2b42654466ce3aefb025f410a7159550dd274c3586a70c8b6aec6e3a582e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0061&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0062&#x27;, 67108864, &#x27;5c66e72aab5365398ca5e6fec1df40f76062bb377c12c0a7f4028fa1fb06eba2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0062&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0063&#x27;, 67108864, &#x27;97d18e1daeca7bd57de4b5bc219423d30c2e9071f309b279e57350abd5078572&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0063&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0064&#x27;, 67108864, &#x27;03a147dcf69781b8d48abc8aa92c76882469fd0712cb0a259c87828ef44af846&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0064&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0065&#x27;, 67108864, &#x27;68a6915b8154bc9c40eb170de75a07b73d96332b59aed1b7c30dadb6c0d7f182&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0065&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0066&#x27;, 67108864, &#x27;7d7741f8786a72b0e26da24df9869be47b180acacc30b294e9e273d19c38b7ed&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0066&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0067&#x27;, 67108864, &#x27;22d09e999df5b1a955751120c197ac3fb1e5361f5cbc344111f6a8b7a217c437&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0067&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0068&#x27;, 67108864, &#x27;2beb6d60718bb8617f679c157bbeaa70f5d26493cc17200102a941b5c334db71&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0068&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0069&#x27;, 67108864, &#x27;84c4d16e4fac5de4edb8a85f49ca36d192ddb8797bdf5ec798f70fa7dc9024ab&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0069&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0070&#x27;, 67108864, &#x27;0fd4168c486a92f7b3c3e420461b772f25196cee32c90cc4df3cc7d19cf6f206&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0070&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0071&#x27;, 67108864, &#x27;a00667f8c2571992897b6d34622ca113efae3e57fb01f80105447fee376e5a30&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0071&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0072&#x27;, 67108864, &#x27;a1e16396f43b276ede0b4ba6ad77cd373ad81eeacd50cc3cdefe78d24788723c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0072&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0073&#x27;, 67108864, &#x27;cf0326abdd9426b541dc5269bd951a59b51423377cbf93fec410db82dbbfb57c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0073&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0074&#x27;, 67108864, &#x27;94fba92e922520832bbcda4720c0838853e26d39ea96fe8a21881008566f84ce&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0074&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0075&#x27;, 67108864, &#x27;6dff132ca2705c20b270c32a4f40d19fb33d5746a3a271b322589fe3e0be21e8&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0075&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0076&#x27;, 67108864, &#x27;48641f3d3be27ff190cdc8ab70f64147a6ad787388f7dbe1746cbb22d449ff53&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0076&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0077&#x27;, 67108864, &#x27;ff0a113fb31c4bc23e04c6b8aeea46e49d3ca661b632cc514b195e6f75d182d3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0077&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0078&#x27;, 67108864, &#x27;5ea9eb801589cc66babed11471a3a5c0d433b581abce8a011fa254c63fca954e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0078&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0079&#x27;, 67108864, &#x27;cd9d4621e5d8149727e9354d89dc8a097af9ef99712f853334e3ae705a154651&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0079&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0080&#x27;, 67108864, &#x27;c07136742a6083cf6875c34e24e3fe6bd877f290f2c9a7591a202bf7e5961fd0&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0080&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0081&#x27;, 67108864, &#x27;96c0599333cfddb509871ec56d6c22a243ec9d01212bf424ad907959902aeb28&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0081&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0082&#x27;, 67108864, &#x27;16c56ee1062947829da5afaac4f633a2b1f829c039907355e5c8dd399a3caec5&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0082&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0083&#x27;, 67108864, &#x27;405990f7bcb2999434e779593962c0e35c70b3ab90e279d08a25bdf3031ae92d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0083&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0084&#x27;, 67108864, &#x27;50a9c355f6285f86a3fc786641eb228ba5788ba5e7a1d5973752eb54d362980f&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0084&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0085&#x27;, 67108864, &#x27;dde1dd8b7dfa99111784671b6cb9d86c5762c9b536490a487dbf6b3314e4716d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0085&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0086&#x27;, 67108864, &#x27;21bdc5ba0772cf60ed060bbf90671ee30a238adbacbd71a7e5bc1c0941d41971&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0086&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0087&#x27;, 67108864, &#x27;2cf77793869842e300e26a916324a0e1208c1da4e381a1482cea3ebce39b4a3e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0087&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0088&#x27;, 67108864, &#x27;3976e4faecc71fd36d2f6fe9b5826fcd04f53e6abe6ac572df77252bbd9d2277&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0088&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0089&#x27;, 67108864, &#x27;9f7409f64d14cb85449c80a98927d0e1571e43c3de133ee3cad1ebd145c527b5&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0089&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0090&#x27;, 67108864, &#x27;34628a6d9d0db7cd6b32aba4843fc0e4baf150f33045c8b53d6b3cc655714965&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0090&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0091&#x27;, 67108864, &#x27;04b06733401d5d81ce76bba749b14af27e090e358c467c034bde0ba74c7d95a2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0091&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0092&#x27;, 67108864, &#x27;042cb3b4862d0f2be6593f41e13606a3c589e78d47a15897e79ce6f17b335be2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0092&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0093&#x27;, 67108864, &#x27;9c952080aead01f9c41a5821d448b8b7f7bf035f9e23ff881e8a4f2c8d2c03b7&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0093&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0094&#x27;, 67108864, &#x27;e586b27afdc971e79c5ca714eace85198fd53629c66e30a1d5861eb1fe6c4a0d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0094&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0095&#x27;, 67108864, &#x27;9a99f0b9691e8e72b343caac88aaa3e2847e7090288c4434a26f32206486ce0a&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0095&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0096&#x27;, 67108864, &#x27;9d34ef010d4ddc7e5fd209aff8445a54eb58b7c45e51562fc4922ef6626c5445&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0096&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0097&#x27;, 67108864, &#x27;89ed74be02dd74a32314c4dadfa39b791fb96c738f15ed53910d312fb6e36ac7&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0097&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0098&#x27;, 67108864, &#x27;8e610c6ebeb38afccfc8c9bb17e914cc57f2af09b734d1dadb25bd14c56b23d9&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0098&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0099&#x27;, 67108864, &#x27;8adccdf846962e6ab957386c380fcefe075820425d37fac30624aedb744295fb&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0099&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0100&#x27;, 67108864, &#x27;56f844086352c4ffa235da5df30ca3e6a251c7bd420b9149e8eaec770d4aefcb&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0100&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0101&#x27;, 67108864, &#x27;f7870070f68914cfd1d8b7223376d16417c9ae8f4891019e7e536f58bfc9bcf3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0101&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0102&#x27;, 67108864, &#x27;73d2e2300264edc891c377fa47b12bd6ffeef4dc8e402ccc19f8c2ba9d376040&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0102&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0103&#x27;, 67108864, &#x27;d3e801507e33427df9ecf54be25a366fd7e08743445c3ac97749ac46bcc598ca&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0103&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0104&#x27;, 67108864, &#x27;eba54b551c7fa0ecd2cabffcfd967486c76991a2038255cf99f2db3334c82863&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0104&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0105&#x27;, 67108864, &#x27;33bd49d3f23ee9e8e842504978dbc9d25b2cbfa3722503dc847eac47c933ce52&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0105&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0106&#x27;, 67108864, &#x27;3f4f85f94d035290a8886cae67c8b4bbf541a325ec654fc11cb394728ac7d8c5&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0106&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0107&#x27;, 67108864, &#x27;56249322228c4d25ab5d0ed7564fd98ac6ab1eff1f7f26c6dede3f54cb091da3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0107&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0108&#x27;, 67108864, &#x27;f84e385531c4a5791d96f5cd4b89ced0c99a6714af364b29ad747af03402a9ae&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0108&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0109&#x27;, 67108864, &#x27;7e9e0465788ece4cd5d68d49f6cddfbcf9db92b8f1d0be1d6d5380955f03ee9d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0109&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0110&#x27;, 67108864, &#x27;6cf8674ce5cff24f30f044227f7331e123aff7c06553a7ee82cee20b39d6fce2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0110&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0111&#x27;, 67108864, &#x27;3bce514c37dabf5f82c46b35dd8e56dd40e732f944a01d2f7d062fb6a37bdfe9&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0111&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0112&#x27;, 67108864, &#x27;79fac0389dd7be8b31253f7aa5cfd7f7073a3ac882b088b0bc4722f73e4cfe47&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0112&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0113&#x27;, 67108864, &#x27;bb0235d88d25367e1103310d46b4763fe88b5cc2847c31964a1824dfe1d5117c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0113&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0114&#x27;, 67108864, &#x27;741a92ec528b210f86f9663dd7f0dd28d6da62d889c265386e095156c039c803&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0114&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0115&#x27;, 67108864, &#x27;2d159e5dad392e3b4b858daafeca1bf700ebf0ea7becc8bc74b81c7af0bbc61b&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0115&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0116&#x27;, 67108864, &#x27;430af5bd6b19160d2e990e6921ca27cfea5a15819f361b18510646d27d3ecd46&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0116&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0117&#x27;, 67108864, &#x27;124ca89fc2ea471a25ca984892ee1594e019d2937265d29bfc75d79ec3d69c92&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0117&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0118&#x27;, 67108864, &#x27;be70636145597ee4d1fc37cf5c490c123951c12c681aa7a243e3808c66d619a9&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0118&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0119&#x27;, 67108864, &#x27;6a6b6d9e0feeb53828ebb2a429e54ff215c844a4d0c282312044b64256784522&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0119&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0120&#x27;, 67108864, &#x27;a7c14c5439572165aefd6c5674c97bf6dee577d78186e0a3121d5975d07cabb0&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0120&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0121&#x27;, 67108864, &#x27;4782740c8e8c6224a2634b726e8868b3b89c7566e4c177af0224a1dfc7e9669a&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0121&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0122&#x27;, 67108864, &#x27;51e3158f953813618bdf80c8068935057e30abb8994df646424293247202777d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0122&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0123&#x27;, 67108864, &#x27;0854e75d8792ee10b25f423f38032c1eed0c13c5a312405c9f3eac706c2fb9ac&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0123&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0124&#x27;, 67108864, &#x27;7f1f0b2b32e02bb28bf3be3f87af3ee42da0271ef1715c7d2c69dd2990c6452d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0124&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0125&#x27;, 67108864, &#x27;ca1371801e17afe727f4a3fe14dd0e415a85643c7074438ea89f11a302147729&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0125&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0126&#x27;, 67108864, &#x27;971300b0b19aa48b8f540d95fba34ceb4df4e2add6168fca3e3aae527d8fff7e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0126&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0127&#x27;, 67108864, &#x27;c9b2738d91e9b10ae7825a276001bd41fb566bd3cb505c7ff4283592f96d8a38&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0127&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0128&#x27;, 67108864, &#x27;c03b318458d2f8f8723a31b61ee368b7e4bc5f242c3cc17e3b0e37f992a1b30c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0128&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0129&#x27;, 67108864, &#x27;739887e5f986bf5f26650446fe716015389ed7076995ddd3f93b933352c65468&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0129&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0130&#x27;, 67108864, &#x27;763dc0f3b0c4c65583628d134716819c05a238415cc792cb1cf7397c3e7e420c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0130&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0131&#x27;, 67108864, &#x27;76ad68e8c4c52f0e6077265e8d3765ea07ef15f03664721364bfefadff2b9e20&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0131&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0132&#x27;, 67108864, &#x27;6ef3790cf5df6c357b5eacf64bf5228fad82a7defbcb163b8ca5597283fcd4e5&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0132&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0133&#x27;, 67108864, &#x27;0146a7dd428a627d0eba2b43c50380238d8e7d423fa5a038cd88b1388cae6f8d&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0133&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0134&#x27;, 67108864, &#x27;b25fd048d7e52b873fbcf0a0507be3f3af489946e5ba059fc46622f2484f2302&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0134&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0135&#x27;, 67108864, &#x27;13636955c2abd79c3ce27f9f0256ced9ff6ebd76dd9249dcef7968474ab3dd73&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0135&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0136&#x27;, 67108864, &#x27;62cf96ac689efdc3eb2eb3921153b7098a0185d233f3dac9f958f42c8350f0ed&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0136&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0137&#x27;, 67108864, &#x27;3f539379ef16f85b1857224273cf5dc3f97ba68afa5bba071f3ac290c6d11af2&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0137&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0138&#x27;, 67108864, &#x27;50ed9b0acd85a5d070aca5ea59d37c7e1ac3739298f4ca0100f4518745262ad4&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0138&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0139&#x27;, 67108864, &#x27;b770e279c9ab3147b180b875fccd0fa23d3f36b3fd09226af146eecafc800e03&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0139&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0140&#x27;, 67108864, &#x27;a0a8d49ac4ac81545f02528c91e7cc1d92820d3998a34b32a6f8ef250ae78471&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0140&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0141&#x27;, 67108864, &#x27;ff0af7dda6abd7e65eec5c8be1485ffcb03f657b6f9806e2b99ed7b6e5726418&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0141&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0142&#x27;, 67108864, &#x27;41c24d316f2615892a9f07c6e0602c7396d0a0d07eb62d5bd942de41f4381a98&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0142&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0143&#x27;, 67108864, &#x27;68bc69fc45ed5fd689b51b9ff995193e5a32cc9fc228c4167c37b5929b34d37f&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0143&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0144&#x27;, 67108864, &#x27;8ca524d40359e236289e8cf61159e11774c54e19555f9b2f58b2f94cda553229&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0144&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0145&#x27;, 67108864, &#x27;24a380e9e5ba47bd26f5902e9b3ffbb4b09cd7f676072797816b35501d893913&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0145&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0146&#x27;, 67108864, &#x27;0e4339a81f3baef017d3092306ce1649419e6444f3e677c272611c644691e543&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0146&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0147&#x27;, 67108864, &#x27;2a42d33fc2aba20dbd7b7aebbfe34dba13e3f6a3c738c38b7102826e5f6847f9&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0147&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0148&#x27;, 67108864, &#x27;bfb9c15c05cfcce60860d6b093f719b174f18b39802a220f8f5dae3868bc891b&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0148&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0149&#x27;, 67108864, &#x27;7b0f31855dc6948f0b46da33678318693bcdb540c671be8b29ba97d6921f4a7f&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0149&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0150&#x27;, 67108864, &#x27;674ce94a503a8390699a61e28a6847a3ed3b86411c1c2027b25b95601bd2e9a9&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0150&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0151&#x27;, 67108864, &#x27;d60115db13a0e7ad8d3f021391f6419d7fc182af801585c36de691b0101f9bce&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0151&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0152&#x27;, 67108864, &#x27;da55c2624738952ba39a016e629093640a1cfaf49840b5eb794631549c51a1ca&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0152&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0153&#x27;, 67108864, &#x27;3b856ed693855caf2a5c4ec6049600342e41299f4c885c2adbf457b816050450&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0153&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0154&#x27;, 67108864, &#x27;a69610c5bb093ced80e27e8b5233fd96ac0163c0999a0e0ae1abed0df5fd213e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0154&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0155&#x27;, 67108864, &#x27;a3966f2cf4bad55a56a5521c35c9462f8318926bbbf4c347bc653875341bb1f3&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0155&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0156&#x27;, 67108864, &#x27;92efe5bbc17a5b6c9933a8cf5424bd959d865fc76ee85a07c9acafd8da7c0a0c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0156&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0157&#x27;, 67108864, &#x27;336caee356a9fbd9e1911689f27a131614ccb462c26a4a175c17d1a24eb673ae&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0157&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0158&#x27;, 67108864, &#x27;0337c81fe369510b6e675b88f9359f5097eb9a1623c9b356e8a97469543542ea&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0158&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0159&#x27;, 67108864, &#x27;32c264ed104a410fb1aff62f98d603459a04a60fb8e7781dc92cb09cc39d4f8c&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0159&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0160&#x27;, 67108864, &#x27;08e91c482360de6de61d9829806eb80ce7f73b2e75a92fa2e912b02b49d1f950&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0160&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0161&#x27;, 67108864, &#x27;760c887da13a54a283455f5e3db563ad65ea53477fee8e4ecd1719c07f119b78&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0161&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0162&#x27;, 67108864, &#x27;dfaf0ffccbddac8db811db06dd194f52f66588c552bb8efdda752fc3b0285f01&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0162&#x27;),
+    (&#x27;ANANKE-1211015-R74.tar.zst.gpg.part0163&#x27;, 63547693, &#x27;392dbc634eac63be63630e48eb22a1f8725c8ab31004062e70b59d75a9445b8e&#x27;, &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0163&#x27;),
+]
+checks = &#x27;https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/SHA256SUMS&#x27;
+
+def remote(url):
+    r = urlopen(Request(url, headers={&quot;User-Agent&quot;:&quot;ANANKE-transfer/1&quot;}), timeout=120)
+    if not r.geturl().startswith(&quot;https://&quot;):
+        r.close()
+        raise ValueError(&quot;下载未使用 HTTPS&quot;)
+    return r
+
+def checksum(path):
+    with path.open(&quot;rb&quot;) as src:
+        h = hashlib.sha256()
+        for block in iter(lambda: src.read(1048576), b&quot;&quot;):
+            h.update(block)
+    return h.hexdigest()
+
+with remote(checks) as src:
+    raw = src.read(2_000_001)
+if len(raw) &gt; 2_000_000:
+    raise ValueError(&quot;校验表超出预期&quot;)
+listed = {}
+for line in raw.decode(&quot;utf-8-sig&quot;).splitlines():
+    if not line.strip():
+        continue
+    digest, name = line.split(None, 1)
+    name = name.lstrip(&quot;*&quot;)
+    if name in listed:
+        raise ValueError(&quot;校验表存在同名条目&quot;)
+    listed[name] = digest.lower()
+if listed != {name: sha for name, size, sha, url in parts}:
+    raise ValueError(&quot;校验表与页面记录不一致，请核对版本&quot;)
+sums = Path(&quot;SHA256SUMS&quot;)
+canonical = &quot;&quot;.join(sha+&quot;  &quot;+name+&quot;\n&quot; for name, size, sha, url in parts)
+if sums.is_symlink() or (sums.exists() and sums.read_text(encoding=&quot;utf8&quot;) != canonical):
+    raise ValueError(&quot;当前目录已有其他校验表，请换到空目录&quot;)
+if not sums.exists():
+    with sums.open(&quot;x&quot;, encoding=&quot;ascii&quot;) as out:
+        out.write(canonical)
+
+for i, (name, size, sha, url) in enumerate(parts, 1):
+    dest = Path(name)
+    print(f&quot;[{i}/{len(parts)}] {name}&quot;, flush=True)
+    if dest.is_symlink():
+        raise ValueError(&quot;请勿在此目录使用符号链接&quot;)
+    if dest.exists():
+        if dest.stat().st_size == size and checksum(dest) == sha:
+            print(&quot;已核对，跳过&quot;)
+            continue
+        raise ValueError(&quot;已有文件校验失败，请移走后重试 &quot;+name)
+    tmp = tempfile.NamedTemporaryFile(dir=&quot;.&quot;, delete=False)
+    try:
+        h = hashlib.sha256()
+        with tmp, remote(url) as src:
+            for block in iter(lambda: src.read(1048576), b&quot;&quot;):
+                if tmp.tell()+len(block) &gt; size:
+                    raise ValueError(&quot;收到的文件过大 &quot;+name)
+                tmp.write(block)
+                h.update(block)
+            if tmp.tell() != size or h.hexdigest() != sha:
+                raise ValueError(&quot;分卷损坏或不完整 &quot;+name)
+        os.replace(tmp.name, dest)
+    finally:
+        if Path(tmp.name).exists():
+            os.unlink(tmp.name)
+print(&quot;全部分卷校验通过，可继续恢复。&quot;)
+</pre>
+      </details>
+      <p class="hint74">脚本先核对校验表，再逐卷下载并检查大小和 SHA-256。网络中断后可以重跑，脚本会跳过已验证的分卷。也可以<a class="doc-link" href="#files">手动下载</a>。</p>
+    </section>
+    <section class="section" id="restore" aria-labelledby="restore-heading">
+      <div class="row74"><h2 class="sec-heading" id="restore-heading"><span class="number74">02</span>校验并恢复</h2>
+        <button type="button" class="inline-action" data-value="restore-text" data-kind="恢复命令">复制恢复命令</button></div>
+      <p class="sec-desc">在 Linux 或 WSL 的 Bash 中，确认已安装 <code class="mono-inline">sha256sum</code>、<code class="mono-inline">gpg</code>、<code class="mono-inline">zstd</code> 和 <code class="mono-inline">tar</code>。请在分卷所在目录运行以下命令。</p>
+      <pre tabindex="0" id="restore-text">(
+  set -euo pipefail
+  export LC_ALL=C
+  umask 077
+  files=(ANANKE-1211015-R74.tar.zst.gpg.part*)
+  [[ ${#files[@]} == 163 ]] || { echo &quot;分卷数量不符&quot; &gt;&amp;2; exit 1; }
+  for i in &quot;${!files[@]}&quot;; do
+    printf -v expected &#x27;ANANKE-1211015-R74.tar.zst.gpg.part%04d&#x27; &quot;$((i+1))&quot;
+    [[ ${files[i]} == &quot;$expected&quot; &amp;&amp; -f &quot;$expected&quot; &amp;&amp; ! -L &quot;$expected&quot; ]] || exit 1
+  done
+  pin=&#x27;82260ebb1103515b7afccedb27d51a7e107ff76f6bede683d22934ad88610f1a&#x27;
+  got=$(awk &#x27;NF != 2 { exit 1 } { sub(/^\*/, &quot;&quot;, $2); print tolower($1) &quot;  &quot; $2 }&#x27; SHA256SUMS | sort -k2 | sha256sum)
+  [[ ${got%% *} == &quot;$pin&quot; ]] || { echo &quot;校验表与页面不符&quot; &gt;&amp;2; exit 1; }
+  sha256sum --check --strict SHA256SUMS
+  src=$PWD
+  mkdir restore-1211015
+  cd restore-1211015
+  cat &quot;$src&quot;/ANANKE-1211015-R74.tar.zst.gpg.part* | gpg --decrypt | zstd -d | tar -xf -
+  [[ -d ananke-current &amp;&amp; -d ananke-signing ]] || { echo &quot;请检查恢复目录&quot; &gt;&amp;2; exit 1; }
+  echo &quot;恢复完成&quot;
+)</pre>
+      <p class="note74">校验通过后会新建 <code class="mono-inline">restore-1211015</code>。按 GPG 提示完成解密。成功时，目录内应有 <code class="mono-inline">ananke-current</code> 和 <code class="mono-inline">ananke-signing</code>。</p>
+      <p class="hint74">恢复后先读 <code class="mono-inline">ananke-current/reports/交接_R74.md</code>。如有错卷或缺卷，请核对下方文件名并重新下载相应分卷。如恢复目录已存在，命令会停止。请换到全新目录再试，避免覆盖已有文件。</p>
+    </section>
+    <section class="section" id="files" aria-labelledby="files-heading">
+      <div class="row74"><h2 id="files-heading" class="sec-heading"><span class="number74">03</span>分卷明细</h2>
+        <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/SHA256SUMS" class="doc-link" target="_blank" rel="noopener noreferrer">下载 SHA256SUMS</a></div>
+      <p class="sec-desc">手动下载时，请将校验表与全部 163 卷放在同一目录，保留分卷原名。共 10,935,183,661 字节。</p>
+      <ol class="checksum-list"><li class="checksum-row">
+          <div class="checksum-meta"><b>第 1 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0001" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 1 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0001</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-1">a9774b73381ed0fa847cbc422a0626b3d2809f26fbf8d40b1ecd9d4b6a408805</code>
+            <button type="button" class="inline-action" data-value="hash-1" data-kind="第 1 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 2 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0002" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 2 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0002</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-2">9a86ada67e318305fca46798747fec2b50ad00ddcfc541af24d19263db9ee0ab</code>
+            <button type="button" class="inline-action" data-value="hash-2" data-kind="第 2 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 3 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0003" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 3 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0003</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-3">281c5f01dac6fe13ba653b575f78951e925bfebee62ba2a841c754a994427aa3</code>
+            <button type="button" class="inline-action" data-value="hash-3" data-kind="第 3 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 4 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0004" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 4 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0004</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-4">7a09cceff9c21551ea5aca04ed240fa72f83780accaf655e5380b581b897d6f0</code>
+            <button type="button" class="inline-action" data-value="hash-4" data-kind="第 4 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 5 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0005" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 5 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0005</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-5">de374464d67dcb11c7a9c73e31303b5f25d0b33d780b74fdd645402953bda0c3</code>
+            <button type="button" class="inline-action" data-value="hash-5" data-kind="第 5 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 6 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0006" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 6 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0006</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-6">ff1438cd072b4f0ca82738931e3da75c794b2f3c86211a2a33f34882f49ac898</code>
+            <button type="button" class="inline-action" data-value="hash-6" data-kind="第 6 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 7 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0007" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 7 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0007</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-7">bde56bb3c0bd567c8b1476237cb03c716f118d5787579f1d3f2f95c5f3e24b67</code>
+            <button type="button" class="inline-action" data-value="hash-7" data-kind="第 7 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 8 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0008" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 8 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0008</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-8">ab007a3ccc93da8f4b74060f909683c4369fdbe0e456c19d8ba30c57c1d2582c</code>
+            <button type="button" class="inline-action" data-value="hash-8" data-kind="第 8 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 9 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0009" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 9 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0009</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-9">6a39673b74b77d000dd267a507ef755076f73dd46caf368b01913596c9ee591d</code>
+            <button type="button" class="inline-action" data-value="hash-9" data-kind="第 9 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 10 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0010" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 10 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0010</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-10">82981e65cc385ccc497df083b487cdadb5fbe0dd96bc2de9993e8c2ec1801661</code>
+            <button type="button" class="inline-action" data-value="hash-10" data-kind="第 10 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 11 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0011" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 11 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0011</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-11">2e8cd5d83ef526dba9bcbbb7d66306e6d16e55d1cc5a55d7ca358020f8fe008f</code>
+            <button type="button" class="inline-action" data-value="hash-11" data-kind="第 11 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 12 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0012" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 12 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0012</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-12">b5a47476382534ae30cfadb1c87ae8ffcb86aee0d4e68e2e6350bd0a2157910a</code>
+            <button type="button" class="inline-action" data-value="hash-12" data-kind="第 12 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 13 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0013" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 13 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0013</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-13">97df91abde01edb24d8c5d2ff356582a17121635279d82193ebace48feebaea2</code>
+            <button type="button" class="inline-action" data-value="hash-13" data-kind="第 13 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 14 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0014" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 14 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0014</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-14">2adb2e786e7da89953d940122e2e14be48fe928e9a3a49fc7803457b15b568c1</code>
+            <button type="button" class="inline-action" data-value="hash-14" data-kind="第 14 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 15 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0015" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 15 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0015</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-15">639e1380fab79aee4f5cde9f6c36aa292d1d1e27766b2401dc2275fc65296b58</code>
+            <button type="button" class="inline-action" data-value="hash-15" data-kind="第 15 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 16 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0016" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 16 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0016</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-16">c7670b3e936168e78217ac9f99ea21ed55d99c53b21fe07d285c6f6453e430b1</code>
+            <button type="button" class="inline-action" data-value="hash-16" data-kind="第 16 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 17 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0017" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 17 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0017</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-17">f7776da2f04ac6e6f3f79b7bdbc8bd3888de61c8b69be0222256b4adfd1f7738</code>
+            <button type="button" class="inline-action" data-value="hash-17" data-kind="第 17 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 18 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0018" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 18 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0018</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-18">12a929257fafe7610324622ae85549e0fe7960c9251b5153f8877e3ae7df0d57</code>
+            <button type="button" class="inline-action" data-value="hash-18" data-kind="第 18 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 19 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0019" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 19 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0019</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-19">21a16daa48226ad024551921b4489fa58069c29a77792c51e33049b0b2b0f404</code>
+            <button type="button" class="inline-action" data-value="hash-19" data-kind="第 19 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 20 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0020" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 20 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0020</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-20">15818801f0844dca2de1bdb27bb6409737170548d21e2f3d91727b81a838c185</code>
+            <button type="button" class="inline-action" data-value="hash-20" data-kind="第 20 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 21 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0021" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 21 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0021</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-21">16f93e1759da62edfa5dddfe228db440ed18931b48ac087ddf7f1eacba2df00f</code>
+            <button type="button" class="inline-action" data-value="hash-21" data-kind="第 21 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 22 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0022" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 22 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0022</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-22">51c40b9bf3916380d78467aee91168ba455f129c5a04b09d729f9456865ad4a9</code>
+            <button type="button" class="inline-action" data-value="hash-22" data-kind="第 22 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 23 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0023" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 23 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0023</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-23">822cfd5cab87d3dbee469ec5be5007c36171cc8024f5ad4c91312470c03cb9dc</code>
+            <button type="button" class="inline-action" data-value="hash-23" data-kind="第 23 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 24 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0024" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 24 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0024</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-24">8c073e76718f83f36194d9c81bf5e8e08b85afdb4223d7ed41a75258798a348d</code>
+            <button type="button" class="inline-action" data-value="hash-24" data-kind="第 24 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 25 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0025" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 25 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0025</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-25">3a1ca23c26de20cb8b7db90e328da9c3356d0b3cfd8bb932dad63a2c87952c98</code>
+            <button type="button" class="inline-action" data-value="hash-25" data-kind="第 25 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 26 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0026" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 26 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0026</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-26">c341c9127d360917e1387cd5d4e5814cd8103fdb5275b34485e796d400c0378b</code>
+            <button type="button" class="inline-action" data-value="hash-26" data-kind="第 26 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 27 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0027" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 27 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0027</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-27">6f848e12fa51a4df51a71fecfe530b0e6185a7168d69e2ce23884fa7d8ae5dd0</code>
+            <button type="button" class="inline-action" data-value="hash-27" data-kind="第 27 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 28 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0028" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 28 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0028</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-28">c6af00d866f6f0587127cc1cf64066bad3a80d0b20d5f7e14e09c6d69131a2d0</code>
+            <button type="button" class="inline-action" data-value="hash-28" data-kind="第 28 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 29 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0029" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 29 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0029</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-29">4753d9a77cf76cd3ab455c8126b1a6d9ff0bba6fc8b5d73aa3fc7872eed82d3e</code>
+            <button type="button" class="inline-action" data-value="hash-29" data-kind="第 29 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 30 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0030" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 30 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0030</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-30">901a17c609bf0758f71253b65b06dfdecacf841cf4fdb2880bf96e1c5d6c161a</code>
+            <button type="button" class="inline-action" data-value="hash-30" data-kind="第 30 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 31 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0031" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 31 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0031</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-31">bb449ff2c12e5259515eb6df5c7b38007bf611278ad7ed6313ea6830f6912b8d</code>
+            <button type="button" class="inline-action" data-value="hash-31" data-kind="第 31 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 32 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0032" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 32 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0032</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-32">ff99df6c93e9ef03f53893a8678505a235d38797c358e104ab01854434783687</code>
+            <button type="button" class="inline-action" data-value="hash-32" data-kind="第 32 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 33 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0033" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 33 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0033</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-33">0727250cd0eb8d4d85ae0a2aa4aed2710d80603587df612c46f2788229878375</code>
+            <button type="button" class="inline-action" data-value="hash-33" data-kind="第 33 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 34 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0034" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 34 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0034</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-34">df7114c68a0eac46066b9eda8589d84835cf0f9ae9f5d8496817bd5987be749c</code>
+            <button type="button" class="inline-action" data-value="hash-34" data-kind="第 34 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 35 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0035" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 35 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0035</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-35">1340ad28955b665e1f5134c9bcd0c2976713812911da66aa81ba4910cbc0dd71</code>
+            <button type="button" class="inline-action" data-value="hash-35" data-kind="第 35 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 36 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0036" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 36 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0036</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-36">a4811bc1fa885796ac650dfe8828f72967e656c4affa19f1bb924662bfb154d7</code>
+            <button type="button" class="inline-action" data-value="hash-36" data-kind="第 36 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 37 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0037" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 37 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0037</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-37">a9f853a979a7dae187d4c2d5610d052f5202d7308e49263d0c3ef9b3f818208a</code>
+            <button type="button" class="inline-action" data-value="hash-37" data-kind="第 37 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 38 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0038" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 38 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0038</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-38">3fbf992ea3bc6e3973b883e60dd0c97033351db37bf95aa3df9eec15786db81e</code>
+            <button type="button" class="inline-action" data-value="hash-38" data-kind="第 38 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 39 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0039" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 39 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0039</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-39">033f5c6912faba63a86dc87a19cb1637c808b166c313cdf93c993d2ce7556121</code>
+            <button type="button" class="inline-action" data-value="hash-39" data-kind="第 39 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 40 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0040" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 40 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0040</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-40">a8527890e3be3346d99a0beeb3f34b6845ae40380c20dd68d7f50e8dd31bf8d6</code>
+            <button type="button" class="inline-action" data-value="hash-40" data-kind="第 40 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 41 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0041" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 41 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0041</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-41">01626bbec30ac43e4d1c5bbd518a8dd51f41264d3e9c151f942765b46fb05dc2</code>
+            <button type="button" class="inline-action" data-value="hash-41" data-kind="第 41 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 42 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0042" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 42 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0042</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-42">469776086394c256b9a64130664fcafc2d629c5d96e72f4e4dabf42a3626daaf</code>
+            <button type="button" class="inline-action" data-value="hash-42" data-kind="第 42 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 43 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0043" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 43 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0043</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-43">27a3f8f70ead01fa36c2821a94e29e30a47ffd762421a72c16b02061c83de846</code>
+            <button type="button" class="inline-action" data-value="hash-43" data-kind="第 43 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 44 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0044" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 44 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0044</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-44">29c1b8d59c74c6589d4a328a298348a9e4a806ad22200fd9efa162d252c87488</code>
+            <button type="button" class="inline-action" data-value="hash-44" data-kind="第 44 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 45 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0045" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 45 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0045</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-45">a97f9c7d41de1480b5916e8202e6bd77416dc29eb648a48179faedd13cc2253f</code>
+            <button type="button" class="inline-action" data-value="hash-45" data-kind="第 45 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 46 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0046" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 46 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0046</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-46">4c8f512ecdcb24d21f982d8da938b857847c3e2dba48f26e7e1fec9b95d22668</code>
+            <button type="button" class="inline-action" data-value="hash-46" data-kind="第 46 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 47 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0047" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 47 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0047</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-47">4e16c6e2acc406af67f9edf99c9161bba38acc030d0db6371650623c7dd7229b</code>
+            <button type="button" class="inline-action" data-value="hash-47" data-kind="第 47 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 48 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0048" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 48 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0048</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-48">eb42ce355a0cdf1c1ce7b63774af05395e126f8dd44335db069fc533185c7fc3</code>
+            <button type="button" class="inline-action" data-value="hash-48" data-kind="第 48 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 49 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0049" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 49 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0049</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-49">687f1d379c366df3dcb57b68d6a7b31890ab65e9422cb1f0a42e59aee56a7a9d</code>
+            <button type="button" class="inline-action" data-value="hash-49" data-kind="第 49 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 50 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0050" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 50 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0050</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-50">872b89c285aac79581540e3ce7e3e7cb217c11c914f713109ab028bfa6dca4b4</code>
+            <button type="button" class="inline-action" data-value="hash-50" data-kind="第 50 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 51 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0051" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 51 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0051</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-51">ce58e81346fe383d50d66bd4f462e52aa1ac5aceba9079ffd79c141fa8ee82ac</code>
+            <button type="button" class="inline-action" data-value="hash-51" data-kind="第 51 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 52 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0052" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 52 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0052</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-52">dbdcb9e7ef61f7ec37f741c6c033f25ae6dd30bf9e0556c0e1e22ebf64d5f49e</code>
+            <button type="button" class="inline-action" data-value="hash-52" data-kind="第 52 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 53 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0053" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 53 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0053</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-53">879760be66bbc433ff942551595d569ef7bd904669d5b3fc2edeaba0c652da79</code>
+            <button type="button" class="inline-action" data-value="hash-53" data-kind="第 53 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 54 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0054" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 54 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0054</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-54">30d9b2886e6c8f880caa6f94dcfc116b516edb47fa00488b3fb83f0583cca8ec</code>
+            <button type="button" class="inline-action" data-value="hash-54" data-kind="第 54 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 55 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0055" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 55 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0055</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-55">854a0a00d33730e5527ea4a758e6bd3650c79bcc59de2cb9cd52318ece592f31</code>
+            <button type="button" class="inline-action" data-value="hash-55" data-kind="第 55 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 56 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0056" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 56 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0056</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-56">c5270a43b43cc10645315d6ee880bc4c33aa9cfb90846e338a8c4e2b331cf797</code>
+            <button type="button" class="inline-action" data-value="hash-56" data-kind="第 56 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 57 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0057" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 57 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0057</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-57">1c7994fb72ffd5a970f79eadb0bfcbc7ab36a4f770c4db130b6e36ddcc65a3fa</code>
+            <button type="button" class="inline-action" data-value="hash-57" data-kind="第 57 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 58 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0058" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 58 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0058</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-58">e58967e5c31b94597dfe3ccaf2e984ddd438c5d1b61d69a748f84e74bfc622f8</code>
+            <button type="button" class="inline-action" data-value="hash-58" data-kind="第 58 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 59 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0059" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 59 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0059</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-59">43aa1721161fa79cf48600166876f875b8112bdb00bfa7b2fed4f953256b1def</code>
+            <button type="button" class="inline-action" data-value="hash-59" data-kind="第 59 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 60 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0060" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 60 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0060</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-60">3d963a9477900a5e1fb170e76620dd08f26e7cabcd9bcf57ae7d5277fe45bb67</code>
+            <button type="button" class="inline-action" data-value="hash-60" data-kind="第 60 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 61 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0061" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 61 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0061</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-61">148f2b42654466ce3aefb025f410a7159550dd274c3586a70c8b6aec6e3a582e</code>
+            <button type="button" class="inline-action" data-value="hash-61" data-kind="第 61 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 62 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0062" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 62 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0062</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-62">5c66e72aab5365398ca5e6fec1df40f76062bb377c12c0a7f4028fa1fb06eba2</code>
+            <button type="button" class="inline-action" data-value="hash-62" data-kind="第 62 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 63 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0063" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 63 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0063</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-63">97d18e1daeca7bd57de4b5bc219423d30c2e9071f309b279e57350abd5078572</code>
+            <button type="button" class="inline-action" data-value="hash-63" data-kind="第 63 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 64 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0064" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 64 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0064</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-64">03a147dcf69781b8d48abc8aa92c76882469fd0712cb0a259c87828ef44af846</code>
+            <button type="button" class="inline-action" data-value="hash-64" data-kind="第 64 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 65 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0065" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 65 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0065</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-65">68a6915b8154bc9c40eb170de75a07b73d96332b59aed1b7c30dadb6c0d7f182</code>
+            <button type="button" class="inline-action" data-value="hash-65" data-kind="第 65 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 66 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0066" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 66 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0066</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-66">7d7741f8786a72b0e26da24df9869be47b180acacc30b294e9e273d19c38b7ed</code>
+            <button type="button" class="inline-action" data-value="hash-66" data-kind="第 66 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 67 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0067" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 67 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0067</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-67">22d09e999df5b1a955751120c197ac3fb1e5361f5cbc344111f6a8b7a217c437</code>
+            <button type="button" class="inline-action" data-value="hash-67" data-kind="第 67 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 68 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0068" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 68 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0068</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-68">2beb6d60718bb8617f679c157bbeaa70f5d26493cc17200102a941b5c334db71</code>
+            <button type="button" class="inline-action" data-value="hash-68" data-kind="第 68 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 69 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0069" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 69 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0069</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-69">84c4d16e4fac5de4edb8a85f49ca36d192ddb8797bdf5ec798f70fa7dc9024ab</code>
+            <button type="button" class="inline-action" data-value="hash-69" data-kind="第 69 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 70 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0070" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 70 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0070</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-70">0fd4168c486a92f7b3c3e420461b772f25196cee32c90cc4df3cc7d19cf6f206</code>
+            <button type="button" class="inline-action" data-value="hash-70" data-kind="第 70 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 71 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0071" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 71 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0071</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-71">a00667f8c2571992897b6d34622ca113efae3e57fb01f80105447fee376e5a30</code>
+            <button type="button" class="inline-action" data-value="hash-71" data-kind="第 71 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 72 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0072" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 72 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0072</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-72">a1e16396f43b276ede0b4ba6ad77cd373ad81eeacd50cc3cdefe78d24788723c</code>
+            <button type="button" class="inline-action" data-value="hash-72" data-kind="第 72 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 73 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0073" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 73 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0073</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-73">cf0326abdd9426b541dc5269bd951a59b51423377cbf93fec410db82dbbfb57c</code>
+            <button type="button" class="inline-action" data-value="hash-73" data-kind="第 73 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 74 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0074" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 74 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0074</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-74">94fba92e922520832bbcda4720c0838853e26d39ea96fe8a21881008566f84ce</code>
+            <button type="button" class="inline-action" data-value="hash-74" data-kind="第 74 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 75 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0075" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 75 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0075</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-75">6dff132ca2705c20b270c32a4f40d19fb33d5746a3a271b322589fe3e0be21e8</code>
+            <button type="button" class="inline-action" data-value="hash-75" data-kind="第 75 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 76 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0076" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 76 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0076</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-76">48641f3d3be27ff190cdc8ab70f64147a6ad787388f7dbe1746cbb22d449ff53</code>
+            <button type="button" class="inline-action" data-value="hash-76" data-kind="第 76 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 77 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0077" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 77 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0077</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-77">ff0a113fb31c4bc23e04c6b8aeea46e49d3ca661b632cc514b195e6f75d182d3</code>
+            <button type="button" class="inline-action" data-value="hash-77" data-kind="第 77 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 78 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0078" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 78 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0078</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-78">5ea9eb801589cc66babed11471a3a5c0d433b581abce8a011fa254c63fca954e</code>
+            <button type="button" class="inline-action" data-value="hash-78" data-kind="第 78 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 79 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0079" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 79 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0079</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-79">cd9d4621e5d8149727e9354d89dc8a097af9ef99712f853334e3ae705a154651</code>
+            <button type="button" class="inline-action" data-value="hash-79" data-kind="第 79 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 80 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0080" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 80 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0080</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-80">c07136742a6083cf6875c34e24e3fe6bd877f290f2c9a7591a202bf7e5961fd0</code>
+            <button type="button" class="inline-action" data-value="hash-80" data-kind="第 80 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 81 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0081" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 81 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0081</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-81">96c0599333cfddb509871ec56d6c22a243ec9d01212bf424ad907959902aeb28</code>
+            <button type="button" class="inline-action" data-value="hash-81" data-kind="第 81 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 82 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0082" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 82 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0082</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-82">16c56ee1062947829da5afaac4f633a2b1f829c039907355e5c8dd399a3caec5</code>
+            <button type="button" class="inline-action" data-value="hash-82" data-kind="第 82 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 83 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0083" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 83 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0083</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-83">405990f7bcb2999434e779593962c0e35c70b3ab90e279d08a25bdf3031ae92d</code>
+            <button type="button" class="inline-action" data-value="hash-83" data-kind="第 83 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 84 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0084" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 84 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0084</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-84">50a9c355f6285f86a3fc786641eb228ba5788ba5e7a1d5973752eb54d362980f</code>
+            <button type="button" class="inline-action" data-value="hash-84" data-kind="第 84 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 85 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0085" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 85 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0085</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-85">dde1dd8b7dfa99111784671b6cb9d86c5762c9b536490a487dbf6b3314e4716d</code>
+            <button type="button" class="inline-action" data-value="hash-85" data-kind="第 85 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 86 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0086" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 86 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0086</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-86">21bdc5ba0772cf60ed060bbf90671ee30a238adbacbd71a7e5bc1c0941d41971</code>
+            <button type="button" class="inline-action" data-value="hash-86" data-kind="第 86 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 87 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0087" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 87 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0087</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-87">2cf77793869842e300e26a916324a0e1208c1da4e381a1482cea3ebce39b4a3e</code>
+            <button type="button" class="inline-action" data-value="hash-87" data-kind="第 87 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 88 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0088" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 88 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0088</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-88">3976e4faecc71fd36d2f6fe9b5826fcd04f53e6abe6ac572df77252bbd9d2277</code>
+            <button type="button" class="inline-action" data-value="hash-88" data-kind="第 88 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 89 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0089" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 89 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0089</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-89">9f7409f64d14cb85449c80a98927d0e1571e43c3de133ee3cad1ebd145c527b5</code>
+            <button type="button" class="inline-action" data-value="hash-89" data-kind="第 89 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 90 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0090" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 90 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0090</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-90">34628a6d9d0db7cd6b32aba4843fc0e4baf150f33045c8b53d6b3cc655714965</code>
+            <button type="button" class="inline-action" data-value="hash-90" data-kind="第 90 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 91 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0091" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 91 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0091</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-91">04b06733401d5d81ce76bba749b14af27e090e358c467c034bde0ba74c7d95a2</code>
+            <button type="button" class="inline-action" data-value="hash-91" data-kind="第 91 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 92 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0092" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 92 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0092</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-92">042cb3b4862d0f2be6593f41e13606a3c589e78d47a15897e79ce6f17b335be2</code>
+            <button type="button" class="inline-action" data-value="hash-92" data-kind="第 92 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 93 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0093" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 93 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0093</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-93">9c952080aead01f9c41a5821d448b8b7f7bf035f9e23ff881e8a4f2c8d2c03b7</code>
+            <button type="button" class="inline-action" data-value="hash-93" data-kind="第 93 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 94 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0094" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 94 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0094</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-94">e586b27afdc971e79c5ca714eace85198fd53629c66e30a1d5861eb1fe6c4a0d</code>
+            <button type="button" class="inline-action" data-value="hash-94" data-kind="第 94 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 95 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0095" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 95 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0095</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-95">9a99f0b9691e8e72b343caac88aaa3e2847e7090288c4434a26f32206486ce0a</code>
+            <button type="button" class="inline-action" data-value="hash-95" data-kind="第 95 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 96 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0096" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 96 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0096</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-96">9d34ef010d4ddc7e5fd209aff8445a54eb58b7c45e51562fc4922ef6626c5445</code>
+            <button type="button" class="inline-action" data-value="hash-96" data-kind="第 96 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 97 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0097" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 97 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0097</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-97">89ed74be02dd74a32314c4dadfa39b791fb96c738f15ed53910d312fb6e36ac7</code>
+            <button type="button" class="inline-action" data-value="hash-97" data-kind="第 97 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 98 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0098" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 98 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0098</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-98">8e610c6ebeb38afccfc8c9bb17e914cc57f2af09b734d1dadb25bd14c56b23d9</code>
+            <button type="button" class="inline-action" data-value="hash-98" data-kind="第 98 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 99 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0099" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 99 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0099</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-99">8adccdf846962e6ab957386c380fcefe075820425d37fac30624aedb744295fb</code>
+            <button type="button" class="inline-action" data-value="hash-99" data-kind="第 99 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 100 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0100" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 100 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0100</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-100">56f844086352c4ffa235da5df30ca3e6a251c7bd420b9149e8eaec770d4aefcb</code>
+            <button type="button" class="inline-action" data-value="hash-100" data-kind="第 100 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 101 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0101" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 101 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0101</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-101">f7870070f68914cfd1d8b7223376d16417c9ae8f4891019e7e536f58bfc9bcf3</code>
+            <button type="button" class="inline-action" data-value="hash-101" data-kind="第 101 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 102 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0102" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 102 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0102</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-102">73d2e2300264edc891c377fa47b12bd6ffeef4dc8e402ccc19f8c2ba9d376040</code>
+            <button type="button" class="inline-action" data-value="hash-102" data-kind="第 102 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 103 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0103" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 103 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0103</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-103">d3e801507e33427df9ecf54be25a366fd7e08743445c3ac97749ac46bcc598ca</code>
+            <button type="button" class="inline-action" data-value="hash-103" data-kind="第 103 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 104 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0104" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 104 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0104</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-104">eba54b551c7fa0ecd2cabffcfd967486c76991a2038255cf99f2db3334c82863</code>
+            <button type="button" class="inline-action" data-value="hash-104" data-kind="第 104 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 105 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0105" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 105 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0105</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-105">33bd49d3f23ee9e8e842504978dbc9d25b2cbfa3722503dc847eac47c933ce52</code>
+            <button type="button" class="inline-action" data-value="hash-105" data-kind="第 105 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 106 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0106" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 106 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0106</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-106">3f4f85f94d035290a8886cae67c8b4bbf541a325ec654fc11cb394728ac7d8c5</code>
+            <button type="button" class="inline-action" data-value="hash-106" data-kind="第 106 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 107 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0107" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 107 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0107</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-107">56249322228c4d25ab5d0ed7564fd98ac6ab1eff1f7f26c6dede3f54cb091da3</code>
+            <button type="button" class="inline-action" data-value="hash-107" data-kind="第 107 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 108 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0108" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 108 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0108</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-108">f84e385531c4a5791d96f5cd4b89ced0c99a6714af364b29ad747af03402a9ae</code>
+            <button type="button" class="inline-action" data-value="hash-108" data-kind="第 108 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 109 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0109" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 109 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0109</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-109">7e9e0465788ece4cd5d68d49f6cddfbcf9db92b8f1d0be1d6d5380955f03ee9d</code>
+            <button type="button" class="inline-action" data-value="hash-109" data-kind="第 109 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 110 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0110" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 110 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0110</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-110">6cf8674ce5cff24f30f044227f7331e123aff7c06553a7ee82cee20b39d6fce2</code>
+            <button type="button" class="inline-action" data-value="hash-110" data-kind="第 110 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 111 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0111" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 111 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0111</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-111">3bce514c37dabf5f82c46b35dd8e56dd40e732f944a01d2f7d062fb6a37bdfe9</code>
+            <button type="button" class="inline-action" data-value="hash-111" data-kind="第 111 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 112 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0112" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 112 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0112</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-112">79fac0389dd7be8b31253f7aa5cfd7f7073a3ac882b088b0bc4722f73e4cfe47</code>
+            <button type="button" class="inline-action" data-value="hash-112" data-kind="第 112 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 113 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0113" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 113 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0113</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-113">bb0235d88d25367e1103310d46b4763fe88b5cc2847c31964a1824dfe1d5117c</code>
+            <button type="button" class="inline-action" data-value="hash-113" data-kind="第 113 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 114 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0114" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 114 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0114</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-114">741a92ec528b210f86f9663dd7f0dd28d6da62d889c265386e095156c039c803</code>
+            <button type="button" class="inline-action" data-value="hash-114" data-kind="第 114 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 115 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0115" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 115 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0115</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-115">2d159e5dad392e3b4b858daafeca1bf700ebf0ea7becc8bc74b81c7af0bbc61b</code>
+            <button type="button" class="inline-action" data-value="hash-115" data-kind="第 115 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 116 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0116" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 116 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0116</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-116">430af5bd6b19160d2e990e6921ca27cfea5a15819f361b18510646d27d3ecd46</code>
+            <button type="button" class="inline-action" data-value="hash-116" data-kind="第 116 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 117 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0117" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 117 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0117</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-117">124ca89fc2ea471a25ca984892ee1594e019d2937265d29bfc75d79ec3d69c92</code>
+            <button type="button" class="inline-action" data-value="hash-117" data-kind="第 117 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 118 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0118" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 118 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0118</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-118">be70636145597ee4d1fc37cf5c490c123951c12c681aa7a243e3808c66d619a9</code>
+            <button type="button" class="inline-action" data-value="hash-118" data-kind="第 118 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 119 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0119" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 119 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0119</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-119">6a6b6d9e0feeb53828ebb2a429e54ff215c844a4d0c282312044b64256784522</code>
+            <button type="button" class="inline-action" data-value="hash-119" data-kind="第 119 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 120 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0120" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 120 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0120</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-120">a7c14c5439572165aefd6c5674c97bf6dee577d78186e0a3121d5975d07cabb0</code>
+            <button type="button" class="inline-action" data-value="hash-120" data-kind="第 120 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 121 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0121" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 121 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0121</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-121">4782740c8e8c6224a2634b726e8868b3b89c7566e4c177af0224a1dfc7e9669a</code>
+            <button type="button" class="inline-action" data-value="hash-121" data-kind="第 121 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 122 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0122" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 122 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0122</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-122">51e3158f953813618bdf80c8068935057e30abb8994df646424293247202777d</code>
+            <button type="button" class="inline-action" data-value="hash-122" data-kind="第 122 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 123 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0123" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 123 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0123</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-123">0854e75d8792ee10b25f423f38032c1eed0c13c5a312405c9f3eac706c2fb9ac</code>
+            <button type="button" class="inline-action" data-value="hash-123" data-kind="第 123 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 124 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0124" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 124 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0124</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-124">7f1f0b2b32e02bb28bf3be3f87af3ee42da0271ef1715c7d2c69dd2990c6452d</code>
+            <button type="button" class="inline-action" data-value="hash-124" data-kind="第 124 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 125 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0125" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 125 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0125</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-125">ca1371801e17afe727f4a3fe14dd0e415a85643c7074438ea89f11a302147729</code>
+            <button type="button" class="inline-action" data-value="hash-125" data-kind="第 125 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 126 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0126" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 126 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0126</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-126">971300b0b19aa48b8f540d95fba34ceb4df4e2add6168fca3e3aae527d8fff7e</code>
+            <button type="button" class="inline-action" data-value="hash-126" data-kind="第 126 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 127 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0127" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 127 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0127</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-127">c9b2738d91e9b10ae7825a276001bd41fb566bd3cb505c7ff4283592f96d8a38</code>
+            <button type="button" class="inline-action" data-value="hash-127" data-kind="第 127 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 128 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0128" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 128 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0128</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-128">c03b318458d2f8f8723a31b61ee368b7e4bc5f242c3cc17e3b0e37f992a1b30c</code>
+            <button type="button" class="inline-action" data-value="hash-128" data-kind="第 128 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 129 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0129" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 129 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0129</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-129">739887e5f986bf5f26650446fe716015389ed7076995ddd3f93b933352c65468</code>
+            <button type="button" class="inline-action" data-value="hash-129" data-kind="第 129 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 130 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0130" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 130 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0130</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-130">763dc0f3b0c4c65583628d134716819c05a238415cc792cb1cf7397c3e7e420c</code>
+            <button type="button" class="inline-action" data-value="hash-130" data-kind="第 130 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 131 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0131" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 131 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0131</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-131">76ad68e8c4c52f0e6077265e8d3765ea07ef15f03664721364bfefadff2b9e20</code>
+            <button type="button" class="inline-action" data-value="hash-131" data-kind="第 131 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 132 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0132" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 132 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0132</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-132">6ef3790cf5df6c357b5eacf64bf5228fad82a7defbcb163b8ca5597283fcd4e5</code>
+            <button type="button" class="inline-action" data-value="hash-132" data-kind="第 132 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 133 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0133" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 133 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0133</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-133">0146a7dd428a627d0eba2b43c50380238d8e7d423fa5a038cd88b1388cae6f8d</code>
+            <button type="button" class="inline-action" data-value="hash-133" data-kind="第 133 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 134 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0134" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 134 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0134</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-134">b25fd048d7e52b873fbcf0a0507be3f3af489946e5ba059fc46622f2484f2302</code>
+            <button type="button" class="inline-action" data-value="hash-134" data-kind="第 134 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 135 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0135" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 135 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0135</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-135">13636955c2abd79c3ce27f9f0256ced9ff6ebd76dd9249dcef7968474ab3dd73</code>
+            <button type="button" class="inline-action" data-value="hash-135" data-kind="第 135 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 136 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0136" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 136 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0136</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-136">62cf96ac689efdc3eb2eb3921153b7098a0185d233f3dac9f958f42c8350f0ed</code>
+            <button type="button" class="inline-action" data-value="hash-136" data-kind="第 136 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 137 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0137" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 137 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0137</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-137">3f539379ef16f85b1857224273cf5dc3f97ba68afa5bba071f3ac290c6d11af2</code>
+            <button type="button" class="inline-action" data-value="hash-137" data-kind="第 137 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 138 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0138" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 138 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0138</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-138">50ed9b0acd85a5d070aca5ea59d37c7e1ac3739298f4ca0100f4518745262ad4</code>
+            <button type="button" class="inline-action" data-value="hash-138" data-kind="第 138 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 139 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0139" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 139 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0139</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-139">b770e279c9ab3147b180b875fccd0fa23d3f36b3fd09226af146eecafc800e03</code>
+            <button type="button" class="inline-action" data-value="hash-139" data-kind="第 139 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 140 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0140" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 140 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0140</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-140">a0a8d49ac4ac81545f02528c91e7cc1d92820d3998a34b32a6f8ef250ae78471</code>
+            <button type="button" class="inline-action" data-value="hash-140" data-kind="第 140 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 141 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0141" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 141 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0141</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-141">ff0af7dda6abd7e65eec5c8be1485ffcb03f657b6f9806e2b99ed7b6e5726418</code>
+            <button type="button" class="inline-action" data-value="hash-141" data-kind="第 141 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 142 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0142" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 142 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0142</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-142">41c24d316f2615892a9f07c6e0602c7396d0a0d07eb62d5bd942de41f4381a98</code>
+            <button type="button" class="inline-action" data-value="hash-142" data-kind="第 142 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 143 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0143" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 143 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0143</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-143">68bc69fc45ed5fd689b51b9ff995193e5a32cc9fc228c4167c37b5929b34d37f</code>
+            <button type="button" class="inline-action" data-value="hash-143" data-kind="第 143 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 144 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0144" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 144 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0144</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-144">8ca524d40359e236289e8cf61159e11774c54e19555f9b2f58b2f94cda553229</code>
+            <button type="button" class="inline-action" data-value="hash-144" data-kind="第 144 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 145 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0145" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 145 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0145</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-145">24a380e9e5ba47bd26f5902e9b3ffbb4b09cd7f676072797816b35501d893913</code>
+            <button type="button" class="inline-action" data-value="hash-145" data-kind="第 145 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 146 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0146" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 146 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0146</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-146">0e4339a81f3baef017d3092306ce1649419e6444f3e677c272611c644691e543</code>
+            <button type="button" class="inline-action" data-value="hash-146" data-kind="第 146 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 147 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0147" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 147 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0147</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-147">2a42d33fc2aba20dbd7b7aebbfe34dba13e3f6a3c738c38b7102826e5f6847f9</code>
+            <button type="button" class="inline-action" data-value="hash-147" data-kind="第 147 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 148 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0148" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 148 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0148</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-148">bfb9c15c05cfcce60860d6b093f719b174f18b39802a220f8f5dae3868bc891b</code>
+            <button type="button" class="inline-action" data-value="hash-148" data-kind="第 148 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 149 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0149" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 149 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0149</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-149">7b0f31855dc6948f0b46da33678318693bcdb540c671be8b29ba97d6921f4a7f</code>
+            <button type="button" class="inline-action" data-value="hash-149" data-kind="第 149 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 150 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0150" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 150 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0150</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-150">674ce94a503a8390699a61e28a6847a3ed3b86411c1c2027b25b95601bd2e9a9</code>
+            <button type="button" class="inline-action" data-value="hash-150" data-kind="第 150 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 151 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0151" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 151 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0151</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-151">d60115db13a0e7ad8d3f021391f6419d7fc182af801585c36de691b0101f9bce</code>
+            <button type="button" class="inline-action" data-value="hash-151" data-kind="第 151 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 152 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0152" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 152 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0152</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-152">da55c2624738952ba39a016e629093640a1cfaf49840b5eb794631549c51a1ca</code>
+            <button type="button" class="inline-action" data-value="hash-152" data-kind="第 152 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 153 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0153" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 153 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0153</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-153">3b856ed693855caf2a5c4ec6049600342e41299f4c885c2adbf457b816050450</code>
+            <button type="button" class="inline-action" data-value="hash-153" data-kind="第 153 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 154 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0154" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 154 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0154</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-154">a69610c5bb093ced80e27e8b5233fd96ac0163c0999a0e0ae1abed0df5fd213e</code>
+            <button type="button" class="inline-action" data-value="hash-154" data-kind="第 154 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 155 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0155" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 155 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0155</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-155">a3966f2cf4bad55a56a5521c35c9462f8318926bbbf4c347bc653875341bb1f3</code>
+            <button type="button" class="inline-action" data-value="hash-155" data-kind="第 155 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 156 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0156" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 156 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0156</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-156">92efe5bbc17a5b6c9933a8cf5424bd959d865fc76ee85a07c9acafd8da7c0a0c</code>
+            <button type="button" class="inline-action" data-value="hash-156" data-kind="第 156 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 157 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0157" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 157 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0157</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-157">336caee356a9fbd9e1911689f27a131614ccb462c26a4a175c17d1a24eb673ae</code>
+            <button type="button" class="inline-action" data-value="hash-157" data-kind="第 157 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 158 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0158" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 158 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0158</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-158">0337c81fe369510b6e675b88f9359f5097eb9a1623c9b356e8a97469543542ea</code>
+            <button type="button" class="inline-action" data-value="hash-158" data-kind="第 158 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 159 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0159" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 159 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0159</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-159">32c264ed104a410fb1aff62f98d603459a04a60fb8e7781dc92cb09cc39d4f8c</code>
+            <button type="button" class="inline-action" data-value="hash-159" data-kind="第 159 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 160 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0160" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 160 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0160</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-160">08e91c482360de6de61d9829806eb80ce7f73b2e75a92fa2e912b02b49d1f950</code>
+            <button type="button" class="inline-action" data-value="hash-160" data-kind="第 160 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 161 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0161" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 161 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0161</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-161">760c887da13a54a283455f5e3db563ad65ea53477fee8e4ecd1719c07f119b78</code>
+            <button type="button" class="inline-action" data-value="hash-161" data-kind="第 161 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 162 卷</b>
+            <span class="checksum-bytes">64.00 MiB · 67,108,864 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0162" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 162 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0162</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-162">dfaf0ffccbddac8db811db06dd194f52f66588c552bb8efdda752fc3b0285f01</code>
+            <button type="button" class="inline-action" data-value="hash-162" data-kind="第 162 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li>
+<li class="checksum-row">
+          <div class="checksum-meta"><b>第 163 卷</b>
+            <span class="checksum-bytes">60.60 MiB · 63,547,693 字节</span>
+            <a href="https://github.com/NikoNong/ananke/releases/download/handoff-1211015-r74/ANANKE-1211015-R74.tar.zst.gpg.part0163" class="btn-secondary" target="_blank" rel="noopener noreferrer">下载第 163 卷</a></div>
+          <code class="checksum-file">ANANKE-1211015-R74.tar.zst.gpg.part0163</code>
+          <div class="checksum-hash-line">
+            <code class="checksum-hash" id="hash-163">392dbc634eac63be63630e48eb22a1f8725c8ab31004062e70b59d75a9445b8e</code>
+            <button type="button" class="inline-action" data-value="hash-163" data-kind="第 163 卷 SHA-256">复制 SHA-256</button>
+          </div>
+        </li></ol>
+      <p class="hint74">发布标签　<a href="https://github.com/NikoNong/ananke/releases/tag/handoff-1211015-r74" class="doc-link tag74" target="_blank" rel="noopener noreferrer">handoff-1211015-r74</a></p>
+    </section>
+    <footer class="nav74 row74"><a class="doc-link" href="./index.html">返回玩家下载页</a><a class="doc-link" href="#heading">回到顶部 ↑</a></footer>
+  </main>
+  <div class="toast74" id="copy74" role="status" aria-live="polite"></div>
+  <script>
+(function () {
+  const status = document.getElementById('copy74');
+  let timer;
+  function notify(message) {
+    clearTimeout(timer);
+    status.textContent = message;
+    timer = setTimeout(() => {status.textContent = '';}, 3000);
+  }
+  document.addEventListener('click', async event => {
+    const btn = event.target.closest('button[data-value]');
+    if (!btn) return;
+    const target = document.getElementById(btn.dataset.value);
+    const data = target.textContent;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(data);
+      copied = true;
+    } catch (_) {
+      const area = document.createElement('textarea');
+      area.value = data;
+      area.style.cssText='position:fixed;top:0;left:-10000px';
+      area.readOnly=true;
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0,data.length);
+      try {copied=document.execCommand('copy');} catch (_) {}
+      area.remove();
+      btn.focus({preventScroll:true});
+    }
+    if (!copied) {
+      const box = target.closest('details');
+      if (box) box.open = true;
+      const range=document.createRange();
+      range.selectNodeContents(target);
+      const sel=window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      target.scrollIntoView({block:'center'});
+    }
+    notify(copied ? '已复制'+btn.dataset.kind : '已选中文本，请手动复制');
+  });
+})();
+</script>
+</body></html>
