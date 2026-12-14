@@ -1,0 +1,63 @@
+ANANKE · 原创动态皮肤返工资料
+12.11 基底　·　开发版 1211015　·　现用旧稿，待重新制作
+
+请按这 20 个皮肤编号重新制作人物和动态演出。旧稿供核对人物、场景、文件名和播放格式。构图、分层、动作和节奏可以重做。人物服饰依时代与身份，场景细节贴合题材。同一将领不同场景要易于区分。
+
+如何找到现有文件
+打开 20 个数字目录中的任意一个。每个目录里的 assets 复刻游戏相对路径。旧版大图的文件名使用显示编号。例如 59507 是皮肤，59024 是汉尼拔本体，64507 是显示编号，静态图名为 ew7dyn_64507。动态贴图要读 skn_anc_hannibal_alps_scene.png。请用 index.csv 和对应目录的 visual.json 匹配，不要按中文名字猜。
+每套均含 mesh、配套 PNG 图集、560×600 与 1120×1200 两档人物静态图。art 目录放该套实用场景底图和存在的前景部件。旧稿只有 59507 保留单独的人物分件，含睁闭眼。其余 19 套用整幅人物网格，找不到逐件人物图层是正常的。请重新制作可编辑分层。现有动态文件是游戏导出数据，没有通用 Spine 工程。
+如果在原工程里查找，从 integration/gemini11_20261211/features/supplement_media/dynamic_manifest.json 的 entries 按 id 筛选。表内的 Mesh 和 Texture 相对于 integration/gemini11_20261211/runtime/assets。游戏的两份显示表分别位于该目录下的 data/ew7_visuals/PortraitVisualSettings.json 和 json/ew7_visuals/PortraitVisualSettings.json。这里只摘出目标 20 条，切勿拿摘录覆盖整张表。
+
+交回方式
+每套按原皮肤编号建目录，交可编辑分层美术及动作源文件、完整循环预览、12.11 可读的网格与图集、双倍率静态人物备图。附编号和文件对应清单，标明新图集宽高、网格字节数、时长和帧数。沿用原别名和编号。若新画稿缺少任何导出项，请按编号说明。游戏接入、配置和存档由工程端负责。只重做清单里的 20 套，普通凯撒本体 59029 和 65001–65025 全部保留。不得改动数值、解锁和获取方式。
+
+旧稿导出格式
+原视口 560×600，人物原点在底边中心，屏幕横坐标向右、纵坐标向下。贴图尺寸按各套 visual.json。旧循环每秒 30 帧。现用二进制均为小端 EW7MESH1。
+前 64 字节按 <8s6I8f 读取，依次为 8 字节标识、文件总字节数、帧数 N、总毫秒数、1、每帧最大三角形数、0、包围框四浮点数、视口四浮点数。接下来 N+1 个 uint32 是绝对偏移，末偏移等于文件总长。
+每帧 4 字节三角形数，随后每个三角形 68 字节。先读两个 uint32，依次为混合模式和保留位 0，再读三个顶点。每个顶点四个 float32 为 x、y、u、v，尾随 RGBA 四个字节。使用预乘色，模式 0 为正常混合，1 为加色。三角形有绘制顺序，请保留层次。新动作以自然循环、表情、手势、衣料和环境配合为准，旧帧数和旧动作只供查阅。
+
+编号、将领与主题
+下列每行前两列依次为皮肤号和本体号。
+59501　59001　阿喀琉斯　特洛伊决战，赫淮斯托斯神铸青铜甲
+59502　59008　列奥尼达一世　温泉关死守，斯巴达绯红战袍与横鬃盔
+59503　59009　地米斯托克利　萨拉米斯海战，雅典海军将领
+59504　59017　亚历山大三世　BC 331 巴比伦入城礼，伊什塔尔门
+59505　59019　大流士三世　高加米拉，阿契美尼德王室御驾
+59506　59023　皮洛士　赫拉克利亚远征，多多纳橡叶冠青铜盔
+59507　59024　汉尼拔·巴卡　BC 218 翻越阿尔卑斯，雪山行军
+59508　59025　大西庇阿　扎马会战，罗马统帅
+59509　59027　马西尼萨　统一努米底亚，狮皮肩饰与王室白带
+59510　59029　尤利乌斯·凯撒　四重凯旋礼，共和末期罗马
+59511　59030　格奈乌斯·庞培　三洲凯旋，海神三叉戟纹青铜胸甲
+59512　59077　屋大维（奥古斯都）　第一公民，普里马波尔塔浮雕甲
+59513　59034　图拉真　达契亚征服者，德罗贝塔渡河
+59514　59039　奥勒良　世界光复者，埃梅萨
+59515　59040　君士坦丁一世　米尔维安大桥
+59516　59094　弗拉维乌斯·埃提乌斯　纳博讷解围
+59517　59024　汉尼拔·巴卡　BC 216 坎尼合围，布匿统帅
+59801　59029　尤利乌斯·凯撒　高卢冬营统帅，雪营与蜡板
+59802　59039　奥勒良　无敌太阳凯旋者
+59803　59025　大西庇阿　亲族祭奠酒统帅，祭礼与奠酒
+
+实用文件名
+皮肤号　显示号　静态图别名　网格　图集
+59501　64501　ew7dyn_64501　skn_anc_achilles_troy.mesh　skn_anc_achilles_troy.png
+59502　64502　ew7dyn_64502　skn_anc_leonidas_thermopylae.mesh　skn_anc_leonidas_thermopylae.png
+59503　64503　ew7dyn_64503　skn_anc_themistocles_salamis.mesh　skn_anc_themistocles_salamis.png
+59504　64504　ew7dyn_64504　skn_anc_alexander_babylon.mesh　skn_anc_alexander_babylon.png
+59505　64505　ew7dyn_64505　skn_anc_darius_gaugamela.mesh　skn_anc_darius_gaugamela.png
+59506　64506　ew7dyn_64506　skn_anc_pyrrhus_epirus.mesh　skn_anc_pyrrhus_epirus.png
+59507　64507　ew7dyn_64507　skn_anc_hannibal_alps.mesh　skn_anc_hannibal_alps_scene.png
+59508　64508　ew7dyn_64508　skn_anc_scipio_zama.mesh　skn_anc_scipio_zama.png
+59509　64509　ew7dyn_64509　skn_anc_masinissa_numidia.mesh　skn_anc_masinissa_numidia.png
+59510　64510　ew7dyn_64510　skn_anc_caesar_triumph.mesh　skn_anc_caesar_triumph.png
+59511　64511　ew7dyn_64511　skn_anc_pompey_east.mesh　skn_anc_pompey_east.png
+59512　64512　ew7dyn_64512　skn_anc_octavian_primaporta.mesh　skn_anc_octavian_primaporta.png
+59513　64513　ew7dyn_64513　skn_anc_trajan_dacia.mesh　skn_anc_trajan_dacia.png
+59514　64514　ew7dyn_64514　skn_anc_aurelian_sol.mesh　skn_anc_aurelian_sol.png
+59515　64515　ew7dyn_64515　skn_anc_constantine_milvian.mesh　skn_anc_constantine_milvian.png
+59516　64516　ew7dyn_64516　skn_anc_aetius_narbonne.mesh　skn_anc_aetius_narbonne.png
+59517　64517　ew7dyn_64517　skn_anc_hannibal_cannae.mesh　skn_anc_hannibal_cannae.png
+59801　64801　ew7dyn_64801　skn_evt_xmas_caesar.mesh　skn_evt_xmas_caesar.png
+59802　64802　ew7dyn_64802　skn_evt_xmas_aurelian.mesh　skn_evt_xmas_aurelian.png
+59803　64803　ew7dyn_64803　skn_evt_souls_scipio.mesh　skn_evt_souls_scipio.png
